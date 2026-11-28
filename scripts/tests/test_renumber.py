@@ -288,6 +288,55 @@ class RenumberTest(unittest.TestCase):
         self.assertIn('## A.3 Editions', text)
         self.assertIn('The map in A.1 and the editions in A.3.', text)
 
+    # -- a worded cue to an appendix section is rewritten (issue 38) ---------- #
+
+    def test_worded_appendix_section_cue_follows_a_group_swap(self) -> None:
+        files = {
+            'chapters/ch01-alpha.qmd': chapter(
+                1, 'Alpha', 'Read Section A.1.4 first, then Section A.2.1.\n'),
+            'appendices/appendix-a-fiches.qmd': (
+                '# Appendix A — Fiches\n\n'
+                '## A.1 Enterprise\n\nText.\n\n'
+                '### A.1.1 One\n\nText.\n\n### A.1.2 Two\n\nText.\n\n'
+                '### A.1.3 Three\n\nText.\n\n### A.1.4 Four\n\nText.\n\n'
+                '## A.2 Engineering\n\nText.\n\n### A.2.1 Five\n\nText.\n'
+            ),
+        }
+        order = {'chapters': ['chapters/ch01-alpha.qmd'],
+                 'appendices': ['appendices/appendix-a-fiches.qmd']}
+        self.start(order, files)
+        self.book.write('manuscript/appendices/appendix-a-fiches.qmd', (
+            '# Appendix A — Fiches\n\n'
+            '## A.2 Engineering\n\nText.\n\n### A.2.1 Five\n\nText.\n\n'
+            '## A.1 Enterprise\n\nText.\n\n'
+            '### A.1.1 One\n\nText.\n\n### A.1.2 Two\n\nText.\n\n'
+            '### A.1.3 Three\n\nText.\n\n### A.1.4 Four\n\nText.\n'
+        ))
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        alpha = self.book.read('manuscript/chapters/ch01-alpha.qmd')
+        self.assertIn('Read Section A.2.4 first, then Section A.1.1.', alpha)
+
+        rerun = self.book.run('--apply')
+        self.assertEqual(rerun.returncode, 0, rerun.stderr)
+        self.assertEqual(self.book.read('manuscript/chapters/ch01-alpha.qmd'), alpha)
+
+    def test_worded_cue_to_a_standard_clause_is_untouched(self) -> None:
+        base = ('# 1. Alpha\n\n## 1.1 Controls\n\nISO/IEC 27001 Annex A Section A.5.1 applies.\n\n'
+                '## 1.2 More\n\nText.\n')
+        files = {'chapters/ch01-alpha.qmd': base,
+                 'chapters/ch02-beta.qmd': chapter(2, 'Beta', '## 2.1 Body\n\nText.\n')}
+        order = {'chapters': ['chapters/ch01-alpha.qmd', 'chapters/ch02-beta.qmd']}
+        self.start(order, files)
+        self.book.write('manuscript/book.yml',
+                        'chapters:\n  - chapters/ch02-beta.qmd\n  - chapters/ch01-alpha.qmd\n')
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('Annex A Section A.5.1 applies.',
+                      self.book.read('manuscript/chapters/ch01-alpha.qmd'))
+
     # -- version numbers and measurements are not references ------------------ #
 
     def test_version_numbers_untouched(self) -> None:

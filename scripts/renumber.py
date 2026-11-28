@@ -19,9 +19,9 @@ Model:
   OLD table numbers come from --base because tables carry no literal number.
 * A reference is rewritten only when the pinned toolkit would treat it as a
   reference (``handbook_toolkit.xref_links``); version-like numbers, units and
-  measurements are left alone. A worded cue ("Section 4.9") is always a
-  reference, so it is rewritten even where the toolkit's version lookback
-  suppresses the link.
+  measurements are left alone. A worded cue ("Section 4.9", "Section C.1.4")
+  is always a reference, so it is rewritten even where the toolkit's version
+  lookback suppresses the link.
 * A table column headed ``Table``/``Tables`` holds table numbers and a column
   headed ``Figure``/``Figures`` holds figure numbers, whatever their shape: a
   bare ``E.2`` under ``Table`` is table E.2, not section E.2.
@@ -163,6 +163,7 @@ BARE_RANGE = re.compile(
     r'(?<![\w.])([0-9A-Z]{1,2}(?:\.[0-9]{1,2}){1,3})(\s*[–—-]\s*)'
     r'([0-9A-Z]{1,2}(?:\.[0-9]{1,2}){1,3})(?!\w|\.\d)'
 )
+WORDED_SECTION_CUE = re.compile(r'\bSection\s+$')
 RANGE_TOKEN_WORDS = re.compile(r'\b(?:Chapters?|Sections?|Figures?|Tables?)\s*$', re.I)
 
 # Appendices produced by scripts/generate_catalogs.py (anti-patterns, decisions,
@@ -1136,6 +1137,13 @@ class Rewriter:
             return phrase('section_cue_num', 'section', worded=True)
         if kind == 'appendix_section':
             number = match.group('appendix_section_num')
+            if WORDED_SECTION_CUE.search(line[:match.start()]):
+                # "Section C.1.4": the toolkit's worded cue takes digits only, so an
+                # appendix section reaches this branch. The word makes it a reference,
+                # exactly like "Section 4.9" (issue 38).
+                if _section_target(number) not in self.sections:
+                    return None
+                return phrase('appendix_section_num', 'section', worded=True)
             if not _section_ok(number, line, match.start(), match.end(), self.sections,
                                reference=reference_cell):
                 return None
