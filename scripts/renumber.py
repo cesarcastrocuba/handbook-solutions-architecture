@@ -167,8 +167,8 @@ WORDED_SECTION_CUE = re.compile(r'(?<![\w-])Section\s+$')
 # "Annex A Section A.5.1", "ISO/IEC 27001 Section A.5": a section of a standard,
 # not of the book, even when the book has a section with the same number.
 EXTERNAL_SECTION_CONTEXT = re.compile(
-    r'(?:\b(?:Annex|Clause|Control|Requirement|Article|Part)\b'
-    r'|\b(?:ISO|IEC|NIST|SP|PCI|SOC|CIS|OWASP|RFC)\b[^.;,|]{0,40}?)\s+(?:[A-Z]\s+)?Section\s+$')
+    r'\b(?:Annex|Clause|Control|Requirement|Article|ISO|IEC|NIST|SP|PCI|SOC|CIS|OWASP|RFC)\b'
+    r'[^.;|]*$')
 RANGE_TOKEN_WORDS = re.compile(r'\b(?:Chapters?|Sections?|Figures?|Tables?)\s*$', re.I)
 
 # Appendices produced by scripts/generate_catalogs.py (anti-patterns, decisions,
@@ -1144,7 +1144,18 @@ class Rewriter:
             number = match.group('appendix_section_num')
             before = line[:match.start()]
             if WORDED_SECTION_CUE.search(before):
-                if EXTERNAL_SECTION_CONTEXT.search(before[-80:]):
+                if EXTERNAL_SECTION_CONTEXT.search(before):
+                    # A standard or annex earlier in the sentence: the cue may name a
+                    # clause of that standard ("ISO/IEC 27001:2022, Section A.5.1") or
+                    # a book section ("ISO is one framework, and Section C.2.4 ...").
+                    # The tool cannot tell, so it never rewrites the cue silently and
+                    # asks for a manual check when the book section would move.
+                    mapping = self.plan.mapping('section')
+                    if mapping.get(number, number) != number:
+                        self.report.manual.append(
+                            (self.path, self.line + 1,
+                             f'Section {number} follows a standard or annex in the same sentence; '
+                             f'left as is, rewrite to {mapping[number]} by hand if it is a book section'))
                     return None
                 # "Section C.1.4": the toolkit's worded cue takes digits only, so an
                 # appendix section reaches this branch. The word makes it a reference,
