@@ -168,7 +168,7 @@ WORDED_SECTION_CUE = re.compile(r'(?<![\w-])Section\s+$')
 # not of the book, even when the book has a section with the same number.
 EXTERNAL_SECTION_CONTEXT = re.compile(
     r'(?:\b(?:Annex|Clause|Control|Requirement|Article|Part)\b'
-    r'|\b(?:ISO|IEC|NIST|SP|PCI|SOC|CIS|OWASP|RFC)\b[^.;|]*?)\s+(?:[A-Z]\s+)?Section\s+$')
+    r'|\b(?:ISO|IEC|NIST|SP|PCI|SOC|CIS|OWASP|RFC)\b[^.;,|]{0,40}?)\s+(?:[A-Z]\s+)?Section\s+$')
 RANGE_TOKEN_WORDS = re.compile(r'\b(?:Chapters?|Sections?|Figures?|Tables?)\s*$', re.I)
 
 # Appendices produced by scripts/generate_catalogs.py (anti-patterns, decisions,

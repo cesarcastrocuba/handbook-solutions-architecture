@@ -345,7 +345,8 @@ class RenumberTest(unittest.TestCase):
                     '### C.2.3 Six\n\nT.\n')
         body = ('Section C.1.1 and C.1.2 here.\n\nSections C.1.1-C.1.3 here.\n\n'
                 'ISO/IEC 27001:2022 Annex A Section C.1.2 applies.\n\n'
-                'The cross-Section C.1.3 view.\n')
+                'The cross-Section C.1.3 view.\n\n'
+                'ISO/IEC 27001 is one framework, and Section C.2.1 explains our use.\n')
         files = {
             'chapters/ch01-alpha.qmd': chapter(1, 'Alpha', body),
             'appendices/appendix-a-notes.qmd': '# Appendix A — Notes\n\n## A.1 Notes\n\nT.\n',
@@ -369,6 +370,7 @@ class RenumberTest(unittest.TestCase):
         self.assertIn('Sections C.2.1-C.2.3 here.', alpha)
         self.assertIn('Annex A Section C.1.2 applies.', alpha)
         self.assertIn('The cross-Section C.1.3 view.', alpha)
+        self.assertIn('is one framework, and Section C.1.1 explains our use.', alpha)
 
     # -- version numbers and measurements are not references ------------------ #
 
