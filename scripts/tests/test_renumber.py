@@ -288,6 +288,98 @@ class RenumberTest(unittest.TestCase):
         self.assertIn('## A.3 Editions', text)
         self.assertIn('The map in A.1 and the editions in A.3.', text)
 
+    # -- a worded cue to an appendix section is rewritten (issue 38) ---------- #
+
+    def test_worded_appendix_section_cue_follows_a_group_swap(self) -> None:
+        files = {
+            'chapters/ch01-alpha.qmd': chapter(
+                1, 'Alpha', 'Read Section A.1.4 first, then Section A.2.1.\n'),
+            'appendices/appendix-a-fiches.qmd': (
+                '# Appendix A — Fiches\n\n'
+                '## A.1 Enterprise\n\nText.\n\n'
+                '### A.1.1 One\n\nText.\n\n### A.1.2 Two\n\nText.\n\n'
+                '### A.1.3 Three\n\nText.\n\n### A.1.4 Four\n\nText.\n\n'
+                '## A.2 Engineering\n\nText.\n\n### A.2.1 Five\n\nText.\n'
+            ),
+        }
+        order = {'chapters': ['chapters/ch01-alpha.qmd'],
+                 'appendices': ['appendices/appendix-a-fiches.qmd']}
+        self.start(order, files)
+        self.book.write('manuscript/appendices/appendix-a-fiches.qmd', (
+            '# Appendix A — Fiches\n\n'
+            '## A.2 Engineering\n\nText.\n\n### A.2.1 Five\n\nText.\n\n'
+            '## A.1 Enterprise\n\nText.\n\n'
+            '### A.1.1 One\n\nText.\n\n### A.1.2 Two\n\nText.\n\n'
+            '### A.1.3 Three\n\nText.\n\n### A.1.4 Four\n\nText.\n'
+        ))
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        alpha = self.book.read('manuscript/chapters/ch01-alpha.qmd')
+        self.assertIn('Read Section A.2.4 first, then Section A.1.1.', alpha)
+
+        rerun = self.book.run('--apply')
+        self.assertEqual(rerun.returncode, 0, rerun.stderr)
+        self.assertEqual(self.book.read('manuscript/chapters/ch01-alpha.qmd'), alpha)
+
+    def test_worded_cue_to_a_standard_clause_is_untouched(self) -> None:
+        base = ('# 1. Alpha\n\n## 1.1 Controls\n\nISO/IEC 27001 Annex A Section A.5.1 applies.\n\n'
+                '## 1.2 More\n\nText.\n')
+        files = {'chapters/ch01-alpha.qmd': base,
+                 'chapters/ch02-beta.qmd': chapter(2, 'Beta', '## 2.1 Body\n\nText.\n')}
+        order = {'chapters': ['chapters/ch01-alpha.qmd', 'chapters/ch02-beta.qmd']}
+        self.start(order, files)
+        self.book.write('manuscript/book.yml',
+                        'chapters:\n  - chapters/ch02-beta.qmd\n  - chapters/ch01-alpha.qmd\n')
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('Annex A Section A.5.1 applies.',
+                      self.book.read('manuscript/chapters/ch01-alpha.qmd'))
+
+    def test_appendix_section_cues_lists_ranges_and_standards(self) -> None:
+        appendix = ('# Appendix C — Fiches\n\n'
+                    '## C.1 Enterprise\n\n### C.1.1 One\n\nT.\n\n### C.1.2 Two\n\nT.\n\n'
+                    '### C.1.3 Three\n\nT.\n\n'
+                    '## C.2 Engineering\n\n### C.2.1 Four\n\nT.\n\n### C.2.2 Five\n\nT.\n\n'
+                    '### C.2.3 Six\n\nT.\n')
+        body = ('Section C.1.1 and C.1.2 here.\n\nSections C.1.1-C.1.3 here.\n\n'
+                'ISO/IEC 27001:2022 Annex A Section C.1.2 applies.\n\n'
+                'The cross-Section C.1.3 view.\n\n'
+                'ISO/IEC 27001 is one framework, and Section C.2.1 explains our use.\n\n'
+                'ISO/IEC 27001:2022, Section C.1.3 applies.\n\n'
+                'ISO/IEC 27001:2022 Annex A (the organizational controls, revised in 2022), Section C.2.2 applies.\n')
+        files = {
+            'chapters/ch01-alpha.qmd': chapter(1, 'Alpha', body),
+            'appendices/appendix-a-notes.qmd': '# Appendix A — Notes\n\n## A.1 Notes\n\nT.\n',
+            'appendices/appendix-b-more.qmd': '# Appendix B — More\n\n## B.1 More\n\nT.\n',
+            'appendices/appendix-c-fiches.qmd': appendix,
+        }
+        order = {'chapters': ['chapters/ch01-alpha.qmd'],
+                 'appendices': ['appendices/appendix-a-notes.qmd', 'appendices/appendix-b-more.qmd',
+                                'appendices/appendix-c-fiches.qmd']}
+        self.start(order, files)
+        first, second = appendix.split('## C.2 Engineering')
+        head, enterprise = first.split('## C.1 Enterprise')
+        self.book.write('manuscript/appendices/appendix-c-fiches.qmd',
+                        head + '## C.2 Engineering' + second.rstrip('\n') + '\n\n'
+                        + '## C.1 Enterprise' + enterprise.rstrip('\n') + '\n')
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        alpha = self.book.read('manuscript/chapters/ch01-alpha.qmd')
+        self.assertIn('Section C.2.1 and C.2.2 here.', alpha)
+        self.assertIn('Sections C.2.1-C.2.3 here.', alpha)
+        self.assertIn('Annex A Section C.1.2 applies.', alpha)
+        self.assertIn('The cross-Section C.1.3 view.', alpha)
+        # A standard earlier in the sentence: never rewritten silently, always reported.
+        self.assertIn('is one framework, and Section C.2.1 explains our use.', alpha)
+        self.assertIn('ISO/IEC 27001:2022, Section C.1.3 applies.', alpha)
+        self.assertIn('revised in 2022), Section C.2.2 applies.', alpha)
+        for number, new in (('C.2.1', 'C.1.1'), ('C.1.3', 'C.2.3'), ('C.2.2', 'C.1.2'), ('C.1.2', 'C.2.2')):
+            self.assertIn(f'Section {number} follows a standard or annex in the same sentence; '
+                          f'left as is, rewrite to {new} by hand', result.stdout)
+
     # -- version numbers and measurements are not references ------------------ #
 
     def test_version_numbers_untouched(self) -> None:

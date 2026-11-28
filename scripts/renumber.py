@@ -19,9 +19,9 @@ Model:
   OLD table numbers come from --base because tables carry no literal number.
 * A reference is rewritten only when the pinned toolkit would treat it as a
   reference (``handbook_toolkit.xref_links``); version-like numbers, units and
-  measurements are left alone. A worded cue ("Section 4.9") is always a
-  reference, so it is rewritten even where the toolkit's version lookback
-  suppresses the link.
+  measurements are left alone. A worded cue ("Section 4.9", "Section C.1.4")
+  is always a reference, so it is rewritten even where the toolkit's version
+  lookback suppresses the link.
 * A table column headed ``Table``/``Tables`` holds table numbers and a column
   headed ``Figure``/``Figures`` holds figure numbers, whatever their shape: a
   bare ``E.2`` under ``Table`` is table E.2, not section E.2.
@@ -163,6 +163,12 @@ BARE_RANGE = re.compile(
     r'(?<![\w.])([0-9A-Z]{1,2}(?:\.[0-9]{1,2}){1,3})(\s*[–—-]\s*)'
     r'([0-9A-Z]{1,2}(?:\.[0-9]{1,2}){1,3})(?!\w|\.\d)'
 )
+WORDED_SECTION_CUE = re.compile(r'(?<![\w-])Section\s+$')
+# "Annex A Section A.5.1", "ISO/IEC 27001 Section A.5": a section of a standard,
+# not of the book, even when the book has a section with the same number.
+EXTERNAL_SECTION_CONTEXT = re.compile(
+    r'\b(?:Annex|Clause|Control|Requirement|Article|ISO|IEC|NIST|SP|PCI|SOC|CIS|OWASP|RFC)\b'
+    r'[^.;|]*$')
 RANGE_TOKEN_WORDS = re.compile(r'\b(?:Chapters?|Sections?|Figures?|Tables?)\s*$', re.I)
 
 # Appendices produced by scripts/generate_catalogs.py (anti-patterns, decisions,
@@ -1136,6 +1142,27 @@ class Rewriter:
             return phrase('section_cue_num', 'section', worded=True)
         if kind == 'appendix_section':
             number = match.group('appendix_section_num')
+            before = line[:match.start()]
+            if WORDED_SECTION_CUE.search(before):
+                if EXTERNAL_SECTION_CONTEXT.search(before):
+                    # A standard or annex earlier in the sentence: the cue may name a
+                    # clause of that standard ("ISO/IEC 27001:2022, Section A.5.1") or
+                    # a book section ("ISO is one framework, and Section C.2.4 ...").
+                    # The tool cannot tell, so it never rewrites the cue silently and
+                    # asks for a manual check when the book section would move.
+                    mapping = self.plan.mapping('section')
+                    if mapping.get(number, number) != number:
+                        self.report.manual.append(
+                            (self.path, self.line + 1,
+                             f'Section {number} follows a standard or annex in the same sentence; '
+                             f'left as is, rewrite to {mapping[number]} by hand if it is a book section'))
+                    return None
+                # "Section C.1.4": the toolkit's worded cue takes digits only, so an
+                # appendix section reaches this branch. The word makes it a reference,
+                # exactly like "Section 4.9" (issue 38).
+                if _section_target(number) not in self.sections:
+                    return None
+                return phrase('appendix_section_num', 'section', worded=True)
             if not _section_ok(number, line, match.start(), match.end(), self.sections,
                                reference=reference_cell):
                 return None
