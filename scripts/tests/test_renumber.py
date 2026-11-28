@@ -380,6 +380,150 @@ class RenumberTest(unittest.TestCase):
             self.assertIn(f'Section {number} follows a standard or annex in the same sentence; '
                           f'left as is, rewrite to {new} by hand', result.stdout)
 
+    # -- every cue shape after a standard is manual (issue 43) ---------------- #
+
+    def start_gated_book(self, body: str, drop: str = '', swap_numeric: bool = False) -> None:
+        """Appendix C with C.1.x and C.2.x; the change swaps C.1 and C.2."""
+        appendix = ('# Appendix C — Fiches\n\n'
+                    '## C.1 Enterprise\n\n### C.1.1 One\n\nT.\n\n### C.1.2 Two\n\nT.\n\n'
+                    '### C.1.3 Three\n\nT.\n\n### C.1.4 Four\n\nT.\n\n'
+                    '## C.2 Engineering\n\n### C.2.1 Five\n\nT.\n\n### C.2.2 Six\n\nT.\n\n'
+                    '### C.2.3 Seven\n\nT.\n\n### C.2.4 Eight\n\nT.\n')
+        chapter_text = ('# 1. Alpha\n\n## 1.2 More\n\n## 1.1 Body\n\n' if swap_numeric
+                        else '# 1. Alpha\n\n## 1.1 Body\n\n## 1.2 More\n\n') + body
+        files = {
+            'chapters/ch01-alpha.qmd': chapter_text,
+            'appendices/appendix-a-notes.qmd': '# Appendix A — Notes\n\n## A.1 Notes\n\nT.\n',
+            'appendices/appendix-b-more.qmd': '# Appendix B — More\n\n## B.1 More\n\nT.\n',
+            'appendices/appendix-c-fiches.qmd': appendix,
+        }
+        order = {'chapters': ['chapters/ch01-alpha.qmd'],
+                 'appendices': ['appendices/appendix-a-notes.qmd',
+                                'appendices/appendix-b-more.qmd',
+                                'appendices/appendix-c-fiches.qmd']}
+        self.start(order, files)
+        target = appendix.replace(drop, '')
+        first, second = target.split('## C.2 Engineering')
+        head, enterprise = first.split('## C.1 Enterprise')
+        self.book.write('manuscript/appendices/appendix-c-fiches.qmd',
+                        head + '## C.2 Engineering' + second.rstrip('\n') + '\n\n'
+                        + '## C.1 Enterprise' + enterprise.rstrip('\n') + '\n')
+
+    def test_gated_appendix_cue_shapes_are_left_and_reported(self) -> None:
+        body = ('ISO/IEC 27001:2022 Annex A Sections C.1.1-C.1.3 apply.\n\n'
+                'ISO/IEC 27001:2022 Annex A Section C.1.1 and C.1.2 apply.\n\n'
+                'ISO/IEC 27001:2022 Annex A Section C.1.1, C.1.2 and C.1.3 apply.\n\n'
+                'ISO/IEC 27001:2022 Annex A Section C.1.1, C.1.2, and C.1.3 apply.\n\n'
+                'ISO/IEC 27001:2022 Annex A Section C.1.1-C.1.3 applies.\n')
+        self.start_gated_book(body)
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        alpha = self.book.read('manuscript/chapters/ch01-alpha.qmd')
+        for line in body.split('\n\n'):
+            self.assertIn(line, alpha)
+        self.assertIn('MANUAL REWRITE: 5', result.stdout)
+        self.assertIn('Sections C.1.1-C.1.3 follow a standard or annex in the same sentence; '
+                      'left as is, C.1.1 -> C.2.1, C.1.3 -> C.2.3; rewrite by hand', result.stdout)
+        self.assertIn('Section C.1.1 and C.1.2 follow a standard or annex in the same sentence; '
+                      'left as is, C.1.1 -> C.2.1, C.1.2 -> C.2.2; rewrite by hand', result.stdout)
+        self.assertIn('Section C.1.1, C.1.2 and C.1.3 follow a standard or annex in the same '
+                      'sentence; left as is, C.1.1 -> C.2.1, C.1.2 -> C.2.2, C.1.3 -> C.2.3; '
+                      'rewrite by hand', result.stdout)
+        self.assertIn('Section C.1.1, C.1.2, and C.1.3 follow a standard or annex in the same '
+                      'sentence; left as is, C.1.1 -> C.2.1, C.1.2 -> C.2.2, C.1.3 -> C.2.3; '
+                      'rewrite by hand', result.stdout)
+        self.assertIn('Section C.1.1-C.1.3 follow a standard or annex in the same sentence; '
+                      'left as is, C.1.1 -> C.2.1, C.1.3 -> C.2.3; rewrite by hand', result.stdout)
+
+        rerun = self.book.run('--apply')
+        self.assertEqual(rerun.returncode, 0, rerun.stderr)
+        self.assertIn('CHANGES: 0 references in 0 files', rerun.stdout)
+        self.assertIn('MANUAL REWRITE: 0', rerun.stdout)
+        self.assertEqual(self.book.read('manuscript/chapters/ch01-alpha.qmd'), alpha)
+
+    def test_gated_numeric_section_cue_shapes_are_left_and_reported(self) -> None:
+        body = ('ISO/IEC 27001:2022 Annex A Section 1.1 applies.\n\n'
+                'ISO/IEC 27001:2022 Annex A Sections 1.1-1.2 apply.\n\n'
+                'ISO/IEC 27001:2022 Annex A Section 1.1 and 1.2 apply.\n')
+        self.start_gated_book(body, swap_numeric=True)
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        alpha = self.book.read('manuscript/chapters/ch01-alpha.qmd')
+        for line in body.split('\n\n'):
+            self.assertIn(line, alpha)
+        self.assertIn('MANUAL REWRITE: 3', result.stdout)
+        self.assertIn('Section 1.1 follows a standard or annex in the same sentence; '
+                      'left as is, rewrite to 1.2 by hand', result.stdout)
+        self.assertIn('Sections 1.1-1.2 follow a standard or annex in the same sentence; '
+                      'left as is, 1.1 -> 1.2, 1.2 -> 1.1; rewrite by hand', result.stdout)
+        self.assertIn('Section 1.1 and 1.2 follow a standard or annex in the same sentence; '
+                      'left as is, 1.1 -> 1.2, 1.2 -> 1.1; rewrite by hand', result.stdout)
+
+        rerun = self.book.run('--apply')
+        self.assertEqual(rerun.returncode, 0, rerun.stderr)
+        self.assertIn('CHANGES: 0 references in 0 files', rerun.stdout)
+        self.assertIn('MANUAL REWRITE: 0', rerun.stdout)
+        self.assertEqual(self.book.read('manuscript/chapters/ch01-alpha.qmd'), alpha)
+
+    def test_ungated_appendix_cue_shapes_rewrite_as_before(self) -> None:
+        body = ('Sections C.1.1-C.1.3 apply.\n\n'
+                'Section C.1.1 and C.1.2 apply.\n\n'
+                'Section C.1.1, C.1.2 and C.1.3 apply.\n\n'
+                'Section C.1.1-C.1.3 applies.\n')
+        self.start_gated_book(body)
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        alpha = self.book.read('manuscript/chapters/ch01-alpha.qmd')
+        self.assertIn('Sections C.2.1-C.2.3 apply.', alpha)
+        self.assertIn('Section C.2.1 and C.2.2 apply.', alpha)
+        self.assertIn('Section C.2.1, C.2.2 and C.2.3 apply.', alpha)
+        self.assertIn('Section C.2.1-C.2.3 applies.', alpha)
+        self.assertIn('MANUAL REWRITE: 0', result.stdout)
+
+    def test_ungated_numeric_section_cue_shapes_rewrite_as_before(self) -> None:
+        body = ('Section 1.1 applies.\n\nSections 1.1-1.2 apply.\n\n'
+                'Section 1.1 and 1.2 apply.\n')
+        self.start_gated_book(body, swap_numeric=True)
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        alpha = self.book.read('manuscript/chapters/ch01-alpha.qmd')
+        self.assertIn('Section 1.2 applies.', alpha)
+        self.assertIn('Sections 1.2-1.1 apply.', alpha)
+        self.assertIn('Section 1.2 and 1.1 apply.', alpha)
+        self.assertIn('MANUAL REWRITE: 0', result.stdout)
+
+    def test_gated_cue_to_a_deleted_section_is_a_manual_item(self) -> None:
+        body = ('ISO/IEC 27001:2022 Annex A Section C.1.4 applies.\n\n'
+                'ISO/IEC 27001:2022 Annex A Section C.1.1 and C.1.4 apply.\n')
+        self.start_gated_book(body, drop='### C.1.4 Four\n\nT.\n\n')
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        alpha = self.book.read('manuscript/chapters/ch01-alpha.qmd')
+        for line in body.split('\n\n'):
+            self.assertIn(line, alpha)
+        self.assertIn('MANUAL REWRITE: 2', result.stdout)
+        self.assertIn('Section C.1.4 follows a standard or annex in the same sentence; '
+                      'left as is, C.1.4 deleted; rewrite by hand', result.stdout)
+        self.assertIn('Section C.1.1 and C.1.4 follow a standard or annex in the same sentence; '
+                      'left as is, C.1.1 -> C.2.1, C.1.4 deleted; rewrite by hand',
+                      result.stdout)
+        self.assertNotIn('deleted section C.1.4', result.stderr)
+
+    def test_ungated_cue_to_a_deleted_section_still_aborts(self) -> None:
+        body = 'Section C.1.4 applies.\n'
+        self.start_gated_book(body, drop='### C.1.4 Four\n\nT.\n\n')
+        before = self.book.read('manuscript/chapters/ch01-alpha.qmd')
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('deleted section C.1.4', result.stderr)
+        self.assertEqual(self.book.read('manuscript/chapters/ch01-alpha.qmd'), before)
+
     # -- version numbers and measurements are not references ------------------ #
 
     def test_version_numbers_untouched(self) -> None:

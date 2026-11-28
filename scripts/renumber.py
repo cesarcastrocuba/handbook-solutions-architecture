@@ -19,9 +19,16 @@ Model:
   OLD table numbers come from --base because tables carry no literal number.
 * A reference is rewritten only when the pinned toolkit would treat it as a
   reference (``handbook_toolkit.xref_links``); version-like numbers, units and
-  measurements are left alone. A worded cue ("Section 4.9", "Section C.1.4")
-  is always a reference, so it is rewritten even where the toolkit's version
-  lookback suppresses the link.
+  measurements are left alone. A worded cue ("Section 4.9", "Section C.1.4",
+  "Sections C.1.1-C.1.3") is always a reference, so it is rewritten even where
+  the toolkit's version lookback suppresses the link.
+* A worded cue after a standard or annex token in the same sentence
+  ("ISO/IEC 27001:2022 Annex A Section C.1.4") may name that standard's own
+  clause instead of a book section. No word-level rule separates the two, so
+  the cue is never rewritten silently: whatever its shape (singular, plural,
+  range, list, continuation), it is left as written and listed under
+  ``MANUAL REWRITE`` when any number would move or is deleted. A deleted number
+  in such a cue is a manual item, not an abort.
 * A table column headed ``Table``/``Tables`` holds table numbers and a column
   headed ``Figure``/``Figures`` holds figure numbers, whatever their shape: a
   bare ``E.2`` under ``Table`` is table E.2, not section E.2.
@@ -164,8 +171,20 @@ BARE_RANGE = re.compile(
     r'([0-9A-Z]{1,2}(?:\.[0-9]{1,2}){1,3})(?!\w|\.\d)'
 )
 WORDED_SECTION_CUE = re.compile(r'(?<![\w-])Section\s+$')
+# Every shape a worded cue can take: singular, plural, range, list and a
+# continuation joined by a comma or a conjunction. The toolkit splits these into
+# single numbers, so the cue is recognised here as one unit before any number is
+# rewritten.
+CUE_NUMBER = re.compile(
+    r'(?:[A-Z](?:\.\d{1,2}){1,2}|\d{1,2}(?:\.\d{1,2}){1,3})(?!\w|\.\d)')
+WORDED_CUE = re.compile(
+    r'(?<![\w-])(?P<word>Sections?)\s+'
+    r'(?P<numbers>' + CUE_NUMBER.pattern +
+    r'(?:(?:\s*(?:[–—-]|,|and|to)\s*)+' + CUE_NUMBER.pattern + r')*)')
 # "Annex A Section A.5.1", "ISO/IEC 27001 Section A.5": a section of a standard,
-# not of the book, even when the book has a section with the same number.
+# not of the book, even when the book has a section with the same number. No
+# word-level rule separates the two, so a cue after one of these tokens is never
+# rewritten silently: it is left as written and reported when a number moves.
 EXTERNAL_SECTION_CONTEXT = re.compile(
     r'\b(?:Annex|Clause|Control|Requirement|Article|ISO|IEC|NIST|SP|PCI|SOC|CIS|OWASP|RFC)\b'
     r'[^.;|]*$')
@@ -973,6 +992,60 @@ class Rewriter:
         alias = self.aliases.get((kind, old))
         return alias if alias and alias[0] != kind else None
 
+    # -- gated cues after a standard or annex ------------------------------ #
+
+    def gated_cue_spans(self, text: str) -> list[tuple[int, int]]:
+        """Spans of worded section cues that follow a standard or annex token.
+
+        After "ISO/IEC 27001:2022 Annex A", a cue such as "Section C.1.4" may
+        name that standard's own clause rather than a book section, and no
+        word-level rule tells the two apart. Every shape (singular, plural,
+        range, list, continuation) is therefore left as written, and one manual
+        item names every number that would move or is deleted.
+        """
+        protected = _protected_spans(text)
+        spans = []
+        for match in WORDED_CUE.finditer(text):
+            if any(start < match.end() and match.start() < end for start, end in protected):
+                continue
+            if not EXTERNAL_SECTION_CONTEXT.search(text[:match.start()]):
+                continue
+            spans.append(match.span())
+            self.report_gated_cue(match)
+        return spans
+
+    def report_gated_cue(self, match: re.Match[str]) -> None:
+        mapping = self.plan.mapping('section')
+        tokens = list(CUE_NUMBER.finditer(match.group('numbers')))
+        details = []
+        for token in tokens:
+            old = token.group(0)
+            if old in mapping:
+                if mapping[old] != old:
+                    details.append(f'{old} -> {mapping[old]}')
+            elif old in self.plan.base_sections:
+                # A book section this change deletes: still a manual item, not
+                # the abort an ungated cue would raise.
+                details.append(f'{old} deleted')
+        if not details:
+            return
+        if len(tokens) == 1:
+            old = tokens[0].group(0)
+            if old in mapping:
+                outcome = f'rewrite to {mapping[old]} by hand if it is a book section'
+            else:
+                outcome = f'{old} deleted; rewrite by hand'
+            self.report.manual.append(
+                (self.path, self.line + 1,
+                 f'Section {old} follows a standard or annex in the same sentence; '
+                 f'left as is, {outcome}'))
+            return
+        self.report.manual.append(
+            (self.path, self.line + 1,
+             f'{match.group("word")} {match.group("numbers")} follow a standard or '
+             f'annex in the same sentence; left as is, {", ".join(details)}; '
+             'rewrite by hand if they are book sections'))
+
     # -- number lists ------------------------------------------------------ #
 
     def rewrite_list(self, text: str, kind: str) -> str | None:
@@ -1054,8 +1127,8 @@ class Rewriter:
 
     # -- toolkit reference matches ---------------------------------------- #
 
-    def bare_range_edits(self, text: str) -> tuple[list[tuple[int, int, str]],
-                                                    list[tuple[int, int]]]:
+    def bare_range_edits(self, text: str, blocked: tuple[tuple[int, int], ...] = ()
+                         ) -> tuple[list[tuple[int, int, str]], list[tuple[int, int]]]:
         """Ranges written without the toolkit's word, such as "(14.1-14.3)".
 
         Returns the edits and the spans of every range that was inspected, so the
@@ -1065,6 +1138,8 @@ class Rewriter:
         edits = []
         spans = []
         for match in BARE_RANGE.finditer(text):
+            if any(start < match.end() and match.start() < end for start, end in blocked):
+                continue  # a range inside a gated cue is reported, never rewritten
             first, separator, second = match.group(1), match.group(2), match.group(3)
             if RANGE_TOKEN_WORDS.search(text[max(0, match.start() - 20):match.start()]):
                 continue  # Chapters/Figures/Sections/Tables tokens span their range
@@ -1093,8 +1168,9 @@ class Rewriter:
 
     def inline_edits(self, text: str, blocked: tuple[tuple[int, int], ...] = (),
                      reference_cell: bool = False) -> list[tuple[int, int, str]]:
-        ranges, range_spans = self.bare_range_edits(text)
-        protected = (_protected_spans(text) + list(blocked) + range_spans)
+        gated = self.gated_cue_spans(text)
+        ranges, range_spans = self.bare_range_edits(text, tuple(gated))
+        protected = (_protected_spans(text) + list(blocked) + range_spans + gated)
         edits = list(ranges)
         for match in REFERENCE.finditer(text):
             if any(start < match.end() and match.start() < end for start, end in protected):
@@ -1144,22 +1220,10 @@ class Rewriter:
             number = match.group('appendix_section_num')
             before = line[:match.start()]
             if WORDED_SECTION_CUE.search(before):
-                if EXTERNAL_SECTION_CONTEXT.search(before):
-                    # A standard or annex earlier in the sentence: the cue may name a
-                    # clause of that standard ("ISO/IEC 27001:2022, Section A.5.1") or
-                    # a book section ("ISO is one framework, and Section C.2.4 ...").
-                    # The tool cannot tell, so it never rewrites the cue silently and
-                    # asks for a manual check when the book section would move.
-                    mapping = self.plan.mapping('section')
-                    if mapping.get(number, number) != number:
-                        self.report.manual.append(
-                            (self.path, self.line + 1,
-                             f'Section {number} follows a standard or annex in the same sentence; '
-                             f'left as is, rewrite to {mapping[number]} by hand if it is a book section'))
-                    return None
                 # "Section C.1.4": the toolkit's worded cue takes digits only, so an
                 # appendix section reaches this branch. The word makes it a reference,
-                # exactly like "Section 4.9" (issue 38).
+                # exactly like "Section 4.9" (issue 38). A cue after a standard or
+                # annex token never reaches here: gated_cue_spans blocks it.
                 if _section_target(number) not in self.sections:
                     return None
                 return phrase('appendix_section_num', 'section', worded=True)
