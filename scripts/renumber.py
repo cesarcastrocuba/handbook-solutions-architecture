@@ -23,12 +23,21 @@ Model:
   "Sections C.1.1-C.1.3") is always a reference, so it is rewritten even where
   the toolkit's version lookback suppresses the link.
 * A worded cue after a standard or annex token in the same sentence
-  ("ISO/IEC 27001:2022 Annex A Section C.1.4") may name that standard's own
-  clause instead of a book section. No word-level rule separates the two, so
-  the cue is never rewritten silently: whatever its shape (singular, plural,
-  range, list, continuation), it is left as written and listed under
-  ``MANUAL REWRITE`` when any number would move or is deleted. A deleted number
-  in such a cue is a manual item, not an abort.
+  ("ISO/IEC 27001:2022 Annex A Section C.1.4", lowercase "section" included)
+  may name that standard's own clause instead of a book section. No word-level
+  rule separates the two, so the cue is never rewritten silently: whatever its
+  shape (singular, plural, range, list, continuation), it is left as written
+  and listed under ``MANUAL REWRITE`` when any written number, or any number
+  inside a written range, would move or is deleted. A deleted number in such a
+  cue is a manual item, not an abort. The separators match the toolkit's
+  ``PREVIOUS_REF`` (dash, comma, semicolon, "and", "or") plus "to".
+* A sentence ends at ``. ; | ? !`` followed by whitespace and an uppercase
+  letter or at the end of the text. A period after a digit, a single letter or
+  a known abbreviation ("PCI DSS 4.0", "Rev. 5", "e.g.") does not end it. A
+  sentence-initial capitalized noun from the token list ("Control planes are
+  covered in Section 1.2") is treated as a standard token too: the tool cannot
+  tell the noun from a standard's name, so it emits the same fail-safe manual
+  notice instead of guessing.
 * A table column headed ``Table``/``Tables`` holds table numbers and a column
   headed ``Figure``/``Figures`` holds figure numbers, whatever their shape: a
   bare ``E.2`` under ``Table`` is table E.2, not section E.2.
@@ -171,23 +180,33 @@ BARE_RANGE = re.compile(
     r'([0-9A-Z]{1,2}(?:\.[0-9]{1,2}){1,3})(?!\w|\.\d)'
 )
 WORDED_SECTION_CUE = re.compile(r'(?<![\w-])Section\s+$')
+# Continuation separators for a worded cue. The toolkit's PREVIOUS_REF accepts
+# [–—-], comma, semicolon, "and" and "or"; "to" is this tool's addition.
+CUE_SEPARATORS = ('–', '—', '-', ',', ';', 'and', 'or', 'to')
+_CUE_SEPARATOR = '|'.join(
+    f'(?i:{re.escape(value)})' if value.isalpha() else re.escape(value)
+    for value in CUE_SEPARATORS)
 # Every shape a worded cue can take: singular, plural, range, list and a
-# continuation joined by a comma or a conjunction. The toolkit splits these into
-# single numbers, so the cue is recognised here as one unit before any number is
+# continuation joined by a separator. The toolkit splits these into single
+# numbers, so the cue is recognised here as one unit before any number is
 # rewritten.
 CUE_NUMBER = re.compile(
     r'(?:[A-Z](?:\.\d{1,2}){1,2}|\d{1,2}(?:\.\d{1,2}){1,3})(?!\w|\.\d)')
 WORDED_CUE = re.compile(
-    r'(?<![\w-])(?P<word>Sections?)\s+'
+    r'(?<![\w-])(?P<word>[Ss]ections?)\s+'
     r'(?P<numbers>' + CUE_NUMBER.pattern +
-    r'(?:(?:\s*(?:[–—-]|,|and|to)\s*)+' + CUE_NUMBER.pattern + r')*)')
+    r'(?:(?:\s*(?:' + _CUE_SEPARATOR + r')\s*)+' + CUE_NUMBER.pattern + r')*)')
 # "Annex A Section A.5.1", "ISO/IEC 27001 Section A.5": a section of a standard,
 # not of the book, even when the book has a section with the same number. No
 # word-level rule separates the two, so a cue after one of these tokens is never
 # rewritten silently: it is left as written and reported when a number moves.
-EXTERNAL_SECTION_CONTEXT = re.compile(
-    r'\b(?:Annex|Clause|Control|Requirement|Article|ISO|IEC|NIST|SP|PCI|SOC|CIS|OWASP|RFC)\b'
-    r'[^.;|]*$')
+EXTERNAL_SECTION_TOKEN = re.compile(
+    r'\b(?:Annex|Clause|Control|Requirement|Article|ISO|IEC|NIST|SP|PCI|SOC|CIS|OWASP|RFC)\b')
+SENTENCE_PUNCTUATION = frozenset('.;|?!')
+# A period after one of these words is part of an abbreviation, not a sentence
+# end, so a standard named before it stays in the cue's sentence.
+ABBREVIATIONS = frozenset({'e.g', 'i.e', 'rev', 'no', 'vol', 'cf', 'vs', 'etc'})
+TRAILING_WORD = re.compile(r'([A-Za-z][A-Za-z.]*)$')
 RANGE_TOKEN_WORDS = re.compile(r'\b(?:Chapters?|Sections?|Figures?|Tables?)\s*$', re.I)
 
 # Appendices produced by scripts/generate_catalogs.py (anti-patterns, decisions,
@@ -206,6 +225,50 @@ WORD_FOR_KIND = {
     'table': 'Table',
     'appendix': 'Appendix',
 }
+
+
+def abbreviation_dot(text: str, index: int) -> bool:
+    """True when the period at index belongs to a number or an abbreviation."""
+    if index and text[index - 1].isdigit():
+        return True
+    word = TRAILING_WORD.search(text[:index])
+    if not word:
+        return False
+    value = word.group(1).lower()
+    return len(value) == 1 or value in ABBREVIATIONS
+
+
+def sentence_start(text: str, end: int) -> int:
+    """Index of the first character after the last sentence boundary before end.
+
+    A boundary is . ; | ? or ! followed by whitespace and an uppercase letter,
+    or the end of the text. The end of the text here is the start of the cue, so
+    a period directly before a capitalized "Section" ends the previous sentence.
+    """
+    for index in range(end - 1, -1, -1):
+        char = text[index]
+        if char not in SENTENCE_PUNCTUATION:
+            continue
+        if char == '.' and abbreviation_dot(text, index):
+            continue
+        following = text[index + 1:].lstrip()
+        if not following or following[0].isupper():
+            return index + 1
+    return 0
+
+
+def external_section_context(text: str, cue_start: int) -> bool:
+    """True when a standard or annex token sits in the cue's sentence.
+
+    A period after a digit, a single letter or a known abbreviation does not end
+    the sentence ("PCI DSS 4.0 Section ...", "Rev. 5 Section ...", "e.g."), so
+    the standard stays in context. A sentence-initial capitalized noun from the
+    token list ("Control planes are covered in Section 1.2") also gates the cue:
+    that fail-safe manual notice is accepted, because the tool cannot tell the
+    noun from a standard's name.
+    """
+    return bool(EXTERNAL_SECTION_TOKEN.search(
+        text[sentence_start(text, cue_start):cue_start]))
 
 
 class RenumberError(Exception):
@@ -994,7 +1057,9 @@ class Rewriter:
 
     # -- gated cues after a standard or annex ------------------------------ #
 
-    def gated_cue_spans(self, text: str) -> list[tuple[int, int]]:
+    def gated_cue_spans(
+        self, text: str, blocked: tuple[tuple[int, int], ...] = ()
+    ) -> list[tuple[int, int]]:
         """Spans of worded section cues that follow a standard or annex token.
 
         After "ISO/IEC 27001:2022 Annex A", a cue such as "Section C.1.4" may
@@ -1002,24 +1067,46 @@ class Rewriter:
         word-level rule tells the two apart. Every shape (singular, plural,
         range, list, continuation) is therefore left as written, and one manual
         item names every number that would move or is deleted.
+
+        Spans already blocked by the caller (YAML keys, structural edits) are
+        skipped, so a cue is reported once and only when it is not rewritten.
         """
-        protected = _protected_spans(text)
+        protected = _protected_spans(text) + list(blocked)
         spans = []
         for match in WORDED_CUE.finditer(text):
             if any(start < match.end() and match.start() < end for start, end in protected):
                 continue
-            if not EXTERNAL_SECTION_CONTEXT.search(text[:match.start()]):
+            if not external_section_context(text, match.start()):
                 continue
             spans.append(match.span())
             self.report_gated_cue(match)
         return spans
 
+    def cue_numbers(self, numbers: str) -> list[str]:
+        """Every written number of a cue, with the interior of each range.
+
+        A gated range protects the whole span whatever happens inside it, so a
+        deleted or moved number between the endpoints is reported too.
+        """
+        tokens = list(CUE_NUMBER.finditer(numbers))
+        values = []
+        for index, token in enumerate(tokens):
+            values.append(token.group(0))
+            following = tokens[index + 1] if index + 1 < len(tokens) else None
+            if following is None:
+                continue
+            between = numbers[token.end():following.start()]
+            if RANGE_SEPARATOR.fullmatch(between):
+                span = expand_range('section', token.group(0), following.group(0))
+                if span:
+                    values.extend(span[1:])
+        return list(dict.fromkeys(values))
+
     def report_gated_cue(self, match: re.Match[str]) -> None:
         mapping = self.plan.mapping('section')
         tokens = list(CUE_NUMBER.finditer(match.group('numbers')))
         details = []
-        for token in tokens:
-            old = token.group(0)
+        for old in self.cue_numbers(match.group('numbers')):
             if old in mapping:
                 if mapping[old] != old:
                     details.append(f'{old} -> {mapping[old]}')
@@ -1127,8 +1214,9 @@ class Rewriter:
 
     # -- toolkit reference matches ---------------------------------------- #
 
-    def bare_range_edits(self, text: str, blocked: tuple[tuple[int, int], ...] = ()
-                         ) -> tuple[list[tuple[int, int, str]], list[tuple[int, int]]]:
+    def bare_range_edits(
+        self, text: str, blocked: tuple[tuple[int, int], ...] = ()
+    ) -> tuple[list[tuple[int, int, str]], list[tuple[int, int]]]:
         """Ranges written without the toolkit's word, such as "(14.1-14.3)".
 
         Returns the edits and the spans of every range that was inspected, so the
@@ -1166,9 +1254,12 @@ class Rewriter:
                 edits.append((match.start(), match.end(), f'{low}{separator}{high}'))
         return edits, spans
 
-    def inline_edits(self, text: str, blocked: tuple[tuple[int, int], ...] = (),
-                     reference_cell: bool = False) -> list[tuple[int, int, str]]:
-        gated = self.gated_cue_spans(text)
+    def inline_edits(
+        self, text: str, blocked: tuple[tuple[int, int], ...] = (),
+        reference_cell: bool = False, gated: list[tuple[int, int]] | None = None,
+    ) -> list[tuple[int, int, str]]:
+        if gated is None:
+            gated = self.gated_cue_spans(text, blocked)
         ranges, range_spans = self.bare_range_edits(text, tuple(gated))
         protected = (_protected_spans(text) + list(blocked) + range_spans + gated)
         edits = list(ranges)
@@ -1407,8 +1498,14 @@ def yaml_targets(root: Path) -> list[Path]:
     return [path for path in files if path.is_file()]
 
 
-def yaml_edits(line: str, rewriter: Rewriter) -> list[tuple[int, int, str]]:
-    """The two reference forms that need the key or the word, not the prose gate."""
+def yaml_edits(line: str, rewriter: Rewriter,
+               gated: tuple[tuple[int, int], ...] = ()) -> list[tuple[int, int, str]]:
+    """The two reference forms that need the key or the word, not the prose gate.
+
+    A worded cue inside a gated span is left to `gated_cue_spans`, which reports
+    it as a manual item; rewriting it here as well would contradict that report
+    and could abort on a deleted target.
+    """
     edits = []
     for match in YAML_KEY.finditer(line):
         old = match.group(3)
@@ -1420,6 +1517,8 @@ def yaml_edits(line: str, rewriter: Rewriter) -> list[tuple[int, int, str]]:
             rewriter.record('section', old, new)
             edits.append((match.start(3), match.end(3), new))
     for match in SECTION_PROSE.finditer(line):
+        if any(start < match.end() and match.start() < end for start, end in gated):
+            continue
         old = match.group(1)
         new = rewriter.resolve('section', old)
         if new is not None and new != old:
@@ -1450,9 +1549,11 @@ def rewrite_yaml(root: Path, rewriter: Rewriter) -> dict[Path, str]:
             if EXTERNAL_REFERENCE.match(line):
                 output.append(line)
                 continue
-            keys = yaml_edits(line, rewriter)
-            blocked = tuple((start, end) for start, end, _ in keys)
-            output.append(apply_edits(line, keys + rewriter.inline_edits(line, blocked)))
+            gated = rewriter.gated_cue_spans(line)
+            keys = yaml_edits(line, rewriter, tuple(gated))
+            blocked = (tuple((start, end) for start, end, _ in keys) + tuple(gated))
+            output.append(apply_edits(
+                line, keys + rewriter.inline_edits(line, blocked, gated=gated)))
         text = '\n'.join(output)
         if text != original:
             changed[path] = text

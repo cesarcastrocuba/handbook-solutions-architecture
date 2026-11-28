@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import renumber  # noqa: E402
+from handbook_toolkit.xref_links import PREVIOUS_REF  # noqa: E402
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'renumber.py'
 REPO = Path(__file__).resolve().parents[2]
@@ -424,7 +425,8 @@ class RenumberTest(unittest.TestCase):
             self.assertIn(line, alpha)
         self.assertIn('MANUAL REWRITE: 5', result.stdout)
         self.assertIn('Sections C.1.1-C.1.3 follow a standard or annex in the same sentence; '
-                      'left as is, C.1.1 -> C.2.1, C.1.3 -> C.2.3; rewrite by hand', result.stdout)
+                      'left as is, C.1.1 -> C.2.1, C.1.2 -> C.2.2, C.1.3 -> C.2.3; '
+                      'rewrite by hand', result.stdout)
         self.assertIn('Section C.1.1 and C.1.2 follow a standard or annex in the same sentence; '
                       'left as is, C.1.1 -> C.2.1, C.1.2 -> C.2.2; rewrite by hand', result.stdout)
         self.assertIn('Section C.1.1, C.1.2 and C.1.3 follow a standard or annex in the same '
@@ -434,7 +436,8 @@ class RenumberTest(unittest.TestCase):
                       'sentence; left as is, C.1.1 -> C.2.1, C.1.2 -> C.2.2, C.1.3 -> C.2.3; '
                       'rewrite by hand', result.stdout)
         self.assertIn('Section C.1.1-C.1.3 follow a standard or annex in the same sentence; '
-                      'left as is, C.1.1 -> C.2.1, C.1.3 -> C.2.3; rewrite by hand', result.stdout)
+                      'left as is, C.1.1 -> C.2.1, C.1.2 -> C.2.2, C.1.3 -> C.2.3; '
+                      'rewrite by hand', result.stdout)
 
         rerun = self.book.run('--apply')
         self.assertEqual(rerun.returncode, 0, rerun.stderr)
@@ -523,6 +526,98 @@ class RenumberTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn('deleted section C.1.4', result.stderr)
         self.assertEqual(self.book.read('manuscript/chapters/ch01-alpha.qmd'), before)
+
+    def test_gated_or_continuations_are_left_and_reported(self) -> None:
+        body = ('ISO/IEC 27001:2022 Annex A Section C.1.1 or C.1.2 applies.\n\n'
+                'ISO/IEC 27001:2022 Annex A Section C.1.1 or C.1.4 applies.\n\n'
+                'Section C.1.1 or C.1.2 applies.\n')
+        self.start_gated_book(body, drop='### C.1.4 Four\n\nT.\n\n')
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        alpha = self.book.read('manuscript/chapters/ch01-alpha.qmd')
+        for line in body.split('\n\n')[:2]:
+            self.assertIn(line, alpha)
+        self.assertIn('MANUAL REWRITE: 2', result.stdout)
+        self.assertIn('Section C.1.1 or C.1.2 follow a standard or annex in the same sentence; '
+                      'left as is, C.1.1 -> C.2.1, C.1.2 -> C.2.2; rewrite by hand',
+                      result.stdout)
+        self.assertIn('Section C.1.1 or C.1.4 follow a standard or annex in the same sentence; '
+                      'left as is, C.1.1 -> C.2.1, C.1.4 deleted; rewrite by hand',
+                      result.stdout)
+        self.assertIn('Section C.2.1 or C.2.2 applies.', alpha)
+        self.assertNotIn('deleted section C.1.4', result.stderr)
+
+    def test_gated_lowercase_cues_are_left_and_reported(self) -> None:
+        body = ('ISO/IEC 27001:2022 Annex A, see sections C.1.1-C.1.3.\n\n'
+                'see sections C.1.1-C.1.3.\n')
+        self.start_gated_book(body)
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        alpha = self.book.read('manuscript/chapters/ch01-alpha.qmd')
+        self.assertIn('Annex A, see sections C.1.1-C.1.3.', alpha)
+        self.assertIn('sections C.1.1-C.1.3 follow a standard or annex in the same '
+                      'sentence; left as is, C.1.1 -> C.2.1, C.1.2 -> C.2.2, '
+                      'C.1.3 -> C.2.3; rewrite by hand', result.stdout)
+        self.assertIn('see sections C.2.1-C.2.3.', alpha)
+
+    def test_dots_in_versions_and_abbreviations_keep_the_standard(self) -> None:
+        body = ('PCI DSS 4.0 Section C.1.2 applies.\n\n'
+                'NIST SP 800-53 Rev. 5 Section C.1.2 applies.\n\n'
+                'ISO/IEC 27001 (e.g. Section C.1.2) applies.\n\n'
+                'ISO/IEC 27001:2022 Annex A applies. Section C.1.2 covers our controls.\n')
+        self.start_gated_book(body)
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        alpha = self.book.read('manuscript/chapters/ch01-alpha.qmd')
+        for line in body.split('\n\n')[:3]:
+            self.assertIn(line, alpha)
+        self.assertIn('MANUAL REWRITE: 3', result.stdout)
+        self.assertIn('Section C.2.2 covers our controls.', alpha)
+
+    def test_gated_range_reports_an_interior_deleted_number(self) -> None:
+        body = 'ISO/IEC 27001:2022 Annex A Sections C.1.1-C.1.3 apply.\n'
+        self.start_gated_book(body, drop='### C.1.2 Two\n\nT.\n\n')
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('Sections C.1.1-C.1.3 follow a standard or annex in the same '
+                      'sentence; left as is, C.1.1 -> C.2.1, C.1.2 deleted, '
+                      'C.1.3 -> C.2.2; rewrite by hand', result.stdout)
+        self.assertIn(body, self.book.read('manuscript/chapters/ch01-alpha.qmd'))
+
+    def test_yaml_gated_cue_is_manual_and_deleted_target_does_not_abort(self) -> None:
+        base = ('# 1. Alpha\n\n## 1.1 First\n\nText.\n\n## 1.2 Second\n\nText.\n\n'
+                '## 1.3 Third\n\nText.\n\n## 1.4 Fourth\n\nText.\n')
+        root_files = {
+            'publishing/index-vocabulary.yaml': (
+                'terms:\n- term: Alpha\n  defined: \'1.2\'\n'
+                '  rationale: Per ISO/IEC 27001 Section 1.2, verify controls.\n'
+                '- term: Beta\n'
+                '  rationale: Per ISO/IEC 27001 Section 1.4, verify controls.\n'),
+        }
+        order = {'chapters': ['chapters/ch01-alpha.qmd']}
+        self.start(order, {'chapters/ch01-alpha.qmd': base}, root_files)
+        self.book.write('manuscript/chapters/ch01-alpha.qmd',
+                        '# 1. Alpha\n\n## 1.2 Second\n\nText.\n\n'
+                        '## 1.1 First\n\nText.\n\n## 1.3 Third\n\nText.\n')
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        vocabulary = self.book.read('publishing/index-vocabulary.yaml')
+        self.assertIn("defined: '1.1'", vocabulary)
+        self.assertIn('rationale: Per ISO/IEC 27001 Section 1.2, verify controls.',
+                      vocabulary)
+        self.assertIn('rationale: Per ISO/IEC 27001 Section 1.4, verify controls.',
+                      vocabulary)
+        self.assertIn('Section 1.2 follows a standard or annex in the same sentence; '
+                      'left as is, rewrite to 1.1 by hand', result.stdout)
+        self.assertIn('Section 1.4 follows a standard or annex in the same sentence; '
+                      'left as is, 1.4 deleted; rewrite by hand', result.stdout)
+        self.assertIn('MANUAL REWRITE: 2', result.stdout)
+        self.assertNotIn('deleted section 1.4', result.stderr)
 
     # -- version numbers and measurements are not references ------------------ #
 
@@ -1162,6 +1257,19 @@ class HelperTest(unittest.TestCase):
     def test_split_kind(self) -> None:
         self.assertEqual(renumber.split_kind('figure:8.4'), ('figure', '8.4'))
         self.assertEqual(renumber.split_kind('2.15'), (None, '2.15'))
+
+    def test_cue_separators_match_the_toolkit(self) -> None:
+        """WORDED_CUE continues on every operator the toolkit's PREVIOUS_REF accepts."""
+        toolkit = {'–', '—', '-', ',', ';', 'and', 'or'}
+        self.assertEqual(set(renumber.CUE_SEPARATORS) - {'to'}, toolkit)
+        for separator in toolkit:
+            self.assertIsNotNone(PREVIOUS_REF.search(f'C.1.1 {separator} '), separator)
+            self.assertTrue(
+                renumber.WORDED_CUE.fullmatch(f'Section C.1.1 {separator} C.1.2'),
+                separator)
+        # "to" is this tool's addition.
+        self.assertIsNone(PREVIOUS_REF.search('C.1.1 to '))
+        self.assertTrue(renumber.WORDED_CUE.fullmatch('Section C.1.1 to C.1.2'))
 
 
 if __name__ == '__main__':
