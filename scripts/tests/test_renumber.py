@@ -337,6 +337,39 @@ class RenumberTest(unittest.TestCase):
         self.assertIn('Annex A Section A.5.1 applies.',
                       self.book.read('manuscript/chapters/ch01-alpha.qmd'))
 
+    def test_appendix_section_cues_lists_ranges_and_standards(self) -> None:
+        appendix = ('# Appendix C — Fiches\n\n'
+                    '## C.1 Enterprise\n\n### C.1.1 One\n\nT.\n\n### C.1.2 Two\n\nT.\n\n'
+                    '### C.1.3 Three\n\nT.\n\n'
+                    '## C.2 Engineering\n\n### C.2.1 Four\n\nT.\n\n### C.2.2 Five\n\nT.\n\n'
+                    '### C.2.3 Six\n\nT.\n')
+        body = ('Section C.1.1 and C.1.2 here.\n\nSections C.1.1-C.1.3 here.\n\n'
+                'ISO/IEC 27001:2022 Annex A Section C.1.2 applies.\n\n'
+                'The cross-Section C.1.3 view.\n')
+        files = {
+            'chapters/ch01-alpha.qmd': chapter(1, 'Alpha', body),
+            'appendices/appendix-a-notes.qmd': '# Appendix A — Notes\n\n## A.1 Notes\n\nT.\n',
+            'appendices/appendix-b-more.qmd': '# Appendix B — More\n\n## B.1 More\n\nT.\n',
+            'appendices/appendix-c-fiches.qmd': appendix,
+        }
+        order = {'chapters': ['chapters/ch01-alpha.qmd'],
+                 'appendices': ['appendices/appendix-a-notes.qmd', 'appendices/appendix-b-more.qmd',
+                                'appendices/appendix-c-fiches.qmd']}
+        self.start(order, files)
+        first, second = appendix.split('## C.2 Engineering')
+        head, enterprise = first.split('## C.1 Enterprise')
+        self.book.write('manuscript/appendices/appendix-c-fiches.qmd',
+                        head + '## C.2 Engineering' + second.rstrip('\n') + '\n\n'
+                        + '## C.1 Enterprise' + enterprise.rstrip('\n') + '\n')
+
+        result = self.book.run('--apply')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        alpha = self.book.read('manuscript/chapters/ch01-alpha.qmd')
+        self.assertIn('Section C.2.1 and C.2.2 here.', alpha)
+        self.assertIn('Sections C.2.1-C.2.3 here.', alpha)
+        self.assertIn('Annex A Section C.1.2 applies.', alpha)
+        self.assertIn('The cross-Section C.1.3 view.', alpha)
+
     # -- version numbers and measurements are not references ------------------ #
 
     def test_version_numbers_untouched(self) -> None:

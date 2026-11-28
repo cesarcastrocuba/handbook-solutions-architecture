@@ -163,7 +163,12 @@ BARE_RANGE = re.compile(
     r'(?<![\w.])([0-9A-Z]{1,2}(?:\.[0-9]{1,2}){1,3})(\s*[–—-]\s*)'
     r'([0-9A-Z]{1,2}(?:\.[0-9]{1,2}){1,3})(?!\w|\.\d)'
 )
-WORDED_SECTION_CUE = re.compile(r'\bSection\s+$')
+WORDED_SECTION_CUE = re.compile(r'(?<![\w-])Section\s+$')
+# "Annex A Section A.5.1", "ISO/IEC 27001 Section A.5": a section of a standard,
+# not of the book, even when the book has a section with the same number.
+EXTERNAL_SECTION_CONTEXT = re.compile(
+    r'(?:\b(?:Annex|Clause|Control|Requirement|Article|Part)\b'
+    r'|\b(?:ISO|IEC|NIST|SP|PCI|SOC|CIS|OWASP|RFC)\b[^.;|]*?)\s+(?:[A-Z]\s+)?Section\s+$')
 RANGE_TOKEN_WORDS = re.compile(r'\b(?:Chapters?|Sections?|Figures?|Tables?)\s*$', re.I)
 
 # Appendices produced by scripts/generate_catalogs.py (anti-patterns, decisions,
@@ -1137,7 +1142,10 @@ class Rewriter:
             return phrase('section_cue_num', 'section', worded=True)
         if kind == 'appendix_section':
             number = match.group('appendix_section_num')
-            if WORDED_SECTION_CUE.search(line[:match.start()]):
+            before = line[:match.start()]
+            if WORDED_SECTION_CUE.search(before):
+                if EXTERNAL_SECTION_CONTEXT.search(before[-80:]):
+                    return None
                 # "Section C.1.4": the toolkit's worded cue takes digits only, so an
                 # appendix section reaches this branch. The word makes it a reference,
                 # exactly like "Section 4.9" (issue 38).
