@@ -5,7 +5,7 @@
 | Title | Solutions Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 6.0.5 |
+| Version | 6.0.6 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -49,6 +49,7 @@
 | 6.0.3 | December 2026 | Reading-site edition: animated theme switch, search palette, sidebar with reading progress, phone navigation bars, page transitions and chapter headers (toolkit 0.18.0) |
 | 6.0.4 | December 2026 | Reading-site navigation bars kept still between pages, one-column chapter header and refined search results (toolkit 0.19.0) |
 | 6.0.5 | December 2026 | Reading-site accessibility fixes, offline HTML edition, one repository link and navbar icons (toolkit 0.20.0) |
+| 6.0.6 | December 2026 | Reading-site search highlights in whole words, phone tables and less empty space at page ends (toolkit 0.21.0) |
 
 Section and chapter numbers in this history follow the current numbering, so each reference leads to the content it describes.
 
