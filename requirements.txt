@@ -1,4 +1,4 @@
 # Pinned shared toolkit. Direct VCS install from the public hub repository.
 # No parent checkout, no editable install, no copied toolkit code or schemas.
-# Hub tag toolkit-v0.21.0 at 745a09992be9c187b6b6a5e5e26c0b097a1d395e.
-handbook-toolkit @ git+https://github.com/cesarcastrocuba/handbooks-hub.git@745a09992be9c187b6b6a5e5e26c0b097a1d395e#subdirectory=tools
+# Hub tag toolkit-v0.22.0 at 15146e18a77bb97f4b2927de0c8cc356c35bb617.
+handbook-toolkit @ git+https://github.com/cesarcastrocuba/handbooks-hub.git@15146e18a77bb97f4b2927de0c8cc356c35bb617#subdirectory=tools
