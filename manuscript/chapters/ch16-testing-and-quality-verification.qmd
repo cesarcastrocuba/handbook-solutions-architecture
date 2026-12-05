@@ -55,7 +55,7 @@ The strategy is the plan for verification. The units below cover what it contain
 
 **Purpose.** Shape is the lever on feedback speed and trust. A portfolio weighted toward fast, deterministic levels tells a developer within minutes whether a change is sound; one weighted toward slow, shared tests tells them the next morning, and usually about someone else’s change.
 
-![Figure 16.1 — Test portfolio shape from unit tests to end-to-end journeys](../../assets/diagrams/rendered/ch12-test-portfolio.png){#fig-16-1 width="100%"}
+![Figure 16.1 — Test portfolio shape from unit tests to end-to-end journeys](../../assets/diagrams/rendered/ch12-test-portfolio.png){#fig-16-1 width="100%" fig-alt="A test pyramid. The wide base is unit tests and static analysis: many, fast and deterministic. Above it are component and architecture tests, then integration and contract tests, and at the top a few end-to-end tests for critical journeys, slow and brittle. Lower layers have more tests and are faster and cheaper to change. Beside it, the inverted pyramid, or ice-cream cone, of many manual end-to-end tests is marked as an anti-pattern."}
 
 **What it includes.** The **test pyramid** recommends many fast unit tests, fewer integration tests and very few end-to-end tests. Variants adapt the balance to the architecture: the testing trophy emphasizes integration tests, and the honeycomb emphasizes service-level integration and contract tests for microservices. All of them reject the inverted pyramid — or “ice-cream cone” — of many slow, manual end-to-end tests. The proportions are illustrative rather than prescribed; what matters is that the cheap levels carry the volume and the expensive levels carry only the journeys whose failure would be severe.
 
@@ -110,7 +110,7 @@ Tests are only as meaningful as the conditions they run in and only as useful as
 
 **Purpose.** Results are meaningful only when the environment and data resemble the conditions the claim is about. A latency target measured on an idle environment, or a recovery drill against an empty database, produces a number that cannot support a decision.
 
-![Figure 16.2 — Environment and test-data flow from infrastructure as code to a gate decision](../../assets/diagrams/rendered/ch12-test-environment-flow.png){#fig-16-2 width="100%"}
+![Figure 16.2 — Environment and test-data flow from infrastructure as code to a gate decision](../../assets/diagrams/rendered/ch12-test-environment-flow.png){#fig-16-2 width="100%" fig-alt="An environment defined in infrastructure as code is created per change, seeded with synthetic or masked data and given service virtualization for external providers. The test suites run, and quality gates either promote the artifact or block it, publish the evidence and open a finding. A production-like environment hosts performance, failure and recovery tests, and production personal data is never used in test environments."}
 
 **What it includes.** Prefer short-lived environments created on demand from infrastructure as code over long-lived shared test environments, which drift and become bottlenecks (15.1.4); Section 15.1.5 sets out which tests and operational practices belong to each environment. Use service virtualization or contained dependencies for components outside the team’s control, and contract tests instead of large shared integration environments. Test data is synthetic or masked; production personal data is not copied into test environments (13.4.3). Keep the environments that validate performance and recovery close enough to production to make their results meaningful, and document the differences that remain.
 
@@ -167,7 +167,7 @@ Environment strategy trades feedback speed against fidelity, and the right answe
 
 Functional tests show that features work; the tests in this section show that the system meets its quality scenarios under load, failure, attack, change and diverse use, and that its structure still matches the intended architecture. Figure 16.3 maps scenarios to methods and to the environments where each runs.
 
-![Figure 16.3 — From a quality scenario to verification methods, environments and a gate](../../assets/diagrams/rendered/ch14-quality-verification-map.png){#fig-16-3 width="100%"}
+![Figure 16.3 — From a quality scenario to verification methods, environments and a gate](../../assets/diagrams/rendered/ch14-quality-verification-map.png){#fig-16-3 width="100%" fig-alt="A priority quality scenario is mapped to four verification methods — load, stress and soak tests; fault injection and recovery drills; security scans and penetration tests; and migration rehearsal with compatibility tests — run in the pipeline, a production-like environment or production behind a canary or flag. All feed a gate decision with recorded evidence."}
 
 ### 16.3.1 Performance and Failure Testing
 
@@ -307,7 +307,7 @@ A suite earns trust when it finds the defects that matter and when its results c
 
 **What it includes.** For each run, record the version or artifact digest, the environment and its differences from production, the provenance of the test data, the results with their scenario or requirement identifiers, waivers with owners and expiries, and the gate decision (Figure 16.4). Attach the evidence to the release record (15.1.1) and to the architecture review record where a decision depended on a test (7.5.4). Keep evidence for the period that regulation or contract requires, and protect it from editing (13.7.2). Close the loop: each escaped defect updates the strategy, which changes the next run.
 
-![Figure 16.4 — Test evidence from the run to the release record and back to the strategy](../../assets/diagrams/rendered/ch14-test-evidence-flow.png){#fig-16-4 width="100%"}
+![Figure 16.4 — Test evidence from the run to the release record and back to the strategy](../../assets/diagrams/rendered/ch14-test-evidence-flow.png){#fig-16-4 width="100%" fig-alt="A test run recorded with version, environment and data goes to a results store keyed by scenario, then to a quality gate that passes, fails or waives, and into the release record with evidence and approvals, which reviews and audits sample. A production defect triggers escaped-defect analysis, which updates the test strategy and adds or moves tests."}
 
 **Why it is needed.** Evidence that cannot be found or reproduced is a claim, a waiver without expiry becomes a permanent exception, and in a regulated audit missing records count as missing tests. The evidence of the practice is release records that link to test results by version, sampled audits that find complete records, and an escaped-defect loop that changes tests.
 

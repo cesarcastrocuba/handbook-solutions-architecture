@@ -24,7 +24,7 @@ Appendices A–J, Conclusions and References, in the edition `6.0.0` order (DEC-
 
 1. Publish checklist exports as release assets; the `release-assets` Makefile target copies generated exports to `$(RELEASE_ASSETS_DIR)`. Gap G6 closes once a template that ships hub change 0057 is released.
 2. Restore the analytic Index, glossary pointers and cross-reference links, and close numbering gaps in the hub.
-3. None pending for `v6.0.8` (DEC-036): it is published, listed in the hub catalog (hub PR 227) and served by the reading site, where a search result that marks a word in a chapter's "Use this chapter when" list keeps the list on its lines (checked live on 2026-12-04).
+3. Edition `6.0.9` (DEC-037) is prepared, not released: all 131 figures carry a `fig-alt` text alternative and the Document Control subsections are level-2 headings. The tag `v6.0.9` waits for the Owner's desktop Word check of the CI-built DOCX and the Owner's approval. `v6.0.8` is published, listed (hub PR 227) and served.
 
 ## Book tooling boundaries
 

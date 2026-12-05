@@ -60,7 +60,7 @@ Before a platform is designed, it needs a definition that separates it from othe
 
 Figure 17.1 shows the types as consumers of the shared foundation and as providers to the solutions above them: each type is a separate scope decision, while the landing zone, identity, network and policy beneath them are shared.
 
-![Figure 17.1 — Platform types on a shared foundation](../../assets/diagrams/rendered/platform-types.png){#fig-17-1 width="100%"}
+![Figure 17.1 — Platform types on a shared foundation](../../assets/diagrams/rendered/platform-types.png){#fig-17-1 width="100%" fig-alt="Five platform types — AI, integration, data, runtime and delivery — sit side by side on a shared foundation of landing zone, identity, network and policy. Above them, stream-aligned teams build and run the solutions."}
 
 **Why it is needed.** A platform without a stated scope tends to absorb every request, grows slowly in all directions and serves none of its consumers well. The evidence is a scope statement per platform with its consumers, its capabilities and the capabilities it deliberately excludes.
 
@@ -114,7 +114,7 @@ A platform succeeds when teams choose it because it is the easiest correct way t
 
 Figure 17.2 shows the loop from discovery to measured adoption, in which declined requests and adoption measures feed the next round of prioritization instead of ending in a backlog.
 
-![Figure 17.2 — The platform product loop](../../assets/diagrams/rendered/platform-product-loop.png){#fig-17-2 width="100%"}
+![Figure 17.2 — The platform product loop](../../assets/diagrams/rendered/platform-product-loop.png){#fig-17-2 width="100%" fig-alt="A product loop: discover through interviews, journey maps and observed onboarding; prioritize by demand, risk and cost, recording declined requests; build with the first users; release with a contract, documentation and support; teams adopt through self-service; and adoption, outcomes and satisfaction are measured and fed back into the roadmap."}
 
 **Why it is needed.** A platform designed without its users becomes a set of capabilities that teams route around, and the organization pays for both the platform and the workarounds. The evidence is a journey map, a published roadmap with its decision records, and adoption and satisfaction measured per capability.
 
@@ -169,7 +169,7 @@ A platform moves work from many teams to one. The architecture must state which 
 
 Figure 17.3 places the boundary between the two layers: the capability contract sits on the line, and every responsibility above it stays with the workload team even when the platform supplies a default.
 
-![Figure 17.3 — The responsibility boundary between platform and workload](../../assets/diagrams/rendered/platform-responsibility.png){#fig-17-3 width="100%"}
+![Figure 17.3 — The responsibility boundary between platform and workload](../../assets/diagrams/rendered/platform-responsibility.png){#fig-17-3 width="100%" fig-alt="A capability contract with a responsibility matrix, objectives, limits and support sits between two sides. The workload team owns authorization and data classification, application configuration and solution SLOs, and retention and restore exercises. The platform team owns runtime availability and patching, baseline controls such as encryption, network policy and logging, and the identity, policy engine and backup mechanisms."}
 
 **Why it is needed.** When the boundary is implicit, each side assumes the other covers the gap: the workload team assumes the platform backs up its data, and the platform team assumes the workload team restores it. The evidence is a published responsibility matrix per capability, confirmed by each consuming team during onboarding.
 
@@ -224,7 +224,7 @@ A reference architecture names the parts every internal platform has, whatever p
 
 Figure 17.4 shows the planes and the path of one request through them, from the developer interface through orchestration to the capability planes that provide the resources.
 
-![Figure 17.4 — Reference architecture of an internal platform](../../assets/diagrams/rendered/platform-reference-architecture.png){#fig-17-4 width="100%"}
+![Figure 17.4 — Reference architecture of an internal platform](../../assets/diagrams/rendered/platform-reference-architecture.png){#fig-17-4 width="100%" fig-alt="Layered planes. Product engineers and operators use a developer interface plane of portal, command line, API and declarative files. Below it, an orchestration plane provisions, reconciles and holds the service catalog, over capability planes for delivery and for compute, data, messaging and network resources. Delivery deploys onto the resource plane. A security plane of workload identity, secrets, policy, signing and audit log attaches to the orchestration, delivery and resource planes, and the delivery and resource planes send signals to an observability plane of telemetry, dashboards, alerts and cost reports."}
 
 **Why it is needed.** Platforms assembled tool by tool have capabilities without an interface and interfaces without automation behind them, and the gaps appear as manual steps in every request. The evidence is a plane map of the platform with an owner, an interface and the automation behind each capability.
 
@@ -287,7 +287,7 @@ The interface is what consumers depend on. Like any interface between teams (7.4
 
 Figure 17.5 shows the range, from provider resources with guardrails to application-level abstractions, and the escape hatch that moves the stated responsibilities to the team that uses a lower layer.
 
-![Figure 17.5 — Abstraction levels of a platform interface](../../assets/diagrams/rendered/platform-abstraction-levels.png){#fig-17-5 width="100%"}
+![Figure 17.5 — Abstraction levels of a platform interface](../../assets/diagrams/rendered/platform-abstraction-levels.png){#fig-17-5 width="100%" fig-alt="Three abstraction levels, each built from the one below: an application-level abstraction such as a web service with a database; composed building blocks such as a database with backups, encryption and monitoring; and provider resources with guardrails. Higher levels mean less to know and less freedom. An escape hatch lets a team use the layer below and take on the stated responsibilities."}
 
 **Why it is needed.** An interface chosen for the platform team's convenience pushes work and knowledge onto every consumer, and an abstraction without an exit forces unusual requirements around the platform instead of through it. The evidence is the interface style and abstraction level per capability, with the escape hatch and its responsibilities documented.
 
@@ -349,7 +349,7 @@ The teams and workloads that share a platform are its tenants. Their isolation i
 
 Figure 17.6 shows a mixed arrangement for the reference checkout: namespaces on a shared production runtime for most services, a separate runtime for non-production environments and a dedicated account for the card-data scope.
 
-![Figure 17.6 — Mixed isolation models on one platform](../../assets/diagrams/rendered/platform-isolation.png){#fig-17-6 width="100%"}
+![Figure 17.6 — Mixed isolation models on one platform](../../assets/diagrams/rendered/platform-isolation.png){#fig-17-6 width="100%" fig-alt="On an organization foundation of identity, network, policy and logging, a shared production runtime hosts the checkout, order and inventory namespaces, each with its own quotas, network policy and identities. Non-production environments run on a separate runtime, and payments runs in a dedicated account that holds the card-data scope."}
 
 **Why it is needed.** One isolation model for everything is either too weak for the riskiest workload or too expensive for the rest. The evidence is an isolation decision per risk class, with tests that show one tenant cannot reach another's network, identities or data.
 
@@ -403,7 +403,7 @@ A platform is the most effective place to enforce standards, because one control
 
 Figure 17.7 shows how a policy moves from proposal to enforcement, in the same lifecycle as other guardrails (4.3): it is tested, runs in warn mode, is enforced and is reviewed, with each exception recorded in a register.
 
-![Figure 17.7 — Lifecycle of a platform policy](../../assets/diagrams/rendered/platform-policy-lifecycle.png){#fig-17-7 width="100%"}
+![Figure 17.7 — Lifecycle of a platform policy](../../assets/diagrams/rendered/platform-policy-lifecycle.png){#fig-17-7 width="100%" fig-alt="A rule is proposed with an owner and rationale, written as tested policy code, run in warn mode with results in pipelines and the catalog, and then enforced in templates, pipelines or at admission. Periodic review revises or retires it. A legitimate conflict goes to an exception register with one workload, one rule, an owner and an expiry, and repeated exceptions signal demand for a roadmap capability."}
 
 **Why it is needed.** Rules that exist only in documents are applied unevenly and checked late, often in an audit. The evidence is a policy inventory with owners, tests and modes, and enforcement results per workload.
 
@@ -467,7 +467,7 @@ Every solution on the platform inherits its reliability. The platform therefore 
 
 Figure 17.8 shows the separation: when the control plane is unavailable, no new changes are applied, but workloads in the data plane keep serving with their cached configuration and credentials.
 
-![Figure 17.8 — Control plane and data plane of a platform](../../assets/diagrams/rendered/platform-planes-failure.png){#fig-17-8 width="100%"}
+![Figure 17.8 — Control plane and data plane of a platform](../../assets/diagrams/rendered/platform-planes-failure.png){#fig-17-8 width="100%" fig-alt="A control plane of provisioning, configuration and deployment APIs applies changes to a data plane of running workloads that keep cached configuration and credentials and serve users and calling systems. The control plane depends on the identity provider, provider APIs, registries and DNS; if it fails, no new changes can be made but workloads keep serving."}
 
 **Why it is needed.** A platform without objectives is a hidden dependency in every solution's availability calculation, and a platform whose control plane can stop running workloads turns a provisioning problem into an outage. The evidence is published objectives per capability, a dependency map, and a test showing that workloads keep serving when the control plane is down.
 
@@ -531,7 +531,7 @@ Measures show whether the platform makes delivery faster and safer than the alte
 
 Figure 17.9 groups the measures by what they show — adoption and experience, delivery outcomes, and risk and cost — and links them to the roadmap and funding decisions they inform.
 
-![Figure 17.9 — Platform measures grouped by what they show](../../assets/diagrams/rendered/platform-measures.png){#fig-17-9 width="100%"}
+![Figure 17.9 — Platform measures grouped by what they show](../../assets/diagrams/rendered/platform-measures.png){#fig-17-9 width="100%" fig-alt="Platform measures in three groups: adoption and experience (adoption per capability, self-service share, time to production, satisfaction); delivery outcomes (lead time, deployment frequency, change failure rate, recovery time); and risk and cost (vulnerability age, recurring findings, unit cost). All feed roadmap and funding decisions against each team's baseline."}
 
 **Why it is needed.** Without measures, the platform team cannot tell a valued capability from an ignored one, and decisions about the roadmap and funding are made on opinion. The evidence is a measure set per capability with a baseline taken before adoption and a reported trend.
 
@@ -593,7 +593,7 @@ A platform is a long-lived investment whose capabilities are introduced, changed
 
 Figure 17.10 shows the flow from tenant consumption, through attribution and unit costs, to a showback report or a chargeback, so that cost decisions rest with the team that controls the consumption.
 
-![Figure 17.10 — From tenant consumption to cost reports](../../assets/diagrams/rendered/platform-cost-flow.png){#fig-17-10 width="100%"}
+![Figure 17.10 — From tenant consumption to cost reports](../../assets/diagrams/rendered/platform-cost-flow.png){#fig-17-10 width="100%" fig-alt="Tenant consumption of runtime, data stores and pipelines is attributed by tags, namespaces and quotas and turned into unit costs per environment, instance size and deployment. Three funding models follow — central platform budget, showback reported to teams, and chargeback to team budgets — so cost decisions sit with the team that controls the consumption."}
 
 **Why it is needed.** Without attribution, platform cost appears as one growing line in the infrastructure budget, and nobody can say which solutions cause it or whether the platform is cheaper than the duplicated alternative. The evidence is consumption attributed to tenants, published unit costs and the comparison of total cost of ownership with the alternative (18.2.3).
 
@@ -645,7 +645,7 @@ Few organizations need to build a platform from parts. The sourcing question is 
 
 Figure 17.11 shows a typical split: the organization builds the golden-path templates, policy set and integration that only it can supply, composes the portal and policy engine from open-source components, and uses provider services for pipelines, managed runtimes and identity.
 
-![Figure 17.11 — A typical sourcing split across platform planes](../../assets/diagrams/rendered/platform-sourcing.png){#fig-17-11 width="100%"}
+![Figure 17.11 — A typical sourcing split across platform planes](../../assets/diagrams/rendered/platform-sourcing.png){#fig-17-11 width="100%" fig-alt="Three sourcing columns. Built in-house, for what only the organization can supply: golden-path templates, the policy set, and portal and orchestration integration. Composed from open source: the developer portal and catalog and the policy engine. Bought or used as provider services: the pipeline service, managed runtime and databases, and identity and secrets."}
 
 **Why it is needed.** A platform team that builds commodity capabilities spends its time on maintenance and falls behind the providers it imitates, while the organization-specific work — golden paths, policies, integration — waits. The evidence is a sourcing decision per capability with its lifetime cost and the reason for any capability built in-house.
 

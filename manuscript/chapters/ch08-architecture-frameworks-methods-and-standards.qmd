@@ -21,7 +21,7 @@ Frameworks are tools for specific concerns, not a production checklist. Choose e
 
 **What it includes.** Four layers that constrain each other (Figure 8.1): enterprise direction, which sets scope, capability and guardrails; solution description, which addresses stakeholder concerns for one system; decision and evidence practice, which records what was chosen and demonstrates that it works; and standards and assurance, which impose obligations and define acceptable proof. The selection test is simple: for each framework activity, identify its consumer, the decision it supports, the artifact it produces and who maintains that artifact. Remove the activity if it adds no unique evidence.
 
-![Figure 8.1 — Framework layers and the obligations between them](../../assets/diagrams/rendered/ch15-positioning.png){#fig-8-1 width="100%"}
+![Figure 8.1 — Framework layers and the obligations between them](../../assets/diagrams/rendered/ch15-positioning.png){#fig-8-1 width="100%" fig-alt="Four framework layers: enterprise direction (TOGAF, ArchiMate, Zachman, SAFe), solution description (ISO/IEC/IEEE 42010, arc42, C4), decision and evidence (ADRs, ATAM, fitness functions, tests), and standards and assurance (ISO/IEC 27001, NIST CSF, PCI DSS, EU AI Act). Enterprise direction constrains the solution, which frames the decisions; evidence revises the description, and standards impose obligations on all three."}
 
 Table 8.1 places each framework at one of these layers and states its primary scope, so that overlapping names can be assigned to a single layer before adoption is discussed.
 
@@ -64,7 +64,7 @@ How much framework should a program adopt?
 
 Enterprise frameworks set direction and guardrails; description frameworks make one system understandable to its stakeholders. This section positions the main ones and shows how they hand work to each other.
 
-![Figure 8.2 — From enterprise direction to solution evidence](../../assets/diagrams/rendered/ch15-frameworks.png){#fig-8-2 width="100%"}
+![Figure 8.2 — From enterprise direction to solution evidence](../../assets/diagrams/rendered/ch15-frameworks.png){#fig-8-2 width="100%" fig-alt="The TOGAF cycle — architecture vision, business, information systems and technology architectures, opportunities and solutions, migration planning, implementation governance and change management — with a solution team beside it. The vision passes scope and drivers to the team, which works with arc42, C4, ADRs, ICDs and tests and returns evidence to implementation governance; change management starts the next cycle."}
 
 ### 8.2.1 TOGAF Standard and the ADM
 
@@ -156,7 +156,7 @@ Which description framework should a solution use?
 
 Methods answer different questions: elicitation, design, decision, evaluation, economic comparison and assurance. Naming the purpose first is what prevents using an evaluation method to design or a documentation template to decide.
 
-![Figure 8.3 — Methods in sequence, with evaluation feeding design](../../assets/diagrams/rendered/ch15-methods.png){#fig-8-3 width="100%"}
+![Figure 8.3 — Methods in sequence, with evaluation feeding design](../../assets/diagrams/rendered/ch15-methods.png){#fig-8-3 width="100%" fig-alt="Methods in sequence: prioritized quality scenarios from a QAW feed design decisions using ADD, DDD and Event Storming, which are recorded in ADRs and evaluated with ATAM, whose iteration returns to design. An economic comparison with CBAM and multi-year TCO follows, and assurance through review records and fitness functions closes the chain."}
 
 ### 8.3.1 ATAM
 
@@ -242,7 +242,7 @@ How much evaluation does a design need?
 
 Laws, regulations, contractual standards and assurance schemes differ in legal force and scope, and none applies to every solution: legal, privacy and compliance owners decide applicability, while the architect translates applicable obligations into requirements, decisions, controls and evidence (4.1.1).
 
-![Figure 8.4 — Determining whether an instrument applies and what it requires](../../assets/diagrams/rendered/ch15-regulatory.png){#fig-8-4 width="100%"}
+![Figure 8.4 — Determining whether an instrument applies and what it requires](../../assets/diagrams/rendered/ch15-regulatory.png){#fig-8-4 width="100%" fig-alt="Decision flow for a law, regulation, standard or scheme. If it does not apply to our role, sector and jurisdiction, the exclusion is recorded with a reason and review date. If it applies, the legal or compliance owner confirms the scope, the obligation becomes a requirement and control, and evidence is defined and owned. Changes of role, sector or edition trigger a new review."}
 
 ### 8.4.1 Laws and Regulations
 

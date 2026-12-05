@@ -100,7 +100,7 @@ These artifacts belong to enterprise architecture; the solution architect takes 
 
 Product and engineering artifacts record what the solution must achieve, how each component is built, and how it is verified and operated. Their audience includes the business as well as the delivery teams, which makes clarity and testability their dominant quality criteria. Figure C.1 shows how the requirements artifacts feed the gate into design.
 
-![Figure C.1 — Requirements artifacts and the gate into design](../../assets/diagrams/rendered/ch14-requirements.png){#fig-c-1 width="100%"}
+![Figure C.1 — Requirements artifacts and the gate into design](../../assets/diagrams/rendered/ch14-requirements.png){#fig-c-1 width="100%" fig-alt="Flow from the business case and BRD to the PRD, then to the SRS and quality scenarios. A gate asks whether each requirement is measurable, bounded and owned; if not, scope, measure or owner are clarified and the PRD is revisited; if so, the requirement is accepted for design with acceptance criteria and success metrics."}
 
 ### C.2.1 BRD and Business Case
 
