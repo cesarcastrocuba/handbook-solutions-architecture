@@ -51,7 +51,7 @@ A service per database entity creates distributed transactions and chatty depend
 
 Figure 11.1 draws the boundary between a module and a service, including the split that adds distribution without adding autonomy.
 
-![Figure 11.1 — From module to service, and the split to avoid](../../assets/diagrams/rendered/ch07-decomposition.png){#fig-11-1 width="100%"}
+![Figure 11.1 — From module to service, and the split to avoid](../../assets/diagrams/rendered/ch07-decomposition.png){#fig-11-1 width="100%" fig-alt="A cohesive responsibility with an invariant and an owner starts as a module in a modular monolith. Only if independent scale, release cadence, isolation or team autonomy is demonstrably needed does it become a service whose contract is the module's port; otherwise it stays a module enforced by dependency rules and measured again later. Splitting a service per database entity is rejected."}
 
 A modular monolith is not an interim failure state. Extract a service when independent scaling, release cadence, regulatory isolation or team autonomy outweighs the distributed costs, and compare deployment frequency, change coupling and incident cost before and after extraction (see 3.6). Chapter 19 (19.2) extends application composition to model orchestration, retrieval workflows and bounded agent actions.
 
@@ -106,7 +106,7 @@ Internal structure decides how dependencies run inside a unit; domain modeling d
 
 Place transaction coordination in the application layer and invariants in the domain. Add a port when it isolates real volatility, a business boundary or a test seam — not mechanically for every helper. Enforce the dependency rule with static checks that reject infrastructure imports in domain modules.
 
-![Figure 11.2 — Ports, adapters and the dependency rule](../../assets/diagrams/rendered/ch07-hexagonal.png){#fig-11-2 width="100%"}
+![Figure 11.2 — Ports, adapters and the dependency rule](../../assets/diagrams/rendered/ch07-hexagonal.png){#fig-11-2 width="100%" fig-alt="Hexagonal layout. Driving adapters, an HTTP controller and an event consumer, call the application layer, which uses the domain of aggregates and invariants. The domain defines ports — order repository, payment authorization, event publisher — implemented by driven adapters for the database and the provider client. CI rejects infrastructure imports into the core."}
 
 **Why it is needed.** A domain that imports a framework cannot be tested without it, and an upgrade becomes a rewrite of business logic. The failure is gradual: the first convenient import is followed by a hundred. The evidence is a passing dependency check in CI, domain tests that run without a database or a network, and a provider change that touched only adapter code.
 
@@ -172,7 +172,7 @@ State and workflow design decides where authoritative data lives, how long a bus
 
 Figure 11.3 separates the command path from the read path and marks the freshness a projection publishes, the condition the table says must justify a read model.
 
-![Figure 11.3 — Command path and read path with published freshness](../../assets/diagrams/rendered/ch07-cqrs.png){#fig-11-3 width="100%"}
+![Figure 11.3 — Command path and read path with published freshness](../../assets/diagrams/rendered/ch07-cqrs.png){#fig-11-3 width="100%" fig-alt="Two paths. Write path: the command API sends commands to an aggregate that enforces invariants and stores the change with an outbox row in one transaction, which produces published events. Read path: an idempotent, versioned projection handler builds a read model for history and search, served by a query API; freshness and rebuild status are published to consumers."}
 
 **Why it is needed.** A projection that cannot be rebuilt is a second source of truth with no owner, and one whose freshness is undisclosed makes users distrust correct data. The evidence is a replay test that rebuilds the read model to the same state, a freshness metric published with the read API, and handler tests for duplicate and out-of-order events.
 
@@ -276,7 +276,7 @@ Communication choices decide how failure propagates between components; resilien
 
 Figure 11.4 shows one deadline divided across the call chain, so a slow hop consumes the remaining budget instead of extending it.
 
-![Figure 11.4 — One deadline shared across a call chain](../../assets/diagrams/rendered/ch07-call-chain.png){#fig-11-4 width="100%"}
+![Figure 11.4 — One deadline shared across a call chain](../../assets/diagrams/rendered/ch07-call-chain.png){#fig-11-4 width="100%" fig-alt="A call chain with one shared deadline: the client allows 800 ms, Service A has 700 ms left, Service B 550 ms, and the provider call a 400 ms budget. Retry budgets with jitter, circuit breakers, bulkheads and queue limits are shared, not set per hop. A note explains that five dependencies at 99.9 % each give the chain at most about 99.5 %."}
 
 **Why it is needed.** A chain of synchronous calls converts one slow dependency into a total outage, and the arithmetic is unforgiving: availability multiplies. The evidence is an end-to-end deadline with per-hop budgets, a stated retry budget, and a measured p99 for the whole chain rather than per service.
 
@@ -401,7 +401,7 @@ Security and evolution decide whether the application can be changed safely and 
 
 Figure 11.5 compares what the same cross-cutting change costs in each topology, which is the evidence the versioning decision in the table depends on.
 
-![Figure 11.5 — What the same cross-cutting change costs in monorepo, polyrepo and hybrid topologies](../../assets/diagrams/rendered/ch07-repository-topologies.png){#fig-11-5 width="100%"}
+![Figure 11.5 — What the same cross-cutting change costs in monorepo, polyrepo and hybrid topologies](../../assets/diagrams/rendered/ch07-repository-topologies.png){#fig-11-5 width="100%" fig-alt="Three repository topologies handling the same cross-cutting change. Polyrepo: two repositories, two review cycles, and every consumer upgrades and releases. Hybrid: the change stays in the domain repository with two pull requests and a published, pinned package. Monorepo: one pull request reviewed by both owners with an affected-only build. Polyrepo and hybrid publish to an internal package registry with pinned versions and deprecation windows."}
 
 How a change reaches a shared main branch — trunk-based development, GitHub flow, GitFlow or release branches — is a separate decision, owned by 15.1.3. The repository model only determines how many repositories and review cycles a change has to cross; the branching strategy determines how often code integrates and how a release is cut.
 
@@ -457,7 +457,7 @@ The client is the part of the solution that runs on hardware the team does not c
 
 Figure 11.6 shows how the experience-owned components sit in front of the domain services and which responsibilities stay behind that line.
 
-![Figure 11.6 — Experience-owned composition in front of domain services](../../assets/diagrams/rendered/ch07-client-composition.png){#fig-11-6 width="100%"}
+![Figure 11.6 — Experience-owned composition in front of domain services](../../assets/diagrams/rendered/ch07-client-composition.png){#fig-11-6 width="100%" fig-alt="Web and mobile applications each call their own BFF, owned with the experience for shaping, aggregation and session. Both BFFs call an API gateway for authentication and rate limits, which routes to the order, inventory and payments domain services that own rules, state and invariants."}
 
 **Why it is needed.** Without a composition layer, either clients become chatty and fragile or a shared API collects options that no single owner can remove. With a poorly bounded one, domain logic leaks into a component that only one client can use, so another channel re-implements it differently. The evidence is a named owner per BFF, a review rule that rejects domain decisions, a deadline budget for each aggregated view and a test of the partial-failure response.
 
@@ -539,7 +539,7 @@ Multi-tenancy serves several customer organizations from one solution while keep
 
 Figure 11.7 follows one request through tenant resolution and shows that the same context reaches both shared and dedicated resources, with the control plane operating alongside the request path.
 
-![Figure 11.7 — Tenant context, shared and dedicated resources, and the control plane](../../assets/diagrams/rendered/ch07-tenancy-models.png){#fig-11-7 width="100%"}
+![Figure 11.7 — Tenant context, shared and dedicated resources, and the control plane](../../assets/diagrams/rendered/ch07-tenancy-models.png){#fig-11-7 width="100%" fig-alt="In the application plane, an authenticated request or event gets a verified tenant context and runs on pooled compute with per-tenant quotas, storing data either in a shared pool with row-level policy or in a dedicated silo with its own store and key. A separate control plane handles onboarding, tiers, configuration, metering and offboarding."}
 
 **Why it is needed.** A default of one shared database becomes a contract problem at the first customer who requires separation, and a default of a stack per tenant becomes a margin and upgrade problem at the hundredth customer. The evidence is an ADR stating the model per layer, with projected tenant count, unit cost at that count and the isolation requirement each layer satisfies.
 

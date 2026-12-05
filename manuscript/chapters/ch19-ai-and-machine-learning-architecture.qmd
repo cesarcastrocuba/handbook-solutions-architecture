@@ -38,7 +38,7 @@ The fundamentals define the vocabulary, the component map and the quality attrib
 
 **What it includes.** The application owns the journey and policy; the orchestrator assembles context and invokes tools or the model. The knowledge plane owns sources, ingestion and the index; access control must survive both. Guardrails validate input and output; evaluation closes the loop (Figure 19.1). The map is a component map, not a product stack: several components may be one managed service, and one component may span several products.
 
-![Figure 19.1 — AI solution reference architecture](../../assets/diagrams/rendered/ai-reference-architecture.png){#fig-19-1 width="100%"}
+![Figure 19.1 — AI solution reference architecture](../../assets/diagrams/rendered/ai-reference-architecture.png){#fig-19-1 width="100%" fig-alt="A user and application with identity and policy call an orchestrator that manages prompts, tools and limits. It receives authorized context from a knowledge plane of sources, index and ACLs, uses bounded tools, and calls a managed or self-hosted model endpoint. Guardrails and evaluation check input, output and citations, producing an answer with citations or an explicit refusal, and uncertain or high-impact cases go to human escalation. A cross-cutting element for identity, observability and cost — user and workload scopes, traces and budgets — applies to the orchestrator and the guardrails."}
 
 **Why it is needed.** A design that names only a model and a prompt leaves the expensive and risky parts unspecified: who filters retrieval by permission, where citations come from, what happens on timeout, and who reviews a low-confidence answer. The evidence is a component map in which each component has an owner, a data classification and a failure behavior.
 
@@ -104,7 +104,7 @@ How should an AI capability be scoped at the start?
 
 **What it includes.** Six patterns, each with its fit and its main cost or risk: managed model API, self-hosted model, retrieval-augmented generation, fine-tuning or adaptation, agentic workflow, and human-in-the-loop. Selection follows the smallest intervention that closes the measured gap (Figure 19.2).
 
-![Figure 19.2 — Choosing the smallest pattern that closes the measured gap](../../assets/diagrams/rendered/ch16-patterns.png){#fig-19-2 width="100%"}
+![Figure 19.2 — Choosing the smallest pattern that closes the measured gap](../../assets/diagrams/rendered/ch16-patterns.png){#fig-19-2 width="100%" fig-alt="Decision tree for the smallest AI pattern. If answers need current or access-controlled knowledge, use retrieval-augmented generation with ACL filters and citations. If a measured behaviour gap remains, consider fine-tuning with evaluation and rollback. If bounded multi-step tool use is required, an agentic workflow with scoped tools, policy, audit and a kill switch; otherwise a simpler deterministic solution. A human stays in the loop when impact, uncertainty or regulation requires it."}
 
 Table 19.2 lists the six patterns with the condition that justifies each one and its main cost or risk; the figure shows the order in which they are usually considered.
 
@@ -141,7 +141,7 @@ Where should the model run?
 
 For retrieval-based AI, the knowledge plane is the architecture: what may be indexed, how it is chunked, how authorization survives retrieval, and how the index changes when a source changes.
 
-![Figure 19.3 — Retrieval-augmented request and authorization flow](../../assets/diagrams/rendered/ai-rag-request-flow.png){#fig-19-3 width="100%"}
+![Figure 19.3 — Retrieval-augmented request and authorization flow](../../assets/diagrams/rendered/ai-rag-request-flow.png){#fig-19-3 width="100%" fig-alt="Retrieval-augmented request: a user question with tenant and purpose is authorized, hybrid search with metadata filters retrieves passages, and reranking filters for relevance, freshness and ACLs. The prompt is assembled with instructions, context and citations, the model generates, and output guardrails check citations, safety and personal data. The result is an answer with citations or an explicit refusal, uncertain or high-impact cases are escalated to a human, and every step is audited and traced."}
 
 ### 19.3.1 Ingestion and Preparation
 
@@ -244,7 +244,7 @@ How should the knowledge index be scoped?
 
 Model and platform selection is the choice of which model, hosted where, with which adaptation and fallback, based on evidence from the actual workload rather than on public benchmarks or vendor preference.
 
-![Figure 19.4 — Model selection as an evidence-based decision](../../assets/diagrams/rendered/ch16-model-selection.png){#fig-19-4 width="100%"}
+![Figure 19.4 — Model selection as an evidence-based decision](../../assets/diagrams/rendered/ch16-model-selection.png){#fig-19-4 width="100%" fig-alt="A representative evaluation set with acceptance thresholds is fixed before comparing models. Weighted criteria — quality, latency, cost, privacy, operations, portability and exit — compare four options: managed API, self-hosted, hybrid routing, and fine-tuned or adapted model. The choice is recorded in an ADR with evidence, uncertainty, fallback and reassessment triggers, and a provider, price or workload change reopens the comparison."}
 
 ### 19.4.1 Capability and Quality
 
@@ -338,7 +338,7 @@ Which selection criterion should dominate?
 
 AI security extends conventional security with threats that arrive through content and actions: instructions hidden in retrieved documents, tools invoked on the user’s behalf, and models that change without a deployment.
 
-![Figure 19.5 — Trust path, untrusted content and control points](../../assets/diagrams/rendered/ch16-security.png){#fig-19-5 width="100%"}
+![Figure 19.5 — Trust path, untrusted content and control points](../../assets/diagrams/rendered/ch16-security.png){#fig-19-5 width="100%" fig-alt="A trust path from user or workload identity through the application, the orchestrator that separates instructions from data, retrieval with query-time ACL, tenant and purpose filters, the model endpoint, and tools that act with least privilege, approval, audit and a kill switch. Untrusted content — documents, pages and tool responses — enters along the path and may carry instructions or request actions."}
 
 ### 19.5.1 Threat Model
 
@@ -431,7 +431,7 @@ Where should authorization be enforced?
 
 Reliability for AI is the ability to keep producing acceptable outcomes as models, data, prompts and providers change; it is measured by evaluation and monitoring, not by uptime alone.
 
-![Figure 19.6 — Evaluation and release loop with a versioned manifest](../../assets/diagrams/rendered/ch16-evaluation.png){#fig-19-6 width="100%"}
+![Figure 19.6 — Evaluation and release loop with a versioned manifest](../../assets/diagrams/rendered/ch16-evaluation.png){#fig-19-6 width="100%" fig-alt="A golden set with expected sources, acceptable answers and hard negatives drives offline evaluation by critical slice with thresholds and confidence intervals. If every critical slice is at least as good, a release ships with a manifest of model, prompt, index, tools, evaluation set and configuration. Online evaluation watches canaries, sampled reviews, groundedness, safety and cost; when behaviour or data change, the team rolls back, re-indexes, retrains or adds review, setting a new baseline."}
 
 ### 19.6.1 Offline Evaluation
 
@@ -534,7 +534,7 @@ How strict should the release gate be?
 
 **Definition.** AI economics is the analysis of what a successful AI outcome costs and which design levers change that cost without degrading quality beyond its acceptance threshold.
 
-![Figure 19.7 — Cost per successful outcome and the main levers](../../assets/diagrams/rendered/ch16-economics.png){#fig-19-7 width="100%"}
+![Figure 19.7 — Cost per successful outcome and the main levers](../../assets/diagrams/rendered/ch16-economics.png){#fig-19-7 width="100%" fig-alt="Four cost sources — retrieval and re-indexing, inference tokens, evaluation and observability, and human review — add up to the cost per successful outcome, per journey or tenant. Three levers lower it, each with a trade-off: caching, which must respect authorization and invalidation; routing and model sizing, which add evaluation and complexity; and batching and distillation, which trade latency and risk drift."}
 
 **Purpose.** The analysis informs model sizing, hosting, caching and staffing decisions, and it makes an AI capability comparable with the deterministic alternative it replaces. It gives the sponsor a number — cost per resolved question or successful action — and it shows which stage of the journey dominates that number, so that optimization effort goes where it changes the outcome.
 
@@ -605,7 +605,7 @@ An agentic system lets a model choose and sequence actions toward a goal, usuall
 
 Figure 19.8 shows the control points around the agent loop; each is enforced outside the model.
 
-![Figure 19.8 — Control points around an agent run](../../assets/diagrams/rendered/ch16-agent-control-points.png){#fig-19-8 width="100%"}
+![Figure 19.8 — Control points around an agent run](../../assets/diagrams/rendered/ch16-agent-control-points.png){#fig-19-8 width="100%" fig-alt="A user request with verified identity starts an agent run: a plan-act-observe loop limited by steps, time and spend, using a model and scoped memory. Every tool call passes a policy gateway; high-impact actions wait for human approval with the proposed action shown, others go straight to tools and MCP servers with contracts. Tool results return as untrusted input, and each step is traced and audited."}
 
 **Why it is needed.** Broad tools turn any manipulation of the model into a high-impact action, and unvetted servers add supply-chain exposure at the point of greatest authority. The evidence is a tool catalog with effect classes and owners, an approved server list, an authorization test at the gateway and an injection test through a tool result.
 

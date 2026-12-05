@@ -23,7 +23,7 @@ Functional requirements describe the business behavior and information flows the
 
 Separating them is not bookkeeping. A capability survives a replatforming, a use case survives a channel change, a rule survives both, and an integration contract usually outlives the systems that first implemented it. Each category also has its own review question, its own change rate and its own evidence; Figure 1.1 shows how the categories connect into a single acceptance chain.
 
-![Figure 1.1 — Functional requirement categories and their acceptance evidence](../../assets/diagrams/rendered/ch01-functional-requirements.png){#fig-1-1 width="100%"}
+![Figure 1.1 — Functional requirement categories and their acceptance evidence](../../assets/diagrams/rendered/ch01-functional-requirements.png){#fig-1-1 width="100%" fig-alt="A chain of five requirement categories: business capability, use case, business rule, data processing and integration contract. Each step leads to the next, and the chain ends in an acceptance test per requirement with an owner."}
 
 The table below states the question each category answers and the evidence that shows a requirement in that category has been accepted.
 
@@ -119,7 +119,7 @@ How much structure a functional requirement needs before design starts.
 
 Quality attributes constrain how the solution behaves under specified conditions. Express each significant attribute as a measurable scenario (see 1.3); adjectives such as fast, secure or highly available are not evidence. The attributes below are frequently confused. Figure 1.2 groups them into the four families an architect reviews together, because they compete for the same budget.
 
-![Figure 1.2 — Families of quality attributes and the tensions between them](../../assets/diagrams/rendered/ch01-quality-attributes.png){#fig-1-2 width="100%"}
+![Figure 1.2 — Families of quality attributes and the tensions between them](../../assets/diagrams/rendered/ch01-quality-attributes.png){#fig-1-2 width="100%" fig-alt="A quality attribute requirement branches into four families: operational continuity, capacity, trust and compliance, and change and use. Labelled tensions link them: headroom has a cost between continuity and capacity, and control friction against task completion between trust and usability."}
 
 The table states the question each attribute answers and the measure that makes it testable in a review.
 
@@ -295,7 +295,7 @@ How to resolve competing quality attributes before design commits to one.
 
 A **quality attribute scenario** makes a requirement testable by specifying six parts: source of stimulus, stimulus, environment, affected artifact, response and response measure. The scenario is the unit of review, because it can be traced to a test and to a decision; Figure 1.3 shows how one goal becomes an evidence-backed design choice.
 
-![Figure 1.3 — From business goal to quality scenario, budget and evidence](../../assets/diagrams/rendered/ch01-scenario-budget.png){#fig-1-3 width="100%"}
+![Figure 1.3 — From business goal to quality scenario, budget and evidence](../../assets/diagrams/rendered/ch01-scenario-budget.png){#fig-1-3 width="100%" fig-alt="A business goal of always-on checkout becomes a quality scenario. Its latency is split into budgets for the edge and identity (200 ms), the checkout API and order store (450 ms) and the payment adapter (900 ms timeout). The budgets lead to a decision to acknowledge the order as PAYMENT_PENDING, verified by evidence of p99 1.4 s at 500 requests per second with no acknowledged order lost."}
 
 The table applies the six parts to the reference checkout; the numbers are illustrative and belong to the acceptance test rather than to the diagram.
 
@@ -364,7 +364,7 @@ A quality goal is often stated as an adjective. Decide how to treat it before it
 
 Constraints restrict the set of feasible designs regardless of preference. For each constraint record its source, authority, validity period, design impact and the role able to approve an exception. Distinguish mandatory obligations from assumptions, which must be confirmed, and from preferences, which can be challenged. Figure 1.4 shows the classification that separates them.
 
-![Figure 1.4 — Classifying a statement as a constraint, an assumption or a preference](../../assets/diagrams/rendered/ch01-constraints.png){#fig-1-4 width="100%"}
+![Figure 1.4 — Classifying a statement as a constraint, an assumption or a preference](../../assets/diagrams/rendered/ch01-constraints.png){#fig-1-4 width="100%" fig-alt="Decision tree for a candidate statement. If it is imposed from outside and mandatory, it goes to the constraint register; if it is not yet confirmed, to the assumption log; if it can be challenged, it is a preference. A constraint that blocks the better design follows an exception route with an approver, expiry and residual risk."}
 
 The table lists the fields that make a constraint reviewable; a statement that cannot fill them is not yet a constraint.
 
@@ -470,7 +470,7 @@ What to do when a constraint blocks the better design.
 
 Record each significant requirement with an identifier, stakeholder, rationale, priority, acceptance method and source. Link it to the decisions and tests that satisfy it — for example, REQ-CHECKOUT-04 → quality scenario → ADR → performance test → dashboard → operational owner. When an assumption or priority changes, the links show which decisions must be revisited, preventing silent architectural drift. Figure 1.5 shows the chain and its maintenance loop; Chapter 7 describes the full artifact chain.
 
-![Figure 1.5 — The traceability chain from requirement to operational owner](../../assets/diagrams/rendered/ch01-traceability.png){#fig-1-5 width="100%"}
+![Figure 1.5 — The traceability chain from requirement to operational owner](../../assets/diagrams/rendered/ch01-traceability.png){#fig-1-5 width="100%" fig-alt="A linear chain from the gap register to requirement REQ-CHECKOUT-04, quality scenario QA-AV-01, decision ADR-012 on asynchronous payment, a zone-loss and timeout test, and the journey SLI with its error budget and on-call owner. A return arrow shows that a change of priority or assumption reopens the links."}
 
 The table shows what each field of the record holds and how it reads for one checkout requirement.
 

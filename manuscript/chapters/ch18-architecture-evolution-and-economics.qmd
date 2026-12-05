@@ -49,7 +49,7 @@ Modernization is a portfolio of small, reversible moves rather than a single rep
 
 **What it includes.** A routing façade that decides which implementation serves each request; an anti-corruption layer that isolates the legacy model; one authoritative writer for each data domain during coexistence; and a defined cut-over point, rollback boundary and migration gate per slice (Figure 18.1). Each gate routes a bounded cohort to the replacement, compares outputs with the legacy path through a shadow or parallel run, confirms rollback ownership and stop conditions, and retires the legacy path only when correctness and operational readiness are demonstrated.
 
-![Figure 18.1 — Strangler Fig migration with anti-corruption layer](../../assets/diagrams/rendered/strangler.png){#fig-18-1 width="100%"}
+![Figure 18.1 — Strangler Fig migration with anti-corruption layer](../../assets/diagrams/rendered/strangler.png){#fig-18-1 width="100%" fig-alt="Clients call a routing façade that routes per slice, manages cohorts and allows rollback. Migrated slices go to the new implementation; the rest go to the legacy system. An anti-corruption layer translates calls and data between new and legacy, and a reconciliation step compares their results for parity."}
 
 **Why it is needed.** Dual writes without reconciliation create divergent records that nobody can safely merge, and a façade without a single authoritative writer simply moves the ambiguity. Without slice gates, coexistence becomes permanent and the organization pays for two systems indefinitely. The evidence is a per-slice record of authoritative writer, reconciliation frequency and thresholds, cohort size, rollback window and legacy endpoints retired.
 
@@ -102,7 +102,7 @@ How should a legacy capability be modernized?
 
 Economic reasoning turns architecture options into comparable propositions: what the organization pays over the life of the solution, what risk it carries, what it can reverse, and what each unit of delivered value costs. Other chapters apply the same reasoning to their own cost drivers: infrastructure cost and capacity (12.5.2), platform economics and chargeback (17.10) and the cost of AI capabilities (19.7).
 
-![Figure 18.2 — Sourcing economics: options, total cost, exit and unit cost](../../assets/diagrams/rendered/ch13-economics.png){#fig-18-2 width="100%"}
+![Figure 18.2 — Sourcing economics: options, total cost, exit and unit cost](../../assets/diagrams/rendered/ch13-economics.png){#fig-18-2 width="100%" fig-alt="A capability with a sourcing decision has three options — build, buy or SaaS, and managed service — each with one-time, recurring, risk and exit costs. They are compared by multi-year TCO and benefit per cost and recorded in an ADR with assumptions and a review trigger, an exit plan with a protected portability boundary, and unit cost at normalized demand. Operating evidence can change the ranking."}
 
 ### 18.2.1 Technical Debt
 
@@ -205,7 +205,7 @@ How should a capability be sourced?
 
 Evolution is sustainable when each change leaves the estate easier to change than before, and when the sequence of changes is planned rather than discovered.
 
-![Figure 18.3 — Roadmap waves, retirement gates and debt repayment](../../assets/diagrams/rendered/ch13-roadmap.png){#fig-18-3 width="100%"}
+![Figure 18.3 — Roadmap waves, retirement gates and debt repayment](../../assets/diagrams/rendered/ch13-roadmap.png){#fig-18-3 width="100%" fig-alt="Migration waves toward a target state of capabilities, owners and SLOs. Each wave is planned with a rollback boundary, slices migrate with a single authoritative writer, a parallel run and reconciliation, and exit criteria decide whether the legacy path is retired with the cost reduction recorded or corrected and rolled back. Waves repeat until the roadmap ends, with debt repayment capacity reserved in each."}
 
 ### 18.3.1 Efficiency and Sustainability
 

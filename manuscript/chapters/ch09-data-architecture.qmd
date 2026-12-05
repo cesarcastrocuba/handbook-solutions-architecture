@@ -35,7 +35,7 @@ Data architecture is the architecture of authority: who owns each fact, what con
 
 A **single source of truth** is an authority for a particular fact, not a mandate to keep every fact in one database. For each principle, identify the owner, a measurable control and an exception process. Figure 9.1 shows the path from principle to evidence, including the branch that turns an exception into the new rule.
 
-![Figure 9.1 — How a data principle becomes a control with evidence](../../assets/diagrams/rendered/ch05-principles-controls.png){#fig-9-1 width="100%"}
+![Figure 9.1 — How a data principle becomes a control with evidence](../../assets/diagrams/rendered/ch05-principles-controls.png){#fig-9-1 width="100%" fig-alt="A data principle becomes an enforceable rule and then a control with evidence. Without an exception, the control produces evidence; with one, it is a time-boxed exception, and an exception with no expiry turns the principle into a slogan."}
 
 **Why it is needed.** Without enforceable principles, data decisions are made case by case by whoever ships first, and the estate accumulates the failures this chapter is written against: dual writes, unclassified copies, exports that never expire and schemas nobody owns. The consequence appears late — in a failed audit, an erasure request that cannot be honored, or two reports that disagree about revenue — when correction is expensive. The evidence is not the document: it is the exception register with expiry dates, the automated checks that block a merge, and the review record showing a principle applied to a named data set.
 
@@ -114,7 +114,7 @@ Evaluate candidates against read/write rates, query shapes, volume, indexing, is
 
 Figure 9.2 shows where validation rejects a record and where accepted data is copied, so the edge attributes in the table can be checked against an actual flow.
 
-![Figure 9.2 — Data-flow view from producer to copies, with validation and rejection](../../assets/diagrams/rendered/ch05-data-flow.png){#fig-9-2 width="100%"}
+![Figure 9.2 — Data-flow view from producer to copies, with validation and rejection](../../assets/diagrams/rendered/ch05-data-flow.png){#fig-9-2 width="100%" fig-alt="Inside a trust boundary owned by the domain, the producer's data passes validation, transformation and lands in the authoritative store; invalid payloads are rejected. The store publishes an API, event or data product that feeds a replica and an analytical copy, and a dashed reconciliation path returns from the analytical copy to propagate corrections and deletions."}
 
 **Why it is needed.** Integration monitoring proves that messages moved, not that the data is right: a flow can be green while a unit changed, a timestamp lost its time zone or a field was silently dropped by a mapping. Without an owned flow view, incident investigation starts by reading code, privacy requests cannot enumerate the copies of a subject's data, and impact analysis for a schema change is guesswork. The evidence is a maintained flow diagram with owners, the attribute record above, and tests that inject a duplicate, a late record and a rejected payload.
 
@@ -200,7 +200,7 @@ Trusted data combines accountable authority, unambiguous semantics, explicit con
 
 Copies may exist for performance, resilience or analytics (Figure 9.3), but they carry provenance and staleness expectations; conflicts are resolved against documented authority, not the largest timestamp. Cross-domain reads use a published API, event or governed data product. Direct shared-table access may be justified during a constrained legacy migration, but only as a temporary exception with an exit plan.
 
-![Figure 9.3 — Authority, contract, delivery and copies](../../assets/diagrams/rendered/ch05-authority-and-copies.png){#fig-9-3 width="100%"}
+![Figure 9.3 — Authority, contract, delivery and copies](../../assets/diagrams/rendered/ch05-authority-and-copies.png){#fig-9-3 width="100%" fig-alt="A business fact owned at attribute level in the system of record is described by a data contract, delivered as an API, event or data product, and held in copies such as replicas, caches and search indexes. Consumers decide with freshness as an input, differences are reconciled against the authority rather than the latest timestamp, and corrections are republished to every copy."}
 
 Three ownership models cover most cases, and the choice is worth recording once rather than re-arguing per project. The table states when each applies and what it costs.
 
@@ -383,7 +383,7 @@ They sit in the data chapter because consistency, replication, partitioning and 
 
 **What it includes.** CAP is often misquoted as “pick two of three”; partitions cannot be ruled out in practice, so the real choice is what the system does during one. **PACELC** extends the reasoning to normal operation: if there is a Partition, choose between Availability and Consistency; Else, choose between Latency and Consistency. Synchronous coordination across replicas or regions adds latency even when nothing has failed. Systems built on consensus typically favor consistency in both cases, while leaderless, Dynamo-style stores typically favor availability and low latency. Figure 9.4 applies the reasoning to a single invariant.
 
-![Figure 9.4 — From a business invariant to a consistency decision](../../assets/diagrams/rendered/ch05-consistency-decision.png){#fig-9-4 width="100%"}
+![Figure 9.4 — From a business invariant to a consistency decision](../../assets/diagrams/rendered/ch05-consistency-decision.png){#fig-9-4 width="100%" fig-alt="Decision flow from a named business invariant. If it can be enforced in one transaction and one store, use an atomic constraint; otherwise a saga with compensation and idempotent steps. If a partition is possible, either favour consistency by refusing or queuing writes, or favour latency with declared staleness. All paths end in reconciliation with an owner, watermark and target time."}
 
 **Why it is needed.** Apply the reasoning per business invariant (9.3.6): a payment ledger needs consistency and accepts reduced availability during a partition; a product catalog can serve slightly stale data and stay available. Choosing once for the whole estate forces one of those two to be wrong. The evidence is a recorded decision per invariant, naming the branch taken, the resulting behavior during a partition and the latency accepted in normal operation.
 

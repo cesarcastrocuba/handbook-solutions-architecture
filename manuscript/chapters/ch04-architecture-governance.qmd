@@ -20,7 +20,7 @@ Governance is a feedback system that allocates decision rights and produces evid
 
 An effective model allocates authority according to the scope and reversibility of a change. Product teams decide local implementation within standards; platform owners govern shared runtime capabilities; data and security owners advise on or approve changes affecting enterprise assets; a small architecture council resolves cross-domain conflicts and accepts exceptional residual risk. The model publishes decision classes, accountable roles, escalation triggers and maximum review times.
 
-![Figure 4.1 — Risk-tiered governance operating model](../../assets/diagrams/rendered/governance.png){#fig-4-1 width="100%"}
+![Figure 4.1 — Risk-tiered governance operating model](../../assets/diagrams/rendered/governance.png){#fig-4-1 width="100%" fig-alt="A change proposal first passes automated guardrails, then a risk classification routes it to one of three tiers: low risk, where the team decides; medium risk, where platform and data owners are consulted; or high and irreversible, with a focused review and a risk owner. The decision is recorded, deployed and verified, and incidents and findings update the guardrails."}
 
 Chapter 19 (19.5.6) applies this operating model to AI systems, covering model supply chain, human oversight and high-impact actions.
 
@@ -89,7 +89,7 @@ Choose how authority is distributed before deciding who sits on the council.
 
 **What it includes.** The roles above, mapped to decision classes, with the record each decision leaves. Security, privacy and risk authorities keep the approvals mandated by policy or law.
 
-![Figure 4.2 — Decision classes mapped to accountable roles](../../assets/diagrams/rendered/ch04-decision-rights.png){#fig-4-2 width="100%"}
+![Figure 4.2 — Decision classes mapped to accountable roles](../../assets/diagrams/rendered/ch04-decision-rights.png){#fig-4-2 width="100%" fig-alt="Three decision classes mapped to who decides: local reversible changes by the team within published standards, shared platform or interface changes by the platform owner, and cross-domain or irreversible changes by an architecture council or delegated risk owner. Security, privacy and legal authorities add mandated approvals, and every path names the decision owner in the ADR."}
 
 The table names the accountable role, the parties consulted and the record each class of decision leaves; a class with no accountable role is a gap in the operating model.
 
@@ -128,7 +128,7 @@ Choose how accountability attaches to each decision class.
 
 **What it includes.** Three enforcement styles, one for each moment at which risk can be caught, plus the metadata that keeps a control maintainable.
 
-![Figure 4.3 — Guardrail lifecycle and waiver path](../../assets/diagrams/rendered/ch04-guardrail-lifecycle.png){#fig-4-3 width="100%"}
+![Figure 4.3 — Guardrail lifecycle and waiver path](../../assets/diagrams/rendered/ch04-guardrail-lifecycle.png){#fig-4-3 width="100%" fig-alt="A standard becomes a guardrail with an owner, severity and version, enforced as preventive, detective or advisory. The outcome is pass, block or warn; a justified violation gets a waiver with expiry and remediation, and recurring waivers revise the guardrail."}
 
 The table separates preventive, detective and advisory controls by the question each answers, the mechanism it uses and the way it fails.
 
@@ -168,7 +168,7 @@ Choose how hard a guardrail should push back.
 
 **What it includes.** Reviewers establish the change boundary, stakeholders, quality scenarios and assumptions, then inspect alternatives, failure modes, ownership and verification evidence. A diagram explains a design; measured latency, a restore exercise or a contract test substantiates it. Give reviewers a short decision brief and the relevant views rather than a duplicate of a long HLD.
 
-![Figure 4.4 — Review flow from decision brief to verified conditions](../../assets/diagrams/rendered/ch04-review-flow.png){#fig-4-4 width="100%"}
+![Figure 4.4 — Review flow from decision brief to verified conditions](../../assets/diagrams/rendered/ch04-review-flow.png){#fig-4-4 width="100%" fig-alt="A decision brief leads to review questions about alternatives, failure modes and evidence. If the claims hold, the decision is approved with conditions that have an owner and deadline and are later verified; if not, it is rejected or deferred with a named gap."}
 
 Review is only as strong as the evidence it accepts, and the table contrasts the claims reviewers hear with the evidence that survives scrutiny.
 
@@ -208,7 +208,7 @@ Choose the lightest review mechanism that controls the risk of the change.
 
 **What it includes.** A record with the fields below, and a lifecycle that ends in remediation or escalation.
 
-![Figure 4.5 — Exception lifecycle from request to closure](../../assets/diagrams/rendered/ch04-exception-lifecycle.png){#fig-4-5 width="100%"}
+![Figure 4.5 — Exception lifecycle from request to closure](../../assets/diagrams/rendered/ch04-exception-lifecycle.png){#fig-4-5 width="100%" fig-alt="An exception request is assessed for residual risk and compensating controls, and the risk owner accepts it. The active waiver has an owner, expiry and plan; it ends either in remediation that restores the control, or in expiry and escalation with no renewal."}
 
 The table lists the fields an exception record must carry and why each one matters when the waiver is reviewed or expires.
 
@@ -251,7 +251,7 @@ Choose the response when a control cannot be met.
 
 **What it includes.** Requirements, ADRs, views, contracts, controls, tests and runbooks linked by stable identifiers, stored near the systems they describe and assigned an update owner.
 
-![Figure 4.6 — Tracing one requirement to its evidence](../../assets/diagrams/rendered/ch04-traceability.png){#fig-4-6 width="100%"}
+![Figure 4.6 — Tracing one requirement to its evidence](../../assets/diagrams/rendered/ch04-traceability.png){#fig-4-6 width="100%" fig-alt="A chain from requirement REQ-114 to decision ADR-021, view and contract ICD-3 and API-7, guardrail GR-5, and test evidence EV-2026-04. Evidence that contradicts the decision reopens it."}
 
 The table gives the minimum metadata for each object; anything that cannot fill it is not yet a repository entry.
 
@@ -292,7 +292,7 @@ Choose how much repository tooling the organization can sustain.
 
 **What it includes.** The cheapest mechanism that tests the actual concern: fast deterministic checks in continuous integration, and expensive failure experiments scheduled separately.
 
-![Figure 4.7 — Choosing and calibrating a fitness function](../../assets/diagrams/rendered/ch04-fitness-loop.png){#fig-4-7 width="100%"}
+![Figure 4.7 — Choosing and calibrating a fitness function](../../assets/diagrams/rendered/ch04-fitness-loop.png){#fig-4-7 width="100%" fig-alt="From an architectural characteristic, choose the cheapest mechanism that tests it. Fast, deterministic checks run in continuous integration as blocking or advisory; others run as scheduled benchmarks or failure tests. Both produce a signal that gates, reports or escalates, and false positives or coverage gaps revise the check."}
 
 The table matches each mechanism to the property it tests and to the cadence and cost it adds.
 
@@ -332,7 +332,7 @@ Choose how a fitness function acts on its result.
 
 **What it includes.** Seven stages, from concern raised to outcomes monitored, and the triggers that reopen an accepted decision (Figure 4.8). It also includes the measures that report progress through the loop.
 
-![Figure 4.8 — Governance decision lifecycle](../../assets/diagrams/rendered/ch04-governance-lifecycle.png){#fig-4-8 width="100%"}
+![Figure 4.8 — Governance decision lifecycle](../../assets/diagrams/rendered/ch04-governance-lifecycle.png){#fig-4-8 width="100%" fig-alt="Eight numbered steps in a cycle: concern raised, options evaluated, authority established, decision recorded, controls implemented, evidence collected, outcomes monitored, and a reassessment trigger. Changes in scale, regulation, vendor or incident history send the cycle back to the recorded decision."}
 
 The table lists the measures that show whether the lifecycle is working, and how each one misleads when read alone.
 
@@ -373,7 +373,7 @@ Choose what the governance report measures.
 
 **What it includes.** Three lines of accountability, a control map, system-generated evidence, continuous compliance and findings. In the Three Lines Model, delivery and operations teams, architects included, own the controls as the first line; risk and compliance set policy and oversight as the second; internal audit provides independent assurance as the third. Architects design controls and their evidence but do not audit their own work.
 
-![Figure 4.9 — Three lines of accountability and the evidence they use](../../assets/diagrams/rendered/ch04-three-lines.png){#fig-4-9 width="100%"}
+![Figure 4.9 — Three lines of accountability and the evidence they use](../../assets/diagrams/rendered/ch04-three-lines.png){#fig-4-9 width="100%" fig-alt="The governing body delegates control ownership to the first line, delivery and operations including architects, which produces system-generated evidence. The second line, risk and compliance, uses that evidence for oversight, and the third line, internal audit, tests it to give the governing body independent assurance."}
 
 **Control mapping.** Map each applicable requirement — regulatory, contractual or from a framework such as ISO/IEC 27001:2022 Annex A — to the control that satisfies it and the evidence it produces. The Statement of Applicability is edition-specific; one control can satisfy several frameworks (template in Appendix B.15).
 
@@ -447,7 +447,7 @@ Team structure constrains architecture as firmly as technology does, and a desig
 
 Figure 4.10 shows a typical arrangement of the team types and the interaction mode on each boundary.
 
-![Figure 4.10 — Team types and the interaction mode on each boundary](../../assets/diagrams/rendered/ch04-team-interactions.png){#fig-4-10 width="100%"}
+![Figure 4.10 — Team types and the interaction mode on each boundary](../../assets/diagrams/rendered/ch04-team-interactions.png){#fig-4-10 width="100%" fig-alt="Two stream-aligned teams linked by a published contract. A platform team serves both as a service, a complicated-subsystem team serves team B as a service, and an enabling team facilitates team A for a limited time."}
 
 **Why it is needed.** Dependencies between teams are usually negotiated informally and then discovered during an incident or a delayed release. The evidence is a team interaction map with one mode per significant dependency, an owner for each shared capability and a review date for every time-limited collaboration.
 

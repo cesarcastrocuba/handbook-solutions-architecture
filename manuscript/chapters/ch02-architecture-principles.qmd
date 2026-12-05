@@ -38,7 +38,7 @@ A principle is a durable decision preference with a rationale, observable conseq
 
 Figure 2.1 turns that anatomy into a sequence of artifacts: each element produces a distinct piece of evidence, so the table can be checked against a trail rather than a promise.
 
-![Figure 2.1 — Anatomy of a principle and the evidence each element leaves](../../assets/diagrams/rendered/ch02-principle-anatomy.png){#fig-2-1 width="100%"}
+![Figure 2.1 — Anatomy of a principle and the evidence each element leaves](../../assets/diagrams/rendered/ch02-principle-anatomy.png){#fig-2-1 width="100%" fig-alt="A principle in the centre with six elements around it: statement, rationale, implications, guardrails, exception conditions and owner. A note warns that a missing element turns the principle into a slogan that is ignored or escalated case by case."}
 
 **Example.** Each principle in the reference checkout names an owner and at least one guardrail. The principle “every money-moving operation is idempotent” points to a contract review question and a duplicate-delivery test, so a reviewer can see adherence without asking the team.
 
@@ -77,7 +77,7 @@ A principle costs effort to write and maintain, so decide how much structure eac
 
 The same chain appears in Figure 2.2, which marks the point where the investment decision is tested; a capability with no indicator that can move stops there.
 
-![Figure 2.2 — Capability, outcome and indicator chain with the investment test](../../assets/diagrams/rendered/ch02-business-alignment.png){#fig-2-2 width="100%"}
+![Figure 2.2 — Capability, outcome and indicator chain with the investment test](../../assets/diagrams/rendered/ch02-business-alignment.png){#fig-2-2 width="100%" fig-alt="Two alignment chains, each from capability to outcome to indicator: checkout lowers abandonment, measured by conversion and p95 checkout time; settlement speeds cash settlement, measured by settlement cycle time. An investment test asks which outcome and indicator a proposed change moves: fund it with a baseline, or challenge, defer or fund it as pure risk reduction."}
 
 **Example.** The reference checkout justifies its two-second latency budget by the measured drop in conversion above that threshold, and it justifies the synchronous fraud check by fraud loss rather than by latency. Both decisions name an indicator and an owner.
 
@@ -117,7 +117,7 @@ Not every justified change has a revenue indicator; decide what evidence a busin
 
 Figure 2.3 applies those dimensions to the common fork between a modular monolith and separate services, so the comparison ends in a deployment choice rather than a score.
 
-![Figure 2.3 — Choosing between a modular monolith and distributed services](../../assets/diagrams/rendered/ch02-simplicity-tradeoff.png){#fig-2-3 width="100%"}
+![Figure 2.3 — Choosing between a modular monolith and distributed services](../../assets/diagrams/rendered/ch02-simplicity-tradeoff.png){#fig-2-3 width="100%" fig-alt="Decision flow. A change asks whether independent deployability or scaling pays for its failure modes: no leads to a modular monolith, yes to distributed services. Both options are compared by total lifetime cost, the cheaper option that meets the quality attributes is chosen, and the choice is revisited when change frequency, scale or team topology changes."}
 
 **Example.** The checkout keeps orders and pricing in one deployable until the pricing team needs an independent release cadence. The comparison records the operational saving against the loss of independent scaling, so a later split is a decision with evidence rather than a fashion.
 
@@ -157,7 +157,7 @@ Decide how much structural complexity the next two years of change justify.
 
 Figure 2.4 shows the dependency direction the signals imply: a boundary is healthy when calls cross it through a published contract and no consumer reaches into the module’s internals.
 
-![Figure 2.4 — Module boundaries and permitted dependency direction](../../assets/diagrams/rendered/ch02-module-boundaries.png){#fig-2-4 width="100%"}
+![Figure 2.4 — Module boundaries and permitted dependency direction](../../assets/diagrams/rendered/ch02-module-boundaries.png){#fig-2-4 width="100%" fig-alt="Two modules, Orders and Billing, each with a published contract, domain model and data store. Orders may call the Billing contract, but writing to a Billing table is not allowed. A dependency check in CI enforces the boundary and fails any new edge."}
 
 **Example.** Checkout calls the billing contract to request an invoice; no checkout code reads or writes billing tables. When the invoice format changes, checkout is unaffected because the change is behind the contract.
 
@@ -196,7 +196,7 @@ Boundaries decay unless something enforces them; choose the enforcement that mat
 
 Figure 2.5 traces ownership from the authoritative writer to the published copy and its consumers, where stale replicas and unowned caches become visible.
 
-![Figure 2.5 — Ownership, publication and consumer copies](../../assets/diagrams/rendered/ch02-data-ownership.png){#fig-2-5 width="100%"}
+![Figure 2.5 — Ownership, publication and consumer copies](../../assets/diagrams/rendered/ch02-data-ownership.png){#fig-2-5 width="100%" fig-alt="The owning service is the only writer of order state and publishes an API, events and a governed data product. Consumers, which never write, hold a read model and analytics copies. A reconciliation job compares the copies with the owner and reports drift back to it."}
 
 **Example.** Checkout validates the price through the pricing API. It may cache the result for a stated interval, and the cache documents its staleness and the reconciliation that repairs drift; it never writes the pricing table.
 
@@ -236,7 +236,7 @@ Ownership can be enforced at different strengths; choose one deliberately.
 
 Figure 2.6 turns the contract facets into a choice: the interaction’s latency, failure and replay needs decide whether the contract is synchronous or event-based.
 
-![Figure 2.6 — Choosing a synchronous or asynchronous contract](../../assets/diagrams/rendered/ch02-integration-choice.png){#fig-2-6 width="100%"}
+![Figure 2.6 — Choosing a synchronous or asynchronous contract](../../assets/diagrams/rendered/ch02-integration-choice.png){#fig-2-6 width="100%" fig-alt="Decision tree for an integration. If the caller must wait, use request and response with a deadline, bounded retries and a circuit breaker. If not, and buffering is worth the lag and reconciliation, use an asynchronous queue or log; otherwise keep a direct call. Every choice still needs a contract covering versioning, authentication, failure semantics and consumer migration."}
 
 **Example.** Checkout waits for the fraud decision because the customer cannot proceed without it, and receives the settlement result as an event. Both interactions have a stated contract; neither relies on the database of the other service.
 
@@ -276,7 +276,7 @@ The interaction style drives most of the operational cost; decide it explicitly.
 
 Figure 2.7 places those controls on the trust boundaries they protect, so the enforcement column can be checked against the path a request actually takes.
 
-![Figure 2.7 — Trust boundaries and where each control is enforced](../../assets/diagrams/rendered/ch02-trust-boundaries.png){#fig-2-7 width="100%"}
+![Figure 2.7 — Trust boundaries and where each control is enforced](../../assets/diagrams/rendered/ch02-trust-boundaries.png){#fig-2-7 width="100%" fig-alt="Untrusted client input reaches the edge, which terminates TLS and authenticates with keys from the identity provider. The owning service authorizes every operation, receives runtime secrets from a secret store, and reaches the sensitive data store with a least-privilege identity. A note states that every trust-boundary crossing re-authenticates and re-authorizes."}
 
 **Example.** A partner calls the checkout API with a scoped token. The edge validates the token, and the Order service re-checks that the partner may act for that merchant before reading the order; the gateway decision alone is not trusted.
 
@@ -317,7 +317,7 @@ Where authorization lives determines how much duplication the team carries.
 
 Figure 2.8 follows personal data through the lifecycle stages in the table, marking the control that applies at collection, use, retention and deletion.
 
-![Figure 2.8 — Privacy controls across the data lifecycle](../../assets/diagrams/rendered/ch02-privacy-lifecycle.png){#fig-2-8 width="100%"}
+![Figure 2.8 — Privacy controls across the data lifecycle](../../assets/diagrams/rendered/ch02-privacy-lifecycle.png){#fig-2-8 width="100%" fig-alt="Five lifecycle stages in sequence: collect, use, share, retain, and delete or anonymize, each with its control. Data-subject requests are served at every stage, and the lifecycle produces evidence: DPIA, records of processing and a deletion log."}
 
 **Example.** Checkout collects the delivery address and contact details because the order cannot be fulfilled without them, and never stores the card number: the payment provider returns a token. Support staff see a masked address until a case is opened, and the access is logged.
 
@@ -357,7 +357,7 @@ Privacy controls restrict what the system can do; choose the strength deliberate
 
 Figure 2.9 follows each failure mode to its recovery path, showing where a bounded retry, a pending state or a compensating action ends the branch.
 
-![Figure 2.9 — Failure paths and bounded recovery](../../assets/diagrams/rendered/ch02-failure-path.png){#fig-2-9 width="100%"}
+![Figure 2.9 — Failure paths and bounded recovery](../../assets/diagrams/rendered/ch02-failure-path.png){#fig-2-9 width="100%" fig-alt="A dependency call with a deadline and idempotency key fails in one of three ways: transient failures get a bounded retry until the budget is spent, persistent failures open a breaker and degrade, and poison payloads go to a dead-letter queue with an owner. Each path ends in an alert, evidence and a runbook."}
 
 **Example.** When the payment provider times out during checkout, the order is recorded as pending with an idempotency key, the customer sees a status page rather than an error, and the eventual provider callback completes or reverses the payment exactly once.
 
@@ -397,7 +397,7 @@ How a system fails is a design decision with a customer-visible consequence.
 
 Figure 2.10 connects the demand model to the mechanism that answers it, so a scaling choice can be traced to the measurement that justified it.
 
-![Figure 2.10 — From demand model to scaling mechanism](../../assets/diagrams/rendered/ch02-performance-loop.png){#fig-2-10 width="100%"}
+![Figure 2.10 — From demand model to scaling mechanism](../../assets/diagrams/rendered/ch02-performance-loop.png){#fig-2-10 width="100%" fig-alt="A loop from a demand model to latency and throughput objectives and a realistic load test, whose evidence shows percentiles, saturation and headroom. If the objectives are not met, a scaling mechanism is chosen — vertical, horizontal, cache, queue or partitioning — its cost is accepted explicitly, and the test runs again."}
 
 **Example.** Checkout targets 99% of order submissions acknowledged within two seconds at 500 submissions per second. A load test at that rate shows the database write as the saturation point, so the first change is query and index work, not more application instances.
 
@@ -437,7 +437,7 @@ Scaling options differ in cost and reversibility; decide with measurement, not p
 
 Figure 2.11 shows why the journey signals need trace context: the same request crosses synchronous and asynchronous boundaries, and a broken propagation leaves the signal stranded on one side.
 
-![Figure 2.11 — Trace context across synchronous and asynchronous boundaries](../../assets/diagrams/rendered/ch02-trace-propagation.png){#fig-2-11 width="100%"}
+![Figure 2.11 — Trace context across synchronous and asynchronous boundaries](../../assets/diagrams/rendered/ch02-trace-propagation.png){#fig-2-11 width="100%" fig-alt="A trace id created at the user action flows through services as spans, through a queue in message headers, and on to the consumer that continues the trace. Logs, metrics and traces are redacted at export; an error-rate alert reaches its owner and runbook, and diagnosis follows the trace back to the services."}
 
 **Example.** A customer reports a missing confirmation. The support engineer follows one trace from the API through the queue to the notification consumer, sees the poison message in the dead-letter queue and links it to the runbook, without reading application code.
 
@@ -476,7 +476,7 @@ Instrumentation scope is a cost and privacy decision as well as a technical one.
 
 Figure 2.12 narrows the change scenarios to the provider boundary, where a port and an adapter make a replacement testable before the contract is signed.
 
-![Figure 2.12 — Replaceable provider boundary](../../assets/diagrams/rendered/ch02-provider-replacement.png){#fig-2-12 width="100%"}
+![Figure 2.12 — Replaceable provider boundary](../../assets/diagrams/rendered/ch02-provider-replacement.png){#fig-2-12 width="100%" fig-alt="Two panels. Today, checkout, billing and reporting each call the provider SDK from domain code. In the target, all three call a small, stable domain port, and a single adapter holds the provider-specific code, so the provider can be replaced behind the port."}
 
 **Example.** The checkout calls a payment port rather than a provider SDK. A contract test runs against both the current adapter and a candidate replacement, so the replacement estimate is measured rather than assumed.
 
@@ -515,7 +515,7 @@ Isolation costs code now and saves migration later; pick the level the risk just
 
 Figure 2.13 shows the paved road as a default with an evidence-based exit: teams follow the template until a named exception is approved, and the exception route is part of the path rather than an afterthought.
 
-![Figure 2.13 — Paved road with an evidence-based exception route](../../assets/diagrams/rendered/ch02-paved-road.png){#fig-2-13 width="100%"}
+![Figure 2.13 — Paved road with an evidence-based exception route](../../assets/diagrams/rendered/ch02-paved-road.png){#fig-2-13 width="100%" fig-alt="A team need is checked against the paved road. If served, the secure and observable defaults apply with no extra review. If not, an exception review with evidence grants a time-boxed waiver with an owner and expiry; the waiver feeds the roadmap and, once the gap closes, the need returns to the paved road."}
 
 **Example.** A new checkout service takes the platform template for identity, telemetry and deployment and needs no security review for those concerns. Its non-standard use of a second message broker goes through exception review, and the gap becomes a roadmap item.
 
@@ -553,7 +553,7 @@ Standardization trades local fit for consistency; choose the balance deliberatel
 
 Chapter 19 (19.5.6) applies accountable decision-making to AI systems, where model choice, human oversight and tool permissions need explicit owners. Figure 2.14 routes a decision by its reversibility and impact, so the class in the table also sets how much review the choice needs.
 
-![Figure 2.14 — Decision routing by reversibility and impact](../../assets/diagrams/rendered/ch02-decision-tiers.png){#fig-2-14 width="100%"}
+![Figure 2.14 — Decision routing by reversibility and impact](../../assets/diagrams/rendered/ch02-decision-tiers.png){#fig-2-14 width="100%" fig-alt="A decision proposal is routed by reversibility and reach. Reversible within one release and one team: the team decides and keeps a short record. Wider impact: affected owners are consulted and a short ADR is written, or a focused review has a named risk owner accept it. All paths end in a recorded decision with sampled review and exception expiry."}
 
 The same owners keep the evidence current. Table 2.15 lists each accountability object with the evidence it leaves and the review that tests it.
 
@@ -569,7 +569,7 @@ The same owners keep the evidence current. Table 2.15 lists each accountability 
 
 Figure 2.15 links each accountability object to the evidence it leaves and the review that keeps it current, which is how the cadence in the table becomes an operating loop.
 
-![Figure 2.15 — Accountability and audit evidence chain](../../assets/diagrams/rendered/ch02-accountability-chain.png){#fig-2-15 width="100%"}
+![Figure 2.15 — Accountability and audit evidence chain](../../assets/diagrams/rendered/ch02-accountability-chain.png){#fig-2-15 width="100%" fig-alt="A chain from an accountable owner, named as a role, to a control, to immutable evidence, to an audit or sample. A finding triggers remediation with a due date, which revises the control."}
 
 **Example.** The checkout team chooses its own caching strategy and records it in the pull request. The decision to call the fraud provider synchronously crosses a domain boundary and carries financial risk, so it becomes an ADR with a named risk owner. The payments exception for the legacy billing writer names an approver, a compensating reconciliation and a fixed expiry date; when the date passes, the register marks it expired and the next review must either close it or renew it with fresh evidence.
 
@@ -608,7 +608,7 @@ Evidence costs effort to produce and keep; decide what must be retained.
 
 Figure 2.16 turns the recurring conflicts into a resolution path: name the competing principles, weigh the evidence for each, and record which one yields and why.
 
-![Figure 2.16 — Resolving a conflict between principles](../../assets/diagrams/rendered/ch02-conflict-resolution.png){#fig-2-16 width="100%"}
+![Figure 2.16 — Resolving a conflict between principles](../../assets/diagrams/rendered/ch02-conflict-resolution.png){#fig-2-16 width="100%" fig-alt="Two principles collide: loose coupling across capabilities and strict consistency for money movement. If both are mandatory, the dominant business concern is named and the outcome is a revised principle, a time-bound exception with a compensating control, or a bounded compromise. The choice is recorded in an ADR, and guardrails and exception trends trigger a review when the conflict recurs."}
 
 **Example.** “Prefer asynchronous integration across autonomous capabilities” is sound, but a synchronous fraud check remains appropriate when the customer cannot proceed without an immediate result. Similarly, customer lookup can use a synchronous query to the source of record (fresh data, runtime coupling) or an event-fed projection (autonomy, but staleness and reconciliation). Record the chosen trade-off in an ADR, with the monitoring signals that would trigger reassessment.
 
