@@ -342,7 +342,7 @@ Cell-based architecture carries fault isolation into the workload itself. Each c
 
 Figure 12.5 orders the recovery strategies by the disruption they survive, from restore to active-active, the spectrum the table’s ranges describe.
 
-![Figure 12.5 — Recovery strategies from backup to active-active](../../assets/diagrams/rendered/ch08-recovery-topologies.png){#fig-12-5 width="100%" fig-alt="Four recovery strategies in order: backup and restore with RTO and RPO in hours, pilot light with core data replicated, warm standby as a scaled-down copy, and active-active with multi-region writes. Each step shortens recovery time while cost and operational complexity rise, and only measured exercise results count as evidence."}
+![Figure 12.5 — Recovery strategies from backup to active-active](../../assets/diagrams/rendered/ch08-recovery-topologies.png){#fig-12-5 width="100%" fig-alt="Four recovery strategies in order: backup and restore with RTO and RPO in hours, pilot light with core data replicated, warm standby as a scaled-down copy, and active-active with multi-region writes. Pilot light gives a shorter RTO than backup and active-active a near-zero RTO, while cost and operational complexity rise down the list; only measured exercise results count as evidence."}
 
 The ranges are indicative only; measured exercise results are the evidence. Backups that have never been restored are unverified recovery plans.
 
