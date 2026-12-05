@@ -4,7 +4,7 @@
 
 **Context and scope.** The system accepts an order, reserves inventory, authorizes payment and notifies the customer. Actors are the customer, checkout API, Order service (including the order workflow), Inventory service, Payments service, external payment provider and Notification service. One authoritative order database and an event broker are assumed; specific cloud products are intentionally left open. The integration sequence is defined in 10.7.1.
 
-![Figure A.1 — Reference checkout: containers, ownership and asynchronous flow](../../assets/diagrams/rendered/checkout.png){#fig-a-1 width="100%"}
+![Figure A.1 — Reference checkout: containers, ownership and asynchronous flow](../../assets/diagrams/rendered/checkout.png){#fig-a-1 width="100%" fig-alt="Container diagram. The customer calls the Checkout API with an idempotency key; the order service stores the order and an OrderAccepted outbox record in one transaction, and a relay publishes it to the event broker. The broker drives the inventory and payments services, the payments service calls the external provider, and their outcomes return through the broker to the saga orchestrator, which triggers the notification service."}
 
 **Architecturally significant requirements (illustrative).** 500 order submissions per second at peak; p99 order acknowledgment within 2 seconds; acknowledged orders are durable; no duplicate charge for a given `payment_attempt_id`; a broker outage loses no committed order event.
 

@@ -18,7 +18,7 @@ Reliability is managed through a small number of user-centric objectives, not co
 
 Telemetry is the evidence a running system emits about itself: instrumented code produces signals, a collector reduces and routes them, and signal-specific stores make them queryable. Figure 14.1 follows that path from the service to the alert, the dashboard and the investigation.
 
-![Figure 14.1 — Telemetry signal pipeline from instrumented services to analysis](../../assets/diagrams/rendered/ch10-telemetry-pipeline.png){#fig-14-1 width="100%"}
+![Figure 14.1 — Telemetry signal pipeline from instrumented services to analysis](../../assets/diagrams/rendered/ch10-telemetry-pipeline.png){#fig-14-1 width="100%" fig-alt="Services instrumented with OpenTelemetry, together with business milestones such as order, payment and settlement, send signals to a collector that samples, redacts, limits cardinality and batches. The collector feeds metrics, log and trace stores, which drive SLO and burn-rate alerts, dashboards, and investigations by trace and correlation ID."}
 
 ### 14.1.1 Signal Types
 
@@ -130,7 +130,7 @@ Each alert also uses a short window, typically one twelfth as long, so it stops 
 
 Figure 14.2 shows the loop: the SLI feeds the error budget, alerts drive response, and the policy decides what the next releases contain.
 
-![Figure 14.2 — SLO and error-budget feedback loop](../../assets/diagrams/rendered/slo-loop.png){#fig-14-2 width="100%"}
+![Figure 14.2 — SLO and error-budget feedback loop](../../assets/diagrams/rendered/slo-loop.png){#fig-14-2 width="100%" fig-alt="A loop: an SLI measured at the edge defines the SLO and error budget; burn-rate alerts page on fast burn and open tickets on slow burn; incidents lead to postmortems and actions. When the budget is spent, the error-budget policy pauses risky releases and shifts work to reliability, and the changed behaviour is measured again."}
 
 An **error-budget policy** states what happens when the budget is exhausted — for example, prioritizing reliability work over risky releases until the SLI recovers. Without an agreed policy, the budget is only a report.
 
@@ -189,7 +189,7 @@ Incident response is the rehearsed path from detecting a disruption to mitigatin
 
 Figure 14.3 maps the severity levels to the escalation path, so the response expectations in the table become a sequence of decisions rather than a static classification.
 
-![Figure 14.3 — Incident severity and escalation path](../../assets/diagrams/rendered/ch10-incident-escalation.png){#fig-14-3 width="100%"}
+![Figure 14.3 — Incident severity and escalation path](../../assets/diagrams/rendered/ch10-incident-escalation.png){#fig-14-3 width="100%" fig-alt="Detection from a burn-rate alert, synthetic probe or customer report leads to a severity set by business impact. SEV1 and SEV2 page now and name an incident commander; SEV3 and SEV4 are handled in working hours with a problem record. Roles are assigned, mitigation comes first, stakeholders are informed, service is restored, and a blameless postmortem improves detection, runbooks and guardrails."}
 
 **Why it is needed.** Without agreed severity and roles, the loudest person in the channel decides, mitigation competes with diagnosis, and each stakeholder asks the same questions of the person trying to fix the fault. The evidence is a declared severity that matches the customer impact in a sample of incidents, an incident commander named at declaration, and a measured time from declaration to first mitigation.
 
@@ -231,7 +231,7 @@ The role split usually starts at SEV2; what matters is that the trigger is writt
 
 **What it includes.** Reliability combines correct behavior, failure isolation, redundancy, recovery and data integrity. For critical workflows, define failure modes, idempotency, retry budgets and reconciliation, then test the assumptions. **Chaos engineering** does this deliberately: state a hypothesis about steady-state behavior ("checkout keeps its SLO if one zone fails"), agree the blast radius and abort conditions, inject a realistic fault, and observe against the steady state. Start in test environments and move to production only with mature monitoring and abort controls, as Figure 14.4 shows.
 
-![Figure 14.4 — Chaos experiment loop, from hypothesis to wider scope](../../assets/diagrams/rendered/ch10-chaos-experiment-loop.png){#fig-14-4 width="100%"}
+![Figure 14.4 — Chaos experiment loop, from hypothesis to wider scope](../../assets/diagrams/rendered/ch10-chaos-experiment-loop.png){#fig-14-4 width="100%" fig-alt="Chaos experiment loop: state a hypothesis that the steady state survives a fault, agree blast radius and abort conditions, inject a realistic fault, and observe. If the steady state holds, widen the scope from test toward production; if not, record the weak control or missing guardrail, redesign and retest."}
 
 Resilience mechanisms are means; the measured SLO is the outcome. A standby replica that has never been failed over to, or a retry budget that has never been exceeded, is an argument rather than evidence.
 
@@ -249,7 +249,7 @@ Resilience mechanisms are means; the measured SLO is the outcome. A standby repl
 
 Autoscaling reacts with a lag and often after queues or database connections have saturated. Protect the system with **load shedding** (rejecting lower-priority work early, for example with `429` or `503`), admission control and bounded queues, so that overload degrades gracefully instead of collapsing. Figure 14.5 places those decisions in order.
 
-![Figure 14.5 — Capacity and load-shedding decision path](../../assets/diagrams/rendered/ch10-capacity-load-shedding.png){#fig-14-5 width="100%"}
+![Figure 14.5 — Capacity and load-shedding decision path](../../assets/diagrams/rendered/ch10-capacity-load-shedding.png){#fig-14-5 width="100%" fig-alt="Rising demand is watched through leading signals: queue age, pool use, p99 latency and dependency quota. With headroom, requests are served normally; without it, the service scales out, which lags, and applies admission control and load shedding with 429 or 503 to protect the critical journey and degrade the rest, then measures again."}
 
 Table 14.5 lists the signals that show capacity pressure and the action each triggers.
 
@@ -317,7 +317,7 @@ How to meet a known peak, such as a seasonal sale or a migration cut-over.
 
 Compare operational totals with the authoritative record for the same period rather than trusting either alone: the telemetry shows what the system believed, the record shows what happened. Figure 14.6 places that comparison inside the learning loop.
 
-![Figure 14.6 — Business outcome reconciliation and learning loop](../../assets/diagrams/rendered/ch10-business-reconciliation.png){#fig-14-6 width="100%"}
+![Figure 14.6 — Business outcome reconciliation and learning loop](../../assets/diagrams/rendered/ch10-business-reconciliation.png){#fig-14-6 width="100%" fig-alt="Business milestones — accepted, authorized, settled, refunded — are totalled from the system's own telemetry and compared with authoritative records from the provider, ledger and fulfilment. Matching totals confirm the outcome; a discrepancy — stuck, lost, duplicated or mispriced — goes to investigation and postmortem, producing a systemic action such as a guardrail, test or reconciliation alert, and new milestones are measured."}
 
 **Why it is needed.** A technically healthy system can silently produce incorrect transactions: every request returns 200, every dependency is fast, and a subset of orders never receives a durable outcome. Without business signals the first detection comes from a customer, a finance reconciliation or an auditor, which is later and more expensive than an alert on stuck milestones.
 

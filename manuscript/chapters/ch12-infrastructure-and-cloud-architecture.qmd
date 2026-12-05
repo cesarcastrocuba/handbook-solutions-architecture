@@ -93,7 +93,7 @@ Foundations are the decisions made before the first workload lands: where it liv
 
 Figure 12.1 draws the responsibility boundary itself, so the table’s rows can be read as duties on one side or the other rather than as a generic checklist.
 
-![Figure 12.1 — The responsibility boundary and the duties on each side](../../assets/diagrams/rendered/ch08-shared-responsibility.png){#fig-12-1 width="100%"}
+![Figure 12.1 — The responsibility boundary and the duties on each side](../../assets/diagrams/rendered/ch08-shared-responsibility.png){#fig-12-1 width="100%" fig-alt="Three columns of duties. The provider owns facilities, hardware, the hypervisor and managed platform patching, covered by its attestations. The shared middle — network configuration, platform options such as encryption and logging — is unowned until a person is named. The customer owns identity and privileged access, data classification, keys and backups, and workload monitoring and incident response. The boundary moves with the service model."}
 
 The table is a starting point: providers publish their own matrices, which differ by service and change over time. Record the version consulted, and treat any duty marked "shared" as unowned until a person is named.
 
@@ -131,7 +131,7 @@ Network architecture is a set of decisions about exposure, segmentation, naming,
 
 Figure 12.2 shows a typical zoning: traffic enters only through the public ingress zone, services reach data through least-privilege policy, and administration uses a separate, audited path.
 
-![Figure 12.2 — Network trust zones and connectivity paths](../../assets/diagrams/rendered/network-zones.png){#fig-12-2 width="100%"}
+![Figure 12.2 — Network trust zones and connectivity paths](../../assets/diagrams/rendered/network-zones.png){#fig-12-2 width="100%" fig-alt="Four network zones. External users pass through CDN and WAF to an L7 load balancer in the public ingress zone, then to services with workload identity and mTLS in the application zone, which reach databases through private endpoints in the data zone with least privilege. On-premises systems connect by VPN or interconnect, outbound traffic leaves through egress control, private DNS resolves names, and the management zone holds audited privileged access, CI/CD and monitoring."}
 
 The zoning is only half the design; the other half is the decisions it encodes. The table lists each decision area, what must be decided and the test that proves it, and sections 12.2.1 and 12.2.2 take the exposure and routing halves in turn.
 
@@ -198,7 +198,7 @@ The zoning is only half the design; the other half is the decisions it encodes. 
 
 Figure 12.3 shows a common request path; many solutions need only some of these hops.
 
-![Figure 12.3 — Common request path and the responsibility of each hop](../../assets/diagrams/rendered/ch08-request-path.png){#fig-12-3 width="100%"}
+![Figure 12.3 — Common request path and the responsibility of each hop](../../assets/diagrams/rendered/ch08-request-path.png){#fig-12-3 width="100%" fig-alt="A request path: the client resolves DNS, then passes the CDN and WAF, the load balancer or reverse proxy, the API gateway for consumer identity and quotas, and a BFF that composes per client before calling Service A, which calls Service B through a mesh applying identity and policy."}
 
 **Why it is needed.** Without clear responsibilities, retries and timeouts stack across layers, a gateway accumulates business rules that no team owns, and a forged client-address header can defeat a rate limit or an audit record. The evidence is a request-path view stating each hop's responsibility, a timeout budget per hop, a test that removes each hop's instance and a test that shows forged forwarding headers being ignored.
 
@@ -246,7 +246,7 @@ A platform is the set of reusable capabilities — delivery pipelines, workload 
 
 Figure 12.4 applies the selection criteria of Section 12.1.2 in order, stopping at the first constraint that decides the model.
 
-![Figure 12.4 — Selecting a compute runtime model](../../assets/diagrams/rendered/ch08-runtime-selection.png){#fig-12-4 width="100%"}
+![Figure 12.4 — Selecting a compute runtime model](../../assets/diagrams/rendered/ch08-runtime-selection.png){#fig-12-4 width="100%" fig-alt="Decision tree for compute. A need for OS control or unsupported software leads to virtual machines with an image pipeline; short-lived, event-driven work to functions within their limits; many services with a team to run the platform to orchestrated containers, managed where possible; otherwise a managed container service without cluster operations."}
 
 **Why it is needed.** Runtime choices are often inherited from the previous project or adopted for their popularity, and the cost appears later as unfunded platform work or a workload that hits a provider limit in production. The evidence is a recorded selection (12.1.2), a named operating owner, and a load test that reaches the model's relevant limits.
 
@@ -342,7 +342,7 @@ Cell-based architecture carries fault isolation into the workload itself. Each c
 
 Figure 12.5 orders the recovery strategies by the disruption they survive, from restore to active-active, the spectrum the table’s ranges describe.
 
-![Figure 12.5 — Recovery strategies from backup to active-active](../../assets/diagrams/rendered/ch08-recovery-topologies.png){#fig-12-5 width="100%"}
+![Figure 12.5 — Recovery strategies from backup to active-active](../../assets/diagrams/rendered/ch08-recovery-topologies.png){#fig-12-5 width="100%" fig-alt="Four recovery strategies in order: backup and restore with RTO and RPO in hours, pilot light with core data replicated, warm standby as a scaled-down copy, and active-active with multi-region writes. Each step shortens recovery time while cost and operational complexity rise, and only measured exercise results count as evidence."}
 
 The ranges are indicative only; measured exercise results are the evidence. Backups that have never been restored are unverified recovery plans.
 
@@ -413,7 +413,7 @@ Automation makes infrastructure reproducible; economics makes it affordable. Bot
 
 Figure 12.6 follows an infrastructure change from definition through apply to drift detection, where the controls in the table are exercised.
 
-![Figure 12.6 — Infrastructure change from definition to drift detection](../../assets/diagrams/rendered/ch08-iac-flow.png){#fig-12-6 width="100%"}
+![Figure 12.6 — Infrastructure change from definition to drift detection](../../assets/diagrams/rendered/ch08-iac-flow.png){#fig-12-6 width="100%" fig-alt="Infrastructure change flow: versioned definitions, a reviewed change, a reviewed plan, a policy gate that sends failures back to review, and application to the environment. Drift detection reconciles the environment, and any manual change is turned back into code."}
 
 **Why it is needed.** An environment that cannot be rebuilt cannot be recovered, audited or scaled, and a manual change made during an incident is invisible to the next reviewer. The evidence is an isolated environment rebuilt from source without undocumented manual steps, a policy gate that has blocked a real change, and a drift report that is acted on.
 
@@ -476,7 +476,7 @@ Some workloads must run close to where data is produced because of latency, band
 
 Figure 12.7 shows the flow between tiers, including the update path back to devices.
 
-![Figure 12.7 — Device, site and central tiers with telemetry and update paths](../../assets/diagrams/rendered/ch08-edge-iot-tiers.png){#fig-12-7 width="100%"}
+![Figure 12.7 — Device, site and central tiers with telemetry and update paths](../../assets/diagrams/rendered/ch08-edge-iot-tiers.png){#fig-12-7 width="100%" fig-alt="Three tiers. Devices and sensors with per-device identity and signed firmware send telemetry to an edge site, where a gateway translates protocols and stores and forwards, and edge compute keeps local decisions running while disconnected. The site uploads filtered, buffered data to the central platform's ingestion stream; fleet management, analytics and training send signed updates and configuration back down."}
 
 **Why it is needed.** Treating an edge site as a remote part of the central platform produces systems that stop at the first network loss, and moving all raw data centrally can make the solution uneconomic. The evidence is a placement record per function, a disconnection exercise measured against the stated autonomy period and a data-transfer cost estimate.
 
@@ -577,7 +577,7 @@ A worked mapping shows what the answer looks like. Asked "How does the workload 
 
 Treat high-risk findings like any other governance condition (4.4): they are closed with evidence, not with a changed answer in the questionnaire. Pair the review with the measurements it cannot provide — load and failure tests, restore exercises and SLO data.
 
-![Figure 12.8 — Running a framework review to closure](../../assets/diagrams/rendered/ch08-waf-review.png){#fig-12-8 width="100%"}
+![Figure 12.8 — Running a framework review to closure](../../assets/diagrams/rendered/ch08-waf-review.png){#fig-12-8 width="100%" fig-alt="One workload is reviewed against the hosting provider's framework: pillar questions are answered with the operating team and findings go to a register with risk, owner and due date. A finding closes only on evidence, not a changed answer; load, failure and restore tests and SLO data supply what the review cannot, and the next periodic review starts again."}
 
 **Why it is needed.** A review without owners and dates produces a list nobody closes, and one closed by editing answers produces false assurance. The evidence is a dated review report per workload, a findings register with owners, and evidence of closure — a test result, a configuration change or a measurement.
 

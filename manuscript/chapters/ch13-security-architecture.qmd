@@ -26,7 +26,7 @@ Security requirements are only credible when they trace to an asset, an abuse pa
 
 **What it includes.** Draw the data flows and trust boundaries, mark sensitive data, and enumerate abuse paths with a method such as STRIDE: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege. Rank threats by likelihood and impact in the deployed context, then map each mitigation to a control and a test. Model early, and repeat the exercise after a material trust-boundary change, a new partner or a new administrative path. Chapter 19 (19.5.1) extends the same method to prompt injection, untrusted retrieval, model supply chain and tool or agent actions.
 
-![Figure 13.1 — Threat modeling loop](../../assets/diagrams/rendered/ch09-threat-model-loop.png){#fig-13-1 width="100%"}
+![Figure 13.1 — Threat modeling loop](../../assets/diagrams/rendered/ch09-threat-model-loop.png){#fig-13-1 width="100%" fig-alt="A threat-modeling cycle: assets, actors and data flows; trust boundaries and abuse paths; threats ranked with STRIDE and context; controls mapped to owners and tests; verification by SAST, DAST, review and penetration test; and residual risk accepted by the owner. A trust-boundary or design change restarts the loop."}
 
 Table 13.1 turns the six STRIDE categories into the question each one asks and the evidence a review should expect.
 
@@ -85,7 +85,7 @@ Authentication establishes who or what is making a request; authorization (13.3)
 
 **What it includes.** Design separately for **workforce**, **customer** (CIAM) and **workload** identities. Each needs a joiner–mover–leaver lifecycle with timely revocation; SCIM 2.0 automates provisioning and deprovisioning between an identity provider and applications, without which leavers often keep SaaS access. Define the authoritative source for each identity, the identifier that survives a name change, the approval for privileged roles and the evidence that revocation completed.
 
-![Figure 13.2 — Identity lifecycle](../../assets/diagrams/rendered/ch09-identity-lifecycle.png){#fig-13-2 width="100%"}
+![Figure 13.2 — Identity lifecycle](../../assets/diagrams/rendered/ch09-identity-lifecycle.png){#fig-13-2 width="100%" fig-alt="Identity lifecycle: join, provision a minimum role by SCIM or just in time, authenticate with MFA, SSO or passkey, and authorize per resource and tenant. A move or role change triggers re-review; leaving or expiry revokes and wipes access, revocation is verified in an access review, and exceptions or rehires re-enter the cycle."}
 
 Table 13.2 lists the source and lifecycle evidence for each identity type.
 
@@ -189,7 +189,7 @@ Authentication establishes the caller; authorization decides what that caller ma
 
 **What it includes.** RBAC (roles) suits stable job functions, ABAC (attributes) contextual rules, and ReBAC (relationships) sharing models. Policy engines can externalize rules, but enforcement stays in the service that owns the resource. Check every sensitive operation and resource identifier server-side, including tenant and object ownership; a role check alone does not prevent one customer reading another customer’s order (broken object-level authorization, also called IDOR). Grant only the permissions needed, review access periodically and record the decision for privileged or cross-tenant operations.
 
-![Figure 13.3 — Authorization decision path](../../assets/diagrams/rendered/ch09-authorization-decision.png){#fig-13-3 width="100%"}
+![Figure 13.3 — Authorization decision path](../../assets/diagrams/rendered/ch09-authorization-decision.png){#fig-13-3 width="100%" fig-alt="A request with identity, resource and action is authenticated and throttled at the gateway, evaluated by a policy decision using RBAC, ABAC or ReBAC, and checked again by the owning service for object and tenant. It is either allowed with least privilege or, when no policy fits, denied or escalated and audited."}
 
 Table 13.3 compares the authorization models and the evidence each one leaves for review.
 
@@ -245,7 +245,7 @@ A trust boundary is a place where the identity, privilege or data classification
 
 **What it includes.** NIST SP 800-207 describes the model: explicit verification, least privilege and assumed breach. Apply it to users, services and administrative paths. Segment public ingress, application, data and management zones; authenticate service-to-service calls; and log cross-zone access. Private networking does not replace authorization, and a shared control plane can still become a single point of failure.
 
-![Figure 13.4 — Trust zones and control points](../../assets/diagrams/rendered/ch09-trust-boundaries.png){#fig-13-4 width="100%"}
+![Figure 13.4 — Trust zones and control points](../../assets/diagrams/rendered/ch09-trust-boundaries.png){#fig-13-4 width="100%" fig-alt="Users, partners and workloads enter through identity-aware public ingress into an application zone with workload identity and mTLS, which reaches a data zone segregated by tenant and environment. A key and secret service serves the application, and a privileged, audited management zone reaches the zones just in time."}
 
 **Why it is needed.** A flat network turns one compromised workload into lateral movement across the estate. The evidence is a current trust-boundary view, policy tests and logs that show cross-zone access is authenticated and authorized.
 
@@ -384,7 +384,7 @@ Select the level from data sensitivity, exposure, regulatory obligations and the
 
 **What it includes.** A security test strategy combines **SAST** (static analysis of source code) and **SCA** (known vulnerabilities in dependencies, producing an SBOM) on every change; secret, infrastructure-as-code and container scanning in the pipeline; **DAST** (testing the running application) and **IAST** (instrumented testing) per release; and penetration testing for logic flaws and chained attacks. Pipeline gates are calibrated to severity, so new critical findings block a release while backlog findings follow the remediation process (13.6). Appendix G.4 compares the techniques and their limits.
 
-![Figure 13.5 — Security testing pipeline](../../assets/diagrams/rendered/ch09-security-testing.png){#fig-13-5 width="100%"}
+![Figure 13.5 — Security testing pipeline](../../assets/diagrams/rendered/ch09-security-testing.png){#fig-13-5 width="100%" fig-alt="Security testing stages: a threat model and ASVS level set the bar; commits are scanned with SAST, SCA, secrets and IaC checks; the build is signed with an SBOM and provenance; authenticated DAST or IAST and penetration tests follow; and a release gate blocks critical findings, which loop back for a fix."}
 
 Table 13.6 maps each testing technique to what it finds and where it stops being sufficient.
 
@@ -490,7 +490,7 @@ Vulnerability management turns scan output into prioritized, owned remediation d
 
 **What it includes.** Combine **EPSS** (probability of exploitation in the next 30 days), the **CISA KEV** catalog (vulnerabilities exploited in the wild) and context — exposure, reachability, data sensitivity, asset criticality. Anything in KEV on an exposed system is urgent regardless of its CVSS score. Record the priority, owner and due date, and route disagreements through the exception process (4.5).
 
-![Figure 13.6 — Vulnerability prioritization](../../assets/diagrams/rendered/ch09-vuln-prioritization.png){#fig-13-6 width="100%"}
+![Figure 13.6 — Vulnerability prioritization](../../assets/diagrams/rendered/ch09-vuln-prioritization.png){#fig-13-6 width="100%" fig-alt="A continuous loop: scanning and inventory give CVSS and version; context adds EPSS, the KEV list, exposure, reachability and asset value; each item gets a priority and owner, is patched, mitigated or accepted with an expiry, and is verified and closed or escalated."}
 
 Table 13.7 lists the priority signals and the response each one justifies.
 
@@ -560,7 +560,7 @@ Security operations need three kinds of evidence: detection and response records
 
 **What it includes.** Security events — authentication failures, authorization denials, privilege changes, key access — are logged with actor, action, resource, outcome and correlation identifier, without sensitive payloads. Detection rules have owners, and incident playbooks cover credential revocation, key rotation and partner notification (14.3). Notification deadlines are short: the GDPR requires supervisory-authority notification within 72 hours of awareness, NIS2 requires an early warning within 24 hours, and customer contracts commonly require 24–48 hours. Design detection and escalation so that those deadlines are achievable, and test the path.
 
-![Figure 13.7 — Detection and incident response loop](../../assets/diagrams/rendered/ch09-detection-response.png){#fig-13-7 width="100%"}
+![Figure 13.7 — Detection and incident response loop](../../assets/diagrams/rendered/ch09-detection-response.png){#fig-13-7 width="100%" fig-alt="Security events on authentication, authorization, keys and privileged actions feed detection rules and correlation, then triage and severity, incident command with roles and communications, containment, eradication and recovery, and a postmortem with actions and audit. The postmortem tunes detection."}
 
 **Why it is needed.** A logged event that nobody detects is not monitoring, and a detected incident without a tested notification path becomes a compliance failure. The evidence is measured detection and revocation time.
 
@@ -643,7 +643,7 @@ Security requirements between organizations are set by contract and verified wit
 
 **What it includes.** A SOC 1 Type II report covers controls relevant to the customer’s financial reporting; a SOC 2 Type II report covers controls over a period against the AICPA Trust Services Criteria; an ISO/IEC 27001:2022 certificate covers the management system within a stated scope and is supported by a Statement of Applicability; a PCI DSS Attestation of Compliance covers cardholder-data scope. None substitutes for another, and a provider’s certificate does not prove that the solution’s own configuration is compliant. Maintain an assurance inventory with report or certificate, scope, period, issuer, expiry, exceptions and services covered. For SOC 1 and SOC 2, check complementary user-entity controls, subservice organizations and any bridge letter; for ISO/IEC 27001, check the SoA; for PCI DSS, check the AoC and responsibility matrix.
 
-![Figure 13.8 — Supplier assurance path](../../assets/diagrams/rendered/ch09-supplier-assurance.png){#fig-13-8 width="100%"}
+![Figure 13.8 — Supplier assurance path](../../assets/diagrams/rendered/ch09-supplier-assurance.png){#fig-13-8 width="100%" fig-alt="Suppliers are tiered by data and criticality, evidence such as SOC 1 or 2, ISO 27001, a PCI attestation or CAIQ is collected, gaps become contract terms, and the supplier is approved, conditioned or rejected. Monitoring, reassessment and a recorded exit follow, with a new cycle each year or on a risk trigger."}
 
 Table 13.9 matches each assurance route to the obligation it can evidence.
 
@@ -688,7 +688,7 @@ Privacy obligations restrict which personal data a solution may collect, how it 
 
 **What it includes.** Collect only the fields a stated purpose needs, separate direct identifiers from content, and record the purpose and legal basis for each data set. Privacy by default means optional data is off, visibility is restricted and retention is the shortest that serves the purpose (GDPR Article 25). Observability needs care: logs and traces must not become an uncontrolled copy of personal data (Chapter 14). Design deletion and export paths at the same time as collection, and record where every copy lives.
 
-![Figure 13.9 — Privacy lifecycle](../../assets/diagrams/rendered/ch09-privacy-lifecycle.png){#fig-13-9 width="100%"}
+![Figure 13.9 — Privacy lifecycle](../../assets/diagrams/rendered/ch09-privacy-lifecycle.png){#fig-13-9 width="100%" fig-alt="Privacy lifecycle: collect with purpose and legal basis; minimize, classify and pseudonymize; store and process with residency and access controls; retain under a schedule and holds; delete or export, including replicas and backups. Evidence — ROPA, DPIA and the data-subject request log — feeds periodic review."}
 
 **Why it is needed.** Data that is never collected cannot leak, and data with a short retention period limits the impact of a breach. The evidence is a data inventory, a purpose record and a tested deletion path.
 
@@ -788,7 +788,7 @@ A partner submits purchase orders through an API gateway. The threat model ident
 
 Controls: scoped machine credentials (mTLS or OAuth client credentials); tenant-ownership authorization at the resource; request identifiers against replay; rate limits; automatic secret rotation; and audit records for every submission. Verification combines SAST and SCA, ASVS L2 requirements mapped to tests, authenticated DAST with one account per partner role, and a penetration test before go-live; a compromised credential is rehearsed in a tabletop exercise. Figure 13.10 places these controls on the two trust boundaries.
 
-![Figure 13.10 — Partner API threat model with trust boundaries and controls](../../assets/diagrams/rendered/partner-threat-model.png){#fig-13-10 width="100%"}
+![Figure 13.10 — Partner API threat model with trust boundaries and controls](../../assets/diagrams/rendered/partner-threat-model.png){#fig-13-10 width="100%" fig-alt="A partner system sends purchase orders with client credentials or mTLS across an internet-to-platform trust boundary to an API gateway that authenticates, validates the schema and rate-limits. Across a second boundary, the order service checks tenant ownership and replay with a scoped token and writes to an encrypted store; a secret manager rotates credentials and a tamper-evident audit log records every submission. Listed threats: credential theft, replay, cross-tenant access, schema abuse and denial of service."}
 
 **Deliverables:** data-flow diagram with trust boundaries, threat register, ICD security annex, control-to-test mapping and penetration-test report with retest.
 

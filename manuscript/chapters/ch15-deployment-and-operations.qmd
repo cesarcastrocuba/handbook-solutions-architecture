@@ -25,7 +25,7 @@ A delivery pipeline is the path a change follows from commit to production, and 
 
 **What it includes.** A pipeline builds the artifact once and promotes that same immutable artifact through environments, because rebuilding per environment breaks provenance. It runs unit and integration tests, contract checks against consumers, static analysis, dependency and image scanning and policy checks, and it records each result against the artifact digest. Figure 15.1 places those gates on the promotion path.
 
-![Figure 15.1 — A CI/CD pipeline that promotes one artifact digest through gates](../../assets/diagrams/rendered/ch11-pipeline-gates.png){#fig-15-1 width="100%"}
+![Figure 15.1 — A CI/CD pipeline that promotes one artifact digest through gates](../../assets/diagrams/rendered/ch11-pipeline-gates.png){#fig-15-1 width="100%" fig-alt="A reviewed, signed commit is built once into an immutable artifact whose digest is recorded and stored in a registry. Tests, contract checks, scans and policy gates must pass; the same digest is promoted to staging and then to production through a canary. A failing health signal triggers rollback or fix-forward, and a provenance record links commit, build, approvals and deployment."}
 
 **Why it is needed.** Without a single artifact and a recorded trail, "tested" and "deployed" describe different binaries and the audit trail cannot be reconstructed. Without gates that fail closed, a scan finding or a broken contract reaches production as an exception nobody recorded, and separation of duties proportionate to risk becomes a signature on a change the approver cannot inspect. The evidence is an audit trail from a production artifact digest back to its commit, build and approvals. Chapter 19 (19.6.3) extends release provenance to model, prompt, index, tool-policy and evaluation-set versions.
 
@@ -66,7 +66,7 @@ A delivery pipeline is the path a change follows from commit to production, and 
 
 Figure 15.2 shows where a change lives in each model, the practical difference behind the table’s comparison of integration frequency and branch lifetime.
 
-![Figure 15.2 — Where a change lives in trunk-based development, GitHub flow and Gitflow](../../assets/diagrams/rendered/ch11-branching-models.png){#fig-15-2 width="100%"}
+![Figure 15.2 — Where a change lives in trunk-based development, GitHub flow and Gitflow](../../assets/diagrams/rendered/ch11-branching-models.png){#fig-15-2 width="100%" fig-alt="Three branching models side by side. Trunk-based development: short-lived branches of hours merge into a trunk integrated at least daily, and releases are tagged and deployed from trunk. GitHub Flow: feature branches of days pass review and checks and merge to an always-deployable main. Gitflow: feature and hotfix branches merge into develop, release branches stabilize, and main holds released versions."}
 
 **Why it is needed.** Long-lived branches postpone integration, so conflicts, contract drift and untested version combinations arrive together at the end, when the schedule has no room for them. The research summarized in *Accelerate* associates trunk-based development with higher delivery performance, and the author of GitFlow has himself recommended simpler workflows for continuously delivered software; GitFlow remains reasonable where software is shipped as versioned releases to customers. Common controls apply to every strategy: protected main branches, reviewed pull requests, required pipeline checks, signed commits or verified build provenance (13.5.6), and release tags using semantic versioning (11.5.3). The evidence that the choice works is branch age, integration frequency and pull-request size, not a diagram of the model.
 
@@ -91,7 +91,7 @@ Figure 15.2 shows where a change lives in each model, the practical difference b
 
 The sandbox is a parallel environment, not a promotion stage: it exists so external users can exercise the product without production data and without depending on the internal staging path.
 
-![Figure 15.3 — Promotion of one artifact from development to production](../../assets/diagrams/rendered/ch11-environment-promotion.png){#fig-15-3 width="100%"}
+![Figure 15.3 — Promotion of one artifact from development to production](../../assets/diagrams/rendered/ch11-environment-promotion.png){#fig-15-3 width="100%" fig-alt="One signed artifact with a single digest moves through environments: an ephemeral preview per pull request with synthetic data, development, test and integration, staging with production-like scale and masked data, and production with a canary before the full cohort. Each step is a promotion of the same digest, with a go or no-go before production."}
 
 **Why it is needed.** Environments configured by hand drift, and the drift surfaces during an incident rather than during the change that caused it. A staging environment patched differently from production invalidates every result it produces, and a staging database that no longer resembles production hides exactly the migration that will fail on the day. Evidence is a parity matrix that states the intended differences, a drift report and promotion records showing the same digest in each environment.
 
@@ -165,7 +165,7 @@ Configuration, schema and exposure change independently of code, and each of the
 
 **What it includes.** Expand adds a backward-compatible structure. Migrate deploys code that works with both old and new structures, backfills and moves readers and writers while observing data quality. Contract removes the old structure in a later release (Figure 15.4). Each step names its compatibility window, who still reads the old structure and how the backfill is verified in bounded batches.
 
-![Figure 15.4 — Expand–migrate–contract across three releases](../../assets/diagrams/rendered/ch11-schema-evolution.png){#fig-15-4 width="100%"}
+![Figure 15.4 — Expand–migrate–contract across three releases](../../assets/diagrams/rendered/ch11-schema-evolution.png){#fig-15-4 width="100%" fig-alt="Three releases: release 1 expands by adding the new structure while old code is unaffected; release 2 migrates by writing both, backfilling in bounded batches and moving readers, while old and new versions run together; release 3 contracts by dropping the old structure once no reader uses it. From that point, recovery is fix-forward, not rollback."}
 
 **Why it is needed.** Dropping a column, rewriting data or emitting events that consumers have already processed are forward-only steps: once a migration does any of them, redeploying the previous version no longer restores the previous state, so recovery is a fix-forward. Deploying a binary against an incompatible schema can make rollback impossible even when the deployment tool supports instant reversal. Evidence is old and new application versions tested together against production-like data, and migration idempotency verified.
 
@@ -217,7 +217,7 @@ A deployed service is not an operable one. Readiness is demonstrated by evidence
 
 **What it includes.** A production-ready service has an owner and on-call rotation, SLOs, actionable alerts, dashboards, runbooks with concrete commands and verification steps, verified backups, access procedures, capacity assumptions and a dependency inventory. Figure 15.5 shows how that evidence feeds a go/no-go decision.
 
-![Figure 15.5 — Evidence feeding an operational readiness review](../../assets/diagrams/rendered/ch11-readiness-review.png){#fig-15-5 width="100%"}
+![Figure 15.5 — Evidence feeding an operational readiness review](../../assets/diagrams/rendered/ch11-readiness-review.png){#fig-15-5 width="100%" fig-alt="Five sources of evidence — owner and on-call rotation, SLOs with alerts and dashboards, runbooks with verification steps, restore-tested backups, and capacity assumptions with a dependency inventory — feed a readiness review that rehearses a critical failure. If ready, the service goes live and on-call is handed over; if not, gaps get an owner, date and interim control and are reviewed again."}
 
 Table 15.7 pairs each evidence type with the failure it prevents.
 
@@ -301,7 +301,7 @@ Every change to production carries risk, and organizations control that risk thr
 
 Figure 15.6 routes each change type to the lightest authority that still controls its risk, which is how the classification in the table becomes an approval decision.
 
-![Figure 15.6 — Routing a change to the lightest authority that controls its risk](../../assets/diagrams/rendered/ch11-change-routing.png){#fig-15-6 width="100%"}
+![Figure 15.6 — Routing a change to the lightest authority that controls its risk](../../assets/diagrams/rendered/ch11-change-routing.png){#fig-15-6 width="100%" fig-alt="A change request is classified by risk and repeatability and routed to one of three authorities: a standard, pre-authorized change model; normal authority for the assessed risk; or a small, expedited emergency authority. Every path produces a change record linked to commit, review, approvals and deployment, and post-implementation review updates the change models."}
 
 **Why it is needed.** Without classification every change takes the heaviest route or the lightest one, and neither is a control. A mature practice moves as many changes as possible into the standard category by making them repeatable, tested and automated; the evidence is the share of changes executed as standard, the number of emergency changes and whether post-implementation reviews were completed.
 
@@ -381,7 +381,7 @@ The right approval model is the lightest one whose evidence an auditor or an inc
 
 **What it includes.** Patching and vulnerability response follow the risk-based prioritization in 13.6, with a maintenance window for normal patches and a smaller authority for emergency ones; privileged access uses least-privilege deployment identities, short-lived credentials and controlled break-glass access that is logged and reviewed (13.3.2). Artifacts are signed and verified before deployment (13.5.6), audit records are retained for the period the obligations require (13.7.2), and access is revoked when a person leaves a role, not when someone notices. Figure 15.7 shows the loop.
 
-![Figure 15.7 — The operational security control loop](../../assets/diagrams/rendered/ch11-operational-security.png){#fig-15-7 width="100%"}
+![Figure 15.7 — The operational security control loop](../../assets/diagrams/rendered/ch11-operational-security.png){#fig-15-7 width="100%" fig-alt="An operational loop: an asset and dependency inventory feeds vulnerability and exposure detection; each finding is patched through the normal pipeline or given a time-bound exception with a compensating control and owner. Coverage is verified in production, access is recertified, credentials rotated and revocation tested, and new assets and identities restart the loop."}
 
 Table 15.11 gives each control a cadence and an evidence artifact.
 

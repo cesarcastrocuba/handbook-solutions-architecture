@@ -19,7 +19,7 @@ Document for decisions, not for completeness. A small set of owned views with co
 
 **Definition.** An architecture view is a representation of the system that answers one set of stakeholder concerns; the view set is the smallest collection of views that covers the concerns of the decisions at hand.
 
-![Figure 5.1 — Stakeholder concerns mapped to the views that answer them](../../assets/diagrams/rendered/ch12-view-concern-map.png){#fig-5-1 width="100%"}
+![Figure 5.1 — Stakeholder concerns mapped to the views that answer them](../../assets/diagrams/rendered/ch12-view-concern-map.png){#fig-5-1 width="100%" fig-alt="Six stakeholder groups mapped to the view that answers each concern: product to system context, engineering structure to container, engineering runtime to sequence with failure paths, operations to deployment, security and privacy to the data ownership and trust-boundary map, and the architecture board to the ADR set and quality scenarios. Every view states its audience, owner, scope, revision trigger and location."}
 
 **Purpose.** Views exist to inform decisions and answer questions, not to record every diagram the notation allows. Product needs capability context, engineers need structure and interfaces, operations needs deployment and recovery, security needs trust boundaries and data flows. One infrastructure diagram rarely explains ownership or data correctness, and a view that nobody consults is maintenance cost without value.
 
@@ -59,7 +59,7 @@ Document for decisions, not for completeness. A small set of owned views with co
 
 Figure 5.2 shows the zoom path for the reference checkout: each level opens one box of the level above, while the dynamic and deployment diagrams reuse the container-level elements rather than introducing new ones.
 
-![Figure 5.2 — The C4 levels for the reference checkout, with the supplementary dynamic and deployment diagrams](../../assets/diagrams/rendered/ch12-c4-levels.png){#fig-5-2 width="100%"}
+![Figure 5.2 — The C4 levels for the reference checkout, with the supplementary dynamic and deployment diagrams](../../assets/diagrams/rendered/ch12-c4-levels.png){#fig-5-2 width="100%" fig-alt="Four nested C4 levels for the checkout: system context, containers, components inside Payments, and code drawn only for a specific design risk. Each level zooms into the one above, and dynamic and deployment diagrams supplement the container level."}
 
 **Why it is needed.** Without a declared level, reviewers argue about boxes that belong at different zoom levels, and a single diagram tries to serve product, engineering and operations at once. Over-detailed diagrams are also the main reason documentation is abandoned: the cost of keeping them true exceeds the value they return, so they decay silently and are then trusted less than no diagram at all. The evidence is a level in every title or legend, each container in the container view appearing exactly once in the deployment view, and a component view existing only for containers with an accepted design risk.
 
@@ -83,7 +83,7 @@ Figure 5.2 shows the zoom path for the reference checkout: each level opens one 
 
 Figure 5.3 places the four views around the scenarios that exercise them, so the mapping in the table becomes a consistency check rather than a list of descriptions.
 
-![Figure 5.3 — The 4+1 views around scenarios](../../assets/diagrams/rendered/ch12-kruchten-4plus1.png){#fig-5-3 width="100%"}
+![Figure 5.3 — The 4+1 views around scenarios](../../assets/diagrams/rendered/ch12-kruchten-4plus1.png){#fig-5-3 width="100%" fig-alt="Scenarios in the centre validate four surrounding views: the logical view of structure and domain model, the process view of concurrency and availability, the development view of modules and ownership, and the physical view of deployment and network."}
 
 **Why it is needed.** A description with only a logical model or only a deployment diagram hides the concerns that fail together: a logical boundary that cannot be deployed, or a process design that cannot meet its latency budget. Scenarios are the consistency test, because a use case crosses all four views and exposes the mismatch. The evidence is a view set that names its audience, a scenario walkthrough that reaches every view, and no contradictory element names across views.
 
@@ -109,7 +109,7 @@ The size of the view set is a decision with a cost on both sides: too few views 
 
 **Definition.** A sequence diagram shows interactions between participants in time order; a data-flow diagram shows where data moves, is transformed and crosses a trust boundary.
 
-![Figure 5.4 — Payment authorization sequence with the UNKNOWN failure path](../../assets/diagrams/rendered/ch12-payment-failure-sequence.png){#fig-5-4 width="100%"}
+![Figure 5.4 — Payment authorization sequence with the UNKNOWN failure path](../../assets/diagrams/rendered/ch12-payment-failure-sequence.png){#fig-5-4 width="100%" fig-alt="Numbered sequence: the customer submits the order; checkout stores it as PENDING with the payment attempt in the outbox; a worker calls authorize. An authorized or declined response updates the order once. A lost response marks the attempt UNKNOWN while the order stays PAYMENT_PENDING; a retry reuses the idempotency key and reconciliation queries the provider until a terminal state, with an alert when queue age exceeds 5 minutes at p99. The order reaches a terminal state with no duplicate charge."}
 
 **Purpose.** Sequence diagrams are the best way to review failure paths — timeouts, retries, duplicate delivery and compensation — because the failure is a branch in time that a static diagram cannot show. Data-flow diagrams are the basis for privacy and threat reviews: they make the stores, transformations and boundary crossings explicit, which is exactly what a reviewer needs to ask who may read what.
 
@@ -143,7 +143,7 @@ The size of the view set is a decision with a cost on both sides: too few views 
 
 **What it includes.** Define one pool for the process and one lane per accountable role or system, with a start and end event, activities in business language, exclusive and parallel gateways, timers and message flows across lanes. Keep it at business level: a technical retry belongs in a sequence diagram, not in the lane. Figure 5.5 shows the order-to-payment process across customer, checkout, payments and provider lanes, including the UNKNOWN branch that returns to reconciliation.
 
-![Figure 5.5 — Order-to-payment swimlane across customer, checkout, payments and provider](../../assets/diagrams/rendered/ch12-order-swimlane.png){#fig-5-5 width="100%"}
+![Figure 5.5 — Order-to-payment swimlane across customer, checkout, payments and provider](../../assets/diagrams/rendered/ch12-order-swimlane.png){#fig-5-5 width="100%" fig-alt="Swimlane with four lanes: customer, checkout, payments and provider. The customer submits the order, checkout validates and accepts it, payments authorizes with the payment attempt id, and the provider answers authorized, declined or unknown. An unknown answer goes to reconciliation, and checkout confirms or rejects the order once the outcome is resolved."}
 
 Figure 5.5 uses the handbook’s simplified lane notation; a BPMN tool adds the event and gateway symbols while keeping the same lanes and hand-offs.
 
@@ -224,7 +224,7 @@ A view set is useful only while readers can find it, trust it and act on it. Thi
 
 **What it includes.** Keep the sources — prose, diagram text and ADRs — beside the code or in a repository the teams already use, and publish them to a portal with a version and a date (Figure 5.6). Choose between a diagram language, which is quick to edit but repeats element names in every diagram, and a model, in which each element is defined once and many views are generated from it, so a rename reaches every view. Automate what can be checked: broken links, missing owners or review dates, diagrams that fail to render, and element names that do not match the deployed inventory or the service catalog. Add a documentation update to the definition of done for changes that alter an interface, a deployment or a decision, so the reviewer of the code also reviews the view. Where the enterprise keeps a modeling repository (8.3.2), export its views into the same portal so readers have one place to look.
 
-![Figure 5.6 — Documentation sources, review, automated checks and publication](../../assets/diagrams/rendered/ch12-docs-as-code.png){#fig-5-6 width="100%"}
+![Figure 5.6 — Documentation sources, review, automated checks and publication](../../assets/diagrams/rendered/ch12-docs-as-code.png){#fig-5-6 width="100%" fig-alt="Text and model sources in version control go through a change request approved by the owner and reviewers, then automated checks of links, names against the deployed inventory and diagram rendering, and are published with version and date. An inventory export feeds a drift check; ADRs, releases and incidents trigger revisions, and readers report gaps."}
 
 The drift check in Figure 5.6 compares names and relationships in the views with an export of what is deployed; any difference is either fixed or explained in the change.
 

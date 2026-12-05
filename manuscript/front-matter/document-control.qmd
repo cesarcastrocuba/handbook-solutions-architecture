@@ -5,7 +5,7 @@
 | Title | Solutions Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 6.0.8 |
+| Version | 6.0.9 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -13,7 +13,7 @@
 | Scope | The Solutions Architect Role, Chapters 1–19, Conclusions, Appendices A–K and References |
 | Review cycle | At least annually, and whenever a referenced standard or framework publishes a new major version |
 
-#### Version History
+## Version History {.unnumbered .unlisted}
 
 | Version | Date | Summary of changes |
 | :--- | :--- | :--- |
@@ -52,10 +52,11 @@
 | 6.0.6 | December 2026 | Reading-site search highlights in whole words, phone tables and less empty space at page ends (toolkit 0.21.0) |
 | 6.0.7 | December 2026 | Reading-site Start reading at the Introduction, phone section dots and sections that stay visible after a jump (toolkit 0.22.0) |
 | 6.0.8 | December 2026 | Reading-site search results keep the "Use this chapter when" list on its lines (toolkit 0.22.1) |
+| 6.0.9 | December 2026 | Accessibility: every figure carries a written text alternative, and the Document Control subsections are level-2 headings so the heading outline skips no level |
 
 Section and chapter numbers in this history follow the current numbering, so each reference leads to the content it describes.
 
-#### Maintenance and Contributions
+## Maintenance and Contributions {.unnumbered .unlisted}
 
 The handbook follows a single-maintainer model: the maintainer is the author and final approver of all changes. Substantive changes, including the maintainer’s own, also require an independent review record before approval; the reviewer must not be the author.
 
@@ -65,7 +66,7 @@ The handbook follows a single-maintainer model: the maintainer is the author and
 
 Each release is recorded in the version history. A minor version adds or corrects content without changing the structure; a major version changes the structure or the reference scenario. Statements that depend on an external standard name that standard and its version, so that they can be rechecked when the standard changes.
 
-#### License and Usage Notice
+## License and Usage Notice {.unnumbered .unlisted}
 
 © 2026 Franz César Castro Cuba. This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0): it may be shared and adapted, including commercially, provided that appropriate credit is given and adaptations are distributed under the same license. License text: creativecommons.org/licenses/by-sa/4.0.
 
