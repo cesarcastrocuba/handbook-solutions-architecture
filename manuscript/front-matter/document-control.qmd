@@ -5,8 +5,8 @@
 | Title | Solutions Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 6.1 (pre-release 6.1.0-rc.1) |
-| Status | Pre-release |
+| Version | 6.1 |
+| Status | Released |
 | Date | December 2026 |
 | Language | English |
 | License | Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) |
