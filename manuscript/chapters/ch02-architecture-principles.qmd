@@ -42,6 +42,8 @@ Figure 2.1 turns that anatomy into a sequence of artifacts: each element produce
 
 **Example.** Each principle in the reference checkout names an owner and at least one guardrail. The principle “every money-moving operation is idempotent” points to a contract review question and a duplicate-delivery test, so a reviewer can see adherence without asking the team.
 
+Solution principles rarely start from a blank page: most refine or apply enterprise principles to a specific scope, and a solution principle that contradicts an enterprise one needs an explicit exception. The *Enterprise Architecture Handbook* explains how enterprise principles are written and cascaded to domains and solutions in [Section 6.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch06-enterprise-principles-policies-and-standards.html#sec-writing-principles).
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Publishing principles as adjectives — “secure”, “scalable”, “cloud-first” — with no rationale or guardrail. Each review then argues from taste, and the register becomes a list nobody can apply. Rewrite each entry as a preference with a scope, a measurable check and a named exception approver before it is published.
 :::
@@ -160,6 +162,8 @@ Figure 2.4 shows the dependency direction the signals imply: a boundary is healt
 ![Figure 2.4 — Module boundaries and permitted dependency direction](../../assets/diagrams/rendered/ch02-module-boundaries.png){#fig-2-4 width="100%" fig-alt="Two modules, Orders and Billing, each with a published contract, domain model and data store. Orders may call the Billing contract, but writing to a Billing table is not allowed. A dependency check in CI enforces the boundary and fails any new edge."}
 
 **Example.** Checkout calls the billing contract to request an invoice; no checkout code reads or writes billing tables. When the invoice format changes, checkout is unaffected because the change is behind the contract.
+
+At solution scale, modularity is about the boundaries between systems, services and teams. Inside each system, the same principle becomes cohesion and coupling between modules, packages and classes. The *Software Architecture Handbook* treats these code-level measures, including connascence, in [Section 2.2](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch02-design-principles.html#sec-cohesion-coupling).
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 A “common” library that every module edits becomes a shared release dependency, and the boundaries disappear while the deployment diagram still shows separate boxes. Keep shared code to stable utilities, and move business rules into the module that owns them.
@@ -518,6 +522,8 @@ Figure 2.13 shows the paved road as a default with an evidence-based exit: teams
 ![Figure 2.13 — Paved road with an evidence-based exception route](../../assets/diagrams/rendered/ch02-paved-road.png){#fig-2-13 width="100%" fig-alt="A team need is checked against the paved road. If served, the secure and observable defaults apply with no extra review. If not, an exception review with evidence grants a time-boxed waiver with an owner and expiry; the waiver feeds the roadmap and, once the gap closes, the need returns to the paved road."}
 
 **Example.** A new checkout service takes the platform template for identity, telemetry and deployment and needs no security review for those concerns. Its non-standard use of a second message broker goes through exception review, and the gap becomes a roadmap item.
+
+Reuse decisions in a solution depend on what the organization has already standardized and on whether a technology is being adopted, held or retired. The solutions architect checks that position before proposing a new component. The *Enterprise Architecture Handbook* describes the enterprise standards catalogue and technology radar in [Section 13.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch13-technology-architecture-and-standards.html#sec-standards-catalogue-radar).
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Reuse enforced through a shared release train: every team adopts the shared component, and every team now releases together. Reuse has traded an independent cost for a coordination cost that is larger. Reuse code, contracts or templates, but keep release cadences separate.

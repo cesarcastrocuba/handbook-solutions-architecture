@@ -18,6 +18,8 @@ Security is designed against specific threats and proven with evidence in the de
 
 Security requirements are only credible when they trace to an asset, an abuse path or an external obligation. This section turns both into verifiable design inputs.
 
+Solution threat modelling covers trust boundaries between systems, partners and users. Each team then models the threats inside its own components. The *Software Architecture Handbook* covers threat modelling at component level in [Section 18.1](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch18-secure-software-design.html#sec-threat-modeling).
+
 ### 13.1.1 Threat Modeling
 
 **Definition.** Threat modeling is a structured examination of how a design can be abused, who could do it and which controls reduce the risk.
@@ -76,6 +78,8 @@ How much threat-modeling depth does this change justify?
 ## 13.2 Identity and Authentication
 
 Authentication establishes who or what is making a request; authorization (13.3) decides what that identity may do. Keeping the two separate avoids a common class of errors, such as treating a valid login as permission to access any record.
+
+Identity is usually an enterprise capability: one directory, one set of identity providers and common lifecycle processes that every solution reuses. The *Enterprise Architecture Handbook* treats identity as an enterprise capability in [Section 15.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.html#sec-identity-capability).
 
 ### 13.2.1 Identity Types and Lifecycle
 
@@ -237,6 +241,8 @@ Where should resource-level authorization live?
 
 A trust boundary is a place where the identity, privilege or data classification of a request changes. Cryptography protects data and credentials as they cross those boundaries, and physical controls protect the same data where it meets facilities, hardware and media.
 
+Trust boundaries in a solution should follow the organization's security strategy. When the enterprise has adopted zero trust, the solution verifies every request explicitly instead of trusting its network location. The *Enterprise Architecture Handbook* covers zero trust as an enterprise strategy in [Section 15.3](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.html#sec-zero-trust).
+
 ### 13.4.1 Zero Trust and Segmentation
 
 **Definition.** Zero Trust is an access model that verifies every request explicitly and grants the least privilege needed, without trusting network location.
@@ -341,6 +347,8 @@ Where should keys live?
 ## 13.5 Secure Development and Security Testing
 
 Security testing is evidence that the development lifecycle produced the controls it claimed. The section moves from requirements to code, build, runtime and supply chain.
+
+The solution sets the secure development requirements, and each team applies them to its dependencies, build and release. The *Software Architecture Handbook* treats dependencies and the software supply chain in [Section 18.6](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch18-secure-software-design.html#sec-supply-chain).
 
 ### 13.5.1 Secure Development Lifecycle and OWASP
 
@@ -679,6 +687,8 @@ Which assurance route fits this supplier?
 ## 13.9 Privacy Engineering
 
 Privacy obligations restrict which personal data a solution may collect, how it may be used, where it may go and how long it may exist. They are architectural because they shape data flows, storage, replication and logging, and they are expensive to retrofit. This section is jurisdiction-neutral; applicability is confirmed with privacy or legal counsel. Where a term needs a reference vocabulary, the GDPR (Regulation (EU) 2016/679) is used.
+
+Privacy engineering in a solution applies decisions that the enterprise takes once: lawful purposes, retention rules and ethical limits on the use of data. The *Enterprise Architecture Handbook* covers privacy and data ethics governance in [Section 10.6](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-privacy-data-ethics).
 
 ### 13.9.1 Privacy by Design and by Default
 

@@ -20,6 +20,8 @@ Telemetry is the evidence a running system emits about itself: instrumented code
 
 ![Figure 14.1 — Telemetry signal pipeline from instrumented services to analysis](../../assets/diagrams/rendered/ch10-telemetry-pipeline.png){#fig-14-1 width="100%" fig-alt="Services instrumented with OpenTelemetry, together with business milestones such as order, payment and settlement, send signals to a collector that samples, redacts, limits cardinality and batches. The collector feeds metrics, log and trace stores, which drive SLO and burn-rate alerts, dashboards, and investigations by trace and correlation ID."}
 
+The solution defines which signals cross system boundaries and how they are correlated. Each system produces logs, metrics and traces from its own code. The *Software Architecture Handbook* covers instrumentation in [Section 20.1](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch20-observability-operability.html#sec-instrumentation).
+
 ### 14.1.1 Signal Types
 
 **Definition.** Each signal type answers a different question about the same request, so the choice decides which questions an investigation can still ask. Metrics, logs and traces are the three core types.
@@ -139,6 +141,8 @@ An **error-budget policy** states what happens when the budget is exhausted — 
 **Evidence.** an SLO specification with numerator, denominator and window; alert rules with their windows; a recorded decision when the budget was exhausted.
 
 **Example.** For the reference checkout's 99.9% SLO over 28 days, the budget is about 40 minutes of full outage. A payment-provider slowdown that consumes 10% of the budget over three days opens a ticket; a spike that consumes 2% in an hour pages. Because the policy was agreed in advance, the team pauses risky checkout releases and spends the next iteration on provider timeout handling instead of negotiating priority during an incident.
+
+Solution SLOs are commitments to users. Each component in the call path needs its own objective and budget so that the solution can meet them. The *Software Architecture Handbook* sets service-level objectives for components in [Section 20.3](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch20-observability-operability.html#sec-component-slos).
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Setting the SLO equal to the SLA, or at 100%. With no margin, the first breach of the internal objective is already a contractual breach, and an objective of 100% leaves no error budget to spend on change, so every release becomes a risk to argue about. Set the SLO tighter than the SLA but below 100%, at the level users actually notice, and agree in advance what happens when the budget is spent.
@@ -336,6 +340,8 @@ Compare operational totals with the authoritative record for the same period rat
 **Evidence.** postmortems with dated actions; action closure rate; recurrence of the same contributing factor; runbook or guardrail changes traced back to incidents.
 
 **Example.** Weekly reconciliation for the reference checkout matches the week's orders against the provider's settlement file and finds a dozen authorized but never captured, while the business dashboard had shown a healthy service. The trace identifies a retry path that skipped capture after a timeout, and the postmortem produces two systemic actions: a contract test for the capture step and a reconciliation alert on the age of authorized-but-unsettled payments.
+
+Business observability shows whether a solution delivers the outcomes it was funded for. The same measures feed enterprise benefits tracking. The *Enterprise Architecture Handbook* covers value realization and benefits tracking in [Section 17.3](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch17-investment-portfolio-and-value-management.html#sec-value-realization).
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Treating the postmortem as the end of the incident: the document is filed, the actions have no owner or date, and the team moves to the next release. The same contributing factor then returns with a different trigger, and the second incident is investigated as if it were new. Limit each postmortem to a few systemic actions with named owners and dates, put them in the same backlog as features, and review closure and recurrence until the guardrail exists.

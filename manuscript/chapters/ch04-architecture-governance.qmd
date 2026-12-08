@@ -24,6 +24,8 @@ An effective model allocates authority according to the scope and reversibility 
 
 Chapter 19 (19.5.6) applies this operating model to AI systems, covering model supply chain, human oversight and high-impact actions.
 
+This operating model governs one solution or delivery organization. It sits inside enterprise governance, whose architecture board, design authority and domain councils set the standards that the solution applies and receive the escalations that it cannot resolve. The *Enterprise Architecture Handbook* describes those enterprise structures in [Section 18.1](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch18-enterprise-architecture-governance.html#sec-governance-structures).
+
 ### 4.1.1 Governance Taxonomy and Translation Chain
 
 **Definition.** Obligations, rules and evidence use overlapping words, and a governance model works only when each class has a defined authority and a visible path into architecture.
@@ -186,6 +188,8 @@ Review is only as strong as the evidence it accepts, and the table contrasts the
 
 **Example.** For an asynchronous payment workflow, reviewers ask for the state-transition model, duplicate-delivery tests, timeout behavior, reconciliation ownership and incident response evidence. The design may be sound on the diagram; the review is only complete when the tests and the ownership record exist.
 
+A solution review checks one design against its requirements and guardrails. At enterprise level, compliance reviews are tiered by risk across the whole portfolio and their outcomes feed the standards themselves. The *Enterprise Architecture Handbook* covers that enterprise review process and its conformance levels in [Section 18.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch18-enterprise-architecture-governance.html#sec-compliance-reviews).
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Reviewing every change or approving none. Excessive ceremony encourages undocumented decisions and late discovery; a rubber stamp provides no assurance. Risk-tier the review, automate the repeatable checks, and reserve human review for trade-offs, irreversibility and evidence that automation cannot evaluate.
 :::
@@ -229,6 +233,8 @@ The pipeline should recognize the waiver and treat it as expired unless it is re
 
 **Example.** Suppose a partner cannot yet support mutual TLS. A temporary exception might restrict traffic to a private connection, add message-level signing and enhanced monitoring, and require migration by a fixed date. The waiver is valid only while those compensating controls are evidenced and the expiry is enforced.
 
+An exception raised by a solution often concerns an enterprise standard, so the solution cannot approve it alone. Record the scope, expiry and compensating control here, and route the approval to the standard's owner. The *Enterprise Architecture Handbook* explains how enterprise dispensations are granted and retired in [Section 6.5](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch06-enterprise-principles-policies-and-standards.html#sec-exceptions-dispensations).
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Renewing the same waiver each quarter without remediating it. The register looks tidy, so the residual risk appears managed, while the underlying gap persists indefinitely. Require a remediation milestone with every renewal, report waivers that reach a second term, and escalate them to the risk acceptor instead of renewing automatically.
 :::
@@ -270,6 +276,8 @@ The table gives the minimum metadata for each object; anything that cannot fill 
 
 **Example.** A payment idempotency requirement links to an ADR choosing the key strategy, the API contract that defines the key, the uniqueness constraint in the data model and a test that replays a request. Following those four links answers why the constraint exists and what would break if it were removed.
 
+The solution's records feed a larger repository: the inventory of applications, interfaces, data and technology that the enterprise uses to plan change. Keeping solution identifiers aligned with that inventory avoids describing the same system twice. The *Enterprise Architecture Handbook* covers the enterprise repository and its inventories in [Section 5.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch05-modelling-and-architecture-repository.html#sec-repository-inventories).
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Storing documents in team folders with no identifiers. Traceability then depends on someone's memory, and an auditor's question becomes a search across drives. Give every object a stable ID and an owner at creation, link it in the same change that creates it, and sample the links periodically rather than at audit time.
 :::
@@ -309,6 +317,8 @@ The table matches each mechanism to the property it tests and to the cadence and
 **Why it is needed.** Each check covers a specific property: a dependency test enforces module boundaries but says nothing about runtime resilience, and an SLO says nothing about contract compatibility. A gap in coverage looks like a green build, which is why the mechanism is chosen for the concern rather than for convenience. Review false positives, coverage and cost before making a check a blocking gate.
 
 **Example.** A checkout uses a replay test to enforce idempotency, a consumer-driven contract test to protect the payment interface, and a dependency rule to keep domain modules from reaching into each other's internals. Each check fails for one reason, and the failure message names the property that broke.
+
+Fitness functions defined at solution level, such as latency budgets or dependency rules between services, are implemented as executable checks in each system's build. The *Software Architecture Handbook* shows how to write and run them in the codebase in [Section 3.7](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch03-quality-attribute-tactics.html#sec-fitness-functions).
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Making a noisy check blocking. Teams learn to re-run the pipeline until it passes, and the check stops carrying information about the property. Keep a new check advisory until its false-positive rate is known, then promote it to a gate; delete checks that no longer test a property the architecture claims.
@@ -417,6 +427,10 @@ Choose how much evidence collection to automate.
 ## 4.10 Teams and Architecture
 
 Team structure constrains architecture as firmly as technology does, and a design that ignores who builds and runs it tends to be reshaped during delivery. This section covers the alignment a solutions architect should check and the constraints to record. Organization design as a whole belongs to leadership and enterprise architecture.
+
+The solutions architect aligns teams and architecture for one solution. The enterprise shapes the same choices at a larger scale, through team structures, platform teams and funding across many value streams, and those choices constrain what one solution can change. The *Enterprise Architecture Handbook* treats team structures at enterprise scale in [Section 20.3](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch20-operating-model-and-organization-design.html#sec-team-structures).
+
+Within one system, team boundaries also shape modules and code ownership. The *Software Architecture Handbook* applies team types and cognitive load to the internal structure of a system in [Section 24.2](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch24-socio-technical-architecture.html#sec-team-topologies).
 
 ### 4.10.1 Conway's Law and Team Alignment
 

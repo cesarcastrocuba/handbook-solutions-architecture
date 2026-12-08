@@ -41,6 +41,8 @@ A **single source of truth** is an authority for a particular fact, not a mandat
 
 **Example.** The reference checkout states one authority per fact: Order owns the order lifecycle and `order_id`, Payments owns authorization attempts and charge state, CRM owns customer identity attributes. Each principle is paired with a check — a uniqueness constraint on the idempotency key, a contract test that rejects a breaking field change, a quarterly access review of the customer table — so a reviewer can ask for the evidence instead of the promise.
 
+Data ownership in a solution follows the data domains that the enterprise has defined. When a solution creates or changes data that another domain owns, the solutions architect involves that domain's owner. The *Enterprise Architecture Handbook* describes enterprise data domains and their ownership in [Section 10.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-data-domains-ownership).
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Publishing principles as aspirations — "data is an asset", "we are data-driven" — with no owner, control or exception process. Nobody can be non-compliant with an aspiration, so the document survives while every design decision ignores it. Write each principle as a testable rule over a named data set, attach a control that produces evidence, and route exceptions through an approver with an expiry date.
 :::
@@ -58,6 +60,8 @@ Decide how a principle will be enforced before publishing it.
 ## 9.2 Data Modeling, Storage and Flows
 
 Modeling, storage and flow decisions are made together: a model that assumes a joinable single database fails when the data is partitioned, and a flow designed for nightly files cannot serve a screen that needs seconds.
+
+The solution decides which system owns which data and how it flows between them. Each system then chooses its data models, storage engines and persistence patterns. The *Software Architecture Handbook* covers those choices in [Section 10.1](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-data-models).
 
 ### 9.2.1 Data Domains
 
@@ -189,6 +193,8 @@ Choose how consumers reach a domain's data before choosing a platform product.
 ## 9.3 Trusted Data
 
 Trusted data combines accountable authority, unambiguous semantics, explicit contracts, measurable quality and traceable transformation. Consumers must know who owns a fact, what it means, when it was observed, how current it is and how corrections propagate. A schema-valid record is not necessarily semantically correct.
+
+Trusted data in one solution depends on enterprise decisions about master and reference data: which system is the source of truth for customers, products or locations, and how copies are kept in step. The *Enterprise Architecture Handbook* treats master and reference data strategy in [Section 10.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-master-reference-data).
 
 ### 9.3.1 Ownership, Systems of Record and Boundaries
 
@@ -351,6 +357,8 @@ Choose how a consumer will obtain another domain's data.
 Once data and processing are spread across machines, networks and regions, failure, latency and concurrency become normal conditions rather than exceptions. The concepts below explain why the consistency, integration and resilience choices in this handbook are necessary.
 
 They sit in the data chapter because consistency, replication, partitioning and transaction boundaries are decided primarily as data concerns: they determine which copy may answer a read, what a write must coordinate and how much a failure costs. Communication between services — transport, contracts and their failure semantics — is covered in Chapter 10; how an application is decomposed and where its state lives is covered in Chapter 11.
+
+Distributed data trade-offs at solution level become transaction boundaries and isolation levels inside each system. The *Software Architecture Handbook* covers transactions, isolation and consistency in a single system in [Section 10.3](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch10-data-design.html#sec-transactions).
 
 ### 9.4.1 Fallacies of Distributed Computing
 

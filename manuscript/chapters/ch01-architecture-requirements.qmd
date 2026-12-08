@@ -145,6 +145,8 @@ ISO/IEC 25010:2023 groups availability, fault tolerance and recoverability as su
 
 Chapter 19 (19.1.4) extends this attribute set with AI-specific measures such as task quality, groundedness, safety, cost per outcome and freshness.
 
+A solutions architect states quality attributes for the whole solution and negotiates them across systems and teams. Inside each system, those requirements become the characteristics that the software architect identifies, defines and measures in the code. The *Software Architecture Handbook* explains how to make them testable and track them over time in [Section 1.3](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch01-software-architecture-foundations.html#sec-architecture-characteristics).
+
 ### 1.2.1 Availability
 
 **Definition.** Availability is the proportion of a defined observation window during which a service can fulfill its promised function.
@@ -380,6 +382,8 @@ The table lists the fields that make a constraint reviewable; a statement that c
 
 **Constraints versus assumptions.** Constraints are imposed conditions, such as a regulator-approved region or a mandatory identity provider. Assumptions are propositions that require confirmation; treating them as facts hides risk. Maintain an assumption log with owner, evidence date, confidence and impact if false, and reassess at major milestones.
 
+Many constraints reach a solution from enterprise decisions that were made before it began, such as approved technologies, mandatory platforms, data residency and retirement dates. The solutions architect records each one with its owner and source, so that a team can challenge it through the right channel. The *Enterprise Architecture Handbook* explains how these principles, policies and standards are set and cascaded in [Section 6.1](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch06-enterprise-principles-policies-and-standards.html#sec-principles-hierarchy).
+
 ### 1.4.1 Technology Constraints
 
 **Definition.** A technology constraint is a mandated runtime, language, platform or standard that the solution must use or must avoid.
@@ -483,6 +487,8 @@ The table shows what each field of the record holds and how it reads for one che
 | Signal and owner | The production measure and the role accountable for it | Journey SLI and error budget; on-call lead |
 
 : Fields of a traceability record
+
+Traceability usually starts at the solution's business goals, but those goals have their own origin in enterprise drivers, goals and outcomes. Linking a solution requirement to the outcome it serves lets the architect show why it matters when priorities compete. The *Enterprise Architecture Handbook* models that chain from strategy to outcomes in [Section 7.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch07-strategy-and-business-motivation.html#sec-motivation-modelling).
 
 ### 1.5.1 From Current State to Requirements
 

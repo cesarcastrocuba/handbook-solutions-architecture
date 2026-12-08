@@ -18,6 +18,8 @@ Artifacts are evidence for decisions, not deliverables in themselves. Size them 
 
 The catalog is the inventory; traceability is what turns an inventory into evidence. The section defines the chain that carries intent from an objective to production behavior, the transversal artifacts that are written whenever a decision or an interface appears, the catalog of artifacts the solution architect owns, and the inputs and engineering artifacts the architect consumes or links.
 
+The solution's artifacts are part of a larger content framework: the enterprise defines which artifact types exist, how they relate and where they are stored. The *Enterprise Architecture Handbook* describes the metamodel and content framework in [Section 5.1](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch05-modelling-and-architecture-repository.html#sec-metamodels).
+
 ### 7.1.1 The Artifact Chain
 
 **Definition.** The artifact chain is the ordered set of artifacts that carries intent from a business objective to operational evidence: objective, requirements and quality scenarios, high-level design, detailed design, tests, and runbooks with telemetry.
@@ -433,6 +435,8 @@ Where should the interface contract live?
 ## 7.5 Transition and Assurance
 
 Approval of a design does not show that the solution can move into production, be operated and recover. This section covers the plan that moves the solution between architectures, the readiness decision before operation, the continuity and recovery commitments, and the record of a review decision.
+
+A solution's migration plan often moves through intermediate states that the enterprise roadmap already names. Aligning the solution's transition states with the enterprise transition architectures keeps the two plans consistent. The *Enterprise Architecture Handbook* covers transition architectures in [Section 16.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch16-gap-analysis-roadmaps-and-transition-architectures.html#sec-transition-architectures).
 
 ### 7.5.1 Migration and Transition Plan
 

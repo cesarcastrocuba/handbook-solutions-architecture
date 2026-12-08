@@ -84,6 +84,8 @@ Escalate when a review uncovers an unbounded risk or a disputed trade-off; recor
 
 Scenario-based methods judge a design by walking concrete scenarios through it. They differ in depth, in who must attend and in what they leave behind.
 
+Scenario-based evaluation finds risks at solution level; within each system, the same scenarios are met by specific design tactics. The *Software Architecture Handbook* shows how quality scenarios are turned into tactics in the code in [Section 3.1](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch03-quality-attribute-tactics.html#sec-scenarios-to-tactics).
+
 ### 6.2.1 ATAM Step by Step
 
 **Definition.** The Architecture Tradeoff Analysis Method (ATAM), developed at the Software Engineering Institute, is a structured evaluation in which an evaluation team, the decision makers and the wider stakeholders analyze the architectural approaches of a design against a utility tree and a prioritized set of scenarios.
@@ -150,6 +152,8 @@ Who evaluates trades independence against context and cost.
 ## 6.3 Evidence and Continuous Evaluation
 
 A review is a judgment at one point in time. Evidence turns its assumptions into measurements, and continuous evaluation keeps the judgment valid while the system and its context change.
+
+Evaluation evidence also informs portfolio decisions. Repeated findings about a system, such as poor resilience, high change cost or unsupported technology, are inputs to its business and technical fit assessment. The *Enterprise Architecture Handbook* explains how the enterprise assesses that fit across the application portfolio in [Section 11.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch11-application-portfolio-management.html#sec-business-technical-fit).
 
 ### 6.3.1 Architecture Fitness Functions
 

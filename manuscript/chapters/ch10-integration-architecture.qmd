@@ -19,6 +19,8 @@ Integration architecture is the architecture of failure semantics. The contract 
 
 An integration style is the combination of interaction pattern, transport and failure model chosen for one interface; the foundations are the boundary and ownership decisions that must precede it.
 
+A solution chooses integration styles for its own flows, but most organizations already prefer some styles and run shared integration platforms. Start from those preferences and record any deviation. The *Enterprise Architecture Handbook* treats integration styles at enterprise scale in [Section 12.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch12-enterprise-integration-and-api-strategy.html#sec-integration-styles).
+
 ### 10.1.1 Boundaries and Ownership
 
 **Definition.** An integration boundary is the line at which one owner's state stops being authoritative and another owner's responsibility begins.
@@ -156,6 +158,8 @@ Choose how the caller learns the outcome of a request.
 ## 10.2 Integration Contracts, Compatibility and API Design
 
 A contract is the set of documents and tests that make an interface's behavior reviewable before it is used and verifiable after it changes.
+
+At solution level, a contract is an agreement between systems and teams. The enterprise decides which APIs are managed as products, and each team decides how its API evolves. The *Enterprise Architecture Handbook* covers API strategy and API products in [Section 12.3](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch12-enterprise-integration-and-api-strategy.html#sec-api-strategy), and the *Software Architecture Handbook* covers API evolution and versioning inside one system in [Section 12.4](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch12-api-design.html#sec-api-evolution).
 
 ### 10.2.1 API Contracts and OpenAPI
 
@@ -300,6 +304,8 @@ Choose how a breaking change will be delivered.
 ## 10.3 Reliable Delivery and Distributed Consistency
 
 Reliable delivery is achieved by protecting two separate things: the publication of a fact after it is committed, and the application of that fact exactly once to business state.
+
+Reliable delivery between systems relies on each system publishing and consuming messages safely. The *Software Architecture Handbook* shows how to implement the transactional outbox and inbox in [Section 15.3](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch15-distributed-workflows-resilience.html#sec-outbox-inbox).
 
 ### 10.3.1 Transactional Outbox
 
@@ -474,6 +480,8 @@ Choose where authorization is enforced on an integration.
 ## 10.6 Integration Platforms and Legacy Connectivity
 
 Sections 10.1 to 10.5 decide how two systems interact and what their contract guarantees. This section addresses a separate decision: what, if anything, sits between them. Mediation can be a library, a broker, a service bus, a managed integration platform or a workflow engine, and each option moves routing, transformation, ownership and failure to a different place. Which platforms an organization standardizes on is an enterprise architecture decision; this section covers how a solution uses that standard, questions it or requests an exception (4.5). Products appear only as labeled examples. Their categories overlap and change, so confirm current capabilities at selection time.
+
+Integration platforms are usually shared across the enterprise, with their own owners, funding and rules for use. The *Enterprise Architecture Handbook* covers integration governance and enablement in [Section 12.5](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch12-enterprise-integration-and-api-strategy.html#sec-integration-governance).
 
 ### 10.6.1 Mediation Topologies
 

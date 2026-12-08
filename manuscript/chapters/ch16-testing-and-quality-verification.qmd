@@ -17,6 +17,8 @@ Tests are the evidence behind every architectural claim. Derive them from the pr
 
 The strategy is the plan for verification. The units below cover what it contains, the levels it uses, their proportions and how quality scenarios become tests.
 
+The solution test strategy decides what must be proven across systems. Each team then designs its own portfolio of tests. The *Software Architecture Handbook* sets out the complete test portfolio for one system in [Section 16.8](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch16-testable-architecture.html#sec-test-portfolio).
+
 ### 16.1.1 Contents of a Test Strategy
 
 **Definition.** A test strategy is a short living document that fixes what is verified, at which level, with which environments and data, and against which gate — proportionate to risk, and far shorter than a catalog of test cases.
@@ -169,6 +171,8 @@ Functional tests show that features work; the tests in this section show that th
 
 ![Figure 16.3 — From a quality scenario to verification methods, environments and a gate](../../assets/diagrams/rendered/ch14-quality-verification-map.png){#fig-16-3 width="100%" fig-alt="A priority quality scenario is mapped to four verification methods — load, stress and soak tests; fault injection and recovery drills; security scans and penetration tests; and migration rehearsal with compatibility tests — run in the pipeline, a production-like environment or production behind a canary or flag. All feed a gate decision with recorded evidence."}
 
+Quality attribute tests at solution level exercise the whole call chain. Component-level performance tests catch regressions earlier and closer to the code. The *Software Architecture Handbook* covers performance testing for one system in [Section 16.7](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch16-testable-architecture.html#sec-performance-testing).
+
 ### 16.3.1 Performance and Failure Testing
 
 **Definition.** Performance and failure testing measures how a system behaves at and beyond its expected load, and when a dependency or component fails.
@@ -260,6 +264,8 @@ Where a quality attribute is tested trades realism against risk to users and dat
 ## 16.4 Test Effectiveness and Evidence
 
 A suite earns trust when it finds the defects that matter and when its results can be shown later. The units below measure the first and preserve the second.
+
+Test evidence often doubles as control evidence. When an enterprise control framework requires a test, the solution's test record should name the control it satisfies. The *Enterprise Architecture Handbook* covers control frameworks and compliance mapping in [Section 15.5](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.html#sec-control-frameworks).
 
 ### 16.4.1 Test Effectiveness and Mutation Testing
 

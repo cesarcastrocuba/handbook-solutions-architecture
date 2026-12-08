@@ -21,6 +21,8 @@ Application architecture is the discipline of keeping boundaries meaningful as d
 
 Decomposition decides where one deployable unit ends and another begins, and therefore which changes require coordination.
 
+The solutions architect selects a style for the solution as a whole and decides where the boundaries between systems fall. Each system's team then selects and combines styles for its internals. The *Software Architecture Handbook* covers that selection in [Section 4.7](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch04-architectural-styles.html#sec-selecting-styles).
+
 ### 11.1.1 Application Boundaries
 
 **Definition.** An application boundary is the line around a cohesive set of responsibilities that share a model, an owner and a set of invariants.
@@ -86,6 +88,8 @@ Decide when a module becomes a service.
 ## 11.2 Internal Structure and Domain Modeling
 
 Internal structure decides how dependencies run inside a unit; domain modeling decides what the unit protects.
+
+The solution's domain boundaries should line up with the enterprise capability map, so that each system serves a clear capability and owner. The *Enterprise Architecture Handbook* relates capabilities, domains and bounded contexts in [Section 8.5](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch08-business-capability-modelling.html#sec-capabilities-domains), and the *Software Architecture Handbook* designs bounded contexts inside the code in [Section 8.3](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch08-strategic-ddd.html#sec-bounded-contexts).
 
 ### 11.2.1 Layered, Hexagonal and Clean Architecture
 
@@ -258,6 +262,8 @@ Choose how the application will serve reads before adding a projection or cache.
 
 Communication choices decide how failure propagates between components; resilience and scalability decide what the application does about it.
 
+Resilience is designed at solution level, as timeout budgets and degraded modes across a call chain, and implemented in each system's clients. The *Software Architecture Handbook* covers timeouts, retries and circuit breakers in code in [Section 15.4](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch15-distributed-workflows-resilience.html#sec-timeouts-retries-breakers).
+
 ### 11.4.1 Communication Between Components
 
 **Definition.** Communication design is the choice between an in-process call, a synchronous network call and an asynchronous message, made per interaction rather than per organization.
@@ -333,6 +339,8 @@ Choose how a dependency failure is isolated.
 ## 11.5 Application Security and Evolution
 
 Security and evolution decide whether the application can be changed safely and by whom.
+
+Every application a solution introduces, changes or replaces enters the enterprise portfolio, with a lifecycle state and a retirement date. The *Enterprise Architecture Handbook* covers application lifecycle and obsolescence in [Section 11.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch11-application-portfolio-management.html#sec-lifecycle-obsolescence).
 
 ### 11.5.1 Application Security
 
@@ -426,6 +434,8 @@ Choose how code is shared between services.
 ## 11.6 Client Application Architecture
 
 The client is the part of the solution that runs on hardware the team does not control, at a version it cannot always force and over a network it cannot rely on. Those conditions make client decisions architectural: they affect contracts, security boundaries, release independence and the way a pending business state is presented to a person.
+
+The solutions architect decides which client channels a solution supports and how they reach the back end. Each client's team then chooses rendering models and state management. The *Software Architecture Handbook* covers those choices in [Section 13.1](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch13-front-end-architecture.html#sec-rendering-models).
 
 ### 11.6.1 Client Types and Rendering Strategies
 
