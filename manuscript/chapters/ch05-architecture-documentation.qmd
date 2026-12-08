@@ -89,6 +89,10 @@ Figure 5.3 places the four views around the scenarios that exercise them, so the
 
 **Example.** For the reference checkout the description uses both lenses. In C4, the context view names the customer, payment provider, tax service and notification provider; the container view shows the checkout web application, Order service, Payments service, order store and outbox. In the 4+1 model, the logical view holds the Order and Payments domain model, the development view shows the services, modules and outbox library, the process view shows asynchronous confirmation, retry and reconciliation, and the physical view places both services in two zones behind a managed queue. The duplicate-charge scenario walks all four views and exposed the missing UNKNOWN branch before release. The consistency check found the payment provider named three different ways across context, sequence and deployment; the names were fixed in the diagrams and in the interface contract rather than explained away in prose.
 
+Solution views are a subset of what the enterprise models. When the organization keeps a shared metamodel and viewpoints, solution views that reuse them can be connected to the enterprise models instead of redrawn. The *Enterprise Architecture Handbook* covers enterprise viewpoints and stakeholder communication in [Section 5.3](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch05-modelling-and-architecture-repository.html#sec-viewpoints-communication).
+
+At the other end, each system's container and component views belong to the team that builds it. The *Software Architecture Handbook* shows how to keep those diagrams as code with the C4 model in [Section 22.2](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch22-architecture-as-code.html#sec-diagrams-c4).
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Documenting every view the notation allows. The description grows into a second, stale system that no one updates and no one trusts, so the expensive diagrams are ignored while the one whiteboard sketch everyone understands becomes the real architecture. Choose views from the decisions at hand, give each a named owner and a revision trigger, and retire it when it stops answering a live concern.
 :::
@@ -168,6 +172,8 @@ How much dynamic behavior to model is a scope decision: each branch is cheap to 
 ## 5.3 Documentation Practice
 
 A view set is useful only while readers can find it, trust it and act on it. This section covers how the description is organized and which standards and templates shape it, where it lives, how it reaches each audience and how it stays true.
+
+A solution description stays useful when the detail beneath it is kept by the teams that change it. The solutions architect documents what crosses system boundaries and links to the documentation that each team keeps with its code. The *Software Architecture Handbook* treats documentation close to the code in [Section 22.1](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch22-architecture-as-code.html#sec-docs-close-to-code).
 
 ### 5.3.1 Structure of an Architecture Description
 

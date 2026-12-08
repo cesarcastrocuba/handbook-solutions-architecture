@@ -17,6 +17,8 @@ Safe change comes from small, reversible, well-evidenced releases, not from heav
 
 A delivery pipeline is the path a change follows from commit to production, and release strategy is how much of production that path exposes at once. Both are architectural decisions, because they set the batch size, the evidence and the reversibility the team will have when something goes wrong.
 
+The solution defines release strategies and the order of deployment across systems. Each team builds its own pipeline and branching practice. The *Software Architecture Handbook* covers trunk-based development and continuous delivery in [Section 21.4](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch21-designing-for-deployment.html#sec-trunk-based-cd).
+
 ### 15.1.1 CI/CD and Release Governance
 
 **Definition.** Continuous integration is the practice of merging every change into a shared mainline and verifying it with automated builds and tests. Continuous delivery keeps the result permanently releasable, and release governance is the set of gates, records and authorities that decide when a verified artifact may move forward.
@@ -138,6 +140,8 @@ How much environment separation the delivery path needs depends on the risk of t
 
 Configuration, schema and exposure change independently of code, and each of them can break a release that the pipeline reported as green. This section treats them as deployable artifacts with their own compatibility rules.
 
+Safe change at solution level relies on each system being able to separate deployment from release. The *Software Architecture Handbook* covers feature flags and progressive delivery in [Section 21.5](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch21-designing-for-deployment.html#sec-feature-flags).
+
 ### 15.2.1 Configuration Management
 
 **Definition.** Configuration is every value that varies between deployments: endpoints, resource sizes, timeouts, feature settings, credential references and environment identity.
@@ -209,6 +213,8 @@ How a change should be exposed depends on whether it needs reversibility, select
 
 A deployed service is not an operable one. Readiness is demonstrated by evidence the team produced before go-live, and service management keeps that evidence current afterwards.
 
+Production readiness for a solution plugs into the organization's service management practice: incident, problem, change and service-level processes that already exist. The *Enterprise Architecture Handbook* positions ITIL and ISO/IEC 20000 in [Section 4.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch04-adjacent-frameworks-and-bodies-of-knowledge.html#sec-service-management-frameworks).
+
 ### 15.3.1 Operational Readiness
 
 **Definition.** A production-ready service is one that a named team can detect, diagnose, restore and verify without discovering its dependencies during an incident.
@@ -263,6 +269,8 @@ The strength of the readiness gate should match the cost of being wrong in the f
 ## 15.4 Change Enablement and Approval
 
 Every change to production carries risk, and organizations control that risk through change approval. The architect needs to understand the approval models in use, because they constrain release frequency, batch size and pipeline design — and because a poorly chosen model can increase the risk it is meant to reduce.
+
+Change approval for a solution is one step in a larger chain of IT governance, service management and portfolio processes. The *Enterprise Architecture Handbook* explains how architecture governance integrates with those processes in [Section 18.5](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch18-enterprise-architecture-governance.html#sec-governance-integration).
 
 ### 15.4.1 Architecture Review versus Change Approval
 

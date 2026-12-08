@@ -21,6 +21,8 @@ A platform is a product with users, a contract and an owner, not a collection of
 
 Before a platform is designed, it needs a definition that separates it from other shared assets, a scope, and evidence that it is needed at all.
 
+A solution consumes platforms that are planned and funded at enterprise level. Knowing which platforms the enterprise invests in, and which it is retiring, tells the solutions architect where to build. The *Enterprise Architecture Handbook* covers the platform portfolio in [Section 14.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch14-cloud-and-platform-strategy.html#sec-platform-portfolio).
+
 ### 17.1.1 What a Platform Is
 
 **Definition.** An internal platform is a curated set of capabilities — such as delivery pipelines, runtime environments, identity, secrets, data stores and observability — offered to the teams that build and run solutions through self-service interfaces, with a named owner, a documented contract and a support path.
@@ -147,6 +149,8 @@ Should the use of a platform capability be mandatory?
 ## 17.3 Responsibilities and Team Interactions
 
 A platform moves work from many teams to one. The architecture must state which work moved, which did not, and how the teams interact around the boundary.
+
+Platform interactions also shape the teams that build each system, their cognitive load and their code ownership. The *Software Architecture Handbook* covers team topologies and cognitive load for one system in [Section 24.2](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch24-socio-technical-architecture.html#sec-team-topologies).
 
 ### 17.3.1 The Platform Responsibility Model
 
@@ -382,6 +386,8 @@ How should workloads share the platform?
 ## 17.7 Guardrails and Compliance by Default
 
 A platform is the most effective place to enforce standards, because one control reaches every workload. Guardrails (4.3) implemented in the platform make the controls part of the path rather than a review afterwards.
+
+Platform guardrails apply enterprise standards automatically. The enterprise decides which standards become paved roads and which remain policies to review. The *Enterprise Architecture Handbook* covers guardrails and paved roads in [Section 6.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch06-enterprise-principles-policies-and-standards.html#sec-guardrails-paved-roads).
 
 ### 17.7.1 Policy as Code
 
@@ -626,6 +632,8 @@ How should platform costs reach the consuming teams?
 ## 17.11 Build, Buy or Compose
 
 Few organizations need to build a platform from parts. The sourcing question is asked for each capability: what to build, what to buy and what to compose from provider services and open-source components.
+
+Build, buy or compose is a sourcing decision, and the enterprise usually has a sourcing strategy with preferred suppliers and limits on dependence. The *Enterprise Architecture Handbook* treats sourcing, suppliers and ecosystems in [Section 20.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch20-operating-model-and-organization-design.html#sec-sourcing-ecosystems).
 
 ### 17.11.1 Sourcing Options
 

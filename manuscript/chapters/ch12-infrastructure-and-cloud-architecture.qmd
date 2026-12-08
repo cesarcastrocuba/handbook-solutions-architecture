@@ -23,6 +23,8 @@ Infrastructure architecture maps workload requirements to isolation, recovery an
 
 Foundations are the decisions made before the first workload lands: where it lives, what isolates it, who is responsible for which control and how it is reached.
 
+Workload placement for a solution follows the enterprise cloud strategy: which providers, regions and service models are allowed, and where exit and sovereignty constraints apply. The *Enterprise Architecture Handbook* covers that strategy in [Section 14.1](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch14-cloud-and-platform-strategy.html#sec-enterprise-cloud-strategy).
+
 ### 12.1.1 Landing Zones
 
 **Definition.** A landing zone is the governed foundation for workloads: account or subscription hierarchy, identity, network, policy, logging, budgets and deployment baselines, established before workloads proliferate.
@@ -225,6 +227,8 @@ The runtime platform decides how workloads are packaged, placed, scaled and repl
 
 A platform is the set of reusable capabilities — delivery pipelines, workload identity and secrets, observability, service templates and a support model — that a workload team consumes as an internal product, so that each team does not rebuild them and a control is implemented once. Infrastructure must provide what the platform composes: capacity and placement, network segmentation and traffic entry, storage, runtime isolation, workload identity and the landing-zone controls that make shared tenancy safe. Chapter 17 designs the platform itself: its product model, interfaces, tenancy, guardrails, reliability, measures and economics.
 
+The solution chooses the runtime platform. Each system then packages itself to run on it, with images, configuration and health checks. The *Software Architecture Handbook* treats packaging and containers in [Section 21.3](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch21-designing-for-deployment.html#sec-packaging-containers).
+
 ### 12.3.1 Runtime Limits and Isolation
 
 **Definition.** Runtime limits are the constraints an execution model places on a workload, such as duration, memory, connections and concurrency; runtime isolation is the strength of the boundary between workloads that share hosts.
@@ -299,6 +303,8 @@ Where should service-to-service traffic policy be enforced?
 ## 12.4 Availability, Recovery and Continuity
 
 Availability protects a service against component failure; recovery and continuity protect the business against the loss of a region, a dataset or a whole capability.
+
+Recovery objectives for a solution should derive from the importance of the business services it supports and from the impact tolerances the enterprise has set for them. The *Enterprise Architecture Handbook* covers operational resilience and continuity in [Section 15.6](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.html#sec-operational-resilience).
 
 ### 12.4.1 High Availability and Fault Domains
 
@@ -391,6 +397,8 @@ Choose how recovery will be proven.
 ## 12.5 Infrastructure Automation and Economics
 
 Automation makes infrastructure reproducible; economics makes it affordable. Both are architecture decisions because both constrain what the solution can change safely.
+
+A solution's cloud costs are allocated, reported and optimized within an enterprise practice of cloud financial management. Tag resources and set budgets so that the solution's costs appear in that practice. The *Enterprise Architecture Handbook* treats cloud financial management at enterprise scale in [Section 14.5](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch14-cloud-and-platform-strategy.html#sec-cloud-financial-management).
 
 ### 12.5.1 Infrastructure as Code
 

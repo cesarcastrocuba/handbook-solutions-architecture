@@ -19,6 +19,10 @@ Change is cheapest when it is incremental, reversible and measured. Modernize in
 
 Modernization is a portfolio of small, reversible moves rather than a single replacement program. The section covers the options available per capability, the pattern that lets old and new implementations coexist safely, and the data work that usually decides whether a migration succeeds.
 
+A solution modernizes one capability. The enterprise sequences many such modernizations across the portfolio and decides which systems are retained, replaced or retired. The *Enterprise Architecture Handbook* treats portfolio-level modernization in [Section 19.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch19-enterprise-transformation-and-modernization.html#sec-portfolio-modernization).
+
+Inside each system, the migration is carried out step by step, with patterns such as the strangler fig and branch by abstraction. The *Software Architecture Handbook* covers incremental migration patterns in [Section 11.5](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch11-decomposition.html#sec-migration-patterns).
+
 ### 18.1.1 Modernization Options
 
 **Definition.** Modernization options are the standard ways of changing how a capability is delivered and operated, usually summarized as the “Rs” of migration; naming varies between sources, and the set below follows a widely used seven-option version that originated in cloud migration guidance.
@@ -103,6 +107,8 @@ How should a legacy capability be modernized?
 Economic reasoning turns architecture options into comparable propositions: what the organization pays over the life of the solution, what risk it carries, what it can reverse, and what each unit of delivered value costs. Other chapters apply the same reasoning to their own cost drivers: infrastructure cost and capacity (12.5.2), platform economics and chargeback (17.10) and the cost of AI capabilities (19.7).
 
 ![Figure 18.2 — Sourcing economics: options, total cost, exit and unit cost](../../assets/diagrams/rendered/ch13-economics.png){#fig-18-2 width="100%" fig-alt="A capability with a sourcing decision has three options — build, buy or SaaS, and managed service — each with one-time, recurring, risk and exit costs. They are compared by multi-year TCO and benefit per cost and recorded in an ADR with assumptions and a review trigger, an exit plan with a protected portability boundary, and unit cost at normalized demand. Operating evidence can change the ranking."}
+
+A solution's costs and benefits are compared with other investments in the enterprise portfolio. The *Enterprise Architecture Handbook* treats total cost of ownership at enterprise scale in [Section 17.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch17-investment-portfolio-and-value-management.html#sec-total-cost-ownership) and business cases for architecture in [Section 17.1](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch17-investment-portfolio-and-value-management.html#sec-business-cases).
 
 ### 18.2.1 Technical Debt
 
@@ -206,6 +212,10 @@ How should a capability be sourced?
 Evolution is sustainable when each change leaves the estate easier to change than before, and when the sequence of changes is planned rather than discovered.
 
 ![Figure 18.3 — Roadmap waves, retirement gates and debt repayment](../../assets/diagrams/rendered/ch13-roadmap.png){#fig-18-3 width="100%" fig-alt="Migration waves toward a target state of capabilities, owners and SLOs. Each wave is planned with a rollback boundary, slices migrate with a single authoritative writer, a parallel run and reconciliation, and exit criteria decide whether the legacy path is retired with the cost reduction recorded or corrected and rolled back. Waves repeat until the roadmap ends, with debt repayment capacity reserved in each."}
+
+A solution roadmap is one input to the enterprise roadmap, which sequences work across many solutions. The *Enterprise Architecture Handbook* covers roadmap formats and communication in [Section 16.5](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch16-gap-analysis-roadmaps-and-transition-architectures.html#sec-roadmap-formats).
+
+Sustainable evolution also depends on how each system manages its technical debt. The *Software Architecture Handbook* explains how to identify, classify and prioritize debt in [Section 23.2](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch23-evolving-architecture.html#sec-technical-debt).
 
 ### 18.3.1 Efficiency and Sustainability
 

@@ -20,6 +20,8 @@ An AI architecture is only as trustworthy as its data provenance, authorization,
 
 The fundamentals define the vocabulary, the component map and the quality attributes that the rest of the chapter assumes. They also explain why an AI solution cannot be reviewed with the methods of a deterministic system alone.
 
+A solution's AI capabilities should follow the enterprise AI strategy: which capabilities the organization invests in, and which use cases it has prioritized. The *Enterprise Architecture Handbook* covers AI strategy and capabilities in [Section 22.1](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch22-enterprise-ai-strategy-and-governance.html#sec-ai-strategy).
+
 ### 19.1.1 Definitions and Boundaries
 
 **Definition.** AI architecture is the design of the system around a model: the data it may use, the context it receives, the authority it exercises and the evidence that its behavior is acceptable; artificial intelligence is the broad field, machine learning learns patterns from data, deep learning uses multi-layer networks, and generative AI produces text, images, code or other content.
@@ -122,6 +124,8 @@ Table 19.2 lists the six patterns with the condition that justifies each one and
 **Why it is needed.** A demo prompt is not a production architecture: it lacks an evaluation baseline, retrieval authorization, provenance, cost and latency budgets, fallback and bounded tool permissions. Use batch inference for offline enrichment and streaming for interactive journeys. RAG changes what the model sees; fine-tuning changes learned behavior. Agents are justified only when a fixed workflow cannot express the task and tools can be tightly scoped. Integration contracts and reconciliation apply (Chapter 10, 10.2.3 and 10.4.4); application boundaries remain Chapter 11 concerns (11.1.2 and 11.3.1).
 
 **Example.** A support assistant first improves retrieval and reranking — a context change — before considering fine-tuning. Only when evaluation shows a format or reasoning gap that context cannot close does the team evaluate adaptation, and it records the decision with a rollback plan.
+
+The solution chooses the AI pattern, such as retrieval-augmented generation, an agent or a classifier. Each system then wraps the model in a component with defined contracts, limits and fallbacks. The *Software Architecture Handbook* covers model-backed components in [Section 25.1](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch25-ai-in-software-architecture.html#sec-model-backed-components).
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Starting with the most capable pattern. A team builds an agent with broad tool access because the demonstration was impressive, then discovers that most requests need a fixed sequence and a cited answer. The agent adds latency, cost and an authorization surface for no measured benefit. Start with the simplest pattern, measure the gap, and justify each escalation with evaluation evidence.
@@ -246,6 +250,8 @@ Model and platform selection is the choice of which model, hosted where, with wh
 
 ![Figure 19.4 — Model selection as an evidence-based decision](../../assets/diagrams/rendered/ch16-model-selection.png){#fig-19-4 width="100%" fig-alt="A representative evaluation set with acceptance thresholds is fixed before comparing models. Weighted criteria — quality, latency, cost, privacy, operations, portability and exit — compare four options: managed API, self-hosted, hybrid routing, and fine-tuned or adapted model. The choice is recorded in an ADR with evidence, uncertainty, fallback and reassessment triggers, and a provider, price or workload change reopens the comparison."}
 
+Model and platform selection for a solution starts from the shared AI platforms and data foundations that the enterprise provides. The *Enterprise Architecture Handbook* covers them in [Section 22.4](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch22-enterprise-ai-strategy-and-governance.html#sec-ai-platforms).
+
 ### 19.4.1 Capability and Quality
 
 **Definition.** Capability and quality is the degree to which a model meets the task’s acceptance criteria on representative, failure and adversarial inputs.
@@ -340,6 +346,8 @@ AI security extends conventional security with threats that arrive through conte
 
 ![Figure 19.5 — Trust path, untrusted content and control points](../../assets/diagrams/rendered/ch16-security.png){#fig-19-5 width="100%" fig-alt="A trust path from user or workload identity through the application, the orchestrator that separates instructions from data, retrieval with query-time ACL, tenant and purpose filters, the model endpoint, and tools that act with least privilege, approval, audit and a kill switch. Untrusted content — documents, pages and tool responses — enters along the path and may carry instructions or request actions."}
 
+AI governance in a solution applies the enterprise's AI policy, risk classification and regulatory obligations. The *Enterprise Architecture Handbook* covers AI governance and regulation in [Section 22.3](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch22-enterprise-ai-strategy-and-governance.html#sec-ai-governance).
+
 ### 19.5.1 Threat Model
 
 **Definition.** An AI threat model is the structured analysis of how an AI system can be made to misbehave, leak data, take unauthorized actions or consume resources, mapped to the controls that reduce each risk.
@@ -432,6 +440,8 @@ Where should authorization be enforced?
 Reliability for AI is the ability to keep producing acceptable outcomes as models, data, prompts and providers change; it is measured by evaluation and monitoring, not by uptime alone.
 
 ![Figure 19.6 — Evaluation and release loop with a versioned manifest](../../assets/diagrams/rendered/ch16-evaluation.png){#fig-19-6 width="100%" fig-alt="A golden set with expected sources, acceptable answers and hard negatives drives offline evaluation by critical slice with thresholds and confidence intervals. If every critical slice is at least as good, a release ships with a manifest of model, prompt, index, tools, evaluation set and configuration. Online evaluation watches canaries, sampled reviews, groundedness, safety and cost; when behaviour or data change, the team rolls back, re-indexes, retrains or adds review, setting a new baseline."}
+
+Reliability targets for an AI solution become quality attributes of each model-backed component: accuracy, latency, cost and safe failure. The *Software Architecture Handbook* covers those quality attributes in [Section 25.2](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch25-ai-in-software-architecture.html#sec-ai-quality).
 
 ### 19.6.1 Offline Evaluation
 

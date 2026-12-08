@@ -66,6 +66,8 @@ Enterprise frameworks set direction and guardrails; description frameworks make 
 
 ![Figure 8.2 — From enterprise direction to solution evidence](../../assets/diagrams/rendered/ch15-frameworks.png){#fig-8-2 width="100%" fig-alt="The TOGAF cycle — architecture vision, business, information systems and technology architectures, opportunities and solutions, migration planning, implementation governance and change management — with a solution team beside it. The vision passes scope and drivers to the team, which works with arc42, C4, ADRs, ICDs and tests and returns evidence to implementation governance; change management starts the next cycle."}
 
+This chapter positions enterprise frameworks from the solutions architect's point of view: what to take from them and when. The *Enterprise Architecture Handbook* applies the TOGAF Standard and the ADM at enterprise scale in [Section 3.1](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch03-enterprise-architecture-frameworks.html#sec-togaf-adm) and explains how to select and combine frameworks for a practice in [Section 3.7](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch03-enterprise-architecture-frameworks.html#sec-selecting-frameworks).
+
 ### 8.2.1 TOGAF Standard and the ADM
 
 **Definition.** The TOGAF Standard, published by The Open Group, provides enterprise architecture concepts, governance guidance and the Architecture Development Method (ADM), an iterative cycle that runs from an architecture vision through business, information systems and technology architectures to migration planning and implementation governance, with requirements management at its center.
@@ -158,6 +160,8 @@ Methods answer different questions: elicitation, design, decision, evaluation, e
 
 ![Figure 8.3 — Methods in sequence, with evaluation feeding design](../../assets/diagrams/rendered/ch15-methods.png){#fig-8-3 width="100%" fig-alt="Methods in sequence: prioritized quality scenarios from a QAW feed design decisions using ADD, DDD and Event Storming, which are recorded in ADRs and evaluated with ATAM, whose iteration returns to design. An economic comparison with CBAM and multi-year TCO follows, and assurance through review records and fitness functions closes the chain."}
 
+Collaborative modelling methods, such as domain storytelling and event storming, connect solution-level design to the language of the business. The *Software Architecture Handbook* explains how teams use them to find bounded contexts in [Section 8.5](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch08-strategic-ddd.html#sec-collaborative-modeling).
+
 ### 8.3.1 ATAM
 
 **Definition.** The Architecture Tradeoff Analysis Method (ATAM), developed at the Software Engineering Institute, evaluates an architecture against prioritized quality attribute scenarios.
@@ -243,6 +247,8 @@ How much evaluation does a design need?
 Laws, regulations, contractual standards and assurance schemes differ in legal force and scope, and none applies to every solution: legal, privacy and compliance owners decide applicability, while the architect translates applicable obligations into requirements, decisions, controls and evidence (4.1.1).
 
 ![Figure 8.4 — Determining whether an instrument applies and what it requires](../../assets/diagrams/rendered/ch15-regulatory.png){#fig-8-4 width="100%" fig-alt="Decision flow for a law, regulation, standard or scheme. If it does not apply to our role, sector and jurisdiction, the exclusion is recorded with a reason and review date. If it applies, the legal or compliance owner confirms the scope, the obligation becomes a requirement and control, and evidence is defined and owned. Changes of role, sector or edition trigger a new review."}
+
+A solution maps its obligations to controls for its own scope. Enterprises map the same regulations to control frameworks once and reuse that mapping across solutions, so the solution should start from it. The *Enterprise Architecture Handbook* covers control frameworks and compliance mapping in [Section 15.5](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.html#sec-control-frameworks).
 
 ### 8.4.1 Laws and Regulations
 

@@ -41,6 +41,8 @@ A decision is durable only when its alternatives, criteria, consequences and rev
 
 **Example.** In the reference checkout, raising the default retry count on an internal HTTP client is a team standard: local, reversible and owned by the team that maintains the client. Moving order acceptance from a synchronous payment authorization to an asynchronous workflow with a pending state is significant. It changes a customer-visible state model, adds a reconciliation obligation and is expensive to unwind once downstream systems consume the pending state. The first is reviewed in code; the second needs an ADR before implementation starts.
 
+The significance test above works at solution level: cost of reversal, cross-team impact and risk. The same test applies inside one system, where the cost of change is measured in modules, contracts and migrations. The *Software Architecture Handbook* applies it at code level in [Section 1.2](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch01-software-architecture-foundations.html#sec-architectural-significance).
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Deciding significance by novelty — recording the unfamiliar technology and skipping the boring decision. The record set then fills with tooling choices while tenancy boundaries, retention rules and data ownership stay undocumented. Those are the decisions that cost the most to reverse. Apply the impact and reversibility tests to the consequence of the choice, not to how interesting it is to make it.
 :::
@@ -189,6 +191,8 @@ An Architecture Decision Record (ADR) is a short record of one significant decis
 
 An ADR is not meeting minutes and not a statement of product preference. It must explain why an option was chosen and what was intentionally traded away. Appendix A.5 contains a complete example; Appendix B contains a template. Chapter 19 (19.4.6) shows how to record model and platform selection, including evaluation evidence and reassessment triggers, as an ADR.
 
+The solutions architect owns the ADRs that cross systems and teams, and each team keeps its own records for decisions inside its system. Keeping both in version control, close to the code they govern, makes them easier to find and review. The *Software Architecture Handbook* shows how to keep decision records in the repository in [Section 22.3](https://cesarcastrocuba.github.io/handbook-software-architecture/manuscript/chapters/ch22-architecture-as-code.html#sec-decision-records).
+
 ### 3.4.1 ADR Lifecycle
 
 **Definition.** The ADR lifecycle is the set of explicit states a record moves through, each with a named owner and a visible reason for the transition.
@@ -286,6 +290,8 @@ Figure 3.5 follows the links end to end, from outcome through decision and test 
 **Why it is needed.** Without the sequence, decisions are made in a different order on every team: someone proposes a solution before the concern is stated, and the criteria are reverse-engineered to fit. Without the links, a review can only ask whether the design looks reasonable, not whether it follows from a requirement. The quality of a decision is judged by whether it was justified by the evidence available, transparent about uncertainty and designed to be revisited — not by whether it later proves universally optimal. Evidence that the process is working is an ADR whose identifiers appear in the interface document and in the test name that proves the consequences.
 
 **Example.** In the file-settlement case, the ICD defines message identity and retry semantics, the LLD defines consumer idempotency, and a crash-recovery test proves that acknowledged files are processed without duplicated financial effects. A settlement batch fails at 02:00 and the on-call engineer needs to know whether to replay it. The chain answers in minutes: the requirement identifier leads to ADR-001, which accepts duplicate delivery, and to the crash-recovery test that proves only one business effect is committed, so replay is safe. Without the chain the engineer would replay blindly or escalate, and the incident would set the precedent.
+
+A solution decision process works only inside a wider allocation of decision rights: which questions the solution may settle, and which must go to a design authority or an architecture board. The *Enterprise Architecture Handbook* sets out those structures and their decision rights matrices in [Section 18.1](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch18-enterprise-architecture-governance.html#sec-governance-structures).
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Keeping traceability in a spreadsheet that a project manager updates by hand. The links rot within a release, the review cites identifiers that no longer exist, and the architecture appears unsupported even where the reasoning was sound. Trace only what a review or an incident actually needs, and carry the identifiers in the artifacts themselves — the ADR, the interface document, the test name — so the links move when the work moves.

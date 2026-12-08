@@ -5,7 +5,7 @@
 | Title | Solutions Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 6.0.9 |
+| Version | 6.1 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -53,6 +53,7 @@
 | 6.0.7 | December 2026 | Reading-site Start reading at the Introduction, phone section dots and sections that stay visible after a jump (toolkit 0.22.0) |
 | 6.0.8 | December 2026 | Reading-site search results keep the "Use this chapter when" list on its lines (toolkit 0.22.1) |
 | 6.0.9 | December 2026 | Accessibility: every figure carries a written text alternative, and the Document Control subsections are level-2 headings so the heading outline skips no level |
+| 6.1 | December 2026 | Companion handbooks: the Introduction and Chapters 1–19 link each topic to the section of the *Enterprise Architecture Handbook* that gives its enterprise context and to the section of the *Software Architecture Handbook* that gives its implementation inside one system |
 
 Section and chapter numbers in this history follow the current numbering, so each reference leads to the content it describes.
 
