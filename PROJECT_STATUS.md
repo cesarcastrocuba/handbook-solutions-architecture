@@ -25,7 +25,7 @@ Appendices A–J, Conclusions and References, in the edition `6.0.0` order (DEC-
 1. Publish checklist exports as release assets; the `release-assets` Makefile target copies generated exports to `$(RELEASE_ASSETS_DIR)`. Gap G6 closes once a template that ships hub change 0057 is released.
 2. Restore the analytic Index, glossary pointers and cross-reference links, and close numbering gaps in the hub.
 3. Edition `6.0.9` (DEC-037) is published: all 131 figures carry a `fig-alt` text alternative and the Document Control subsections are level-2 headings. The Owner checked the preview DOCX in desktop Word and approved the tag on 2026-12-05; release run 47579415539 published it from `3c8190d` (PR 53), hub catalog PR 229 lists it and the reading site serves it.
-4. Edition `6.1.0` (DEC-038) is prepared: the Introduction and Chapters 1–19 reference the *Enterprise Architecture Handbook* and the *Software Architecture Handbook* section by section. It needs the Owner's review of the pull request and approval of the tag `v6.1.0`.
+4. Edition `6.1.0` (DEC-038) is prepared: the Introduction and Chapters 1–19 reference the *Enterprise Architecture Handbook* and the *Software Architecture Handbook* section by section. The Owner merged PR 55 on 2026-12-08 and approved a pre-release `v6.1.0-rc.1` to check the links on the published sites; Document Control states `6.1 (pre-release 6.1.0-rc.1)` and Status `Pre-release` until the final `v6.1.0`, which needs the Owner's approval.
 
 ## Book tooling boundaries
 
