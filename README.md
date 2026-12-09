@@ -3,11 +3,18 @@
 A vendor-neutral, practical handbook for designing, evaluating, documenting and governing software
 and solution architectures.
 
-This is the platform edition of the handbook, built with the
-[Handbook Hub](https://github.com/cesarcastrocuba/handbooks-hub) toolkit `0.13.0` and the standard
-profile `1.1.0`. It was created from the hub template `template-v1.6.0`, and its content is being
-imported in slices from the author's frozen reference edition `v3.0.0` (see
-[`DECISIONS.md`](DECISIONS.md), `DEC-001`).
+Read it online at https://cesarcastrocuba.github.io/handbook-solutions-architecture/ or download
+the PDF, Word, HTML and Markdown editions from the
+[latest release](https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/latest).
+It is part of an architecture trilogy with the
+[*Software Architecture Handbook*](https://github.com/cesarcastrocuba/handbook-software-architecture)
+and the [*Enterprise Architecture Handbook*](https://github.com/cesarcastrocuba/handbook-enterprise-architecture),
+and is listed in the [Handbook Hub](https://cesarcastrocuba.github.io/handbooks-hub/).
+
+The book is built with the [Handbook Hub](https://github.com/cesarcastrocuba/handbooks-hub) toolkit
+and the standard profile at the exact versions pinned in [`book.yaml`](book.yaml). It was created
+from the hub template and imported from the author's frozen reference edition `v3.0.0`
+(see [`DECISIONS.md`](DECISIONS.md), `DEC-001`); the import is complete.
 
 Status: [`PROJECT_STATUS.md`](PROJECT_STATUS.md) · Decisions: [`DECISIONS.md`](DECISIONS.md) ·
 Contributing: [`AGENTS.md`](AGENTS.md) · Licensing: [`NOTICE.md`](NOTICE.md)
