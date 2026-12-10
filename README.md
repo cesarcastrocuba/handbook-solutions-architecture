@@ -13,7 +13,7 @@ It is part of an architecture trilogy with the
 and the [*Enterprise Architecture Handbook*](https://github.com/cesarcastrocuba/handbook-enterprise-architecture),
 and is listed in the [Handbook Hub](https://cesarcastrocuba.github.io/handbooks-hub/).
 
-The book is built with the [Handbook Hub](https://github.com/cesarcastrocuba/handbooks-hub) toolkit
+The book is built with the [HandbookForge](https://github.com/cesarcastrocuba/handbookforge) toolkit
 and the standard profile at the exact versions pinned in [`book.yaml`](book.yaml). It was created
 from the hub template and imported from the author's frozen reference edition `v3.0.0`
 (see [`DECISIONS.md`](DECISIONS.md), `DEC-001`); the import is complete.
