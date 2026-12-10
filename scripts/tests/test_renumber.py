@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import renumber  # noqa: E402
-from handbook_toolkit.xref_links import PREVIOUS_REF  # noqa: E402
+from handbookforge.xref_links import PREVIOUS_REF  # noqa: E402
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'renumber.py'
 REPO = Path(__file__).resolve().parents[2]
