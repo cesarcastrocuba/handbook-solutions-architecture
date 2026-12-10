@@ -18,7 +18,7 @@ Model:
 * OLD numbers are the literals in headings, figure alt text and figure ids; the
   OLD table numbers come from --base because tables carry no literal number.
 * A reference is rewritten only when the pinned toolkit would treat it as a
-  reference (``handbook_toolkit.xref_links``); version-like numbers, units and
+  reference (``handbookforge.xref_links``); version-like numbers, units and
   measurements are left alone. A worded cue ("Section 4.9", "Section C.1.4",
   "Sections C.1.1-C.1.3") is always a reference, so it is rewritten even where
   the toolkit's version lookback suppresses the link.
@@ -115,7 +115,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 try:
-    from handbook_toolkit.xref_links import (
+    from handbookforge.xref_links import (
         BARE_CHAPTER_HEADERS,
         REFERENCE,
         _protected_spans,

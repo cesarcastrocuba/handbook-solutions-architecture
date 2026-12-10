@@ -38,11 +38,11 @@ Contributing: [`AGENTS.md`](AGENTS.md) · Licensing: [`NOTICE.md`](NOTICE.md)
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-make check TOOLKIT=.venv/bin/handbook-toolkit PYTHON=.venv/bin/python
+make check TOOLKIT=.venv/bin/handbookforge PYTHON=.venv/bin/python
 # Includes book-owned freshness/parity checks and unit tests, descriptor and cross-references.
 make checklist-exports PYTHON=.venv/bin/python  # generated files in _build/checklists/exports/
 make release-assets RELEASE_ASSETS_DIR=/path/to/assets PYTHON=.venv/bin/python  # copies checklist exports to release dir
-make full TOOLKIT=.venv/bin/handbook-toolkit PYTHON=.venv/bin/python
+make full TOOLKIT=.venv/bin/handbookforge PYTHON=.venv/bin/python
 # Full also builds the edition (Quarto 1.11.9, pdfinfo).
 ```
 

@@ -1,4 +1,4 @@
-TOOLKIT ?= handbook-toolkit
+TOOLKIT ?= handbookforge
 PYTHON ?= python3
 COMMIT ?= $(shell git rev-parse HEAD)
 OUTPUT ?= ../dist
