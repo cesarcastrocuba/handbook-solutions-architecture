@@ -3,7 +3,7 @@
 A vendor-neutral, practical handbook for designing, evaluating, documenting and governing software
 and solution architectures.
 
-Read it online at https://cesarcastrocuba.github.io/handbook-solutions-architecture/, on GitHub as
+Read it online at <https://cesarcastrocuba.github.io/handbook-solutions-architecture/>, on GitHub as
 Markdown with its figures on the [`read` branch](https://github.com/cesarcastrocuba/handbook-solutions-architecture/tree/read)
 (from edition 6.1.1), or download
 the PDF, Word, HTML and Markdown editions from the
