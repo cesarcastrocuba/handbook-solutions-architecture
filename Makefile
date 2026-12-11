@@ -1,4 +1,5 @@
 TOOLKIT ?= handbookforge
+CHECK_FLAGS ?=
 PYTHON ?= python3
 COMMIT ?= $(shell git rev-parse HEAD)
 OUTPUT ?= ../dist
@@ -9,8 +10,7 @@ RELEASE_ASSETS_DIR ?= _build/release-assets
 
 # Fast checks: book-owned gates plus descriptor, reading order and cross-references.
 check: book-checks
-	$(TOOLKIT) --root . validate-book --full
-	$(TOOLKIT) --root . validate-references book.yaml
+	$(TOOLKIT) --root . check $(CHECK_FLAGS)
 
 # Full check: fast checks plus a real seven-file local build. Requires Quarto 1.11.9 and pdfinfo.
 full: check build
