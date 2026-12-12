@@ -6,7 +6,7 @@ OUTPUT ?= ../dist
 BUILD_FLAGS ?=
 RELEASE_ASSETS_DIR ?= _build/release-assets
 
-.PHONY: check full build book-checks checklist-exports release-assets
+.PHONY: check full build book-checks checklist-exports release-assets context
 
 # Fast checks: book-owned gates plus descriptor, reading order and cross-references.
 check: book-checks
@@ -34,3 +34,8 @@ checklist-exports:
 release-assets: checklist-exports
 	@mkdir -p "$(RELEASE_ASSETS_DIR)"
 	cp _build/checklists/exports/* "$(RELEASE_ASSETS_DIR)/"
+
+# Book card and chapter summaries in _build/context (ignored by Git): read them, and the other
+# books' cards in the library's llms.txt, before writing a cross-book reference.
+context:
+	$(TOOLKIT) --root . context book
