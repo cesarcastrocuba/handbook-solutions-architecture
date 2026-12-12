@@ -43,6 +43,7 @@ make check TOOLKIT=.venv/bin/handbookforge PYTHON=.venv/bin/python
 make checklist-exports PYTHON=.venv/bin/python  # generated files in _build/checklists/exports/
 make release-assets RELEASE_ASSETS_DIR=/path/to/assets PYTHON=.venv/bin/python  # copies checklist exports to release dir
 make full TOOLKIT=.venv/bin/handbookforge PYTHON=.venv/bin/python
+make context TOOLKIT=.venv/bin/handbookforge  # book card and chapter summaries in _build/context/
 # Full also builds the edition (Quarto 1.11.9, pdfinfo).
 ```
 
