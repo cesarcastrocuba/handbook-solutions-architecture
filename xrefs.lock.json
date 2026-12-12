@@ -1,0 +1,67 @@
+{
+  "books": {},
+  "companions": [
+    {
+      "cases": [
+        {
+          "sections": [
+            "A.1"
+          ],
+          "slug": "checkout",
+          "title": "Resilient checkout with external payment",
+          "url": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/checkout/index.html"
+        },
+        {
+          "sections": [
+            "18.1.4",
+            "18.2.3",
+            "18.2.4"
+          ],
+          "slug": "cloud-migration",
+          "title": "Cloud-to-cloud migration of a claims service",
+          "url": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/cloud-migration/index.html"
+        },
+        {
+          "sections": [
+            "A.6"
+          ],
+          "slug": "erp-integration",
+          "title": "Legacy ERP integration through an integration platform",
+          "url": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/erp-integration/index.html"
+        },
+        {
+          "sections": [
+            "A.2"
+          ],
+          "slug": "multi-region-saas",
+          "title": "Multi-region SaaS resilience",
+          "url": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/multi-region-saas/index.html"
+        },
+        {
+          "sections": [
+            "A.7"
+          ],
+          "slug": "multi-tenant-saas",
+          "title": "Multi-tenant SaaS",
+          "url": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/multi-tenant-saas/index.html"
+        },
+        {
+          "sections": [
+            "A.3"
+          ],
+          "slug": "telemetry",
+          "title": "Streaming telemetry platform",
+          "url": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/telemetry/index.html"
+        }
+      ],
+      "index": "https://github.com/cesarcastrocuba/docforge-solutions-architecture/releases/latest/download/cases-index.json",
+      "index_sha256": "27ed110b721c497f9496cb4d5ad9f5c7af19ffb53065b5aa450eb2f663e2e30a",
+      "release_url": "https://github.com/cesarcastrocuba/docforge-solutions-architecture/releases/download/v1.3.4/",
+      "repository": "https://github.com/cesarcastrocuba/docforge-solutions-architecture",
+      "site": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/",
+      "title": "DocForge solutions architecture examples"
+    }
+  ],
+  "schema_version": "1.1",
+  "targets": {}
+}
