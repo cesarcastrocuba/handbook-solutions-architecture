@@ -46,7 +46,8 @@ make full TOOLKIT=.venv/bin/handbookforge PYTHON=.venv/bin/python
 # Full also builds the edition (Quarto 1.11.9, pdfinfo).
 ```
 
-Diagram rendering is optional (`python scripts/render_diagrams.py`, requires Graphviz);
+Diagram rendering is optional (`handbookforge diagrams`, requires Graphviz; HandbookForge's
+[book diagrams guide](https://github.com/cesarcastrocuba/handbookforge/blob/main/docs/book-diagrams.md));
 `make check` verifies the frozen render manifest without rerendering. See
 [`checklists/README.md`](checklists/README.md) for canonical and historical data layers.
 

@@ -23,7 +23,6 @@ build: check
 book-checks:
 	$(PYTHON) scripts/generate_catalogs.py --check
 	$(PYTHON) scripts/checklists.py --check
-	$(PYTHON) scripts/render_diagrams.py --check
 	$(PYTHON) -m unittest discover -s scripts/tests -v
 
 # Generated deliverables stay in the ignored build directory, never canonical source.
