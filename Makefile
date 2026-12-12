@@ -21,7 +21,7 @@ build: check
 
 # Book-owned data freshness, canonical checklist parity and portable diagram integrity.
 book-checks:
-	$(PYTHON) scripts/generate_catalogs.py --check
+	$(PYTHON) -m handbookforge catalogs --check
 	$(PYTHON) scripts/checklists.py --check
 	$(PYTHON) -m unittest discover -s scripts/tests -v
 

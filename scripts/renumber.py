@@ -68,7 +68,7 @@ Two guards keep the tool honest:
 A table has no literal number, so a run that changes only table numbering has no
 anchor for that state test; the tool refuses it instead of guessing.
 
-Generated appendices H, I and J belong to ``scripts/generate_catalogs.py``. They
+Generated appendices H, I and J belong to ``handbookforge catalogs`` (``catalogs.yaml``). They
 are recognised by title, not by file name, because the edition renames the files
 when letters swap; the tool counts them for numbering, never rewrites them and
 prints the regeneration commands. Appendix C is authored and rewritten like any
@@ -209,7 +209,7 @@ ABBREVIATIONS = frozenset({'e.g', 'i.e', 'rev', 'no', 'vol', 'cf', 'vs', 'etc'})
 TRAILING_WORD = re.compile(r'([A-Za-z][A-Za-z.]*)$')
 RANGE_TOKEN_WORDS = re.compile(r'\b(?:Chapters?|Sections?|Figures?|Tables?)\s*$', re.I)
 
-# Appendices produced by scripts/generate_catalogs.py (anti-patterns, decisions,
+# Appendices produced by `handbookforge catalogs` (anti-patterns, decisions,
 # patterns). They are recognised by title, not by file name: the edition renames
 # the files when letters swap. Appendix C is authored: scripts/checklists.py
 # checks its questions against the canonical files, it does not generate it.
@@ -1439,7 +1439,7 @@ def suspicious_tokens(text: str, covered: list[tuple[int, int]], rewriter: Rewri
 def rewrite_document(document: Document, rewriter: Rewriter) -> str:
     rewriter.path = document.path
     if document.generated:
-        # Regenerated from the chapters by scripts/generate_catalogs.py or
+        # Regenerated from the chapters by `handbookforge catalogs` or
         # scripts/checklists.py; the tool prints those commands instead.
         return document.text
     visible = _visible(document.text)
@@ -1721,7 +1721,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f'DIAGRAM LABELS: {len(report.dot)}')
     for path, line, description in report.dot:
         print(f'  {path}:{line}: {description}')
-    print('REGENERATE: python3 scripts/generate_catalogs.py; python3 scripts/checklists.py')
+    print('REGENERATE: python3 -m handbookforge catalogs; python3 scripts/checklists.py')
     if identity:
         print('renumber: nothing to renumber')
 
