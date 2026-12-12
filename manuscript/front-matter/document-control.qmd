@@ -5,7 +5,7 @@
 | Title | Solutions Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 6.1.2 |
+| Version | 6.1.3 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -56,6 +56,7 @@
 | 6.1 | December 2026 | Companion handbooks: the Introduction and Chapters 1–19 link each topic to the section of the *Enterprise Architecture Handbook* that gives its enterprise context and to the section of the *Software Architecture Handbook* that gives its implementation inside one system |
 | 6.1.1 | December 2026 | GitHub edition: each final release also publishes the book on the repository's `read` branch, one Markdown file per chapter with its figures, readable on github.com (toolkit 0.23.0) |
 | 6.1.2 | December 2026 | Contents of the GitHub edition as a bulleted list, since chapter titles carry their own numbers (toolkit 0.23.1) |
+| 6.1.3 | December 2026 | Worked cases: each worked case of Appendix A and Chapter 18 developed as a case on the companion DocForge site ends with a link to it, and the cover and header link the site; all generated from `xrefs.lock.json` (toolkit 0.31.0) |
 
 Section and chapter numbers in this history follow the current numbering, so each reference leads to the content it describes.
 
