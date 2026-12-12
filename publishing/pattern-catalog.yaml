@@ -1,5 +1,5 @@
 # Source for Appendix H. `section` is the owning section; `match` (default: the
-# name) must appear there, so scripts/generate_catalogs.py detects a stale entry.
+# name) must appear there, so `handbookforge catalogs --check` detects a stale entry.
 Integration and Messaging:
   - {name: Request/response, problem: The caller needs the outcome within a bounded time, section: 10.1.2}
   - {name: Request-reply over messaging, problem: A sender needs an answer without a synchronous call, section: 10.1.5, match: request-reply}
