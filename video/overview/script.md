@@ -1,14 +1,15 @@
 ---
 book: solutions-architecture-handbook
 book_commit: 80d49e0aad7326aad4867d4744c5c5612c6db6e1
-kind: trailer
+subject:
+  kind: overview
 language: en
 target_seconds: 120
 voice: owner-clone
 status: approved
 ---
 
-# Solutions Architecture Handbook: trailer
+# Solutions Architecture Handbook: overview
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
 text. Only the spoken text is narrated and captioned.
