@@ -1,5 +1,30 @@
 {
-  "books": {},
+  "books": {
+    "DIR": {
+      "edition": "1.0.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-detection-response/",
+      "slug": "detection-response-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-detection-response/releases/download/v1.0.0/book-source.zip",
+      "source_sha256": "e5edf9c6ef59fbd319a3890bce94ea5bec574252b0291a7e6b12d6e6ce827518",
+      "tag": "v1.0.0"
+    },
+    "SEC": {
+      "edition": "1.0.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-security-architecture/",
+      "slug": "security-architecture-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-security-architecture/releases/download/v1.0.0/book-source.zip",
+      "source_sha256": "f1e13c12e3872fba6abe46bd3e28911a0a76aea8e797f8ffeb2b4b32be631056",
+      "tag": "v1.0.0"
+    },
+    "SSD": {
+      "edition": "1.0.0",
+      "reading_url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/",
+      "slug": "secure-software-delivery-handbook",
+      "source": "https://github.com/cesarcastrocuba/handbook-secure-software-delivery/releases/download/v1.0.0/book-source.zip",
+      "source_sha256": "5063a2576b7b1bbb95b33a8c5fcf2c50de79e3ec8282dac31771efaf42a50213",
+      "tag": "v1.0.0"
+    }
+  },
   "companions": [
     {
       "cases": [
@@ -55,13 +80,289 @@
         }
       ],
       "index": "https://github.com/cesarcastrocuba/docforge-solutions-architecture/releases/latest/download/cases-index.json",
-      "index_sha256": "27ed110b721c497f9496cb4d5ad9f5c7af19ffb53065b5aa450eb2f663e2e30a",
-      "release_url": "https://github.com/cesarcastrocuba/docforge-solutions-architecture/releases/download/v1.3.4/",
+      "index_sha256": "3bb9b2744ed39d6f53880f4823894bfef9a4aeec38267a03cfb67acacd0a1886",
+      "release_url": "https://github.com/cesarcastrocuba/docforge-solutions-architecture/releases/download/v1.3.6/",
       "repository": "https://github.com/cesarcastrocuba/docforge-solutions-architecture",
       "site": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/",
-      "title": "DocForge solutions architecture examples"
+      "title": "Solutions architecture cases"
     }
   ],
   "schema_version": "1.1",
-  "targets": {}
+  "targets": {
+    "DIR:1": {
+      "number": "1",
+      "title": "1. Detection and Response Foundations",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch01-detection-and-response-foundations.html#sec-detection-response-foundations"
+    },
+    "DIR:1.4": {
+      "number": "1.4",
+      "title": "1.4 Security Operations and Reliability Operations",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch01-detection-and-response-foundations.html#sec-secops-reliability"
+    },
+    "DIR:10": {
+      "number": "10",
+      "title": "10. Network, Email and Application Detection",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch10-network-email-application-detection.html#sec-network-email-application-detection"
+    },
+    "DIR:12": {
+      "number": "12",
+      "title": "12. Triage, Investigation and Case Management",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch12-triage-investigation-case-management.html#sec-triage-investigation-case-management"
+    },
+    "DIR:13": {
+      "number": "13",
+      "title": "13. Automation and Orchestration",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch13-automation-orchestration.html#sec-automation-orchestration"
+    },
+    "DIR:14": {
+      "number": "14",
+      "title": "14. Digital Forensics",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch14-digital-forensics.html#sec-digital-forensics"
+    },
+    "DIR:15": {
+      "number": "15",
+      "title": "15. Containment, Eradication and Recovery",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch15-containment-eradication-recovery.html#sec-containment-eradication-recovery"
+    },
+    "DIR:16": {
+      "number": "16",
+      "title": "16. Incident Playbooks",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch16-incident-playbooks.html#sec-incident-playbooks"
+    },
+    "DIR:17": {
+      "number": "17",
+      "title": "17. Crisis Management and Communication",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch17-crisis-management-communication.html#sec-crisis-management"
+    },
+    "DIR:18": {
+      "number": "18",
+      "title": "18. Regulatory Notification and Reporting",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch18-regulatory-notification.html#sec-regulatory-notification"
+    },
+    "DIR:19": {
+      "number": "19",
+      "title": "19. Post-Incident Learning",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch19-post-incident-learning.html#sec-post-incident-learning"
+    },
+    "DIR:2.3": {
+      "number": "2.3",
+      "title": "2.3 From Tiers to Engineering-Led Teams",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch02-security-operations-operating-model.html#sec-soc-team-structures"
+    },
+    "DIR:2.4": {
+      "number": "2.4",
+      "title": "2.4 Staffing, Shifts and Sustainability",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch02-security-operations-operating-model.html#sec-soc-staffing"
+    },
+    "DIR:20": {
+      "number": "20",
+      "title": "20. Exercises and Adversary Emulation",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch20-exercises-adversary-emulation.html#sec-exercises-emulation"
+    },
+    "DIR:21": {
+      "number": "21",
+      "title": "21. Detection and Response in the Age of AI",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch21-detection-response-ai.html#sec-detection-response-ai"
+    },
+    "DIR:4.2": {
+      "number": "4.2",
+      "title": "4.2 Roles and On-Call",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch04-incident-response-readiness.html#sec-ir-roles-on-call"
+    },
+    "DIR:4.3": {
+      "number": "4.3",
+      "title": "4.3 Severity and Classification",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch04-incident-response-readiness.html#sec-ir-severity-classification"
+    },
+    "DIR:5.3": {
+      "number": "5.3",
+      "title": "5.3 Pipelines, Routing and Cost",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch05-security-telemetry-architecture.html#sec-telemetry-pipelines"
+    },
+    "DIR:5.5": {
+      "number": "5.5",
+      "title": "5.5 Retention, Integrity, Audit Trails and Legal Hold",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch05-security-telemetry-architecture.html#sec-telemetry-retention-integrity"
+    },
+    "DIR:6": {
+      "number": "6",
+      "title": "6. Detection Engineering",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch06-detection-engineering.html#sec-detection-engineering"
+    },
+    "DIR:7": {
+      "number": "7",
+      "title": "7. Endpoint and Workload Detection",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch07-endpoint-workload-detection.html#sec-endpoint-workload-detection"
+    },
+    "DIR:8": {
+      "number": "8",
+      "title": "8. Identity Threat Detection and Response",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch08-identity-threat-detection.html#sec-identity-threat-detection"
+    },
+    "DIR:9": {
+      "number": "9",
+      "title": "9. Cloud and SaaS Detection",
+      "url": "https://cesarcastrocuba.github.io/handbook-detection-response/manuscript/chapters/ch09-cloud-saas-detection.html#sec-cloud-saas-detection"
+    },
+    "SEC:1.2": {
+      "number": "1.2",
+      "title": "1.2 Security at Enterprise, Solution and Software Level",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch01-security-architecture-foundations.html#sec-security-three-levels"
+    },
+    "SEC:10.1": {
+      "number": "10.1",
+      "title": "10.1 Logical Components and Policy Decisions",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch10-zero-trust-architecture.html#sec-zt-logical-components"
+    },
+    "SEC:11": {
+      "number": "11",
+      "title": "11. Network Security Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch11-network-security-architecture.html#sec-network-security-architecture"
+    },
+    "SEC:12": {
+      "number": "12",
+      "title": "12. Cloud Security Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch12-cloud-security-architecture.html#sec-cloud-security-architecture"
+    },
+    "SEC:13": {
+      "number": "13",
+      "title": "13. Platform and Workload Security",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch13-platform-and-workload-security.html#sec-platform-workload-security"
+    },
+    "SEC:14": {
+      "number": "14",
+      "title": "14. Data Security Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch14-data-security-architecture.html#sec-data-security-architecture"
+    },
+    "SEC:15": {
+      "number": "15",
+      "title": "15. Cryptography and Key Management",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch15-cryptography-and-key-management.html#sec-cryptography-key-management"
+    },
+    "SEC:16": {
+      "number": "16",
+      "title": "16. Privacy Engineering Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch16-privacy-engineering-architecture.html#sec-privacy-engineering-architecture"
+    },
+    "SEC:17": {
+      "number": "17",
+      "title": "17. Application and API Security Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch17-application-and-api-security.html#sec-application-api-security"
+    },
+    "SEC:18": {
+      "number": "18",
+      "title": "18. Operational Technology, Stores and IoT",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch18-ot-stores-and-iot.html#sec-ot-stores-iot"
+    },
+    "SEC:19": {
+      "number": "19",
+      "title": "19. Third-Party and Ecosystem Security",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch19-third-party-and-ecosystem-security.html#sec-third-party-ecosystem"
+    },
+    "SEC:20": {
+      "number": "20",
+      "title": "20. Security Architecture for AI Systems",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch20-security-architecture-for-ai-systems.html#sec-ai-systems-security"
+    },
+    "SEC:21": {
+      "number": "21",
+      "title": "21. Cyber Resilience Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch21-cyber-resilience-architecture.html#sec-cyber-resilience-architecture"
+    },
+    "SEC:3": {
+      "number": "3",
+      "title": "3. Security Frameworks and Reference Architectures",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch03-security-frameworks-and-reference-architectures.html#sec-security-frameworks"
+    },
+    "SEC:4": {
+      "number": "4",
+      "title": "4. Security Risk Engineering",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch04-security-risk-engineering.html#sec-security-risk-engineering"
+    },
+    "SEC:5": {
+      "number": "5",
+      "title": "5. Security Requirements and Control Design",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch05-security-requirements-and-control-design.html#sec-security-requirements-controls"
+    },
+    "SEC:6": {
+      "number": "6",
+      "title": "6. Identity Architecture",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch06-identity-architecture.html#sec-identity-architecture"
+    },
+    "SEC:7": {
+      "number": "7",
+      "title": "7. Authorization and Access Governance",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch07-authorization-and-access-governance.html#sec-authorization-access-governance"
+    },
+    "SEC:9": {
+      "number": "9",
+      "title": "9. Workload and Machine Identity",
+      "url": "https://cesarcastrocuba.github.io/handbook-security-architecture/manuscript/chapters/ch09-workload-and-machine-identity.html#sec-workload-machine-identity"
+    },
+    "SSD:1.1": {
+      "number": "1.1",
+      "title": "1.1 From a Secure SDLC to Secure Delivery",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch01-secure-software-delivery-foundations.html#sec-secure-sdlc-to-delivery"
+    },
+    "SSD:11": {
+      "number": "11",
+      "title": "11. Software Supply Chain Threats",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch11-software-supply-chain-threats.html#sec-supply-chain-threats"
+    },
+    "SSD:15": {
+      "number": "15",
+      "title": "15. Securing the CI/CD System",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch15-securing-the-ci-cd-system.html#sec-securing-cicd"
+    },
+    "SSD:16": {
+      "number": "16",
+      "title": "16. Infrastructure as Code Security",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch16-infrastructure-as-code-security.html#sec-iac-security"
+    },
+    "SSD:17": {
+      "number": "17",
+      "title": "17. Policy as Code and Guardrails",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch17-policy-as-code-and-guardrails.html#sec-policy-as-code"
+    },
+    "SSD:18": {
+      "number": "18",
+      "title": "18. Container and Kubernetes Delivery Security",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch18-container-and-kubernetes-delivery-security.html#sec-container-kubernetes-security"
+    },
+    "SSD:19": {
+      "number": "19",
+      "title": "19. Secure Release, Deployment and Runtime Feedback",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch19-secure-release-deployment-and-runtime-feedback.html#sec-release-runtime-feedback"
+    },
+    "SSD:2.1": {
+      "number": "2.1",
+      "title": "2.1 The Secure Software Development Framework",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch02-secure-development-programmes-and-maturity.html#sec-ssdf"
+    },
+    "SSD:20": {
+      "number": "20",
+      "title": "20. Vulnerability Management for Software",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch20-vulnerability-management-for-software.html#sec-vulnerability-management"
+    },
+    "SSD:21": {
+      "number": "21",
+      "title": "21. Product Security Incident Response and Disclosure",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch21-product-security-incident-response-and-disclosure.html#sec-psirt-disclosure"
+    },
+    "SSD:3.1": {
+      "number": "3.1",
+      "title": "3.1 Sources of Security Requirements",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch03-security-requirements-and-abuse-cases.html#sec-requirement-sources"
+    },
+    "SSD:8": {
+      "number": "8",
+      "title": "8. Dynamic, Interactive and API Testing",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch08-dynamic-interactive-and-api-testing.html#sec-dynamic-api-testing"
+    },
+    "SSD:9": {
+      "number": "9",
+      "title": "9. Penetration Testing, Bug Bounty and Disclosure Programmes",
+      "url": "https://cesarcastrocuba.github.io/handbook-secure-software-delivery/manuscript/chapters/ch09-penetration-testing-bug-bounty-and-disclosure.html#sec-pentest-bounty-disclosure"
+    }
+  }
 }

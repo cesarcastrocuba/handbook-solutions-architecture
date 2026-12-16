@@ -384,3 +384,4 @@ The reference checkout’s strategy is small and explicit: roughly 2,000 unit an
 - Rosenthal and Jones (2020), *Chaos Engineering: System Resiliency in Practice*.
 - OWASP *Web Security Testing Guide*; W3C *Web Content Accessibility Guidelines (WCAG) 2.2*.
 - Pact documentation (docs.pact.io) — consumer-driven contract testing.
+- Section 16.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 9, Penetration Testing, Bug Bounty and Disclosure Programmes]({SSD:9}).

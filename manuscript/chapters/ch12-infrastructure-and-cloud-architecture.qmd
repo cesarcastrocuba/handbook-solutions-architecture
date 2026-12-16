@@ -652,3 +652,9 @@ Infrastructure is defined as code, replication lag is monitored against the RPO,
 - OpenGitOps, *OpenGitOps Principles* — the principles of pull-based, reconciled delivery.
 - OASIS (2019), *MQTT Version 5.0* — publish-subscribe messaging for constrained devices.
 - ETSI EN 303 645 and NIST IR 8259 Rev. 1 (2026) — baseline security for IoT devices and foundational activities for their manufacturers.
+- Section 12.1 in the security trilogy: *Security Architecture Handbook*, [Chapter 12, Cloud Security Architecture]({SEC:12}).
+- Section 12.2 in the security trilogy: *Security Architecture Handbook*, [Chapter 11, Network Security Architecture]({SEC:11}).
+- Section 12.3 in the security trilogy: *Security Architecture Handbook*, [Chapter 13, Platform and Workload Security]({SEC:13}).
+- Section 12.4 in the security trilogy: *Security Architecture Handbook*, [Chapter 21, Cyber Resilience Architecture]({SEC:21}); *Detection and Incident Response Handbook*, [Chapter 12, Triage, Investigation and Case Management]({DIR:12}) and [Chapter 15, Containment, Eradication and Recovery]({DIR:15}).
+- Section 12.5 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 16, Infrastructure as Code Security]({SSD:16}).
+- Section 12.6 in the security trilogy: *Security Architecture Handbook*, [Chapter 18, Operational Technology, Stores and IoT]({SEC:18}).

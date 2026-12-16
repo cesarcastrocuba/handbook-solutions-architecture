@@ -770,3 +770,5 @@ After a year, the measures are compared with the baselines: a new service reache
 - Google Cloud (2024), *Accelerate State of DevOps Report 2024* — software delivery performance measures and research findings on platform engineering.
 - Forsgren, Humble and Kim (2018), *Accelerate* — the research basis of the delivery performance measures.
 - Kubernetes Documentation, *Multi-tenancy* — isolation options for teams and workloads sharing a cluster, as an example of a runtime platform.
+- Section 17.6 in the security trilogy: *Security Architecture Handbook*, [Chapter 12, Cloud Security Architecture]({SEC:12}).
+- Section 17.7 in the security trilogy: *Security Architecture Handbook*, [Chapter 12, Cloud Security Architecture]({SEC:12}); *Secure Software Delivery Handbook*, [Chapter 17, Policy as Code and Guardrails]({SSD:17}).
