@@ -53,7 +53,7 @@ systems and teams, over months to a few years, and that is the focus of this boo
 It starts with how architecture is practised: requirements, principles, decisions, governance,
 documentation and evaluation. Then come the technical domains: data, integration, application,
 infrastructure and cloud, and security. Then operation and verification, and finally platforms,
-evolution and economics, and A.I..
+evolution and economics, and artificial intelligence.
 
 ## 5. Evidence, not opinion
 
@@ -92,4 +92,4 @@ solution, and for the managers who need to ask the right review questions.
 - source: `book.yaml` (licence, repository); Introduction (companion handbooks)
 
 The handbook is free to read online, and it has two companions: the Software and the Enterprise
-Architecture Handbooks. This voice was generated with A.I. from my own.
+Architecture Handbooks. This voice was generated with artificial intelligence from my own.
