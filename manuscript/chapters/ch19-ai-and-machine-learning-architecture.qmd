@@ -733,3 +733,6 @@ An enterprise wants employees to ask questions across policies, procedures and p
 - MITRE ATLAS — adversarial threat landscape and techniques for AI systems.
 - OWASP GenAI Security Project (2025), *OWASP Top 10 for Agentic Applications for 2026* — risks specific to agents.
 - *Model Context Protocol Specification*, modelcontextprotocol.io — hosts, clients and servers exposing tools, resources and prompts.
+- Section 19.5 in the security trilogy: *Security Architecture Handbook*, [Chapter 20, Security Architecture for AI Systems]({SEC:20}); *Detection and Incident Response Handbook*, [Chapter 21, Detection and Response in the Age of AI]({DIR:21}).
+- Section 19.6 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 20, Exercises and Adversary Emulation]({DIR:20}).
+- Section 19.8 in the security trilogy: *Security Architecture Handbook*, [Chapter 20, Security Architecture for AI Systems]({SEC:20}).

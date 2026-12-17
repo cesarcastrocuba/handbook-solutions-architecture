@@ -462,3 +462,6 @@ Assuming every release can be rolled back. Once a migration drops a column, rewr
 - Hodgson (2017), “Feature Toggles” — categories and lifecycle of feature flags.
 - Hammant, *Trunk Based Development* (trunkbaseddevelopment.com); Driessen (2010), “A successful Git branching model”.
 - PeopleCert, *ITIL* (ITIL 4 and Version 5) — change enablement practice.
+- Section 15.1 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 15, Securing the CI/CD System]({SSD:15}) and [Chapter 19, Secure Release, Deployment and Runtime Feedback]({SSD:19}).
+- Section 15.2 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 18, Container and Kubernetes Delivery Security]({SSD:18}).
+- Section 15.5 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 6, Detection Engineering]({DIR:6}).
