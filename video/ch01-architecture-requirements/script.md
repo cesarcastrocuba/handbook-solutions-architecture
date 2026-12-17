@@ -7,7 +7,7 @@ subject:
 language: en
 target_seconds: 85
 voice: owner-clone
-status: draft
+status: approved
 ---
 
 # Solutions Architecture Handbook: chapter 1, Architecture Requirements
