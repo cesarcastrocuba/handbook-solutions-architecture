@@ -5,9 +5,9 @@ subject:
   kind: chapter
   source: manuscript/chapters/ch01-architecture-requirements.qmd
 language: en
-target_seconds: 85
+target_seconds: 88
 voice: owner-clone
-status: approved
+status: draft
 ---
 
 # Solutions Architecture Handbook: chapter 1, Architecture Requirements
@@ -37,20 +37,7 @@ names the outcome, the conditions, the measure and the evidence.
 "The platform must be scalable" cannot be tested. A useful requirement names its source, stimulus,
 environment, artifact, response and measure.
 
-## 3. From goal to evidence
-
-- layout: figure
-- visual: Figure 1.3, revealed from the business goal to the evidence
-- source: 1.3 Quality Attribute Scenarios and Budgets
-- figure: ch01-scenario-budget
-- reveal: goal @goal | scn @scenario | b1 b2 b3 @budgets | dec @pending | ev @evidence
-
-Take a business goal: always-on checkout. It becomes a quality scenario, and its two seconds are
-split into budgets for the edge, the order store and the payment adapter. The design acknowledges
-the order as payment pending, and the evidence proves it: under peak load, no acknowledged order is
-lost.
-
-## 4. Constraint, assumption or preference
+## 3. Constraint, assumption or preference
 
 - layout: figure
 - visual: Figure 1.4, revealed from the candidate statement to where each kind is recorded
@@ -64,12 +51,37 @@ the constraint register. An assumption goes into the assumption log until it is 
 preference can be challenged. And when a constraint blocks the better design, it follows an
 exception route.
 
-## 5. Closing
+## 4. Worked example: always-on checkout
+
+- layout: figure
+- visual: Figure 1.3, the chapter's worked example revealed from the request to the evidence
+- source: 1.6 Worked Example, and 1.3 Quality Attribute Scenarios and Budgets
+- figure: ch01-scenario-budget
+- reveal: goal @stakeholder | scn @scenario | b1 b2 b3 @budgets | dec @pending | ev @tested
+
+In the worked example, a stakeholder asks for an always-on checkout. The architect turns it into a
+quality scenario: ninety-nine point nine percent of valid checkout requests return a durable order identifier within
+two seconds. The two seconds are split into budgets for the edge, the order store and the payment
+adapter. Payment is confirmed later, so the order is acknowledged as payment pending, and the design
+is tested under zone loss and provider timeouts.
+
+## 5. Review checklist
+
+- layout: list
+- visual: the four questions of the chapter's review checklist, one by one
+- source: Architecture Review Checklist, Requirements
+- screen: Measurable scenario: workload, boundary, percentile @measurable | Constraints apart from
+  assumptions and preferences @constraints | Conflicting goals prioritized @conflicting |
+  *Linked to a decision and a verification @link
+
+Before a review, ask four questions. Is each significant requirement a measurable scenario? Are
+constraints kept apart from assumptions and preferences? Are conflicting quality goals
+prioritized? And does every significant requirement link to a decision and a verification?
+
+## 6. Closing
 
 - layout: closing
-- visual: the book's name and address, the worked example and the review checklist
-- source: 1.6 Worked Example, and the Architecture Review Checklist
-- screen: Worked example @example | Review checklist @checklist
+- visual: the book's name and address
+- source: the chapter
 
-The chapter closes with a worked example, always-on checkout turned into an acceptance contract,
-and a review checklist for requirements.
+The full chapter, with its tables and its sources, is in the Solutions Architecture Handbook.
