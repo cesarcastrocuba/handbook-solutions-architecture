@@ -170,10 +170,11 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 - European Union. *Directive 2002/58/EC — Privacy and electronic communications (ePrivacy Directive)*, as amended.
 - European Union. *Directive (EU) 2022/2555 — Measures for a high common level of cybersecurity across the Union (NIS2)*. 2022.
 - European Union. *Regulation (EU) 2022/2554 — Digital operational resilience for the financial sector (DORA)*. 2022.
-- European Union. *Regulation (EU) 2024/1689 — Artificial Intelligence Act*. 2024.
+- European Union. *Regulation (EU) 2024/1689 — Artificial Intelligence Act*. 2024; amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI), 2026.
 - European Union. *Directive (EU) 2019/882 — Accessibility requirements for products and services (European Accessibility Act)*. 2019.
 - ETSI. *EN 301 549: Accessibility requirements for ICT products and services*. W3C. *Web Content Accessibility Guidelines (WCAG) 2.2*. 2023.
 - ISO/IEC 42001:2023. *Information technology — Artificial intelligence — Management system*.
+- ISO/IEC 42005:2025. *Information technology — Artificial intelligence — AI system impact assessment*.
 - LINDDUN privacy threat modeling framework (linddun.org), KU Leuven DistriNet.
 
 ## Reliability, Observability and Delivery
@@ -218,11 +219,13 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 
 ## AI and Machine Learning
 
+- ETSI. *EN 304 223 V2.1.1: Securing Artificial Intelligence (SAI); Baseline Cyber Security Requirements for AI Models and Systems*. ETSI, 2025.
 - Huyen, C. *Designing Machine Learning Systems*. O’Reilly, 2022.
 - Lewis, P. et al. “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.” *NeurIPS 2020*; arXiv:2005.11401.
 - MITRE. *ATLAS — Adversarial Threat Landscape for Artificial-Intelligence Systems*. atlas.mitre.org.
 - Model Context Protocol. *Model Context Protocol Specification*. modelcontextprotocol.io.
 - NIST. *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*. NIST AI 100-1, 2023.
 - NIST. *Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile*. NIST AI 600-1, 2024.
-- OWASP Foundation. *OWASP Top 10 for LLM Applications 2025*. genai.owasp.org.
+- NIST. *Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile*. NIST SP 800-218A, 2024.
+- OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications*, 2026 edition. genai.owasp.org, 2026.
 - OWASP GenAI Security Project. *OWASP Top 10 for Agentic Applications for 2026*. genai.owasp.org, 2025.

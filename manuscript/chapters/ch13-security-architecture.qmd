@@ -358,6 +358,8 @@ The solution sets the secure development requirements, and each team applies the
 
 **What it includes.** NIST SP 800-218 (SSDF) and OWASP SAMM describe such programs. OWASP provides widely used references: the **Top 10:2025** and **API Security Top 10 (2023)** for awareness, **ASVS** for verifiable requirements, the **Web Security Testing Guide** and the **Cheat Sheet Series** (Appendix G.3). Embed threat modeling (13.1.1), ASVS selection (13.5.2), secure coding standards, dependency policy and security gates in the pipeline. Train developers and measure adoption, not attendance. Appendix G.7 lists common web vulnerabilities and their primary defenses.
 
+For AI components, the OWASP Top 10 for LLM Applications (2026 edition) and the OWASP Top 10 for Agentic Applications (2026) play the role of the Top 10 for awareness and design review, and NIST SP 800-218A extends the SSDF with practices for teams that train, fine-tune or adapt models. Where a baseline for AI security is required, ETSI EN 304 223 sets requirements for AI models and systems across design, development, deployment, maintenance and end of life; Chapter 19 (19.5) maps the threats to controls.
+
 **Why it is needed.** A late security review finds design problems that are expensive to change. The evidence is a lifecycle with security requirements, gates and training records, not a policy PDF.
 
 **Evidence.** SDLC policy; secure-coding standards; developer training; security requirements in the PRD or SRS; pipeline gate results.
