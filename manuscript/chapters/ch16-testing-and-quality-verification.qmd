@@ -374,8 +374,34 @@ The reference checkout’s strategy is small and explicit: roughly 2,000 unit an
 ☐  Do architecture tests enforce dependency, boundary, interface and deployment rules in the pipeline, each linked to the decision it protects?
 :::
 
-## 16.6 Further Reading
+## 16.6 Chapter Review
 
+### 16.6.1 Key Takeaways
+
+- Tests are the evidence behind every architectural claim; derive them from the priority quality
+  scenarios.
+- The shape of the test portfolio follows where the architecture's risk sits, not a fixed picture
+  such as the pyramid.
+- Run each test at the cheapest level that can see the defect, and match the environment's fidelity
+  to the test type.
+- Quality attribute tests show that the system meets its scenarios under load, failure, attack and
+  change, and that its structure still matches the intended architecture.
+- A suite earns trust when a red result is believed: flaky tests are quarantined with an owner and
+  an expiry, and results are kept as evidence a release decision or an audit can rely on.
+
+### 16.6.2 Review Questions
+
+1. Why should the shape of a test portfolio follow the architecture's risk, and when does a trophy
+   or honeycomb fit better than a pyramid (Section 16.1)?
+2. What does an ephemeral environment per change gain over a long-lived shared environment, and what
+   does it lose (Section 16.2)?
+3. When is a quality attribute tested in production with controls rather than only in a
+   production-like environment (Section 16.3)?
+4. How much test evidence should be kept, and what does an audit need from it (Section 16.4)?
+5. In the checkout test strategy, how did the team trace the 40 ms regression to its cause, and how
+   was the flaky contract test handled (Section 16.5)?
+
+## 16.7 Further Reading
 - Crispin and Gregory (2008), *Agile Testing*.
 - Vocke (2018), “The Practical Test Pyramid” (martinfowler.com).
 - Humble and Farley (2010), *Continuous Delivery*.

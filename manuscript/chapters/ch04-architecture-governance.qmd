@@ -515,12 +515,42 @@ A team proposes a customer-data replica in a second region. Automated policy fir
 ☐  Does each component have one owning team, with an interaction mode for each significant team dependency and accepted mismatches recorded?
 :::
 
-## 4.12 Further Reading
+## 4.12 Chapter Review
 
+### 4.12.1 Key Takeaways
+
+- Governance is a feedback system that allocates decision rights and produces evidence; if it slows
+  every change without improving risk decisions, it is not governing.
+- Authority follows the scope and reversibility of a change: teams decide locally within standards,
+  platform, data and security owners govern shared assets, and a small council resolves cross-domain
+  conflicts.
+- Standards become observable through guardrails and fitness functions, which can block, advise or
+  audit on a schedule.
+- An exception is a bounded deviation with compensating controls, an owner and an expiry, accepted
+  by the role that policy names.
+- Measure governance by cycle time, exception age and escaped risk, not by meeting volume.
+- Team structure constrains architecture as firmly as technology: check Conway's Law alignment, team
+  interaction modes and cognitive load.
+
+### 4.12.2 Review Questions
+
+1. How should authority be distributed among product teams, platform owners, data and security
+   owners and the architecture council (Section 4.1)?
+2. When should a guardrail block a change, warn about it, or be left to a scheduled drift audit
+   (Section 4.3)?
+3. What must an exception record contain, and what are the alternatives when a control cannot be met
+   (Section 4.5)?
+4. Which measures show whether governance is effective, and why is meeting volume a poor one
+   (Section 4.8)?
+5. In the regional data replica example, why did the proposal go beyond the automated policy checks
+   into a focused review, and what evidence closed it (Section 4.11)?
+
+## 4.13 Further Reading
 - Ford, Parsons, Kua and Sadalage (2022), *Building Evolutionary Architectures* — fitness functions and automated governance.
 - The Open Group (2022), *The TOGAF Standard* — architecture governance and compliance reviews.
 - Hohpe (2020), *The Software Architect Elevator* — governance as an enabler of delivery.
 - Conway (1968), “How Do Committees Invent?” — system structure and communication structure.
-- Skelton and Pais (2019), *Team Topologies* — team types, interaction modes and cognitive load.
+- Skelton and Pais (2025), *Team Topologies*, 2nd ed. — team types, interaction modes and cognitive load.
 - Forsgren et al. (2021), “The SPACE of Developer Productivity” — dimensions of developer productivity.
 - The Institute of Internal Auditors (2020), *The IIA’s Three Lines Model*.
+- Ray (2024), *Policy as Code* — guardrails and compliance checks written, tested and versioned as code.

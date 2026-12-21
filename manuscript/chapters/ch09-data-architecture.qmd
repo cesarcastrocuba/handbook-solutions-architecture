@@ -524,11 +524,40 @@ A new optional `preferred_language` field is added compatibly; renaming `custome
 ☐  Are the consistency model and isolation level explicit for each critical invariant, and tested under concurrency?
 :::
 
-## 9.6 Further Reading
+## 9.6 Chapter Review
 
+### 9.6.1 Key Takeaways
+
+- Data architecture is the architecture of authority: who owns each fact, what consistency it needs
+  and how every copy is governed across its lifecycle.
+- A data principle is published only with its enforcement: an automated gate, a named approver or an
+  exception register with expiry.
+- Modeling, storage and flow decisions are made together, and consumers reach another domain's data
+  through the owner's API or events, a governed data product or, at a cost, a direct read.
+- Trusted data needs accountable authority, unambiguous semantics, explicit contracts, measurable
+  quality and traceable transformation.
+- In a distributed system, failure, latency and concurrency are normal; decide the failure behavior
+  of a critical write path (refuse, accept locally or degrade) before choosing the datastore.
+
+### 9.6.2 Review Questions
+
+1. How must a data principle be enforced before it is published, and what are the options
+   (Section 9.1)?
+2. What are the ways a consumer can obtain another domain's data, and what does each cost in
+   coupling and freshness (Section 9.3)?
+3. What do CAP and PACELC say about a critical write path during a partition and during normal
+   operation (Section 9.4)?
+4. Why should the failure behavior of a write path be chosen before the datastore (Section 9.4)?
+5. In the customer data example, why could `preferred_language` be added compatibly while renaming
+   `customer_id` needed a new contract version, and how did deletion requests reach every derived
+   store (Section 9.5)?
+
+## 9.7 Further Reading
 - Kleppmann and Riccomini (2026), *Designing Data-Intensive Applications* — replication, partitioning, consistency and stream processing.
 - DAMA International (2017), *DAMA-DMBOK* — data governance, quality, metadata and master data.
 - Helland (2007), “Life beyond Distributed Transactions” — entities, idempotence and consistency without distributed transactions.
 - Dehghani (2022), *Data Mesh* — domain-owned data products.
 - Abadi (2012), “Consistency Tradeoffs in Modern Distributed Database System Design” — PACELC; Berenson et al. (1995), “A Critique of ANSI SQL Isolation Levels”.
 - Ongaro and Ousterhout (2014), “In Search of an Understandable Consensus Algorithm” — Raft.
+- Petrov (2019), *Database Internals* — storage engines, replication and consensus inside distributed databases.
+- Akidau, Chernyak and Lax (2018), *Streaming Systems* — event time, windows and correctness in stream processing.

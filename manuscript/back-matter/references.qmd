@@ -27,6 +27,9 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 - Richards, M. and Ford, N. *Fundamentals of Software Architecture*, 2nd ed. O’Reilly, 2025.
 - Rozanski, N. and Woods, E. *Software Systems Architecture*, 2nd ed. Addison-Wesley, 2011.
 - Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019.
+- Ciceri, C., Farley, D., Ford, N., Harmel-Law, A., Keeling, M., Lilienthal, C., Rosa, J., von Zitzewitz, A., Weiss, R. and Woods, E. *Software Architecture Metrics*. O’Reilly, 2022.
+- Harmel-Law, A. *Facilitating Software Architecture*. O’Reilly, 2024.
+- Skelton, M. and Pais, M. *Team Topologies: Organizing Business and Technology for Fast Flow of Value*, 2nd ed. IT Revolution, 2025.
 
 ## Standards, Frameworks and Notations
 
@@ -65,6 +68,9 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 - Ongaro, D. and Ousterhout, J. “In Search of an Understandable Consensus Algorithm.” USENIX Annual Technical Conference, 2014.
 - Vernon, V. *Implementing Domain-Driven Design*. Addison-Wesley, 2013.
 - Young, G. *CQRS Documents*. 2010.
+- Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018.
+- Petrov, A. *Database Internals*. O’Reilly, 2019.
+- Vernon, V. *Domain-Driven Design Distilled*. Addison-Wesley, 2016.
 
 ## Integration and Application Architecture
 
@@ -98,6 +104,9 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 - Richardson, C. *Microservices Patterns*. Manning, 2018.
 - Unicode Consortium. *Unicode Common Locale Data Repository (CLDR)*. cldr.unicode.org.
 - WHATWG. *HTML Living Standard*, “Server-sent events.” html.spec.whatwg.org.
+- Bellemare, A. *Building Event-Driven Microservices*. O’Reilly, 2020.
+- Khononov, V. *Balancing Coupling in Software Design*. Addison-Wesley, 2024.
+- Zimmermann, O., Stocker, M., Lübke, D., Zdun, U. and Pautasso, C. *Patterns for API Design: Simplifying Integration with Loosely Coupled Message Exchanges*. Addison-Wesley, 2023.
 
 ## Cloud, Infrastructure and Economics
 
@@ -119,12 +128,13 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 - Microsoft. *Architect multitenant solutions on Azure*. learn.microsoft.com/azure/architecture/guide/multitenant/overview.
 - Microsoft. *Azure Well-Architected Framework*. learn.microsoft.com/azure/well-architected.
 - Microsoft. *Noisy Neighbor antipattern*. learn.microsoft.com/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor.
-- Morris, K. *Infrastructure as Code*, 2nd ed. O’Reilly, 2020.
+- Morris, K. *Infrastructure as Code*, 3rd ed. O’Reilly, 2025.
 - NIST. IR 8259 Rev. 1, *Foundational Cybersecurity Activities for IoT Product Manufacturers*, 2026.
 - OASIS. *MQTT Version 5.0*. OASIS Standard, 2019.
 - OpenGitOps. *OpenGitOps Principles*, version 1.0.0. opengitops.dev.
 - Oracle. *Well-Architected Framework for Oracle Cloud Infrastructure*. docs.oracle.com/en/solutions/oci-best-practices.
 - Storment, J. R. and Fuller, M. *Cloud FinOps*, 2nd ed. O’Reilly, 2023.
+- Ray, J. *Policy as Code*. O’Reilly, 2024.
 
 ## Security: Standards and Control Frameworks
 
@@ -151,6 +161,8 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 - OASIS. *Security Assertion Markup Language (SAML) 2.0*. 2005.
 - OpenID Foundation. *OpenID Connect Core 1.0*.
 - W3C. *Web Authentication (WebAuthn)*; FIDO Alliance, *FIDO2 specifications*.
+- Richer, J. and Sanso, A. *OAuth 2 in Action*. Manning, 2017.
+- Siriwardena, P. *OpenID Connect in Action*. Manning, 2023.
 
 ## Security: Secure Development, Testing and Vulnerabilities
 
@@ -202,6 +214,8 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 - Rosenthal, C. and Jones, N. *Chaos Engineering: System Resiliency in Practice*. O’Reilly, 2020.
 - Vocke, H. “The Practical Test Pyramid.” martinfowler.com, 2018.
 - W3C. *Trace Context*. W3C Recommendation, 2021.
+- Blank-Edelman, D. N. *Becoming SRE*. O’Reilly, 2024.
+- DORA. *State of AI-assisted Software Development*. Google Cloud, 2025.
 
 ## Service Management and Change Control
 
@@ -216,6 +230,7 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 - Fowler, M. “Strangler Fig Application.” martinfowler.com, 2004.
 - Fowler, M. “Technical Debt Quadrant.” martinfowler.com, 2009.
 - Newman, S. *Monolith to Microservices*. O’Reilly, 2019.
+- Tune, N. and Perrin, J.-G. *Architecture Modernization: Socio-Technical Alignment of Software, Strategy, and Structure*. Manning, 2024.
 
 ## AI and Machine Learning
 
@@ -229,3 +244,5 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 - NIST. *Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile*. NIST SP 800-218A, 2024.
 - OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications*, 2026 edition. genai.owasp.org, 2026.
 - OWASP GenAI Security Project. *OWASP Top 10 for Agentic Applications for 2026*. genai.owasp.org, 2025.
+- Huyen, C. *AI Engineering: Building Applications with Foundation Models*. O’Reilly, 2025.
+

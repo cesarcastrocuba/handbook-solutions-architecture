@@ -264,8 +264,35 @@ How evaluation continues after a review trades effort against how quickly a brok
 ☐  Does every finding have an owner, a response and a due date, and is each decision’s re-evaluation trigger monitored?
 :::
 
-## 6.5 Further Reading
+## 6.5 Chapter Review
 
+### 6.5.1 Key Takeaways
+
+- An evaluation produces evidence that a design meets its requirements; it is worth its findings,
+  not its ceremony.
+- Drivers and a utility tree rank the scenarios that matter, and the weight of the evaluation
+  follows the cost of being wrong, not the size of the project.
+- Scenario-based methods such as ATAM walk concrete scenarios through the design and record risks,
+  non-risks, sensitivity points and trade-offs.
+- Who evaluates trades independence against context and cost: the design team, peers from another
+  team or an external team.
+- Fitness functions, prototypes and spikes turn assumptions into measurements, and findings with
+  owners and re-evaluation triggers keep the judgment valid as the system changes.
+
+### 6.5.2 Review Questions
+
+1. How do the drivers and the utility tree decide which scenarios an evaluation analyzes, and what
+   sets the weight of the evaluation (Section 6.1)?
+2. What are the steps of ATAM, and how do risks, sensitivity points and trade-off points differ
+   (Section 6.2)?
+3. When is a self-assessment enough, and when are peer or external evaluators worth their cost
+   (Section 6.2)?
+4. How do fitness functions, spikes and a findings register keep an evaluation valid after the
+   review (Section 6.3)?
+5. In the payment design example, why was the payment timeout a trade-off point, and which
+   conditions came with the choice of asynchronous authorization (Section 6.4)?
+
+## 6.6 Further Reading
 - Kazman, Klein and Clements (2000), *ATAM: Method for Architecture Evaluation* (CMU/SEI-2000-TR-004).
 - Clements, Kazman and Klein (2002), *Evaluating Software Architectures: Methods and Case Studies*.
 - Barbacci et al. (2003), *Quality Attribute Workshops (QAWs), Third Edition* (CMU/SEI-2003-TR-016); Cervantes and Kazman (2016), *Designing Software Architectures: A Practical Approach* — ADD 3.0.
@@ -274,3 +301,4 @@ How evaluation continues after a review trades effort against how quickly a brok
 - Knodel and Naab (2016), *Pragmatic Evaluation of Software Architectures*.
 - Ford, Parsons, Kua and Sadalage (2022), *Building Evolutionary Architectures*, 2nd ed. — fitness functions.
 - Bass, Clements and Kazman (2021), *Software Architecture in Practice*, 4th ed.
+- Ciceri et al. (2022), *Software Architecture Metrics* — measures and fitness functions that keep an evaluation current.

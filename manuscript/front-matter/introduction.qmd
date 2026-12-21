@@ -73,7 +73,10 @@ Hands-on readers are assumed to have practical software delivery experience and 
 - **Platform, evolution and AI (Chapters 17–19):** the internal platform that consolidates those capabilities for many teams, evolution and economics, and AI and machine learning.
 - **Conclusions** summarize the cross-cutting principles, show how the chapters fit together, map them to the stages of an engagement, suggest where to start and name the recurring failure modes. **Appendices** provide worked cases, artifact schemas, the enterprise, product and engineering artifacts that surround a solution, an assurance checklist, a consistency matrix, a security requirements baseline, a security reference (protocols, OWASP and ASVS, testing techniques, vulnerability scoring and tools), a pattern catalog, catalogs of the anti-patterns and decisions discussed in the chapters, and the glossary. **References** list the sources cited and recommended for further reading.
 
-Each concept is explained in one primary location and referenced elsewhere. Each chapter ends with an architecture review checklist and suggested further reading.
+Each concept is explained in one primary location and referenced elsewhere. Each chapter ends with an architecture review checklist, a chapter review and suggested further
+reading. The chapter review lists the key takeaways and asks three to five review questions; each
+question names the section that answers it, so a reader can check their understanding and return to
+the right place.
 
 ## How to Use This Handbook
 

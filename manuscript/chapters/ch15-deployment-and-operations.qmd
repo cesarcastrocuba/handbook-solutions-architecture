@@ -455,8 +455,35 @@ Assuming every release can be rolled back. Once a migration drops a column, rewr
 ☐  Is each environment's deployment, testing, operational coverage, owner and data-refresh rule written down, with production data kept out of lower environments?
 :::
 
-## 15.7 Further Reading
+## 15.7 Chapter Review
 
+### 15.7.1 Key Takeaways
+
+- Safe change comes from small, reversible, well-evidenced releases, not from heavier approval.
+- The pipeline and the release strategy set batch size, evidence and reversibility; promote one
+  signed artifact through the environments the risk of the change needs.
+- Configuration, schema and exposure change independently of code, so they are deployable artifacts
+  with their own compatibility rules.
+- A deployed service is not an operable one: readiness is shown by evidence produced before go-live
+  and kept current by service management.
+- The right approval model is the lightest one whose evidence an auditor or an incident review would
+  accept.
+- Production access trades speed during an incident against standing exposure; just-in-time
+  elevation with expiry limits that exposure.
+
+### 15.7.2 Review Questions
+
+1. How many environments does a delivery path need, and what decides it (Section 15.1)?
+2. When should a change be exposed through a release flag, a canary cohort or deploy-time
+   configuration (Section 15.2)?
+3. How should the strength of a readiness gate match the cost of being wrong in the first week of
+   operation (Section 15.3)?
+4. Why should the approval model be the lightest one whose evidence would be accepted, and how does
+   it differ from a change advisory board (Section 15.4)?
+5. In the schema change example, what are the steps of expand and contract, and why is recovery a
+   fix-forward once the old column is dropped (Section 15.6)?
+
+## 15.8 Further Reading
 - Humble and Farley (2010), *Continuous Delivery* — deployment pipelines and release strategies.
 - Forsgren, Humble and Kim (2018), *Accelerate* — delivery performance research.
 - Kim et al. (2021), *The DevOps Handbook* — flow, feedback and learning practices.
@@ -464,6 +491,7 @@ Assuming every release can be rolled back. Once a migration drops a column, rewr
 - Hodgson (2017), “Feature Toggles” — categories and lifecycle of feature flags.
 - Hammant, *Trunk Based Development* (trunkbaseddevelopment.com); Driessen (2010), “A successful Git branching model”.
 - PeopleCert, *ITIL* (ITIL 4 and Version 5) — change enablement practice.
+- DORA (2025), *State of AI-assisted Software Development* — delivery performance and the effect of AI assistance on it.
 - Section 15.1 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 15, Securing the CI/CD System]({SSD:15}) and [Chapter 19, Secure Release, Deployment and Runtime Feedback]({SSD:19}).
 - Section 15.2 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 18, Container and Kubernetes Delivery Security]({SSD:18}).
 - Section 15.5 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 6, Detection Engineering]({DIR:6}).

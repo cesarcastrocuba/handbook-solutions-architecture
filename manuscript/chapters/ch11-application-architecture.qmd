@@ -643,8 +643,36 @@ Domain tests run without infrastructure; adapter tests run against real dependen
 ☐  Does every cache have a stated strategy, invalidation rule, worst-case staleness and measured hit ratio?
 :::
 
-## 11.9 Further Reading
+## 11.9 Chapter Review
 
+### 11.9.1 Key Takeaways
+
+- A service boundary is useful only when it protects an invariant and an ownership boundary, not
+  merely because it is deployable.
+- Decomposition decides which changes need coordination; a module becomes a service only when a
+  trigger justifies it, and one extraction at a time.
+- Internal structure decides how dependencies run inside a unit, and the domain model decides what
+  the unit protects.
+- State and workflow design decides where authoritative data lives and what a read may assume; add a
+  projection or a cache only when a direct query cannot serve the read.
+- Isolate dependency failures with bulkheads, bounded queues or asynchronous steps with a pending
+  state.
+- Clients run on hardware, versions and networks the team does not control, and multi-tenancy needs
+  explicit separation of data, performance and lifecycle per tenant.
+
+### 11.9.2 Review Questions
+
+1. When should a module become a service, and why extract one service at a time (Section 11.1)?
+2. Where should transaction coordination and validation live: in the application layer, the domain
+   aggregate or the adapter (Section 11.2)?
+3. What must be true before a CQRS projection or a shared cache replaces a direct query of the
+   source (Section 11.3)?
+4. How do one general-purpose API, a backend for frontend per experience and a schema-based
+   aggregation layer differ for client applications (Section 11.6)?
+5. In the Order service example, what does the Order aggregate enforce, and how do the ports and the
+   provider client adapter keep the boundary meaningful (Section 11.8)?
+
+## 11.10 Further Reading
 - Newman (2021), *Building Microservices* — service boundaries, communication and deployment independence.
 - Cockburn (2005), “Hexagonal Architecture” and Martin (2017), *Clean Architecture* — dependency direction and ports.
 - Evans (2003), *Domain-Driven Design* and Vernon (2013), *Implementing Domain-Driven Design* — bounded contexts and aggregates.
@@ -655,3 +683,5 @@ Domain tests run without infrastructure; adapter tests run against real dependen
 - Fowler (2005), “Event Sourcing” and Young (2010), *CQRS Documents* — storing state as a sequence of events.
 - IETF RFC 5646 (2009), *Tags for Identifying Languages*; Unicode Consortium, *Common Locale Data Repository* — locale identification and data.
 - Microsoft, *Architect multitenant solutions on Azure*; Amazon Web Services, *SaaS Tenant Isolation Strategies* and the *SaaS Lens* — provider guidance on tenancy models, labeled as examples.
+- Khononov (2024), *Balancing Coupling in Software Design* — strength, distance and volatility of coupling between components.
+- Vernon (2016), *Domain-Driven Design Distilled* — a short introduction to bounded contexts and aggregates.
