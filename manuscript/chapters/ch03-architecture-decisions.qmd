@@ -130,6 +130,8 @@ The subsections move from criteria, through trade-offs and the limits of scoring
 
 : Criteria, the question each answers and the evidence it needs
 
+Decisions about AI components use the same discipline with criteria of their own. Choosing a model or platform adds measured quality on the solution's own evaluation set, cost per successful outcome rather than per call, data residency and provider retention terms, and the exit path when a model is retired; Chapter 19 (19.4.6) gives the criteria and the decision record, and the evaluation results attached to the ADR are the evidence that the criteria were applied.
+
 **Why it is needed.** Without common criteria the comparison collapses into preference, and the alternative that loses is the one whose cost was never written down. Criteria chosen after the favorite option emerges are worse than none, because they look objective. Evidence that criteria were real is a matrix completed before the recommendation, with each threshold traceable to a requirement and each screen stated as a mandatory constraint.
 
 **Example (cloud-specific, Azure).** For point-to-point asynchronous file processing, compare Azure Queue Storage, Azure Service Bus and Azure Event Grid. A simple queue may suffice when workers are idempotent and poison messages are handled; Service Bus adds sessions, topics and dead-lettering at higher cost and configuration effort; Event Grid suits fan-out notifications rather than controlled processing of commands. Equivalent comparisons exist on other platforms. There is no universally best product.

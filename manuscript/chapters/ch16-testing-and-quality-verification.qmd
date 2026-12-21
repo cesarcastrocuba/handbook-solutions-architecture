@@ -84,6 +84,8 @@ The solution test strategy decides what must be proven across systems. Each team
 
 : Quality attributes and the verification method that produces evidence
 
+Scenarios for AI components need a test that measures a rate rather than a single outcome, because the same input can produce different outputs. Map each to an evaluation over a golden set with acceptance thresholds, adversarial cases for injection and leakage, and repeated runs to measure variance, used as a release gate like any other level; Chapter 19 (19.6.1) describes offline evaluation and 19.8.5 the evaluation of agent trajectories.
+
 **Why it is needed.** A scenario with no test is a claim, and a test with no scenario is effort of unknown value. When the mapping is missing, the untested attributes are exactly the ones that are hard to test — availability, recovery, security — which are also the ones whose failure is most expensive. The evidence is a scenario-to-test matrix with a recorded result per priority scenario, which is the artifact the review checklist asks for.
 
 **Example.** When the checkout team added the order-history endpoint, the strategy changed by two rows rather than two pages: a consumer-driven contract test for the mobile client and a performance scenario at the expected query rate. The endpoint’s unit and component tests followed the existing proportions, and no new end-to-end journey was added, because the journey was already covered and the risk sat in the contract.

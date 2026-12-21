@@ -367,6 +367,8 @@ AI governance in a solution applies the enterprise's AI policy, risk classificat
 
 : AI threats, control points and evidence
 
+Public catalogues keep the model current. The OWASP Top 10 for LLM Applications, in its 2026 edition, lists the application risks from prompt injection and sensitive information disclosure to excessive agency and improper output handling; the OWASP Top 10 for Agentic Applications (2026) adds the risks of agents, such as goal hijack, tool misuse, identity and privilege abuse and memory and context poisoning; and MITRE ATLAS records attack techniques observed against AI systems. Where an organization adopts a security baseline for AI, ETSI EN 304 223 sets requirements for AI models and systems across design, development, deployment, maintenance and end of life, and the threat model shows which control meets each requirement.
+
 **Why it is needed.** A threat model that covers only the model endpoint misses the paths that actually carry risk: a document, a web page or a tool response can carry instructions, and an agent can act on them. The evidence is a model whose threats map to controls and tests, and a residual-risk statement with an owner.
 
 ### 19.5.2 Identity, Authorization and Tool Permissions
@@ -407,6 +409,8 @@ AI governance in a solution applies the enterprise's AI policy, risk classificat
 
 **What it includes.** Model source and license, version, artifacts and evaluation evidence; verified artifacts; an ML bill of materials for critical components; pinned versions; and monitoring of provider notices. Dataset provenance is part of the chain, because a model can be licensed acceptably while its training data is not.
 
+For teams that train, fine-tune or adapt models, NIST SP 800-218A, the SSDF community profile for generative AI and dual-use foundation models, adds practices for training data, model weights and evaluation to the secure development practices of Chapter 13 (13.5.1).
+
 **Why it is needed.** A model update without a manifest changes behavior without a deployment, and a license restriction discovered after launch can force a redesign. The evidence is a release manifest that names every component and version, and a supply-chain record that an auditor can follow.
 
 ### 19.5.6 Human Oversight and Governance
@@ -415,7 +419,7 @@ AI governance in a solution applies the enterprise's AI policy, risk classificat
 
 **Purpose.** It informs the design of approval thresholds, reviewer context and escalation, and it satisfies obligations that require a human in the loop. It also informs the evidence an auditor will ask for: who decided, with what information, and on what basis.
 
-**What it includes.** A decision-rights matrix, approval thresholds, reviewer context and workload, contestability and escalation, and audit evidence of human decisions. ISO/IEC 42001:2023, the NIST AI Risk Management Framework and the EU AI Act can organize the work but are not interchangeable; applicability is a legal and compliance decision. Chapter 8, 8.4 provides the regulatory matrix; Chapter 4, 4.1.1–4.4 provides decision rights and evidence.
+**What it includes.** A decision-rights matrix, approval thresholds, reviewer context and workload, contestability and escalation, and audit evidence of human decisions. ISO/IEC 42001:2023, the NIST AI Risk Management Framework and the EU AI Act can organize the work but are not interchangeable; applicability is a legal and compliance decision. ISO/IEC 42005:2025 guides the AI system impact assessment that records who is affected and how. The AI Act has already changed: Regulation (EU) 2026/1744 (Digital Omnibus on AI) moved the main high-risk obligations to 2 December 2027 for the areas listed in Annex III and to 2 August 2028 for AI in regulated products, so record the version assessed and the date of the assessment. Chapter 8, 8.4 provides the regulatory matrix; Chapter 4, 4.1.1–4.4 provides decision rights and evidence.
 
 **Why it is needed.** A review queue without context becomes rubber-stamping, and an automated decision with no contestability path leaves the affected person without recourse. The evidence is a decision-rights record, a sample of reviewed decisions with their rationale, and an escalation path that has been exercised.
 
@@ -677,7 +681,7 @@ An enterprise wants employees to ask questions across policies, procedures and p
 4. **Retrieval architecture.** Chunk documents with headings and metadata; embed and index; combine vector and keyword retrieval; apply ACL filters; rerank; assemble citations. Figure 19.3 shows the path. Test stale documents, exact identifiers and cross-tenant queries.
 5. **Model selection.** Compare managed, self-hosted and hybrid fallback options against quality, latency, cost, residency and operations. Start managed only if terms and residency are acceptable; record the decision as an ADR (Chapter 3, 3.4) and preserve a fallback and exit path.
 6. **Evaluation strategy.** Build a golden set with expected sources, acceptable answers, refusals and adversarial prompts. Use offline gates before release and sampled online review after. Chapters 6 and 16 describe evaluation and testing.
-7. **Security controls.** Treat retrieved content as untrusted, separate instructions from data, validate tool calls, redact secrets and personal data, and check citations and output. Use read-only retrieval tools; no arbitrary actions. Test injection, exfiltration and cost exhaustion; MITRE ATLAS and OWASP LLM guidance are threat references.
+7. **Security controls.** Treat retrieved content as untrusted, separate instructions from data, validate tool calls, redact secrets and personal data, and check citations and output. Use read-only retrieval tools; no arbitrary actions. Test injection, exfiltration and cost exhaustion; MITRE ATLAS and the OWASP Top 10 for LLM Applications (2026 edition) are threat references.
 8. **Operational design.** Define SLOs for availability, latency, groundedness and cost; trace retrieval, model and tools; monitor freshness, refusal, escalation and quality. Version model, prompt, index and evaluation set together, and fall back to a smaller model, cache, retrieval-only response or human queue. Chapter 14, 14.2 and Chapter 15, 15.1–15.2 provide the practices.
 9. **Costs and trade-offs.** Estimate cost per resolved question across retrieval, generation, evaluation and review. Compare caching, batching, model sizing and hosting options. State what would change the decision — residency, quality or demand. Chapter 18, 18.2 and 18.2.2 provide the method.
 10. **Expected artifacts.** Requirements and quality scenarios; ADR; data-flow and trust-boundary view; index design; evaluation report; model card; privacy impact assessment if triggered (Chapter 13, 13.9.2); runbook; cost model; checklist. Chapter 7, 7.1.2 and 7.4.1 describe the artifacts.
@@ -723,11 +727,14 @@ An enterprise wants employees to ask questions across policies, procedures and p
 
 ## 19.10 Further Reading
 
-- OWASP Foundation (2025), *OWASP Top 10 for LLM Applications 2025* — application security risks for LLM systems.
+- OWASP GenAI Security Project (2026), *OWASP Top 10 for LLM Applications*, 2026 edition — application security risks for LLM systems.
 - NIST (2023), *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1.
 - NIST (2024), *Artificial Intelligence Risk Management Framework: Generative AI Profile*, NIST AI 600-1.
 - ISO/IEC 42001:2023 — artificial intelligence management systems.
-- Regulation (EU) 2024/1689 (Artificial Intelligence Act) — applicability and obligations depend on role and risk class.
+- ISO/IEC 42005:2025 — AI system impact assessment.
+- Regulation (EU) 2024/1689 (Artificial Intelligence Act), as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI) — applicability and obligations depend on role and risk class.
+- ETSI EN 304 223 V2.1.1 (2025), *Securing Artificial Intelligence (SAI); Baseline Cyber Security Requirements for AI Models and Systems*.
+- NIST (2024), *Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile*, NIST SP 800-218A.
 - Huyen (2022), *Designing Machine Learning Systems* — data, deployment, monitoring and operations.
 - Lewis et al. (2020), “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,” *NeurIPS 2020*; arXiv:2005.11401.
 - MITRE ATLAS — adversarial threat landscape and techniques for AI systems.

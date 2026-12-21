@@ -146,6 +146,8 @@ Record retention per category of data, not per system, so that every copy follow
 
 : Retention categories and drivers (illustrative periods)
 
+AI solutions add derived copies that retention schedules often miss: embeddings and search indexes built from documents, prompts and responses kept in logs and traces, cached answers and evaluation sets drawn from production. Each is a store with a source, a purpose and a retention class, and a deletion or a change of permission in the source must reach it; Chapter 19 (19.3.7 and 19.5.4) treats their lifecycle and privacy.
+
 **Why it is needed.** Retention defined per system leaves files, exports, logs and backups outside every rule, so an obligation is met on paper and violated in storage; an unmanaged archive also becomes a cost and discovery problem. The evidence is an approved retention schedule mapped to stores and file locations, lifecycle configuration, and a report showing expired data actually gone.
 
 Privacy obligations that shape retention — data-subject rights, international transfers, DPIA triggers and pseudonymization — are covered in 13.9. Chapter 19 (19.3.7) extends retention to embeddings, indexes, prompts, caches, traces and evaluation data.
