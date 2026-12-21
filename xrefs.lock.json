@@ -56,6 +56,14 @@
         },
         {
           "sections": [
+            "19.9"
+          ],
+          "slug": "knowledge-assistant",
+          "title": "Enterprise knowledge assistant",
+          "url": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/knowledge-assistant/index.html"
+        },
+        {
+          "sections": [
             "A.2"
           ],
           "slug": "multi-region-saas",
@@ -80,8 +88,8 @@
         }
       ],
       "index": "https://github.com/cesarcastrocuba/docforge-solutions-architecture/releases/latest/download/cases-index.json",
-      "index_sha256": "3bb9b2744ed39d6f53880f4823894bfef9a4aeec38267a03cfb67acacd0a1886",
-      "release_url": "https://github.com/cesarcastrocuba/docforge-solutions-architecture/releases/download/v1.3.6/",
+      "index_sha256": "c165ddf40d7851ffc954623758913d3220c89e6a4f30a8254c875531ee714902",
+      "release_url": "https://github.com/cesarcastrocuba/docforge-solutions-architecture/releases/download/v1.4.0/",
       "repository": "https://github.com/cesarcastrocuba/docforge-solutions-architecture",
       "site": "https://cesarcastrocuba.github.io/docforge-solutions-architecture/",
       "title": "Solutions architecture cases"
