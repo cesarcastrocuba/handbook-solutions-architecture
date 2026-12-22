@@ -1,6 +1,6 @@
 # 7. Solutions Architecture Artifacts
 
-Solutions architecture artifacts record what a solution must achieve, how it is structured and why, how it moves into production and how it recovers. They are living evidence, not approvals in themselves, and they should be right-sized. A low-risk change inside one team may need only tests and a short design note — plus an ADR if it involves an architecturally significant decision — while a cross-organization integration needs an ICD, a migration plan and a readiness review. This chapter covers the artifacts the solution architect owns: it gives each one a fiche that states its audience, owner, mandatory trigger and quality criteria, and shows how they link to the enterprise, product and engineering artifacts described in Appendix C.
+Solutions architecture artifacts record what a solution must achieve, how it is structured and why, how it moves into production and how it recovers. They are living evidence, not approvals in themselves, and they should be right-sized. A low-risk change inside one team may need only tests and a short design note, plus an ADR if it involves an architecturally significant decision. A cross-organization integration needs an ICD, a migration plan and a readiness review. This chapter covers the artifacts the solution architect owns. It gives each one a fiche that states its audience, owner, mandatory trigger and quality criteria, and shows how they link to the enterprise, product and engineering artifacts described in Appendix C.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - Deciding which artifacts a change, project or integration actually needs.
@@ -16,7 +16,7 @@ Artifacts are evidence for decisions, not deliverables in themselves. Size them 
 
 ## 7.1 Artifact Catalog and Traceability
 
-The catalog is the inventory; traceability is what turns an inventory into evidence. The section defines the chain that carries intent from an objective to production behavior, the transversal artifacts that are written whenever a decision or an interface appears, the catalog of artifacts the solution architect owns, and the inputs and engineering artifacts the architect consumes or links.
+The catalog is the inventory; traceability is what turns an inventory into evidence. The section defines the chain that carries intent from an objective to production behavior and the transversal artifacts that are written whenever a decision or an interface appears. It then lists the artifacts the solution architect owns, and the inputs and engineering artifacts the architect consumes or links.
 
 The solution's artifacts are part of a larger content framework: the enterprise defines which artifact types exist, how they relate and where they are stored. The *Enterprise Architecture Handbook* describes the metamodel and content framework in [Section 5.1](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch05-modelling-and-architecture-repository.html#sec-metamodels).
 
@@ -26,7 +26,7 @@ The solution's artifacts are part of a larger content framework: the enterprise 
 
 **Purpose.** The chain shows what must exist for a claim to be traceable, and in what order the artifacts can be created without guessing. It informs the artifact set for a change, the questions a reviewer asks, and the impact analysis when a requirement or decision changes: everything downstream of the changed link must be re-checked.
 
-**What it includes.** Each link refers to the previous one by identifier rather than copying its content. Two artifacts are transversal rather than sequential: the Architecture Decision Record (ADR) and the Interface Control Document (ICD) are written whenever a significant decision or a cross-team interface arises — during high-level design, detailed design or later — and are referenced by every artifact they constrain (Figure 7.1).
+**What it includes.** Each link refers to the previous one by identifier rather than copying its content. Two artifacts are transversal rather than sequential: the Architecture Decision Record (ADR) and the Interface Control Document (ICD). They are written whenever a significant decision or a cross-team interface arises, during high-level design, detailed design or later, and are referenced by every artifact they constrain (Figure 7.1).
 
 ![Figure 7.1 — The artifact chain and its two transversal artifacts](../../assets/diagrams/rendered/chain.png){#fig-7-1 width="100%" fig-alt="Six artifacts in sequence: objective, PRD and scenarios, HLD, LLD or TDD, tests, and runbooks with SLOs. Two transversal artifacts, the ADR for each significant decision and the ICD for each cross-team interface, connect to every step rather than being steps themselves."}
 
@@ -75,7 +75,7 @@ Table 7.1 makes the chain operational: it states what each link carries forward 
 
 **Why it is needed.** A catalog without triggers produces document theater: everything is requested, nobody reads it, and the artifacts that matter lose credibility with the ones that do not. A catalog without owners produces documents that are accurate on the day they are written and wrong three months later. The evidence is a recorded artifact decision — the set chosen, the risk that justifies it and the artifacts deliberately excluded — plus an owner for each artifact produced.
 
-**Example.** A payments team opening a new capability uses the catalog to select an HLD, an ADR for the asynchronous confirmation decision, an ICD with the provider, a migration plan and a readiness review, and links the PRD, contract tests and runbook that product and engineering own. A later change that adds a field to an internal report selects a contract update and tests only, and records that decision in the change ticket.
+**Example.** A payments team opening a new capability uses the catalog to select an HLD, an ADR for the asynchronous confirmation decision, an ICD with the provider, a migration plan and a readiness review. It links the PRD, contract tests and runbook that product and engineering own. A later change that adds a field to an internal report selects a contract update and tests only, and records that decision in the change ticket.
 
 ### 7.1.3 Inputs and Linked Engineering Artifacts
 
@@ -101,7 +101,7 @@ Table 7.1 makes the chain operational: it states what each link carries forward 
 
 : Inputs and linked engineering artifacts
 
-**Why it is needed.** A solution that ignores the roadmap or the application portfolio duplicates a capability or depends on a system that is about to be retired, and an architecture that never checks the LLD or the runbook cannot tell whether its decisions were implemented. The evidence is an artifact record that names each input and linked artifact with its owner and version, and a sampled trace in which the engineering artifacts agree with the decisions they implement.
+**Why it is needed.** A solution that ignores the roadmap or the application portfolio duplicates a capability or depends on a system that is about to be retired. An architecture that never checks the LLD or the runbook cannot tell whether its decisions were implemented. The evidence is an artifact record that names each input and linked artifact with its owner and version, and a sampled trace in which the engineering artifacts agree with the decisions they implement.
 
 **Example.** The payments capability takes the PRD's acceptance criteria, the principle that favors reuse before build and the roadmap's retirement date for the legacy gateway as inputs. It links the LLD of the payment-attempt state machine, the contract test report and the runbook as engineering artifacts, each by identifier, and records the accepted version of each one in the SAD.
 
@@ -332,7 +332,7 @@ These artifacts describe the boundaries where independent teams, systems and tru
 
 ### 7.4.1 ICD and API/Event Specifications
 
-**Definition.** The Interface Control Document (ICD) is the authoritative agreement on an interface between two parties, and the API or event specification is its machine-readable expression in OpenAPI, AsyncAPI, JSON Schema, Avro or Protocol Buffers; the integration semantics are defined in 10.2.3.
+**Definition.** The Interface Control Document (ICD) is the authoritative agreement on an interface between two parties. The API or event specification is its machine-readable expression in OpenAPI, AsyncAPI, JSON Schema, Avro or Protocol Buffers; the integration semantics are defined in 10.2.3.
 
 **Purpose.** The ICD informs the commercial and operational relationship between teams or organizations: who owns what, what the other party may rely on, how failures and changes are handled. The machine-readable specification informs tooling — code generation, validation and contract tests — and gives CI something to enforce. Together they let two teams ship independently without a shared integration environment.
 

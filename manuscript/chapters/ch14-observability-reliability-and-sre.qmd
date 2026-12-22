@@ -54,7 +54,7 @@ Audit records (13.7.2) are not telemetry: they are evidence of who did what, mus
 
 **Definition.** An instrumentation standard is the set of conventions every service follows so that telemetry from different teams can be joined into one query and one trace.
 
-**Purpose.** A standard makes signals comparable across services and keeps the analysis back end replaceable: a query written for one team's data still works for another's, an incident that crosses three services produces one trace instead of three fragments, and a migration between vendors does not require rewriting every service. It also bounds cost, because sampling, cardinality and retention become policy decisions rather than per-team accidents.
+**Purpose.** A standard makes signals comparable across services and keeps the analysis back end replaceable. A query written for one team's data still works for another's, an incident that crosses three services produces one trace instead of three fragments, and a migration between vendors does not require rewriting every service. It also bounds cost, because sampling, cardinality and retention become policy decisions rather than per-team accidents.
 
 **What it includes.** One standard, applied to every signal:
 
@@ -68,7 +68,7 @@ Audit records (13.7.2) are not telemetry: they are evidence of who did what, mus
 
 **Evidence.** one representative transaction traced across synchronous and asynchronous boundaries, with logs and metrics correlated by identifier.
 
-**Example.** In the reference checkout, one order submission is a single trace across the checkout API, the Order service, inventory reservation and the payment provider call. When p99 acknowledgment approaches the 2-second objective, the trace identifies the reservation call as the slow span, a metric shows that the shift began with a release, and the structured log line for the same trace identifier carries the order and correlation identifiers. Support can then answer a customer's question from one identifier instead of a time range.
+**Example.** In the reference checkout, one order submission is a single trace across the checkout API, the Order service, inventory reservation and the payment provider call. When p99 acknowledgment approaches the 2-second objective, the trace identifies the reservation call as the slow span, and a metric shows that the shift began with a release. The structured log line for the same trace identifier carries the order and correlation identifiers. Support can then answer a customer's question from one identifier instead of a time range.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Collecting everything and controlling nothing. Enabling default instrumentation for every library, with user identifiers or request paths as label values, produces a bill that grows with traffic and metrics whose cardinality makes queries slow or the store unstable. The usual reaction is to sample blindly at the edge, which discards exactly the rare traces an incident needs. Decide per signal what is retained: keep labels to bounded dimensions, redact before ingestion, sample errors and slow requests on the complete trace rather than at random, and set retention from how far back investigations actually look.
@@ -88,7 +88,7 @@ Sampling decides which telemetry is thrown away, and the default discards what a
 
 ### 14.2.1 SLIs, SLOs and SLAs
 
-**Definition.** A **service level indicator** (SLI) measures behavior users care about, as a ratio of good events to valid events; a **service level objective** (SLO) is the target for that ratio over a window, and a **service level agreement** (SLA) is the contractual commitment behind it.
+**Definition.** A **service level indicator** (SLI) measures behavior users care about, as a ratio of good events to valid events. A **service level objective** (SLO) is the target for that ratio over a window, and a **service level agreement** (SLA) is the contractual commitment behind it.
 
 **Purpose.** The three turn "the system is available" into a measurement the organization can act on: which shortfall is worth paging for, how much unreliability has been promised, and how much margin exists between the internal objective and the contract. They inform release decisions, alerting and the wording of customer commitments.
 
@@ -249,7 +249,7 @@ Resilience mechanisms are means; the measured SLO is the outcome. A standby repl
 
 **Purpose.** They inform instance counts, pool sizes, queue bounds and dependency quotas, and set the priority order used when work must be dropped. They decide whether a peak slows everyone or fails the customers who matter least.
 
-**What it includes.** Capacity management tracks throughput, queue age, CPU, memory, storage, pools and dependency quotas, and plans headroom for bursts and recovery, not averages. **Little's law** relates the three basic quantities of any stable system: average concurrency equals arrival rate multiplied by average time in the system (L = λW). At 500 requests per second and 200 ms average service time, about 100 requests are in progress at once, which sizes thread and connection pools and instance counts; if a dependency slows to one second, the same arrival rate implies about 500 in flight, which is the case to size for.
+**What it includes.** Capacity management tracks throughput, queue age, CPU, memory, storage, pools and dependency quotas, and plans headroom for bursts and recovery, not averages. **Little's law** relates the three basic quantities of any stable system: average concurrency equals arrival rate multiplied by average time in the system (L = λW). At 500 requests per second and 200 ms average service time, about 100 requests are in progress at once, which sizes thread and connection pools and instance counts. If a dependency slows to one second, the same arrival rate implies about 500 in flight, which is the case to size for.
 
 Autoscaling reacts with a lag and often after queues or database connections have saturated. Protect the system with **load shedding** (rejecting lower-priority work early, for example with `429` or `503`), admission control and bounded queues, so that overload degrades gracefully instead of collapsing. Figure 14.5 places those decisions in order.
 
