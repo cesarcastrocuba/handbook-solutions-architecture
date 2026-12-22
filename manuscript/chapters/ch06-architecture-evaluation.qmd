@@ -56,13 +56,25 @@ Each leaf in Figure 6.1 is a scenario that can be walked through the design and 
 
 **Purpose.** The weight should follow the cost of being wrong, not the size of the project. A reversible change inside one team’s boundary rarely justifies a workshop; a hard-to-reverse decision that binds several organizations justifies days of stakeholder time, because the alternative is discovering the trade-off after the contract is signed.
 
-**What it includes.** The methods have different jobs: a Quality Attribute Workshop (QAW) elicits and prioritizes quality scenarios (1.3.1), Attribute-Driven Design (ADD) uses them to make design decisions (3.3.4), ATAM evaluates a design against them (6.2.1), and the Cost Benefit Analysis Method (CBAM) compares the economics of alternatives (18.2.5). Section 8.3.5 owns the method-to-purpose mapping; this unit decides how much evaluation a change justifies, and Figure 6.2 shows the selection path.
+**What it includes.** The methods have different jobs. A Quality Attribute Workshop (QAW) elicits and prioritizes quality scenarios (1.3.1), and Attribute-Driven Design (ADD) uses them to make design decisions (3.3.4). ATAM evaluates a design against them (6.2.1), and the Cost Benefit Analysis Method (CBAM) compares the economics of alternatives (18.2.5). Section 8.3.5 owns the method-to-purpose mapping; this unit decides how much evaluation a change justifies, and Figure 6.2 shows the selection path.
 
 ![Figure 6.2 — Selecting evaluation weight from reversibility and uncertainty](../../assets/diagrams/rendered/ch12-evaluation-method-selection.png){#fig-6-2 width="100%" fig-alt="Decision tree for evaluation weight. A reversible change inside one team gets a lightweight checklist and peer review. A few uncertain attributes with a reversible decision get a scenario workshop with ATAM-lite; otherwise a full ATAM, with CBAM where costs differ. Unbounded risks found by lighter reviews escalate one level, and every path records the weight, scenarios, sensitivity points, open risks and a re-evaluation trigger."}
 
 **Why it is needed.** Over-evaluation consumes stakeholder time, delays reversible changes and teaches teams to avoid the process; under-evaluation lets an unbounded risk pass as a reviewed diagram. Both errors are invisible afterwards unless the weight and its rationale were recorded. The evidence is the chosen weight, the assessed scenarios and the re-evaluation trigger in the review record (4.4), plus the escalation trail whenever a review uncovered something larger than its own scope.
 
-**Example.** Adding a read-only order-history endpoint inside one team was handled as a lightweight review: a checklist, a peer architect and a rollback plan took half a day. Moving payment authorization out of the request path was a different weight entirely — a material change to a cross-team contract with two uncertain quality attributes — so it received a scenario workshop, a load test at 120% of peak and a ten-minute fault injection before the decision was recorded.
+**Example.** Adding a read-only order-history endpoint inside one team was handled as a lightweight review: a checklist, a peer architect and a rollback plan took half a day. Moving payment authorization out of the request path was a different weight entirely: a material change to a cross-team contract with two uncertain quality attributes. It therefore received a scenario workshop, a load test at 120% of peak and a ten-minute fault injection before the decision was recorded.
+
+### 6.1.4 Risks, Non-Risks, Sensitivity Points and Trade-off Points
+
+**Definition.** These are the four kinds of finding an evaluation produces. A **risk** is an architectural decision that may lead to an unacceptable response for a quality attribute. A **non-risk** is a decision judged sound, together with the assumptions it relies on. A **sensitivity point** is a property of the design on which one quality attribute response depends. A **trade-off point** is a sensitivity point for more than one attribute, where improving one response worsens another.
+
+**Purpose.** The vocabulary makes findings precise enough to act on. It separates what is wrong from what is merely fragile, and what is fragile from what is a deliberate exchange. Each kind of finding then gets the right response: mitigation, monitoring or an explicit decision.
+
+**What it includes.** For each risk, the scenario it threatens, the decision that causes it and the business driver at stake. For each non-risk, the assumption that would turn it into a risk if it failed. For each sensitivity point, the threshold that matters and how it will be measured. For each trade-off point, the attributes in tension and the decision owner who accepted the balance. Risks are then grouped into risk themes that link to business drivers (6.2.1).
+
+**Why it is needed.** An evaluation that reports only risks loses the assumptions behind its approvals and the properties that need watching. An evaluation that does not name trade-off points leaves teams to rediscover the same tension later. The evidence is a findings list in which every item is classified, linked to a scenario and owned, as 6.3.4 requires.
+
+**Example.** In the payment design, the provider's p99 latency is a sensitivity point for acknowledgment time. The retry count is a trade-off point: more retries improve completion but lengthen the worst-case response. Asynchronous confirmation is recorded as a non-risk, on the assumption that the provider honors idempotency keys.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Treating a reviewed diagram or an approval meeting as validation. A design can pass review while its latency, availability or recovery claims remain untested, and the gap surfaces as a production incident. Link each priority quality scenario to a test, measurement or exercise (16.1.4), and record which claims are still unverified.
@@ -88,7 +100,7 @@ Scenario-based evaluation finds risks at solution level; within each system, the
 
 ### 6.2.1 ATAM Step by Step
 
-**Definition.** The Architecture Tradeoff Analysis Method (ATAM), developed at the Software Engineering Institute, is a structured evaluation in which an evaluation team, the decision makers and the wider stakeholders analyze the architectural approaches of a design against a utility tree and a prioritized set of scenarios.
+**Definition.** The Architecture Tradeoff Analysis Method (ATAM), developed at the Software Engineering Institute, is a structured evaluation. An evaluation team, the decision makers and the wider stakeholders analyze the architectural approaches of a design against a utility tree and a prioritized set of scenarios.
 
 **Purpose.** ATAM is meant for consequential, hard-to-reverse designs with many stakeholders. It gives them a disciplined way to challenge the design, makes trade-offs explicit before production reveals them, and ends with risk themes tied to the business drivers they threaten, which governance can act on.
 
@@ -106,7 +118,7 @@ The dashed line in Figure 6.3 shows that a scenario raised by stakeholders and r
 
 **Purpose.** Most changes do not justify a full ATAM, but most still benefit from walking their top scenarios through the design. These methods keep the scenario discipline at a cost the change can bear.
 
-**What it includes.** Table 6.2 compares the methods by the doubt each one removes and the time it costs. SAAM focuses on scenario coverage and the impact of change; ARID reviews an intermediate design with its future users, who try to use it for real tasks; a lightweight ATAM keeps the utility tree and the analysis but runs in a few hours with the team and one or two outside evaluators; a tabletop walkthrough takes one critical scenario, such as a regional outage, through the views with the people who would respond. CBAM adds cost and benefit where options differ economically, and fitness functions take over the properties that can be checked automatically. Whatever the method, use the same finding types (Table 6.1), so results from small reviews can be compared and escalated.
+**What it includes.** Table 6.2 compares the methods by the doubt each one removes and the time it costs. SAAM focuses on scenario coverage and the impact of change, and ARID reviews an intermediate design with its future users, who try to use it for real tasks. A lightweight ATAM keeps the utility tree and the analysis but runs in a few hours with the team and one or two outside evaluators. A tabletop walkthrough takes one critical scenario, such as a regional outage, through the views with the people who would respond. CBAM adds cost and benefit where options differ economically, and fitness functions take over the properties that can be checked automatically. Whatever the method, use the same finding types (Table 6.1), so results from small reviews can be compared and escalated.
 
 | Method | What it optimizes | When to use | Main cost |
 | :--- | :--- | :--- | :--- |
@@ -129,7 +141,7 @@ The dashed line in Figure 6.3 shows that a scenario raised by stakeholders and r
 
 **Purpose.** A sound method run badly produces a meeting, not an evaluation. Independence, preparation and a clear report make the findings credible to the people who must fund the mitigations.
 
-**What it includes.** Separate the roles: a facilitator who runs the session and keeps time, a scribe who records scenarios and findings as stated, evaluators who did not design the architecture, the architect who presents and answers, decision makers who rank the scenarios and own the outcome, and stakeholders who contribute scenarios. Send the architecture material and the draft utility tree in advance, and check that the presenter can explain each approach against a scenario instead of describing components. In the session, time-box each scenario, record findings instead of redesigning the system in the room, and park disputes as trade-off points for the decision makers. The report states the scope, the scenarios and their ranking, the approaches analyzed, the findings and risk themes, the evidence used and the open questions, and it is filed as the architecture review record (7.5.4). The follow-up turns each accepted finding into a backlog item, an ADR or a recorded risk acceptance with an owner and a date (6.3.4).
+**What it includes.** Separate the roles. A facilitator runs the session and keeps time, a scribe records scenarios and findings as stated, and evaluators who did not design the architecture ask the questions. The architect presents and answers, decision makers rank the scenarios and own the outcome, and stakeholders contribute scenarios. Send the architecture material and the draft utility tree in advance, and check that the presenter can explain each approach against a scenario instead of describing components. In the session, time-box each scenario, record findings instead of redesigning the system in the room, and park disputes as trade-off points for the decision makers. The report states the scope, the scenarios and their ranking, the approaches analyzed, the findings and risk themes, the evidence used and the open questions, and it is filed as the architecture review record (7.5.4). The follow-up turns each accepted finding into a backlog item, an ADR or a recorded risk acceptance with an owner and a date (6.3.4).
 
 **Why it is needed.** Evaluations run by the design’s own authors confirm their assumptions, sessions without a scribe leave contradicting memories, and reports without owners are never acted on. The evidence is a participant list that shows independent evaluators, the report filed as a review record, and follow-up items closed or explicitly accepted by their due dates.
 
@@ -161,7 +173,7 @@ Evaluation evidence also informs portfolio decisions. Repeated findings about a 
 
 **Purpose.** This unit does not redefine the term. It decides which findings become automated checks, at which level each check runs, and how its evidence is reviewed next to the rest of the test results.
 
-**What it includes.** The properties selected from accepted decisions and evaluation findings, choosing from the mechanisms in 4.7; the level at which each runs — commit, build, release or scheduled exercise; and the record that proves it ran, with an owner and a defined response. Sensitivity points are good candidates: if acknowledgment latency depends on the provider’s p99, a scheduled check against that budget keeps the finding alive after the session. A property that can only be observed under load or failure belongs in the scheduled exercises of 16.3.1, not in the pipeline.
+**What it includes.** The properties selected from accepted decisions and evaluation findings, choosing from the mechanisms in 4.7. The level at which each runs: commit, build, release or scheduled exercise. The record that proves it ran, with an owner and a defined response. Sensitivity points are good candidates: if acknowledgment latency depends on the provider’s p99, a scheduled check against that budget keeps the finding alive after the session. A property that can only be observed under load or failure belongs in the scheduled exercises of 16.3.1, not in the pipeline.
 
 **Why it is needed.** A fitness function that runs outside the test portfolio is invisible at release: nobody reads its red result next to the failed integration tests, and it is dropped at the first inconvenient failure. The evidence is one report in which architecture checks, contract tests and performance tests are read together, with an owner for every failure.
 
@@ -208,6 +220,18 @@ Evaluation evidence also informs portfolio decisions. Repeated findings about a 
 **Why it is needed.** A risk list without owners is a record of what was known before the incident, and decisions without triggers are revisited only after they fail. The evidence is a findings register with owners and dates, triggers recorded in the ADRs, monitoring for the sensitivity points, and re-evaluation records for every trigger that fired.
 
 **Example.** The evaluation of the payment design left three follow-up items: confirm that the provider honors idempotency keys, alert on payment-queue age, and re-evaluate if queue age exceeds five minutes at p99 for a month. A one-week spike against the provider’s sandbox confirmed the first; the second became a fitness function that fails the release if the alert rule is missing; the third is a trigger in the ADR, checked by the monthly SRE review.
+
+### 6.3.5 Reporting Evaluation Results
+
+**Definition.** An evaluation report is the short record of what was evaluated, against which scenarios, with what findings and with what decisions taken as a result.
+
+**Purpose.** The report carries the evaluation to people who were not in the session. Decision makers need the risk themes and the choices they must make; delivery teams need the findings they own; governance needs evidence that the evaluation took place at the right weight.
+
+**What it includes.** The scope, the design version and the evaluation weight chosen (6.1.3). The business drivers and the priority scenarios. The findings, classified as risks, non-risks, sensitivity points and trade-off points (6.1.4), and grouped into risk themes. The decisions requested and their owners. The follow-up items with dates, entered in the findings register (6.3.4). A one-page summary leads the report, and the detail follows for those who need it.
+
+**Why it is needed.** Findings that stay in workshop notes are lost when the participants move on. A long report without a summary is filed and not read. The evidence is a report linked from the ADRs it affects, with each requested decision answered and each follow-up item traceable in the register.
+
+**Example.** The payment design report fits on two pages. Its summary names one risk theme, dependence on a single provider's latency, and asks the product owner to approve a second provider. The detail lists eleven findings, each with an owner and a date.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Treating the evaluation report as the end of the work. The findings are presented, everyone agrees and nothing changes: the mitigations have no owners, the triggers are not monitored, and the next review finds the same risks plus an incident. Put every finding into the register that governance reviews, turn measurable findings into fitness functions or alerts, and record triggers in the decisions they protect.

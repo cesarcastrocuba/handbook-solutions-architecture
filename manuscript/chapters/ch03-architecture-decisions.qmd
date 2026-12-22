@@ -130,7 +130,7 @@ The subsections move from criteria, through trade-offs and the limits of scoring
 
 : Criteria, the question each answers and the evidence it needs
 
-Decisions about AI components use the same discipline with criteria of their own. Choosing a model or platform adds measured quality on the solution's own evaluation set, cost per successful outcome rather than per call, data residency and provider retention terms, and the exit path when a model is retired; Chapter 19 (19.4.6) gives the criteria and the decision record, and the evaluation results attached to the ADR are the evidence that the criteria were applied.
+Decisions about AI components use the same discipline with criteria of their own. Choosing a model or platform adds measured quality on the solution's own evaluation set, cost per successful outcome rather than per call, data residency and provider retention terms, and the exit path when a model is retired. Chapter 19 (19.4.6) gives the criteria and the decision record; the evaluation results attached to the ADR are the evidence that the criteria were applied.
 
 **Why it is needed.** Without common criteria the comparison collapses into preference, and the alternative that loses is the one whose cost was never written down. Criteria chosen after the favorite option emerges are worse than none, because they look objective. Evidence that criteria were real is a matrix completed before the recommendation, with each threshold traceable to a requirement and each screen stated as a mandatory constraint.
 
@@ -172,6 +172,18 @@ Decisions about AI components use the same discipline with criteria of their own
 
 **Example.** For the payment decision in 3.6, three designs are compared against Table 3.3 before any score: synchronous authorization in the request, asynchronous authorization through an outbox, and a provider-hosted redirect. The outbox wins on availability and adds reconciliation; synchronous authorization wins on simplicity and loses when the provider is slow; the redirect leaves the failure outside the system but depends on the provider interface. The recommendation names the deciding criterion, not a total score.
 
+### 3.3.5 Decision Timing
+
+**Definition.** Decision timing is the choice of when to commit to an alternative. The aim is to decide once enough is known, and before waiting costs more than deciding.
+
+**Purpose.** A decision taken too early fixes a guess in place. A decision taken too late blocks other teams, or is made by default when someone builds around the gap. Timing makes that exchange deliberate, so that the team knows which questions are still open and what will close them.
+
+**What it includes.** For each open decision, the latest date by which it must be made and the work that depends on it. The uncertainty that justifies waiting, and the spike, prototype or measurement that will reduce it (6.3.2). A provisional choice that keeps work moving, built behind an interface that limits the cost of changing it. A named owner who calls the decision when the date arrives, even if some uncertainty remains. Reversible choices are made quickly by the team; hard-to-reverse choices get the time and evidence that their cost of change justifies (3.1).
+
+**Why it is needed.** Without a stated date, open decisions drift until delivery pressure settles them without analysis. Without a provisional choice, waiting stops the work it was meant to protect. The evidence is a list of open decisions with dates, owners and the work that will close each one, and ADRs whose context records what was still unknown when they were accepted.
+
+**Example.** The checkout team does not yet know whether the second payment provider will support idempotency keys. It sets the decision date two sprints ahead, runs a sandbox spike in the meantime and builds the payment adapter so that either answer fits behind it. When the spike confirms support, the ADR is accepted and records the spike as its evidence.
+
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Treating microservices, or any pattern, as a maturity level. Premature distribution converts code dependencies into network failures, increases operational load and makes consistency harder to reason about, and it is usually justified by a criterion nobody wrote down. Start with a modular monolith or the simplest style that meets the drivers, and split only when an ownership, scaling or deployment boundary justifies the distributed cost — then record that boundary as the decision it is.
 :::
@@ -199,9 +211,9 @@ The solutions architect owns the ADRs that cross systems and teams, and each tea
 
 **Definition.** The ADR lifecycle is the set of explicit states a record moves through, each with a named owner and a visible reason for the transition.
 
-**Purpose.** Explicit states keep history honest. A reader must be able to tell whether a decision is still in force, was rejected after comparison, or was replaced because an assumption failed, and the approval boundary must be visible: before acceptance the record can be edited freely, afterwards it may only be superseded. States also stop an accepted record from being quietly turned into a different decision.
+**Purpose.** Explicit states keep history honest. A reader must be able to tell whether a decision is still in force, was rejected after comparison, or was replaced because an assumption failed. The approval boundary must also be visible: before acceptance the record can be edited freely, afterwards it may only be superseded. States also stop an accepted record from being quietly turned into a different decision.
 
-**What it includes.** The transitions in Figure 3.4, the record obligations in Table 3.4, and the five states themselves. An ADR moves through **Proposed** while the decision is open; **Accepted** with a named approver; **Rejected** when an option was considered and not selected, with the rationale retained; **Superseded** when a new ADR replaces it, with a link explaining which assumption changed; **Deprecated** when no longer recommended but kept for history. For example, ADR-017 might later supersede ADR-001 with a broker supporting subscriptions when several independent consumers become mandatory. Both remain discoverable, and ADR-017 describes migration sequencing, contract compatibility and operational ownership.
+**What it includes.** The transitions in Figure 3.4, the record obligations in Table 3.4, and the five states themselves. An ADR moves through **Proposed** while the decision is open and **Accepted** with a named approver. It is **Rejected** when an option was considered and not selected, with the rationale retained, and **Superseded** when a new ADR replaces it, with a link explaining which assumption changed. It is **Deprecated** when no longer recommended but kept for history. For example, ADR-017 might later supersede ADR-001 with a broker supporting subscriptions when several independent consumers become mandatory. Both remain discoverable, and ADR-017 describes migration sequencing, contract compatibility and operational ownership.
 
 | State | Transition into the state | What the record must carry |
 | :--- | :--- | :--- |
@@ -238,6 +250,18 @@ The lifecycle in Figure 3.4 makes those states operational: a record moves from 
 **Why it is needed.** Each missing section removes a question a reviewer would otherwise have to ask. Without drivers the decision looks arbitrary; without alternatives it looks inevitable; without consequences the obligations are discovered during operation; without a trigger nothing reopens it. Evidence that the anatomy is respected is a record a new team member can read in five minutes and then find the test or measurement that supports it.
 
 **Example.** ADR-001 records that incoming files must be processed asynchronously without losing acknowledged work. The team selects a simple point-to-point queue because the workload is point-to-point and the simpler operational model is sufficient; a publish-subscribe broker with independent subscriptions and synchronous request/response processing were rejected. Consequences: consumers must tolerate duplicate delivery and transient failure. Acceptance: restart a worker mid-processing, replay a message and verify that only one business effect is committed. Idempotency is therefore an explicit implementation obligation linked to the interface contract and recovery tests.
+
+### 3.4.3 Keeping Records Where the Work Happens
+
+**Definition.** Keeping records where the work happens means storing decision records next to the code, contracts and configuration they govern, and changing them through the same review process.
+
+**Purpose.** A record that lives where engineers already work is found, read and updated. A record kept in a separate tool is easily forgotten. Review through pull requests also gives each decision an approver, a date and a history without extra administration.
+
+**What it includes.** A folder of numbered ADRs in the repository of the system they affect, written from a short template such as MADR (7.2). Cross-team decisions are kept in a shared architecture repository and linked from each affected system. Status changes and supersession are made by pull request, with the approver recorded in the review. An index, generated rather than maintained by hand, lists each record with its status and links. Links run both ways: from the ADR to the requirement, interface and test, and from the code or contract back to the ADR.
+
+**Why it is needed.** Records in a wiki drift from the code they describe, and nobody notices when a decision is quietly reversed in an implementation. Records in the repository change with the system and can be checked in the pipeline. The evidence is an index that matches the folder, ADR changes that went through review, and links that resolve from both directions.
+
+**Example.** The ADR for asynchronous payment confirmation sits in the Payments repository. The pull request that changes the confirmation timeout also updates the ADR's consequences section, and the reviewer checks both together.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 An ADR that reads like meeting minutes: attendees, discussion and a conclusion, with no alternatives, no consequences and no trigger. A year later the team cannot tell whether the chosen queue was the only option or the cheapest one, so it is neither defended nor revisited. Write the five answers — driver, alternatives, decision, consequences, trigger — and keep the discussion out of the record.

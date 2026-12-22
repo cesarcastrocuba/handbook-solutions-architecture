@@ -1,6 +1,6 @@
 # 17. Platform Architecture
 
-An internal platform is architecture that other solutions stand on. A solution architect meets it in three ways: as a consumer, who must know what the platform provides, what it limits and what remains the solution's responsibility; as a decision maker, who decides whether a capability belongs in the solution, in a shared platform or with a provider; and sometimes as its designer, because a platform is itself a solution with requirements, decisions, governance, evaluation and cost.
+An internal platform is architecture that other solutions stand on. A solution architect meets it in three ways. As a consumer, the architect must know what the platform provides, what it limits and what remains the solution's responsibility. As a decision maker, the architect decides whether a capability belongs in the solution, in a shared platform or with a provider. Sometimes the architect is its designer, because a platform is itself a solution with requirements, decisions, governance, evaluation and cost.
 
 This chapter treats the platform in all three roles. Section 12.3 introduces platform engineering as a shared infrastructure capability, Section 2.13 sets the principle of standardization and reuse, and Section 4.10 describes the team types and interaction modes around it. Here the platform is designed as an architecture of its own: its product model, responsibilities, reference structure, interfaces, tenancy, guardrails, reliability, measures, economics and sourcing.
 
@@ -25,7 +25,7 @@ A solution consumes platforms that are planned and funded at enterprise level. K
 
 ### 17.1.1 What a Platform Is
 
-**Definition.** An internal platform is a curated set of capabilities — such as delivery pipelines, runtime environments, identity, secrets, data stores and observability — offered to the teams that build and run solutions through self-service interfaces, with a named owner, a documented contract and a support path.
+**Definition.** An internal platform is a curated set of capabilities, such as delivery pipelines, runtime environments, identity, secrets, data stores and observability. It is offered to the teams that build and run solutions through self-service interfaces, with a named owner, a documented contract and a support path.
 
 **Purpose.** The definition decides what the organization funds, what it holds to a service level and what a solution may rely on. Calling every shared asset a platform hides the difference between a capability with an owner and an objective and a script that someone once shared.
 
@@ -48,7 +48,7 @@ A solution consumes platforms that are planned and funded at enterprise level. K
 
 **Purpose.** Naming the type keeps each platform focused on one class of consumer need and makes overlaps between platforms visible before two teams build the same capability.
 
-**What it includes.** Table 17.2 lists the common types and where this handbook treats their specific design. Most organizations start with a delivery and runtime platform, because every team builds, deploys and operates software, and add data, integration or AI platforms when demand for them becomes broad. All types stand on the same foundation: the landing zone, identity and network decisions of 12.1. Scope grows by demand: the thinnest viable platform (Skelton and Pais, 2019) — sometimes only documented conventions and templates — is the starting point, and a capability is added when several teams need it and the platform can offer it faster than they can build it.
+**What it includes.** Table 17.2 lists the common types and where this handbook treats their specific design. Most organizations start with a delivery and runtime platform, because every team builds, deploys and operates software, and add data, integration or AI platforms when demand for them becomes broad. All types stand on the same foundation: the landing zone, identity and network decisions of 12.1. Scope grows by demand. The thinnest viable platform (Skelton and Pais, 2019), sometimes only documented conventions and templates, is the starting point, and a capability is added when several teams need it and the platform can offer it faster than they can build it.
 
 | Type | Typical capabilities | Where the specific design is covered |
 | :--- | :--- | :--- |
@@ -60,7 +60,7 @@ A solution consumes platforms that are planned and funded at enterprise level. K
 
 : Platform types and where their design is covered
 
-Figure 17.1 shows the types as consumers of the shared foundation and as providers to the solutions above them: each type is a separate scope decision, while the landing zone, identity, network and policy beneath them are shared.
+Figure 17.1 shows the types as consumers of the shared foundation and as providers to the solutions above them. Each type is a separate scope decision, while the landing zone, identity, network and policy beneath them are shared.
 
 ![Figure 17.1 — Platform types on a shared foundation](../../assets/diagrams/rendered/platform-types.png){#fig-17-1 width="100%" fig-alt="Five platform types — AI, integration, data, runtime and delivery — sit side by side on a shared foundation of landing zone, identity, network and policy. Above them, stream-aligned teams build and run the solutions."}
 
@@ -72,7 +72,7 @@ Figure 17.1 shows the types as consumers of the shared foundation and as provide
 
 **Purpose.** A platform is an investment with a permanent operating cost. Testing the threshold prevents an organization with a few teams from building an internal product that it then has to staff indefinitely.
 
-**What it includes.** Count the teams that repeat the same work, measure how long that work takes and how often its controls differ, and compare the result with the cost of a team that would own the capability. Below the threshold, prefer provider-managed services with documented conventions, shared templates and an enabling team (4.10.2). Signals that the threshold has been crossed include long onboarding for new services, repeated security findings of the same kind across teams, several pipelines doing the same job differently and specialists who are needed by every team at once. Workloads that differ materially — a regulated payment system next to an experimental analytics sandbox — may need different platforms or none.
+**What it includes.** Count the teams that repeat the same work, measure how long that work takes and how often its controls differ, and compare the result with the cost of a team that would own the capability. Below the threshold, prefer provider-managed services with documented conventions, shared templates and an enabling team (4.10.2). Signals that the threshold has been crossed include long onboarding for new services and repeated security findings of the same kind across teams. Others are several pipelines doing the same job differently and specialists who are needed by every team at once. Workloads that differ materially — a regulated payment system next to an experimental analytics sandbox — may need different platforms or none.
 
 **Why it is needed.** A platform built too early competes with provider services that are already good enough; one built too late arrives after each team has its own variant and must migrate them all. The evidence is a demand analysis with the number of consuming teams, the measured duplicated effort and the expected operating cost.
 
@@ -126,9 +126,9 @@ Figure 17.2 shows the loop from discovery to measured adoption, in which decline
 
 **Purpose.** The policy separates the controls the organization cannot leave to choice from the conveniences that must earn their place. It prevents both a mandated platform that nobody would choose and an optional one that leaves mandatory controls uneven.
 
-**What it includes.** Mandate the outcome where a control is non-negotiable — audit logging, workload identity, encryption, retention — and let the platform be the cheapest way to meet it; teams that meet the outcome another way provide equivalent evidence through the exception process (4.5). Keep conveniences voluntary and measure their adoption, because voluntary adoption is the clearest signal that a capability is worth what it costs. Mandate a specific capability only when a second implementation would itself be a risk, such as a single secrets store or a single identity provider. State the policy in the capability contract (17.5.2) and review it when adoption data changes the picture.
+**What it includes.** Mandate the outcome where a control is non-negotiable, such as audit logging, workload identity, encryption and retention, and let the platform be the cheapest way to meet it. Teams that meet the outcome another way provide equivalent evidence through the exception process (4.5). Keep conveniences voluntary and measure their adoption, because voluntary adoption is the clearest signal that a capability is worth what it costs. Mandate a specific capability only when a second implementation would itself be a risk, such as a single secrets store or a single identity provider. State the policy in the capability contract (17.5.2) and review it when adoption data changes the picture.
 
-**Why it is needed.** A mandate without a better path makes the platform a gate, and teams experience it as a cost imposed on them; no mandate at all leaves the controls that matter most to each team's priorities. The evidence is a stated policy per capability, the adoption trend of voluntary capabilities and the exceptions granted against mandated outcomes.
+**Why it is needed.** A mandate without a better path makes the platform a gate, and teams experience it as a cost imposed on them. No mandate at all leaves the controls that matter most to each team's priorities. The evidence is a stated policy per capability, the adoption trend of voluntary capabilities and the exceptions granted against mandated outcomes.
 
 **Example.** The checkout platform team interviews the five teams and observes two service launches. Waiting for credentials and building dashboards account for most of the three weeks of onboarding. The first roadmap offers a service template with a pipeline, workload identity and dashboards; audit logging and workload identity are mandated outcomes, and the template itself is voluntary. Within two quarters four teams adopt it, and the Payments team, which keeps its own pipeline for its card-data scope, shows the mandated outcomes through equivalent evidence.
 
@@ -156,9 +156,9 @@ Platform interactions also shape the teams that build each system, their cogniti
 
 **Definition.** The platform responsibility model is the explicit division of duties, for each platform capability, between the platform team and the teams whose workloads use it.
 
-**Purpose.** The model does for an internal platform what the shared responsibility model does for a cloud provider (12.1.4): it shows each consuming team what it inherits and what it still has to design, operate and prove.
+**Purpose.** The model does for an internal platform what the shared responsibility model does for a cloud provider (12.1.4). It shows each consuming team what it inherits and what it still has to design, operate and prove.
 
-**What it includes.** For each capability, state who owns availability, patching and upgrades, baseline security controls, backup and restore, capacity, cost, incident response and the evidence an auditor will ask for. Table 17.4 gives a typical split for a runtime capability. The platform team owns the capability and its baseline; the workload team owns everything specific to its solution, including authorization, data classification, application configuration, its own service levels and the decision to accept a platform default. Publish the model in the capability contract (17.5.2), and review it whenever a capability changes what it provides.
+**What it includes.** For each capability, state who owns availability, patching and upgrades, baseline security controls, backup and restore, capacity, cost, incident response and the evidence an auditor will ask for. Table 17.4 gives a typical split for a runtime capability. The platform team owns the capability and its baseline. The workload team owns everything specific to its solution, including authorization, data classification, application configuration, its own service levels and the decision to accept a platform default. Publish the model in the capability contract (17.5.2), and review it whenever a capability changes what it provides.
 
 | Concern | Platform team | Workload team |
 | :--- | :--- | :--- |
@@ -171,11 +171,11 @@ Platform interactions also shape the teams that build each system, their cogniti
 
 : Typical responsibility split for a runtime capability
 
-Figure 17.3 places the boundary between the two layers: the capability contract sits on the line, and every responsibility above it stays with the workload team even when the platform supplies a default.
+Figure 17.3 places the boundary between the two layers. The capability contract sits on the line, and every responsibility above it stays with the workload team even when the platform supplies a default.
 
 ![Figure 17.3 — The responsibility boundary between platform and workload](../../assets/diagrams/rendered/platform-responsibility.png){#fig-17-3 width="100%" fig-alt="A capability contract with a responsibility matrix, objectives, limits and support sits between two sides. The workload team owns authorization and data classification, application configuration and solution SLOs, and retention and restore exercises. The platform team owns runtime availability and patching, baseline controls such as encryption, network policy and logging, and the identity, policy engine and backup mechanisms."}
 
-**Why it is needed.** When the boundary is implicit, each side assumes the other covers the gap: the workload team assumes the platform backs up its data, and the platform team assumes the workload team restores it. The evidence is a published responsibility matrix per capability, confirmed by each consuming team during onboarding.
+**Why it is needed.** When the boundary is implicit, each side assumes the other covers the gap. The workload team assumes the platform backs up its data, and the platform team assumes the workload team restores it. The evidence is a published responsibility matrix per capability, confirmed by each consuming team during onboarding.
 
 ### 17.3.2 Interaction Modes and Support
 
@@ -183,11 +183,11 @@ Figure 17.3 places the boundary between the two layers: the capability contract 
 
 **Purpose.** The model keeps the platform from becoming either a ticket queue or a consultancy, and sets expectations for how quickly a consumer is helped and through which channel.
 
-**What it includes.** Use the interaction modes of Team Topologies (4.10.2) around the platform boundary. X-as-a-service is the default for mature capabilities. Collaboration suits a new capability built with its first consumers and should end on a stated date. Facilitation suits adoption, when a team needs help to move onto a capability rather than a new feature. Embedding platform engineers in each consuming team fits domains whose needs differ materially, but it duplicates capability building and lets implementations drift, so use it as a time-boxed adoption mode rather than as the operating model. Define support tiers: documentation and examples first, then a community channel, office hours, a request path for changes to the platform itself, and on-call response for platform incidents. Give each tier an objective, such as a response time, and analyze support requests: a recurring question is a defect in the documentation or the interface, not a training need.
+**What it includes.** Use the interaction modes of Team Topologies (4.10.2) around the platform boundary. X-as-a-service is the default for mature capabilities. Collaboration suits a new capability built with its first consumers and should end on a stated date. Facilitation suits adoption, when a team needs help to move onto a capability rather than a new feature. Embedding platform engineers in each consuming team fits domains whose needs differ materially. It duplicates capability building and lets implementations drift, however, so use it as a time-boxed adoption mode rather than as the operating model. Define support tiers: documentation and examples first, then a community channel, office hours, a request path for changes to the platform itself, and on-call response for platform incidents. Give each tier an objective, such as a response time, and analyze support requests: a recurring question is a defect in the documentation or the interface, not a training need.
 
 **Why it is needed.** Without a stated model, every request becomes a ticket and the platform team spends its capacity on work the consumer could have done through self-service. The evidence is the support tiers with their objectives, the share of requests resolved through self-service and an end date for every collaboration.
 
-**Example.** The Payments team needs a runtime that keeps card data in a separate scope. The platform team collaborates with it for one quarter to build an isolated runtime offering (17.6.1), then publishes the offering as a self-service capability with its responsibility matrix. Payments owns tokenization and the card-data controls of its service; the platform owns the isolated cluster, its patching and its audit logs, and the next regulated team adopts the offering without a collaboration.
+**Example.** The Payments team needs a runtime that keeps card data in a separate scope. The platform team collaborates with it for one quarter to build an isolated runtime offering (17.6.1), then publishes the offering as a self-service capability with its responsibility matrix. Payments owns tokenization and the card-data controls of its service. The platform owns the isolated cluster, its patching and its audit logs, and the next regulated team adopts the offering without a collaboration.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Leaving the responsibility boundary implicit. The platform patches the runtime but nobody restores the data; the workload team believes alerts are configured because dashboards exist. The gap appears during an incident or an audit. Publish a responsibility matrix for each capability, have each consuming team confirm it at onboarding, and test the shared steps, such as restore, together.
@@ -244,7 +244,7 @@ Figure 17.4 shows the planes and the path of one request through them, from the 
 
 ### 17.4.3 Golden Paths and Templates
 
-**Definition.** A golden path is a supported, opinionated route for a common task — creating a service, adding a data store, exposing an API — that produces a result conforming to the organization's standards by default.
+**Definition.** A golden path is a supported, opinionated route for a common task, such as creating a service, adding a data store or exposing an API. It produces a result that conforms to the organization's standards by default.
 
 **Purpose.** The golden path turns the paved road principle (2.13) into a working mechanism. It makes the compliant way the fastest way, so that standards are met because they are convenient rather than because they are reviewed.
 
@@ -252,7 +252,7 @@ Figure 17.4 shows the planes and the path of one request through them, from the 
 
 **Why it is needed.** Without golden paths, every team rediscovers the same configuration, and reviews repeat the same findings. With paths that cannot be left, unusual requirements are forced into a bad fit. The evidence is the time to complete each task on the path, the conformance of components created from it, and the exceptions recorded against it.
 
-**Example.** The checkout platform maps its planes. A developer opens the portal, chooses the service path and names the service; the orchestration plane creates a repository with a pipeline, requests a workload identity, applies the network and logging policies, registers the service in the catalog with its owner and on-call route, and creates its dashboards. The service template is published as a versioned module, so a later change to log retention reaches every service through a dependency update rather than a migration project.
+**Example.** The checkout platform maps its planes. A developer opens the portal, chooses the service path and names the service. The orchestration plane creates a repository with a pipeline, requests a workload identity and applies the network and logging policies. It then registers the service in the catalog with its owner and on-call route, and creates its dashboards. The service template is published as a versioned module, so a later change to log retention reaches every service through a dependency update rather than a migration project.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Building the portal first. The developer portal is the visible part of the platform, so it is built before the automation behind it, and each catalog entry or button opens a ticket for someone to do the work by hand. Build the automated capability and its interface first, add the portal as a way to discover and use it, and measure the manual steps that remain in each path.
@@ -274,11 +274,11 @@ The interface is what consumers depend on. Like any interface between teams (7.4
 
 ### 17.5.1 Interface Styles and Abstraction Level
 
-**Definition.** A platform interface style is the way consumers request and change capabilities — a portal, a command line, an API or a declarative specification — and its abstraction level is how far that interface hides the underlying resources.
+**Definition.** A platform interface style is the way consumers request and change capabilities: a portal, a command line, an API or a declarative specification. Its abstraction level is how far that interface hides the underlying resources.
 
 **Purpose.** The style decides how platform requests fit into delivery: whether they are reviewed and versioned like code, or performed by hand. The abstraction level decides how much each consumer must know and how much freedom it keeps.
 
-**What it includes.** Table 17.6 compares the styles. Declarative specifications kept in the component's repository suit most capabilities, because they are reviewed, versioned and reconciled like the rest of the system (12.3.4); a portal and a command line are convenient entry points onto the same API. On abstraction, choose between provider resources exposed with guardrails, composed building blocks such as "a database with backups and monitoring", and application-level abstractions such as "a web service with a database". Higher abstractions reduce cognitive load (4.10.3) but leak when a requirement falls outside them, so provide an escape hatch: a documented way to use the layer below, with the responsibilities that move to the consumer when it is used.
+**What it includes.** Table 17.6 compares the styles. Declarative specifications kept in the component's repository suit most capabilities, because they are reviewed, versioned and reconciled like the rest of the system (12.3.4). A portal and a command line are convenient entry points onto the same API. On abstraction, choose between provider resources exposed with guardrails, composed building blocks such as "a database with backups and monitoring", and application-level abstractions such as "a web service with a database". Higher abstractions reduce cognitive load (4.10.3) but leak when a requirement falls outside them. Provide an escape hatch: a documented way to use the layer below, with the responsibilities that move to the consumer when it is used.
 
 | Style | Suits | Strength | Limitation |
 | :--- | :--- | :--- | :--- |
@@ -297,11 +297,11 @@ Figure 17.5 shows the range, from provider resources with guardrails to applicat
 
 ### 17.5.2 Capability Contracts
 
-**Definition.** A capability contract is the published agreement between the platform and its consumers for one capability: what it provides, the objectives it meets, its limits, the responsibilities on each side and how it changes.
+**Definition.** A capability contract is the published agreement between the platform and its consumers for one capability. It states what the capability provides, the objectives it meets, its limits, the responsibilities on each side and how it changes.
 
 **Purpose.** The contract lets a solution architect design on the platform without reverse-engineering it. It turns the platform's guarantees into inputs for the solution's requirements, risk register and service levels.
 
-**What it includes.** State the interface and its versions, the service level objectives of the capability, quotas and limits, data location, the security controls the consumer inherits, the responsibility matrix (17.3.1), the support tiers (17.3.2), the adoption policy (17.2.2), the cost model and the deprecation policy (17.5.3). Write it as a short versioned document next to the capability, using the schema in Appendix B.12. A solution design references the contracts it relies on, so that a change to a contract identifies the solutions to review. Where the platform cannot meet a solution's requirement, the gap is recorded as a decision (3.4) rather than discovered in production.
+**What it includes.** State the interface and its versions, the service level objectives of the capability, quotas and limits, data location and the security controls the consumer inherits. Add the responsibility matrix (17.3.1), the support tiers (17.3.2), the adoption policy (17.2.2), the cost model and the deprecation policy (17.5.3). Write it as a short versioned document next to the capability, using the schema in Appendix B.12. A solution design references the contracts it relies on, so that a change to a contract identifies the solutions to review. Where the platform cannot meet a solution's requirement, the gap is recorded as a decision (3.4) rather than discovered in production.
 
 **Why it is needed.** Without a contract, each consumer infers the platform's guarantees from experience, and different teams design against different assumptions about the same capability. The evidence is a current contract for every capability in use, and solution designs that cite the contract versions they depend on.
 
@@ -337,11 +337,11 @@ The teams and workloads that share a platform are its tenants. Their isolation i
 
 ### 17.6.1 Isolation Models
 
-**Definition.** A platform isolation model is the way workloads of different teams, environments or risk classes are separated on a shared platform: by namespace in a shared runtime, by a dedicated runtime or by a dedicated cloud account or subscription.
+**Definition.** A platform isolation model is the way workloads of different teams, environments or risk classes are separated on a shared platform. The options are a namespace in a shared runtime, a dedicated runtime or a dedicated cloud account or subscription.
 
 **Purpose.** The model decides the blast radius of a failure, a compromise or a mistake, and whether a regulated workload can share infrastructure with others at all. It also drives a large part of the platform's cost.
 
-**What it includes.** Table 17.7 compares the models across the dimensions that matter: compute, network, identity, data, the control plane and cost visibility. Separate production from non-production environments in every model (13.4.3). Choose the model per risk class rather than once for the whole platform: most workloads can share a runtime with namespace isolation and network policy, while a workload with a regulatory scope, such as card data, or with a materially different trust level gets a dedicated runtime or account. Account and subscription boundaries come from the landing zone design (12.1.1), and the runtime limits from 12.3.1.
+**What it includes.** Table 17.7 compares the models across the dimensions that matter: compute, network, identity, data, the control plane and cost visibility. Separate production from non-production environments in every model (13.4.3). Choose the model per risk class rather than once for the whole platform. Most workloads can share a runtime with namespace isolation and network policy, while a workload with a regulatory scope, such as card data, or with a materially different trust level gets a dedicated runtime or account. Account and subscription boundaries come from the landing zone design (12.1.1), and the runtime limits from 12.3.1.
 
 | Model | Isolation provided | Shared with other tenants | Typical use |
 | :--- | :--- | :--- | :--- |
@@ -351,7 +351,7 @@ The teams and workloads that share a platform are its tenants. Their isolation i
 
 : Platform isolation models compared
 
-Figure 17.6 shows a mixed arrangement for the reference checkout: namespaces on a shared production runtime for most services, a separate runtime for non-production environments and a dedicated account for the card-data scope.
+Figure 17.6 shows a mixed arrangement for the reference checkout. Most services use namespaces on a shared production runtime, non-production environments have a separate runtime, and the card-data scope has a dedicated account.
 
 ![Figure 17.6 — Mixed isolation models on one platform](../../assets/diagrams/rendered/platform-isolation.png){#fig-17-6 width="100%" fig-alt="On an organization foundation of identity, network, policy and logging, a shared production runtime hosts the checkout, order and inventory namespaces, each with its own quotas, network policy and identities. Non-production environments run on a separate runtime, and payments runs in a dedicated account that holds the card-data scope."}
 
@@ -367,7 +367,7 @@ Figure 17.6 shows a mixed arrangement for the reference checkout: namespaces on 
 
 **Why it is needed.** Without fairness controls, the platform's reliability is set by its least careful tenant, and a shared control plane makes every failure a platform-wide incident. The evidence is quotas defined for every tenant, rate limits on platform interfaces, and tested ring or cell boundaries.
 
-**Example.** The checkout platform runs one shared production runtime with namespace isolation for Checkout, Order and Inventory, a separate runtime for non-production environments, and a dedicated account for the Payments card-data scope. Each namespace has quotas and network policies denying cross-namespace traffic by default; the shared message broker gets per-tenant connection and throughput limits after a load test showed that an Inventory reindex delayed order events.
+**Example.** The checkout platform runs one shared production runtime with namespace isolation for Checkout, Order and Inventory, a separate runtime for non-production environments, and a dedicated account for the Payments card-data scope. Each namespace has quotas and network policies denying cross-namespace traffic by default. The shared message broker gets per-tenant connection and throughput limits after a load test showed that an Inventory reindex delayed order events.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Sharing one control plane across risk classes and environments. A single large runtime hosts production, testing and a regulated workload, so one upgrade, one administrator error or one compromised credential reaches all of them. Separate environments and risk classes at the level their risk requires, keep each shared runtime small enough to upgrade in rings, and test the isolation rather than assume it.
@@ -407,7 +407,7 @@ Platform guardrails apply enterprise standards automatically. The enterprise dec
 
 : Policy control types and their evidence
 
-Figure 17.7 shows how a policy moves from proposal to enforcement, in the same lifecycle as other guardrails (4.3): it is tested, runs in warn mode, is enforced and is reviewed, with each exception recorded in a register.
+Figure 17.7 shows how a policy moves from proposal to enforcement, in the same lifecycle as other guardrails (4.3). It is tested, runs in warn mode, is enforced and is reviewed, with each exception recorded in a register.
 
 ![Figure 17.7 — Lifecycle of a platform policy](../../assets/diagrams/rendered/platform-policy-lifecycle.png){#fig-17-7 width="100%" fig-alt="A rule is proposed with an owner and rationale, written as tested policy code, run in warn mode with results in pipelines and the catalog, and then enforced in templates, pipelines or at admission. Periodic review revises or retires it. A legitimate conflict goes to an exception register with one workload, one rule, an owner and an expiry, and repeated exceptions signal demand for a roadmap capability."}
 
@@ -419,21 +419,21 @@ Figure 17.7 shows how a policy moves from proposal to enforcement, in the same l
 
 **Purpose.** Exceptions keep enforced policies usable when a legitimate requirement conflicts with them, without weakening the policy for everyone or encouraging teams to leave the platform.
 
-**What it includes.** Implement the exception process of 4.5 in the platform itself: the exception is a versioned record that the policy engine reads, scoped to one workload and one rule, with an expiry after which the policy enforces again. Require a risk owner in the consuming team and, for high-risk rules, the approval of the policy owner. Report open exceptions per policy and per team. Treat the exception data as product feedback: a rule with many exceptions is either wrong, too coarse, or missing a capability that would let teams comply, and the platform roadmap (17.2.1) should address it.
+**What it includes.** Implement the exception process of 4.5 in the platform itself. The exception is a versioned record that the policy engine reads, scoped to one workload and one rule, with an expiry after which the policy enforces again. Require a risk owner in the consuming team and, for high-risk rules, the approval of the policy owner. Report open exceptions per policy and per team. Treat the exception data as product feedback. A rule with many exceptions is either wrong, too coarse, or missing a capability that would let teams comply, and the platform roadmap (17.2.1) should address it.
 
 **Why it is needed.** Without a recorded exception path, teams either wait for a policy change or bypass the platform, and permanent informal exceptions accumulate where nobody can see them. The evidence is an exception register read by the policy engine, with owners, expiry dates and the trend per rule.
 
 ### 17.7.3 Secure Supply Chain by Default
 
-**Definition.** A secure supply chain by default is the set of platform capabilities that make every built artifact traceable, verified and minimal without each team configuring it: approved base images, dependency scanning, signing, provenance and a software bill of materials.
+**Definition.** A secure supply chain by default is the set of platform capabilities that make every built artifact traceable, verified and minimal without each team configuring it. It covers approved base images, dependency scanning, signing, provenance and a software bill of materials.
 
 **Purpose.** Supply-chain controls are effective only when they are universal; one unsigned image path or one unscanned pipeline is enough to bypass them. The platform is the place where they can be applied to every component at once.
 
-**What it includes.** Provide maintained base images and hardening baselines (13.5.7), dependency and image scanning in every pipeline, an artifact registry that accepts only artifacts built by the platform pipeline, signing and provenance for each artifact, and a software bill of materials stored with it. Enforce signature and provenance at admission (17.7.1). Rebuild base images on a schedule and on critical advisories, and report which components run outdated images. Section 13.5.6 covers the threats and the security requirements; this unit is about making the controls the default path.
+**What it includes.** Provide maintained base images and hardening baselines (13.5.7), and dependency and image scanning in every pipeline. Use an artifact registry that accepts only artifacts built by the platform pipeline, with signing, provenance and a software bill of materials stored with each artifact. Enforce signature and provenance at admission (17.7.1). Rebuild base images on a schedule and on critical advisories, and report which components run outdated images. Section 13.5.6 covers the threats and the security requirements; this unit is about making the controls the default path.
 
 **Why it is needed.** When each team configures its own supply-chain controls, coverage is uneven and the weakest pipeline becomes the attacker's route. The evidence is the share of running artifacts that are signed, have provenance and a bill of materials, and the age of base images in production.
 
-**Example.** The checkout platform applies policies in three places. The service template enables encryption, logging and retention; the pipeline rejects infrastructure changes that open public endpoints without an approved gateway; and the runtime admits only images signed by the platform pipeline. The Inventory team requests an exception for a vendor image that cannot be rebuilt; it is granted for ninety days with a network restriction as a compensating control, and the platform adds a mirrored, scanned vendor-image path to its roadmap.
+**Example.** The checkout platform applies policies in three places. The service template enables encryption, logging and retention; the pipeline rejects infrastructure changes that open public endpoints without an approved gateway; and the runtime admits only images signed by the platform pipeline. The Inventory team requests an exception for a vendor image that cannot be rebuilt. It is granted for ninety days with a network restriction as a compensating control, and the platform adds a mirrored, scanned vendor-image path to its roadmap.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Enforcing policy only at the last gate. A rule is checked for the first time at deployment, so a team learns about a violation after the work is done and under release pressure, and asks for an exception instead of a fix. Put the default in the template, report the rule in the pipeline in warning mode first, and enforce at admission only what must never run.
@@ -455,11 +455,11 @@ Every solution on the platform inherits its reliability. The platform therefore 
 
 ### 17.8.1 Platform Service Levels and Dependencies
 
-**Definition.** Platform service levels are the objectives the platform sets for its own capabilities — for example, the availability of the deployment path, the time to provision an environment or the availability of the runtime — measured from the consumers' point of view.
+**Definition.** Platform service levels are the objectives the platform sets for its own capabilities, measured from the consumers' point of view. Examples are the availability of the deployment path, the time to provision an environment and the availability of the runtime.
 
 **Purpose.** Consumers need these objectives to set their own. A solution with a 99.9% objective cannot be designed on a runtime whose objective is unknown, and a platform without objectives cannot tell whether an incident or a slow quarter matters.
 
-**What it includes.** Define service level indicators and objectives for each capability (14.2.1), as Table 17.9 illustrates. Separate the control plane, which creates and changes resources, from the data plane, which serves running workloads: design so that running workloads continue when the control plane is unavailable, a property sometimes called static stability. Map the platform's own dependencies — identity provider, provider control planes, registries, DNS — and show which capability each one can stop. Publish the objectives in each capability contract (17.5.2), alert on their error budgets (14.2.2) and report them to consumers.
+**What it includes.** Define service level indicators and objectives for each capability (14.2.1), as Table 17.9 illustrates. Separate the control plane, which creates and changes resources, from the data plane, which serves running workloads. Design so that running workloads continue when the control plane is unavailable, a property sometimes called static stability. Map the platform's own dependencies — identity provider, provider control planes, registries, DNS — and show which capability each one can stop. Publish the objectives in each capability contract (17.5.2), alert on their error budgets (14.2.2) and report them to consumers.
 
 | Capability | Indicator | Example objective |
 | :--- | :--- | :--- |
@@ -493,11 +493,11 @@ Figure 17.8 shows the separation: when the control plane is unavailable, no new 
 
 **Purpose.** A platform incident affects several teams at once, each of which sees only its own symptoms. A single response with a shared status lets the teams stop investigating their own systems and act on accurate information.
 
-**What it includes.** Staff platform on-call for the capabilities that have objectives. Set severity by the number of tenants and the service levels affected, and use the incident roles and communication practice of 14.3. Publish platform status to consumers, with the capabilities affected and the expected next update. Make it easy for a workload team to tell whether a symptom comes from the platform: shared dashboards of platform health, correlation of platform changes with consumer alerts, and a known route to declare a suspected platform incident. Share postmortems with consumers (14.5.2), including the actions that affect them.
+**What it includes.** Staff platform on-call for the capabilities that have objectives. Set severity by the number of tenants and the service levels affected, and use the incident roles and communication practice of 14.3. Publish platform status to consumers, with the capabilities affected and the expected next update. Make it easy for a workload team to tell whether a symptom comes from the platform. Provide shared dashboards of platform health, correlation of platform changes with consumer alerts, and a known route to declare a suspected platform incident. Share postmortems with consumers (14.5.2), including the actions that affect them.
 
 **Why it is needed.** Without a platform response, each team investigates the same failure separately, and the root cause is found late by whichever team has the most context. The evidence is platform on-call coverage, a consumer-facing status channel and postmortems shared with affected teams.
 
-**Example.** The checkout platform sets objectives for the runtime, the deployment path and provisioning, and its runtime keeps serving with cached configuration when the provider's management API is unavailable. A runtime upgrade goes first to the platform's test tenants, then to the analytics namespace, then to Inventory and Order, and finally to Checkout; at the second ring a contract test fails on a changed default timeout, the rollout stops, and the change is reissued with the old default and a deprecation notice.
+**Example.** The checkout platform sets objectives for the runtime, the deployment path and provisioning, and its runtime keeps serving with cached configuration when the provider's management API is unavailable. A runtime upgrade goes first to the platform's test tenants, then to the analytics namespace, then to Inventory and Order, and finally to Checkout. At the second ring a contract test fails on a changed default timeout, the rollout stops, and the change is reissued with the old default and a deprecation notice.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Coupling running workloads to the platform's control plane. Workloads fetch their configuration, secrets or routes from a platform service on every start or request, so an outage of that service stops every solution, including those that did not change. Design the data plane to keep serving with cached state, test the platform with its control plane down, and state the behavior in the capability contract.
@@ -521,7 +521,7 @@ Measures show whether the platform makes delivery faster and safer than the alte
 
 **Definition.** Platform adoption and experience measures describe how many teams use each capability, how quickly they can do common tasks with it, and how they judge it.
 
-**Purpose.** For voluntary capabilities, adoption is the clearest evidence of value; for every capability, the time to complete a common task and the users' judgment show where the platform helps and where it adds friction.
+**Purpose.** For voluntary capabilities, adoption is the clearest evidence of value. For every capability, the time to complete a common task and the users' judgment show where the platform helps and where it adds friction.
 
 **What it includes.** Table 17.10 lists useful measures. Track adoption per capability and per team, the time for a new service to reach production, the time for a new engineer to make a first production change and the share of requests completed through self-service. Survey users periodically about each capability, and combine the results with the cognitive load review of 4.10.3 and the dimensions of the SPACE framework (Forsgren et al., 2021). Report trends rather than single values, and segment by team, because averages hide the teams for which the platform does not work.
 
@@ -547,7 +547,7 @@ Figure 17.9 groups the measures by what they show — adoption and experience, d
 
 **Purpose.** Adoption shows that teams use the platform; outcomes show that it improves what the organization cares about. They are the basis of the business case for continued investment.
 
-**What it includes.** Use the software delivery performance measures of the DevOps Research and Assessment program — change lead time, deployment frequency, change failure rate and failed deployment recovery time (Forsgren et al., 2018; Google Cloud, 2024) — for teams before and after adoption. Add reliability outcomes, such as service level attainment of solutions on the platform, security outcomes, such as the age of critical vulnerabilities, the number of recurring review findings and the number of long-lived credentials, and cost outcomes, such as the cost per environment or per deployment (17.10.1). Compare teams on the platform with their own baseline rather than with each other, and allow for other changes happening at the same time.
+**What it includes.** For teams before and after adoption, use the software delivery performance measures of the DevOps Research and Assessment program (Forsgren et al., 2018; Google Cloud, 2024). These are change lead time, deployment frequency, change failure rate and failed deployment recovery time. Add reliability outcomes, such as service level attainment of solutions on the platform, and security outcomes, such as the age of critical vulnerabilities, recurring review findings and long-lived credentials. Add cost outcomes, such as the cost per environment or per deployment (17.10.1). Compare teams on the platform with their own baseline rather than with each other, and allow for other changes happening at the same time.
 
 **Why it is needed.** A platform can be well adopted and still not improve delivery, for example when it adds steps that offset the time it saves. Without outcome measures, that is invisible until funding is questioned. The evidence is a before-and-after comparison of delivery, reliability, security and cost for the teams that adopted the platform.
 
@@ -583,7 +583,7 @@ A platform is a long-lived investment whose capabilities are introduced, changed
 
 ### 17.10.1 Funding Models and Cost Allocation
 
-**Definition.** A platform funding model is the way the platform's costs are paid — centrally, through allocation to consuming teams for visibility (showback) or through charges to their budgets (chargeback) — and how each tenant's consumption is measured.
+**Definition.** A platform funding model is the way the platform's costs are paid, and how each tenant's consumption is measured. Costs can be paid centrally, allocated to consuming teams for visibility (showback) or charged to their budgets (chargeback).
 
 **Purpose.** The model decides who feels the cost of a capability and therefore who makes cost decisions. It also determines whether the platform competes fairly with the alternatives available to a team.
 
@@ -613,7 +613,7 @@ Figure 17.10 shows the flow from tenant consumption, through attribution and uni
 
 **Why it is needed.** A platform that only adds capabilities accumulates old versions and rarely used features that still need patching and support, until its team spends most of its time maintaining them. The evidence is a stage for every capability, deprecations with dates and migration paths, and a yearly portfolio review.
 
-**Example.** The checkout platform is centrally funded in its first year, with showback reports of runtime and database consumption per team. In the second year, database consumption is charged back at a published price per instance size, while the deployment path and audit logging stay centrally funded. A self-hosted message broker that only two teams still use is deprecated in favor of a managed service, with a six-month migration window; the usage report shows the last consumer leaving in month five, and the broker is retired.
+**Example.** The checkout platform is centrally funded in its first year, with showback reports of runtime and database consumption per team. In the second year, database consumption is charged back at a published price per instance size, while the deployment path and audit logging stay centrally funded. A self-hosted message broker that only two teams still use is deprecated in favor of a managed service, with a six-month migration window. The usage report shows the last consumer leaving in month five, and the broker is retired.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Charging back before the platform is cheaper than the alternative. Teams see the platform's full cost, including its team, next to the provider price of doing it themselves, and leave; the platform's fixed cost is then spread over fewer teams and its price rises further. Fund the platform centrally until its unit costs are competitive, use showback to build cost awareness, and charge back only consumption the team controls.
@@ -641,7 +641,7 @@ Build, buy or compose is a sourcing decision, and the enterprise usually has a s
 
 **Purpose.** The choice decides where the platform team spends its capacity. Capacity spent rebuilding what a provider offers is not available for the integration and the standards that only the organization can supply.
 
-**What it includes.** Apply the build, buy and managed-service analysis of 18.2.3 to each capability, and Table 17.12 to the platform as a whole. Most platforms compose: provider services for runtime, data and identity; open-source or commercial products for the portal, the policy engine or the pipelines; and internal code only for the integration, the golden paths and the organization-specific policies. Build only what differentiates the organization or what no product does acceptably, and count the cost of operating and upgrading it for its whole life, not only the cost of writing it.
+**What it includes.** Apply the build, buy and managed-service analysis of 18.2.3 to each capability, and Table 17.12 to the platform as a whole. Most platforms compose. They use provider services for runtime, data and identity, open-source or commercial products for the portal, the policy engine or the pipelines, and internal code only for the integration, the golden paths and the organization-specific policies. Build only what differentiates the organization or what no product does acceptably, and count the cost of operating and upgrading it for its whole life, not only the cost of writing it.
 
 | Option | Strength | Cost profile | Main risk |
 | :--- | :--- | :--- | :--- |
@@ -651,7 +651,7 @@ Build, buy or compose is a sourcing decision, and the enterprise usually has a s
 
 : Platform sourcing options compared
 
-Figure 17.11 shows a typical split: the organization builds the golden-path templates, policy set and integration that only it can supply, composes the portal and policy engine from open-source components, and uses provider services for pipelines, managed runtimes and identity.
+Figure 17.11 shows a typical split. The organization builds the golden-path templates, policy set and integration that only it can supply, composes the portal and policy engine from open-source components, and uses provider services for pipelines, managed runtimes and identity.
 
 ![Figure 17.11 — A typical sourcing split across platform planes](../../assets/diagrams/rendered/platform-sourcing.png){#fig-17-11 width="100%" fig-alt="Three sourcing columns. Built in-house, for what only the organization can supply: golden-path templates, the policy set, and portal and orchestration integration. Composed from open source: the developer portal and catalog and the policy engine. Bought or used as provider services: the pipeline service, managed runtime and databases, and identity and secrets."}
 
@@ -659,7 +659,7 @@ Figure 17.11 shows a typical split: the organization builds the golden-path temp
 
 ### 17.11.2 Selection, Lock-In and Exit
 
-**Definition.** Platform selection is the evaluation of candidate products and services against the platform's requirements; lock-in is the cost of leaving the chosen option, and an exit plan states how it would be left.
+**Definition.** Platform selection is the evaluation of candidate products and services against the platform's requirements. Lock-in is the cost of leaving the chosen option, and an exit plan states how it would be left.
 
 **Purpose.** Platform choices last longer than most solution choices, because every workload comes to depend on them. Evaluating them with explicit criteria and an exit plan keeps that dependency a decision rather than an accident.
 
@@ -732,7 +732,7 @@ The starting point is the situation of 17.1.3: five teams, three weeks to launch
 
 Discovery with the teams sets the first roadmap: the service golden path, workload identity, dashboards and audit logging. The capability contracts state objectives, limits, responsibilities and a deprecation policy; Payments keeps its pipeline for the card-data scope and receives a dedicated account, after one quarter of collaboration. Policies start in warning mode in the pipeline, and admission control enforces only image signatures. Platform changes roll out in four rings, and the runtime keeps serving with cached configuration when the provider's management API is unavailable.
 
-After a year, the measures are compared with the baselines: a new service reaches production in two days, the four teams on the template deploy daily with an unchanged change failure rate, and no review has repeated the log-retention finding. The yearly review finds two anti-patterns and moves database provisioning and the broker retirement up the roadmap.
+After a year, the measures are compared with the baselines. A new service reaches production in two days, the four teams on the template deploy daily with an unchanged change failure rate, and no review has repeated the log-retention finding. The yearly review finds two anti-patterns and moves database provisioning and the broker retirement up the roadmap.
 
 **Deliverables:** demand analysis, platform scope ADR, capability contracts with responsibility matrices, isolation decision per risk class, policy inventory, platform service level objectives, measure baselines and reports, sourcing decisions with an exit plan, and the yearly platform review.
 

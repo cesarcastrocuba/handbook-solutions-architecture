@@ -25,9 +25,9 @@ Inside each system, the migration is carried out step by step, with patterns suc
 
 ### 18.1.1 Modernization Options
 
-**Definition.** Modernization options are the standard ways of changing how a capability is delivered and operated, usually summarized as the “Rs” of migration; naming varies between sources, and the set below follows a widely used seven-option version that originated in cloud migration guidance.
+**Definition.** Modernization options are the standard ways of changing how a capability is delivered and operated, usually summarized as the “Rs” of migration. Naming varies between sources; the set below follows a widely used seven-option version that originated in cloud migration guidance.
 
-**Purpose.** The options give a shared vocabulary for the first architectural decision of any modernization: what kind of change is this capability worth? They inform the investment case, the sequencing of a roadmap and the boundary between architectural work and pure infrastructure work, and they prevent a single preferred answer — usually “rebuild” or “lift and shift” — from being applied to an entire estate.
+**Purpose.** The options give a shared vocabulary for the first architectural decision of any modernization: what kind of change is this capability worth? They inform the investment case, the sequencing of a roadmap and the boundary between architectural work and pure infrastructure work. They also prevent a single preferred answer, usually “rebuild” or “lift and shift”, from being applied to an entire estate.
 
 **What it includes.** Each option describes a different depth of change and a different expected benefit (Table 18.1). Applying them requires a capability-level assessment of business value, technical condition, change drivers, dependencies and risk, plus an explicit statement of the benefit the chosen option is expected to deliver.
 
@@ -47,11 +47,11 @@ Inside each system, the migration is carried out step by step, with patterns suc
 
 ### 18.1.2 Strangler Fig Migration
 
-**Definition.** The Strangler Fig pattern places a routing façade in front of the legacy system and moves capabilities to a new implementation one slice at a time while both coexist, with an anti-corruption layer translating between the legacy model and the new domain model.
+**Definition.** The Strangler Fig pattern places a routing façade in front of the legacy system and moves capabilities to a new implementation one slice at a time while both coexist. An anti-corruption layer translates between the legacy model and the new domain model.
 
-**Purpose.** The pattern converts a high-risk replacement into a sequence of bounded, reversible releases. It lets the organization learn from production behavior, retire legacy functions only when evidence supports it, and keep serving customers throughout — which is why it is the default choice for capabilities whose business rules are poorly documented or whose replacement cannot be paused.
+**Purpose.** The pattern converts a high-risk replacement into a sequence of bounded, reversible releases. It lets the organization learn from production behavior, retire legacy functions only when evidence supports it, and keep serving customers throughout. That is why it is the default choice for capabilities whose business rules are poorly documented or whose replacement cannot be paused.
 
-**What it includes.** A routing façade that decides which implementation serves each request; an anti-corruption layer that isolates the legacy model; one authoritative writer for each data domain during coexistence; and a defined cut-over point, rollback boundary and migration gate per slice (Figure 18.1). Each gate routes a bounded cohort to the replacement, compares outputs with the legacy path through a shadow or parallel run, confirms rollback ownership and stop conditions, and retires the legacy path only when correctness and operational readiness are demonstrated.
+**What it includes.** A routing façade that decides which implementation serves each request, and an anti-corruption layer that isolates the legacy model. One authoritative writer for each data domain during coexistence, and a defined cut-over point, rollback boundary and migration gate per slice (Figure 18.1). Each gate routes a bounded cohort to the replacement, compares outputs with the legacy path through a shadow or parallel run, confirms rollback ownership and stop conditions, and retires the legacy path only when correctness and operational readiness are demonstrated.
 
 ![Figure 18.1 — Strangler Fig migration with anti-corruption layer](../../assets/diagrams/rendered/strangler.png){#fig-18-1 width="100%" fig-alt="Clients call a routing façade that routes per slice, manages cohorts and allows rollback. Migrated slices go to the new implementation; the rest go to the legacy system. An anti-corruption layer translates calls and data between new and legacy, and a reconciliation step compares their results for parity."}
 
@@ -59,11 +59,11 @@ Inside each system, the migration is carried out step by step, with patterns suc
 
 ### 18.1.3 Data Migration Strategies
 
-**Definition.** A data migration strategy is the planned movement and transformation of persistent data from a source system to a target system while both must remain correct; data is usually the hardest part of a migration because it must stay correct while the systems around it change.
+**Definition.** A data migration strategy is the planned movement and transformation of persistent data from a source system to a target system while both must remain correct. Data is usually the hardest part of a migration, because it must stay correct while the systems around it change.
 
 **Purpose.** The strategy determines downtime, risk exposure and the evidence available before cut-over. Choosing it early lets the architect size the coexistence period, the reconciliation effort and the rollback plan, and it exposes data-quality problems while there is still time to fix them.
 
-**What it includes.** The main approaches differ in how much downtime and coexistence they require (Table 18.2). Whatever the approach, the plan covers early profiling and cleansing of source data, transformation rules agreed with business owners, validation by record counts, checksums, business totals and sampled field comparison, a rehearsal with production-like volumes and measured duration, and an explicit rollback point including how data written after cut-over would be carried back.
+**What it includes.** The main approaches differ in how much downtime and coexistence they require (Table 18.2). Whatever the approach, the plan covers early profiling and cleansing of source data, transformation rules agreed with business owners, and validation by record counts, checksums, business totals and sampled field comparison. It also covers a rehearsal with production-like volumes and measured duration, and an explicit rollback point that states how data written after cut-over would be carried back.
 
 | Strategy | How it works | Trade-offs |
 | :--- | :--- | :--- |
@@ -87,6 +87,18 @@ Inside each system, the migration is carried out step by step, with patterns suc
 **Why it is needed.** Migrations planned from an inventory spreadsheet tend to split systems that depend on each other, and they discover the licensing or latency constraint during cut-over. The evidence is a discovery record with named owners, a dependency map, a recorded option per workload, a readiness review of the landing zone and a completed pilot wave with measured results.
 
 **Example.** The reference checkout scenario keeps payment data in a regulated store while order data moves to a new platform. The team profiles the source, agrees transformation rules with finance, runs continuous synchronization, and validates business totals daily against the provider’s settlement reports before retiring the old store.
+
+### 18.1.5 Decommissioning and Retirement
+
+**Definition.** Decommissioning is the controlled shutdown of a system or capability once its work has moved elsewhere or is no longer needed. It includes the data, interfaces, infrastructure, contracts and knowledge attached to it.
+
+**Purpose.** Retirement is where modernization returns its savings. Until the old system is switched off, the organization pays for both, and the old system keeps its attack surface, its licences and its operating burden. A planned retirement also protects data that must be kept and obligations that outlive the system.
+
+**What it includes.** Retirement criteria agreed in advance, such as no remaining consumers, parity confirmed and a final reconciliation passed. A consumer inventory built from traffic, not from documentation, with each consumer moved or confirmed gone. A data decision for each store: migrate, archive with retention and retrieval, or delete with evidence. Revocation of credentials, certificates and network routes. Termination of licences and support contracts. Updates to the architecture repository, the service catalog and the runbooks. A short observation period with the system stopped but recoverable, followed by final removal.
+
+**Why it is needed.** A system that is switched off without a consumer inventory breaks something nobody listed. A system that is never switched off turns a migration into permanent coexistence. The evidence is a retirement record with the criteria met, the consumer inventory, the data decisions and the cost removed.
+
+**Example.** The legacy order-status endpoint of the ERP is retired after traffic analysis shows one remaining consumer, a store reporting job. The job moves to the new API, the endpoint is disabled for two weeks with no calls observed, and its credentials and routes are then removed.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Treating a migration plan as a schedule rather than a risk-reduction sequence. Teams announce a cut-over date, skip the parallel run to protect it, and discover the reconciliation gap in production. Plan the evidence first — profiling, business-owned rules, validation criteria and a rehearsal — and let the date follow from the evidence, not the other way around.
@@ -159,7 +171,7 @@ Buy what is not differentiating; build what creates competitive advantage or whe
 
 **Purpose.** Portability is an insurance decision. It informs which boundaries deserve abstraction, how much provider-specific value the organization is willing to forgo, and what an exit would cost in time and risk. It matters most where a dependency supports a critical function, where regulation requires an exit strategy, or where provider terms can change the economics of the solution.
 
-**What it includes.** A deliberate choice of the boundaries to protect — typically data formats and core domain contracts — and an exit plan for each critical dependency: data export formats and a tested export, contractual terms for termination and data return, a candidate alternative, and the estimated migration effort. Some regulations require such plans: the EU Digital Operational Resilience Act (DORA, Regulation (EU) 2022/2554) requires financial entities to have exit strategies for ICT services that support critical or important functions (Article 28(8)), backed by contractual exit provisions (Article 30).
+**What it includes.** A deliberate choice of the boundaries to protect, typically data formats and core domain contracts, and an exit plan for each critical dependency. The exit plan names data export formats and a tested export, contractual terms for termination and data return, a candidate alternative, and the estimated migration effort. Some regulations require such plans: the EU Digital Operational Resilience Act (DORA, Regulation (EU) 2022/2554) requires financial entities to have exit strategies for ICT services that support critical or important functions (Article 28(8)), backed by contractual exit provisions (Article 30).
 
 **Why it is needed.** Avoiding all provider-specific features can sacrifice significant value and produce a costly lowest-common-denominator platform, while assuming portability without testing the export produces a plan that fails at the moment it is needed. The evidence is an exercised export and a named alternative, not a design principle.
 
@@ -169,7 +181,7 @@ Buy what is not differentiating; build what creates competitive advantage or whe
 
 **Purpose.** Many architecture decisions trade cost against quality: a more expensive design may meet a latency target, reduce incidents or shorten recovery. This comparison makes that exchange visible and gives decision owners a defensible basis for choosing, and it exposes options that cost more without improving any prioritized scenario.
 
-**What it includes.** The Cost Benefit Analysis Method (CBAM), from the Software Engineering Institute, builds on ATAM results (6.1.1, 6.2.1): stakeholders assign utility to the response levels of the priority quality scenarios, estimate how much each architectural strategy improves those responses, and rank strategies by benefit divided by cost. A lightweight version is often enough — a table of options, scenarios improved, estimated utility gain, multi-year cost and the resulting ratio (Table 18.4 illustrates the shape).
+**What it includes.** The Cost Benefit Analysis Method (CBAM), from the Software Engineering Institute, builds on ATAM results (6.1.1, 6.2.1). Stakeholders assign utility to the response levels of the priority quality scenarios, estimate how much each architectural strategy improves those responses, and rank strategies by benefit divided by cost. A lightweight version is often enough — a table of options, scenarios improved, estimated utility gain, multi-year cost and the resulting ratio (Table 18.4 illustrates the shape).
 
 | Option | Priority scenarios improved | Estimated utility gain | Three-year cost | Benefit per cost |
 | :--- | :--- | :--- | :--- | :--- |
@@ -249,6 +261,30 @@ Sustainable evolution also depends on how each system manages its technical debt
 **Why it is needed.** A target-state diagram without migration sequencing is not an executable plan, and a roadmap without retirement criteria produces permanent coexistence and rising operating cost. The evidence is a roadmap with transition states, dependencies, milestones and explicit retirement criteria, tracked by legacy endpoints retired.
 
 **Example.** The ERP order capability from 18.4 is planned in three waves. Each wave names the slices it moves, the dependency it clears, the legacy functions it retires and the milestone evidence; the debt lane reserves capacity in every wave so that the anti-corruption layer does not become permanent.
+
+### 18.3.3 Measuring Modernization Progress
+
+**Definition.** Modernization progress is measured by the outcomes a migration delivers and the legacy it removes, not by the work performed.
+
+**Purpose.** Programs that measure activity report steady progress while costs rise and the old system stays. Outcome measures show whether each wave delivered its benefit and whether coexistence is shrinking. They give governance a reason to continue, adjust or stop.
+
+**What it includes.** Legacy endpoints, interfaces and data stores retired, against the roadmap. Share of traffic or transactions served by the new implementation. Cost of coexistence: the run cost of the old and new systems together, by month. Change measures for the modernized capability, such as lead time and change failure rate, before and after. Quality outcomes named in the business case, such as incident counts or recovery time. Reconciliation drift and parity defects during coexistence. Each measure has a baseline, a target and an owner, and is reported per wave.
+
+**Why it is needed.** Without a cost of coexistence, a stalled migration looks like a successful one. Without before-and-after change measures, the claim that the new system is easier to change is untested. The evidence is a wave report with each measure against its baseline and target.
+
+**Example.** After two waves of the ERP order migration, 60 percent of orders flow through the new capability and four legacy endpoints are retired. The cost of coexistence has started to fall, and lead time for order-rule changes has dropped from weeks to days (illustrative figures).
+
+### 18.3.4 Funding Evolution
+
+**Definition.** Funding evolution is the way an organization pays for continuous architectural change, such as debt repayment, upgrades and modernization, alongside new features.
+
+**Purpose.** Architecture decays if improvement depends on winning a new project each time. A funding model that reserves capacity for change keeps the estate easier to change, and lets teams repay debt before it blocks delivery.
+
+**What it includes.** A share of each team's capacity reserved for improvement, agreed with product owners and reviewed each quarter. Separate investment cases for large modernizations, with the benefit and the cost of coexistence stated (18.2.5). Product-based funding for long-lived capabilities, rather than project budgets that end at go-live. Lifecycle budgets for platform and runtime upgrades, planned before support ends. Reporting of improvement work against the debt register (18.2.1), so that spending can be linked to the interest it removes.
+
+**Why it is needed.** When every change must win a project budget, upgrades wait until support ends and debt is repaid only after an incident. The evidence is reserved capacity in team plans, debt items closed against it, and upgrades completed before their end-of-support dates.
+
+**Example.** Each team working on checkout reserves a fixed share of every sprint for improvement. The anti-corruption layer from the ERP migration is retired from that capacity once the last slice has moved, without a separate project.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 A migration that never retires old paths is accumulation, not modernization. Both systems keep running, reconciliation becomes permanent and operating cost rises instead of falling. Give every slice retirement criteria and a date, and track legacy endpoints retired as a primary progress measure.

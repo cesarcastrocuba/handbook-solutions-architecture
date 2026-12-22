@@ -19,9 +19,9 @@ Data architecture is the architecture of authority: who owns each fact, what con
 
 **Definition.** Data principles are the small set of enforceable rules that decide who may create a fact, who may read it, how long it is kept and what evidence proves the rule is followed.
 
-**Purpose.** Principles convert architecture intent into criteria that can be applied before a design exists and checked after it ships. They let a reviewer reject a design on a stated ground — two writers for one fact, an unclassified field, a copy with no retention rule — instead of arguing taste, and give delivery teams a predictable answer under delivery pressure.
+**Purpose.** Principles convert architecture intent into criteria that can be applied before a design exists and checked after it ships. They let a reviewer reject a design on a stated ground, such as two writers for one fact, an unclassified field or a copy with no retention rule, instead of arguing taste. They also give delivery teams a predictable answer under delivery pressure.
 
-**What it includes.** A principle is useful only when it names the data it governs, the owner accountable for it and the control that demonstrates compliance. Four areas matter: authority (one accountable writer per fact, replicas disclose provenance and freshness); contract (shared data carries meaning, allowed values, sensitivity, permitted uses and compatibility policy); access (classification drives least privilege); and lifecycle (retention and deletion cover primary stores, replicas, caches, archives and backups). Table 9.1 shows how a principle becomes testable.
+**What it includes.** A principle is useful only when it names the data it governs, the owner accountable for it and the control that demonstrates compliance. Four areas matter. Authority: one accountable writer per fact, and replicas disclose provenance and freshness. Contract: shared data carries meaning, allowed values, sensitivity, permitted uses and compatibility policy. Access: classification drives least privilege. Lifecycle: retention and deletion cover primary stores, replicas, caches, archives and backups. Table 9.1 shows how a principle becomes testable.
 
 | Principle | Enforceable rule | Control and evidence |
 | :--- | :--- | :--- |
@@ -39,7 +39,7 @@ A **single source of truth** is an authority for a particular fact, not a mandat
 
 **Why it is needed.** Without enforceable principles, data decisions are made case by case by whoever ships first, and the estate accumulates the failures this chapter is written against: dual writes, unclassified copies, exports that never expire and schemas nobody owns. The consequence appears late — in a failed audit, an erasure request that cannot be honored, or two reports that disagree about revenue — when correction is expensive. The evidence is not the document: it is the exception register with expiry dates, the automated checks that block a merge, and the review record showing a principle applied to a named data set.
 
-**Example.** The reference checkout states one authority per fact: Order owns the order lifecycle and `order_id`, Payments owns authorization attempts and charge state, CRM owns customer identity attributes. Each principle is paired with a check — a uniqueness constraint on the idempotency key, a contract test that rejects a breaking field change, a quarterly access review of the customer table — so a reviewer can ask for the evidence instead of the promise.
+**Example.** The reference checkout states one authority per fact: Order owns the order lifecycle and `order_id`, Payments owns authorization attempts and charge state, CRM owns customer identity attributes. Each principle is paired with a check, such as a uniqueness constraint on the idempotency key, a contract test that rejects a breaking field change or a quarterly access review of the customer table. A reviewer can then ask for the evidence instead of the promise.
 
 Data ownership in a solution follows the data domains that the enterprise has defined. When a solution creates or changes data that another domain owns, the solutions architect involves that domain's owner. The *Enterprise Architecture Handbook* describes enterprise data domains and their ownership in [Section 10.2](https://cesarcastrocuba.github.io/handbook-enterprise-architecture/manuscript/chapters/ch10-enterprise-information-and-data-architecture.html#sec-data-domains-ownership).
 
@@ -158,7 +158,7 @@ Privacy obligations that shape retention — data-subject rights, international 
 
 **Purpose.** This unit covers the copies that outlive the primary record and the mechanics that make erasure provable. It decides how a file is classified at creation, how its versions expire, and how data in immutable storage becomes unreadable when a deletion obligation arrives.
 
-**What it includes.** Files are often the copies that escape retention rules. Assign a classification and retention class as metadata when a file is created; use storage **lifecycle rules** to move files to colder tiers and expire them; remember that **object versioning** keeps deleted or overwritten content as older versions, which must also expire; use **object lock** (write-once storage) where regulation requires immutability, knowing that locked objects cannot be deleted before their retention date; apply legal holds through the storage platform rather than by copying files; and clean up landing zones, staging areas and temporary files on compute nodes after processing. Verify integrity of retained files with checksums.
+**What it includes.** Files are often the copies that escape retention rules. Assign a classification and retention class as metadata when a file is created, and use storage **lifecycle rules** to move files to colder tiers and expire them. Remember that **object versioning** keeps deleted or overwritten content as older versions, which must also expire. Use **object lock** (write-once storage) where regulation requires immutability, knowing that locked objects cannot be deleted before their retention date. Apply legal holds through the storage platform rather than by copying files, and clean up landing zones, staging areas and temporary files on compute nodes after processing. Verify integrity of retained files with checksums.
 
 Deleting the primary row is not deletion: replicas, derived views, search indexes, files, exports, event archives and backups must be covered. Where data cannot be removed from immutable backups, document the delay and ensure that restored data is deleted again before use. **Crypto-shredding** — encrypting each subject’s data with its own key and destroying the key — can make data in immutable stores unreadable.
 
@@ -334,7 +334,7 @@ Reconciliation compares authoritative records with derived or external state to 
 
 : Mechanisms for history and access evidence
 
-**Bitemporal** models record both when a fact was true in the business (valid time) and when the system recorded it (transaction time); they answer questions such as “what did we believe on 31 March about the customer’s address on 1 March?” — common in finance, insurance and regulatory reporting.
+**Bitemporal** models record both when a fact was true in the business (valid time) and when the system recorded it (transaction time). They answer questions such as “what did we believe on 31 March about the customer’s address on 1 March?”, which are common in finance, insurance and regulatory reporting.
 
 **Why it is needed.** History keeps personal data, so retention and deletion rules (9.2.4, 9.2.5) apply to history tables, event stores and change streams as well, and crypto-shredding can reconcile immutability with erasure. Lineage (9.3.5) complements history by showing how values were derived. The evidence is history and access-audit coverage for regulated datasets, a reconstruction test that retrieves a record’s state at a past date, and retention applied to history stores.
 
@@ -364,7 +364,7 @@ Distributed data trade-offs at solution level become transaction boundaries and 
 
 ### 9.4.1 Fallacies of Distributed Computing
 
-**Definition.** The fallacies of distributed computing are assumptions that hold inside one process but not across a network: that the network is reliable, latency is zero, bandwidth is infinite, the network is secure, topology never changes, there is one administrator, transport cost is zero and the network is homogeneous.
+**Definition.** The fallacies of distributed computing are assumptions that hold inside one process but not across a network. They are that the network is reliable, latency is zero, bandwidth is infinite, the network is secure, topology never changes, there is one administrator, transport cost is zero and the network is homogeneous.
 
 **Purpose.** Naming the fallacies gives each one a design obligation, so that a review can ask for the timeout, the latency budget, the payload limit or the encryption decision instead of hoping the team remembered it. They are the cheapest checklist available before a design leaves the whiteboard.
 
@@ -387,7 +387,7 @@ Distributed data trade-offs at solution level become transaction boundaries and 
 
 ### 9.4.2 CAP and PACELC
 
-**Definition.** The **CAP theorem** states that when a network partition occurs, a distributed data store must choose between **consistency** (every read sees the latest write, in the strict sense of linearizability) and **availability** (every request to a non-failed node receives a response).
+**Definition.** The **CAP theorem** states that when a network partition occurs, a distributed data store must choose between two properties. **Consistency** means every read sees the latest write, in the strict sense of linearizability; **availability** means every request to a non-failed node receives a response.
 
 **Purpose.** CAP and PACELC give an architect the vocabulary to state what a system does when the network fails and what it pays when it does not. They turn "we need it fast and correct" into a decision with a named branch.
 

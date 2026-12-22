@@ -19,7 +19,7 @@ Frameworks are tools for specific concerns, not a production checklist. Choose e
 
 **Purpose.** Positioning prevents the two common failures: adopting an enterprise framework to solve a documentation problem, and using a diagramming notation to make a governance decision. It informs the framework selection record, the tailoring rationale and the artifact set — because a framework that produces an artifact nobody consumes is cost without assurance.
 
-**What it includes.** Four layers that constrain each other (Figure 8.1): enterprise direction, which sets scope, capability and guardrails; solution description, which addresses stakeholder concerns for one system; decision and evidence practice, which records what was chosen and demonstrates that it works; and standards and assurance, which impose obligations and define acceptable proof. The selection test is simple: for each framework activity, identify its consumer, the decision it supports, the artifact it produces and who maintains that artifact. Remove the activity if it adds no unique evidence.
+**What it includes.** Four layers constrain each other (Figure 8.1). Enterprise direction sets scope, capability and guardrails, and solution description addresses stakeholder concerns for one system. Decision and evidence practice records what was chosen and demonstrates that it works, and standards and assurance impose obligations and define acceptable proof. The selection test is simple: for each framework activity, identify its consumer, the decision it supports, the artifact it produces and who maintains that artifact. Remove the activity if it adds no unique evidence.
 
 ![Figure 8.1 — Framework layers and the obligations between them](../../assets/diagrams/rendered/ch15-positioning.png){#fig-8-1 width="100%" fig-alt="Four framework layers: enterprise direction (TOGAF, ArchiMate, Zachman, SAFe), solution description (ISO/IEC/IEEE 42010, arc42, C4), decision and evidence (ADRs, ATAM, fitness functions, tests), and standards and assurance (ISO/IEC 27001, NIST CSF, PCI DSS, EU AI Act). Enterprise direction constrains the solution, which frames the decisions; evidence revises the description, and standards impose obligations on all three."}
 
@@ -70,7 +70,7 @@ This chapter positions enterprise frameworks from the solutions architect's poin
 
 ### 8.2.1 TOGAF Standard and the ADM
 
-**Definition.** The TOGAF Standard, published by The Open Group, provides enterprise architecture concepts, governance guidance and the Architecture Development Method (ADM), an iterative cycle that runs from an architecture vision through business, information systems and technology architectures to migration planning and implementation governance, with requirements management at its center.
+**Definition.** The TOGAF Standard, published by The Open Group, provides enterprise architecture concepts, governance guidance and the Architecture Development Method (ADM). The ADM is an iterative cycle that runs from an architecture vision through business, information systems and technology architectures to migration planning and implementation governance, with requirements management at its center.
 
 **Purpose.** The ADM informs enterprise-level capability planning, target states, transition architectures and the governance checkpoints between them. It gives a large organization a shared sequence for deciding what to change, in what order, and who approves the transition, and it provides the vocabulary in which solution work is scoped.
 
@@ -182,7 +182,7 @@ Collaborative modelling methods, such as domain storytelling and event storming,
 
 **What it includes.** A metamodel with business, application, technology and implementation layers; viewpoints that select the elements relevant to a concern; and a notation for relations. It is a language, not a method, and it depends on a modeling discipline that keeps the repository current.
 
-**Why it is needed.** Using enterprise notation for every small design can overwhelm engineering teams, and an unmaintained model becomes confidently wrong. A practical test is whether a concrete question — “which applications serve this capability, and which are being retired?” — can be answered from the model without interviews; if it cannot, the model is either incomplete or drawn at the wrong level. The evidence is a model scoped to the questions it must answer, with an owner, a review cadence and a stated level of abstraction.
+**Why it is needed.** Using enterprise notation for every small design can overwhelm engineering teams, and an unmaintained model becomes confidently wrong. A practical test is whether a concrete question, such as “which applications serve this capability, and which are being retired?”, can be answered from the model without interviews. If it cannot, the model is either incomplete or drawn at the wrong level. The evidence is a model scoped to the questions it must answer, with an owner, a review cadence and a stated level of abstraction.
 
 ### 8.3.3 Domain-Driven Design and Event Storming
 
@@ -303,6 +303,30 @@ A solution maps its obligations to controls for its own scope. Enterprises map t
 **Why it is needed.** A certificate is not a control, and an attestation period is not a guarantee for today: treating them as equivalent leads to accepting assurance that does not cover the service or the period in question. Conversely, refusing to map to any framework makes every customer questionnaire a fresh project. The evidence is a control-to-instrument mapping whose scope, edition and period match the claim being made.
 
 **Example.** A payment platform combines PCI DSS scope reduction through tokenization, an ISO/IEC 27001 certificate whose scope names the service, and SOC 2 Type II reports for the period a customer asks about. The architecture review checks that the certificate scope and the deployed service are the same.
+
+### 8.4.3 From Obligations to Controls and Evidence
+
+**Definition.** Obligation mapping traces each applicable requirement, whether from law, standard or contract, to the architecture controls that meet it and the evidence that shows they operate.
+
+**Purpose.** Several instruments often ask for the same control in different words. A single mapping lets one control and one piece of evidence satisfy many obligations, and shows at once which obligations are not yet met.
+
+**What it includes.** A list of the obligations that apply to the solution, each with its source and clause. The controls that address each obligation, described in the solution's own terms and owned by a named role. The evidence each control produces, such as a pipeline record, a test result, a configuration export or a report. A note of where an obligation is only partly met, with the gap and its plan. The mapping is kept with the architecture description and updated when a control or an obligation changes.
+
+**Why it is needed.** Without a mapping, each audit starts from nothing and asks teams for evidence they already produced for another audit. Gaps stay hidden until an assessor finds them. The evidence is a mapping in which every applicable clause points to a control and to evidence that can be retrieved within the audit period.
+
+**Example.** One control, card data replaced by a token at the payment page, meets a PCI DSS scope requirement, a GDPR data minimization duty and a contract clause with the acquirer. The mapping points all three to the same tokenization test and the same quarterly scope review.
+
+### 8.4.4 Tracking Regulatory Change
+
+**Definition.** Regulatory change tracking is the regular review of new and amended laws, standards and guidance, and of their dates, so that architecture work starts before an obligation applies.
+
+**Purpose.** Obligations often apply years after a law is adopted, and dates move. Tracking turns a future obligation into a roadmap item with enough lead time to design, build and evidence the controls it needs.
+
+**What it includes.** A short register of instruments that may affect the solution, each with its status, its key dates and the version assessed. An owner, usually in legal or compliance, who reviews the register on a fixed cycle and after major announcements. An architecture assessment for each instrument that applies: the controls it needs, the gap and the work required. Links from each assessment to the roadmap (18.3.2) and the obligation mapping (8.4.3). The register records the date of each assessment, because an assessment against an earlier text may no longer hold.
+
+**Why it is needed.** Obligations found late are met with rushed workarounds that become permanent. Assessments without dates are trusted after the text has changed. The evidence is a register with current versions and dates, and roadmap items that trace to it.
+
+**Example.** The register shows the Cyber Resilience Act's reporting duties from September 2026 and its main obligations from December 2027, and records that the AI Act's high-risk dates were moved in 2026 (19.5.6). Each entry names the assessment date and the roadmap wave that holds the resulting work.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Citing a regulation by name in a design document without confirming applicability or the current edition. A paragraph on the EU AI Act appears in a solution that has no AI system, the real obligation in a sector regulation is missed, and readers learn to skip the compliance section. Record applicability, edition and owner, and date the assessment so it can be re-checked.
