@@ -640,10 +640,38 @@ Infrastructure is defined as code, replication lag is monitored against the RPO,
 ☐  Does each hop in the request path have one stated responsibility, a timeout budget and trusted handling of forwarded headers?
 :::
 
-## 12.9 Further Reading
+## 12.9 Chapter Review
 
+### 12.9.1 Key Takeaways
+
+- Infrastructure architecture maps workload requirements to isolation, recovery and connectivity
+  decisions; choose the foundation before the products.
+- Network architecture is a set of decisions about exposure, segmentation, naming, identity and
+  failure domains, driven by trust boundaries and data flows.
+- The runtime platform decides how workloads are packaged, placed, scaled and replaced, and how much
+  of that the organization operates itself.
+- Redundancy without recoverable state, DNS, identity and operational access is not resilience;
+  recovery is proven by drills and exercises, not by diagrams.
+- Infrastructure as code makes the platform reproducible, and capacity is bought against a measured
+  baseline before unit prices are compared.
+- Edge, IoT and well-architected frameworks extend and review the design; apply one primary
+  framework per workload.
+
+### 12.9.2 Review Questions
+
+1. What must be decided in the foundation before the first workload lands (Section 12.1)?
+2. How do the trust boundaries and data flows of a workload decide its exposure and connectivity
+   model (Section 12.2)?
+3. How can recovery be proven, and what does each kind of exercise show that the others do not
+   (Section 12.4)?
+4. When does reserved or committed capacity pay off compared with on-demand autoscaling
+   (Section 12.5)?
+5. In the recovery topology example, why was warm standby chosen over a single region and over
+   active-active for a 30-minute RTO and a five-minute RPO (Section 12.8)?
+
+## 12.10 Further Reading
 - Amazon Web Services, *Disaster Recovery of Workloads on AWS* — backup and restore, pilot light, warm standby and multi-site strategies.
-- Morris (2020), *Infrastructure as Code* — practices for defining and evolving infrastructure.
+- Morris (2025), *Infrastructure as Code*, 3rd ed. — practices for defining and evolving infrastructure.
 - Storment and Fuller (2023), *Cloud FinOps* — cost allocation, optimization and unit economics.
 - AWS, Microsoft, Google Cloud and Oracle well-architected framework documentation — pillars, review questions, lenses and perspectives.
 - ISO 22301:2019 — business continuity management systems.

@@ -323,8 +323,35 @@ For the reference checkout, the architecture description contains a context diag
 ☐  Does the description follow a named template, such as arc42, with every section filled, linked or marked not applicable with a reason?
 :::
 
-## 5.5 Further Reading
+## 5.5 Chapter Review
 
+### 5.5.1 Key Takeaways
+
+- Document for decisions, not for completeness: a small set of owned, consistently named views beats
+  a complete catalog that nobody trusts.
+- Choose views by stakeholder concern; C4 and the 4+1 view model give a common vocabulary for the
+  static structure.
+- Dynamic views (sequences, data flows, swimlanes) show how critical flows behave, including their
+  failure branches, and each branch costs effort to keep current.
+- Where the description lives (wiki, docs as code, modeling tool) decides who can keep it current
+  and how drift is detected.
+- Keep the description true by checking it against the deployed system and by updating the affected
+  view after every change or incident that alters it.
+
+### 5.5.2 Review Questions
+
+1. How do you size the set of views, and what does a view set that is too small or too large cost
+   (Section 5.1)?
+2. How much dynamic behavior should be modeled for a critical flow, and why are failure branches
+   worth drawing (Section 5.2)?
+3. What are the trade-offs between a wiki, docs as code and a modeling tool as the home of the
+   architecture description (Section 5.3)?
+4. How does one description reach both a sponsor and a new engineer without being written twice
+   (Section 5.3)?
+5. In the checkout example, what did the documentation build find when it compared the views with
+   the service catalog, and how did the last two incidents change the views (Section 5.4)?
+
+## 5.6 Further Reading
 - Clements et al. (2010), *Documenting Software Architectures: Views and Beyond*.
 - ISO/IEC/IEEE 42010:2022, *Software, systems and enterprise — Architecture description*.
 - Brown, *The C4 Model* (c4model.com) and Starke and Hruschka, *arc42* (arc42.org).

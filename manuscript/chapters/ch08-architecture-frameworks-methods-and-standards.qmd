@@ -355,8 +355,34 @@ Designate one authoritative source per concern so that overlapping artifacts do 
 ☐  Have legal and compliance owners confirmed which regulatory instruments apply, and are their obligations traced to requirements and evidence?
 :::
 
-## 8.6 Further Reading
+## 8.6 Chapter Review
 
+### 8.6.1 Key Takeaways
+
+- Frameworks, methods, notations and standards are tools for specific concerns, not a production
+  checklist; choose each one for a concern that no other artifact covers.
+- Enterprise frameworks such as the TOGAF ADM set direction and guardrails, while description
+  frameworks such as ISO/IEC/IEEE 42010, arc42 and C4 make one system understandable.
+- Name the purpose of a method first (elicitation, design, decision, evaluation, economics or
+  assurance) so that an evaluation method is not used to design and a template is not used to
+  decide.
+- Keep one authoritative source per concern so that overlapping artifacts do not drift.
+- Regulations are applicability questions confirmed by legal, privacy and compliance owners; the
+  architect turns the obligations that apply into requirements, decisions, controls and evidence.
+
+### 8.6.2 Review Questions
+
+1. How much framework should a program adopt, and what does an enterprise framework add on top of a
+   lightweight solution set (Section 8.1)?
+2. How do the TOGAF ADM, ISO/IEC/IEEE 42010, arc42 and C4 hand work to each other (Section 8.2)?
+3. Why should a method be chosen by its purpose, and which methods fit design, evaluation and
+   economic comparison (Section 8.3)?
+4. Who decides whether a regulation applies to a solution, and what does the architect do with the
+   obligations that apply (Section 8.4)?
+5. In the modernization example, how do the enterprise program and the solution teams divide the
+   work, and what does the concern-to-source map prevent (Section 8.5)?
+
+## 8.7 Further Reading
 - The Open Group (2022), *The TOGAF Standard*, 10th Edition, and *ArchiMate 3.2 Specification*.
 - ISO/IEC/IEEE 42010:2022 — architecture description.
 - Kazman, Klein and Clements (2000), *ATAM* — scenario-based architecture evaluation.

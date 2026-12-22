@@ -295,10 +295,36 @@ One slice moves at a time. Each slice has entry criteria, a data-ownership decis
 ☐  Are products selected using mandatory criteria and weights agreed before bids are opened, with the riskiest claims proven against exit criteria?
 :::
 
-## 18.5 Further Reading
+## 18.5 Chapter Review
 
+### 18.5.1 Key Takeaways
+
+- Change is cheapest when it is incremental, reversible and measured: modernization is a portfolio
+  of small moves, not one replacement program.
+- The strangler fig lets old and new implementations coexist, provided each slice has one
+  authoritative writer, reconciliation and a rollback path.
+- Compare options on multi-year cost and benefit, including operations, risk, reversibility and
+  exit, rather than on license or build price.
+- Sourcing (build, buy or a managed service) is decided per capability.
+- Evolution is sustainable when each change leaves the estate easier to change, and the roadmap is
+  sequenced by value, dependency or risk.
+
+### 18.5.2 Review Questions
+
+1. What are the options for modernizing a legacy capability, and why is a single replacement release
+   usually the riskiest (Section 18.1)?
+2. Which costs and risks must a multi-year comparison of architecture options include beyond license
+   or build price (Section 18.2)?
+3. How should a capability be sourced, and what does each option cost in control and exit
+   (Section 18.2)?
+4. When should a roadmap be sequenced by value, by dependency or by risk (Section 18.3)?
+5. In the ERP example, what did each slice need before it moved, and how was the progress of the
+   migration measured (Section 18.4)?
+
+## 18.6 Further Reading
 - Fowler (2004), “Strangler Fig Application” and Newman (2019), *Monolith to Microservices* — incremental migration.
 - Cunningham (1992), “The WyCash Portfolio Management System” — origin of the technical debt metaphor.
 - Storment and Fuller (2023), *Cloud FinOps* — unit economics and cost accountability.
 - Fowler (2009), “Technical Debt Quadrant” (martinfowler.com).
 - Kazman, Asundi and Klein (2002), *Making Architecture Design Decisions: An Economic Approach* (CMU/SEI-2002-TR-035) — CBAM.
+- Tune and Perrin (2024), *Architecture Modernization* — aligning modernization with strategy, domains and teams.

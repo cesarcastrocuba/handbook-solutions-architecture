@@ -831,14 +831,44 @@ Assuming TLS and an API gateway are sufficient. They authenticate the connection
 ☐  Are privacy decisions recorded — minimization, retention, transfers, data-subject requests — with a DPIA where one is required?
 :::
 
-## 13.11 Further Reading
+## 13.11 Chapter Review
 
+### 13.11.1 Key Takeaways
+
+- Security is designed against specific threats and proven with evidence in the deployed topology;
+  every control traces to a threat or obligation, has an owner and a verification method.
+- Threat-modeling depth follows the change, from a lightweight abuse-path review to a STRIDE
+  workshop or a full attack-tree study.
+- Authentication establishes who is calling; authorization decides what that caller may do to a
+  specific resource, and most serious access failures happen in that second step.
+- Trust boundaries mark where identity, privilege or data classification changes; cryptography and
+  key management protect data and credentials as they cross them.
+- Security testing and vulnerability management turn requirements and scan output into owned,
+  prioritized decisions: patch, mitigate or accept with an exception.
+- Residual risk is accepted explicitly by an accountable owner, and privacy obligations shape data
+  flows, storage, replication and logging.
+
+### 13.11.2 Review Questions
+
+1. How much threat-modeling depth does a change justify, and what decides between a lightweight
+   review and a STRIDE workshop (Section 13.1)?
+2. Why are authentication and authorization kept separate, and where should resource-level
+   authorization live (Section 13.3)?
+3. What is a trust boundary, and what are the trade-offs of a provider KMS, a managed HSM and a
+   self-managed key server (Section 13.4)?
+4. When should a vulnerability be patched, mitigated with a compensating control or accepted with an
+   exception (Section 13.6)?
+5. In the partner API example, which abuse paths did the threat model identify, and how was each
+   control verified before go-live (Section 13.10)?
+
+## 13.12 Further Reading
 - Shostack (2014), *Threat Modeling: Designing for Security* — STRIDE and threat-modeling practice.
 - NIST (2025), *SP 800-63-4: Digital Identity Guidelines*, and IETF RFC 9700, *OAuth 2.0 Security Best Current Practice*.
 - OWASP, *Top 10:2025*, *API Security Top 10 (2023)*, *ASVS 5.0* and *Web Security Testing Guide*.
 - FIRST, *CVSS v4.0 Specification* and *EPSS*; CISA, *Known Exploited Vulnerabilities Catalog*.
 - NIST (2022), *SP 800-218: Secure Software Development Framework*; OpenSSF, *SLSA*.
 - NIST (2020), *SP 800-207: Zero Trust Architecture*.
+- Richer and Sanso (2017), *OAuth 2 in Action* and Siriwardena (2023), *OpenID Connect in Action* — delegated authorization and federated identity in practice.
 - This chapter in the security trilogy: *Security Architecture Handbook*, [Section 1.2, Security at Enterprise, Solution and Software Level]({SEC:1.2}).
 - Section 13.1 in the security trilogy: *Security Architecture Handbook*, [Chapter 3, Security Frameworks and Reference Architectures]({SEC:3}), [Chapter 4, Security Risk Engineering]({SEC:4}) and [Chapter 5, Security Requirements and Control Design]({SEC:5}); *Secure Software Delivery Handbook*, [Section 3.1, Sources of Security Requirements]({SSD:3.1}).
 - Section 13.2 in the security trilogy: *Security Architecture Handbook*, [Chapter 6, Identity Architecture]({SEC:6}) and [Chapter 9, Workload and Machine Identity]({SEC:9}); *Detection and Incident Response Handbook*, [Chapter 8, Identity Threat Detection and Response]({DIR:8}).

@@ -382,14 +382,42 @@ A game day injects payment-provider latency. The dashboard must distinguish orde
 ☐  Are business outcomes reconciled against authoritative records?
 :::
 
-## 14.7 Further Reading
+## 14.7 Chapter Review
 
+### 14.7.1 Key Takeaways
+
+- Reliability is managed through a small number of user-centric objectives measured at the edge of
+  the journey, not through component health.
+- Telemetry flows from instrumented code through a collector to signal-specific stores; sampling
+  decides what is thrown away, and the default can discard what an incident needs most.
+- Page on symptoms that threaten the SLO, using burn-rate alerts; route cause-level signals to
+  dashboards and tickets.
+- The error budget decides when reliability work takes priority over new releases.
+- Incident response is a rehearsed path from detection to mitigation, communication and a lasting
+  change, with a written trigger for the role split.
+- Business observability reconciles journey milestones against authoritative records, because HTTP
+  success counts alone can hide a broken journey.
+
+### 14.7.2 Review Questions
+
+1. Why can head-based sampling discard what an incident needs most, and what are the alternatives
+   (Section 14.1)?
+2. What should page a person, and why are burn-rate alerts on SLOs preferred over component
+   thresholds (Section 14.2)?
+3. When should an incident move from a single responder to named roles, and why must that trigger be
+   written down (Section 14.3)?
+4. What are the options for meeting a known peak such as a seasonal sale (Section 14.4)?
+5. In the SLO example, what did the game day on payment-provider latency have to distinguish, and
+   why were pools and queues sized for the degraded case using Little's law (Section 14.6)?
+
+## 14.8 Further Reading
 - Beyer et al. (2016), *Site Reliability Engineering* and (2018) *The Site Reliability Workbook* — SLIs, SLOs, error budgets, burn-rate alerting and incident management.
 - Majors, Fong-Jones and Miranda (2022), *Observability Engineering*.
 - W3C (2021), *Trace Context* and the OpenTelemetry project — interoperable telemetry.
 - Rosenthal and Jones (2020), *Chaos Engineering: System Resiliency in Practice*.
 - Gregg (2020), *Systems Performance*, 2nd ed. — performance methodology and analysis.
 - Dean and Barroso (2013), “The Tail at Scale” — tail latency in large fan-out systems.
+- Blank-Edelman (2024), *Becoming SRE* — adopting site reliability engineering as an individual and as an organization.
 - Section 14.1 in the security trilogy: *Detection and Incident Response Handbook*, [Section 5.3, Pipelines, Routing and Cost]({DIR:5.3}), [Chapter 7, Endpoint and Workload Detection]({DIR:7}), [Chapter 9, Cloud and SaaS Detection]({DIR:9}) and [Chapter 10, Network, Email and Application Detection]({DIR:10}).
 - Section 14.3 in the security trilogy: *Detection and Incident Response Handbook*, [Section 1.4, Security Operations and Reliability Operations]({DIR:1.4}), [Section 2.3, From Tiers to Engineering-Led Teams]({DIR:2.3}), [Section 2.4, Staffing, Shifts and Sustainability]({DIR:2.4}), [Section 4.2, Roles and On-Call]({DIR:4.2}), [Chapter 12, Triage, Investigation and Case Management]({DIR:12}), [Chapter 13, Automation and Orchestration]({DIR:13}), [Chapter 14, Digital Forensics]({DIR:14}), [Chapter 16, Incident Playbooks]({DIR:16}) and [Chapter 17, Crisis Management and Communication]({DIR:17}).
 - Section 14.5 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 19, Post-Incident Learning]({DIR:19}).

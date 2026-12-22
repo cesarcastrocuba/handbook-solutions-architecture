@@ -761,9 +761,38 @@ After a year, the measures are compared with the baselines: a new service reache
 ☐  Is each capability's sourcing decision recorded with its lifetime cost and an exit plan?
 :::
 
-## 17.14 Further Reading
+## 17.14 Chapter Review
 
-- Skelton and Pais (2019), *Team Topologies* — platform teams, the thinnest viable platform and interaction modes.
+### 17.14.1 Key Takeaways
+
+- A platform is a product with users, a contract and an owner, not a collection of shared tools;
+  start from measured demand and the thinnest scope that meets it.
+- A platform succeeds when teams choose it because it is the easiest correct way to work, which
+  takes discovery, a roadmap and measured adoption.
+- The architecture states which work moved to the platform team, which stayed with workload teams
+  and how the teams interact at the boundary.
+- Capabilities expose an interface with a contract and a change policy, and tenants are isolated in
+  proportion to their risk.
+- Guardrails built into templates, pipelines and admission make compliance part of the path rather
+  than a review afterwards.
+- Measure the platform against baselines of delivery speed and safety, and decide its funding,
+  sourcing and capability lifecycle from that evidence.
+
+### 17.14.2 Review Questions
+
+1. What should the first scope of a platform be, and what evidence shows that a platform is needed
+   at all (Section 17.1)?
+2. When should the use of a platform capability be voluntary, an outcome mandate or a mandatory
+   capability (Section 17.2)?
+3. Who should operate a workload that runs on the platform, and how is the responsibility boundary
+   recorded (Section 17.3)?
+4. Where should a platform control be enforced: in the template, in the pipeline or at admission and
+   runtime (Section 17.7)?
+5. In the reference checkout example, which measures were compared with the baselines after a year,
+   and what did they show (Section 17.13)?
+
+## 17.15 Further Reading
+- Skelton and Pais (2025), *Team Topologies*, 2nd ed. — platform teams, the thinnest viable platform and interaction modes.
 - Fournier and Nowland (2024), *Platform Engineering* — building and running platforms as products, from the leader's point of view.
 - CNCF TAG App Delivery (2023), *CNCF Platforms White Paper* — platform capabilities, attributes and the case for platform engineering.
 - CNCF TAG App Delivery (2023), *Platform Engineering Maturity Model* — a model for assessing platform investment, adoption, interfaces, operations and measurement.

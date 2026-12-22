@@ -620,8 +620,38 @@ A later change that only adds a field to an internal report needs none of the ne
 ☐  Are migration, production readiness and continuity decisions supported by evidence for the same solution version and capability objectives?
 :::
 
-## 7.8 Further Reading
+## 7.8 Chapter Review
 
+### 7.8.1 Key Takeaways
+
+- Artifacts are evidence for decisions, not deliverables in themselves: size them to the risk of the
+  change and link them by identifier instead of copying content.
+- The artifact chain carries intent from an objective to production behavior, through requirements
+  and quality scenarios, design, decisions, interfaces, tests and operations.
+- Separate design artifacts (what the structure is), decision artifacts (why) and evaluation
+  artifacts (how the options compared), so the description stays current and the reasoning stays
+  available.
+- Interface, data and security specifications must let independent teams work separately and still
+  interoperate, with one authority for every fact.
+- Approval of a design is not readiness: transition plans, production readiness reviews and
+  continuity plans show that the solution can move, run and recover.
+- Every artifact follows a lifecycle with an owner and a status, and a contradiction between two
+  artifacts is a defect.
+
+### 7.8.2 Review Questions
+
+1. How much design documentation should precede implementation, and what decides between a short
+   design note and the full artifact chain (Section 7.1)?
+2. Why keep design, decision and evaluation artifacts separate, and which ones should a typical
+   change produce (Section 7.3)?
+3. Where should an interface contract live, and how does a consumer-driven contract change its
+   ownership (Section 7.4)?
+4. What evidence justifies moving a solution to its next transition state, and what does a
+   production readiness review check (Section 7.5)?
+5. In the payment capability example, why did the creation of the capability need a full artifact
+   chain while a later report change needed almost none (Section 7.7)?
+
+## 7.9 Further Reading
 - ISO/IEC/IEEE 29148:2018 — requirements engineering processes and information items.
 - ISO/IEC/IEEE 42010:2022 — architecture description concepts behind the SAD.
 - Clements et al. (2010), *Documenting Software Architectures: Views and Beyond* — documentation packages and views.

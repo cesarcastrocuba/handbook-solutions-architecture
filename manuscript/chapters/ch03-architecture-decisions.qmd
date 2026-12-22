@@ -330,9 +330,37 @@ The modular monolith is chosen: it preserves local transactions and low operatio
 ☐  Is the evidence (spike, test, measurement) attached rather than asserted?
 :::
 
-## 3.7 Further Reading
+## 3.7 Chapter Review
 
+### 3.7.1 Key Takeaways
+
+- Architectural significance is the threshold that decides which choices the architecture must
+  explain; the kind of record (ADR, RFC, decision log or code review note) follows from it.
+- Keep the inputs of a decision (requirements, constraints, concerns, patterns and alternatives)
+  distinct from the decision itself.
+- Evaluate at least two viable alternatives against criteria derived from the requirements, match
+  the depth of the evaluation to the cost of being wrong, and avoid false precision in scoring.
+- An ADR states the context, the alternatives, the choice, its consequences and the conditions for
+  revisiting it; an accepted decision that stops holding is superseded, not silently edited.
+- Traceability is the set of links from a named concern to the recorded, implemented and measured
+  evidence.
+
+### 3.7.2 Review Questions
+
+1. How do you decide whether a choice needs an ADR, an RFC followed by an ADR, a decision-log entry
+   or only a code review note (Section 3.1)?
+2. What are the ways to record a platform mandate set by contract or regulation, and how does each
+   shape the ADR that follows (Section 3.2)?
+3. How should the depth of an evaluation match the cost of being wrong, and why is false precision a
+   risk in a scoring matrix (Section 3.3)?
+4. When an accepted decision stops holding, when do you supersede it, add an addendum or deprecate
+   it (Section 3.4)?
+5. In the commerce example, why was a modular monolith chosen over independently deployed services,
+   and what do its extraction triggers do (Section 3.6)?
+
+## 3.8 Further Reading
 - Nygard (2011), “Documenting Architecture Decisions” — the original lightweight ADR format.
 - Ford, Richards, Sadalage and Dehghani (2021), *Software Architecture: The Hard Parts* — trade-off analysis in distributed systems.
 - Keeling (2017), *Design It\!* — decision-making activities and design studios.
 - Cervantes and Kazman (2016), *Designing Software Architectures: A Practical Approach* — Attribute-Driven Design 3.0, iterative attribute-driven decomposition.
+- Harmel-Law (2024), *Facilitating Software Architecture* — the advice process and decentralized decision-making with ADRs.

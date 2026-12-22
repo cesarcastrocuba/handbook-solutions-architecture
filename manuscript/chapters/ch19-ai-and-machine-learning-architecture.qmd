@@ -725,8 +725,38 @@ An enterprise wants employees to ask questions across policies, procedures and p
 ☐  Are agent runs evaluated on their trajectory and bounded by enforced limits on steps, time and spend?
 :::
 
-## 19.10 Further Reading
+## 19.10 Chapter Review
 
+### 19.10.1 Key Takeaways
+
+- An AI architecture is only as trustworthy as its data provenance, authorization, evaluation and
+  fallback; model quality is one attribute among several.
+- AI solution patterns compose model, knowledge, tools and human oversight, and are chosen from
+  risk, data boundaries, latency and cost, not from products.
+- For retrieval-based AI, the knowledge plane is the architecture: what may be indexed, how it is
+  chunked, how authorization survives retrieval and how the index follows source changes.
+- Select models and platforms with evidence from the actual workload, not from public benchmarks or
+  vendor preference.
+- AI security covers threats that arrive through content and actions, such as instructions hidden in
+  retrieved documents and tools invoked on the user's behalf.
+- Reliability means acceptable outcomes as models, data, prompts and providers change, measured by
+  evaluation and monitoring; agents add the authority to act, so their tools and plans need tighter
+  limits.
+
+### 19.10.2 Review Questions
+
+1. How should an AI capability be scoped at the start, and why can it not be reviewed with the
+   methods of a deterministic system alone (Section 19.1)?
+2. How should a knowledge index be scoped, and how does authorization survive retrieval
+   (Section 19.3)?
+3. Where should authorization be enforced for an AI assistant: at ingestion, at query time or at
+   both (Section 19.5)?
+4. How does a wrong action by an agent differ from a wrong answer, and how much dynamic planning
+   should a solution allow (Section 19.8)?
+5. In the knowledge assistant example, how are document permissions applied during retrieval and
+   before output (Section 19.9)?
+
+## 19.11 Further Reading
 - OWASP GenAI Security Project (2026), *OWASP Top 10 for LLM Applications*, 2026 edition — application security risks for LLM systems.
 - NIST (2023), *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1.
 - NIST (2024), *Artificial Intelligence Risk Management Framework: Generative AI Profile*, NIST AI 600-1.
@@ -740,6 +770,7 @@ An enterprise wants employees to ask questions across policies, procedures and p
 - MITRE ATLAS — adversarial threat landscape and techniques for AI systems.
 - OWASP GenAI Security Project (2025), *OWASP Top 10 for Agentic Applications for 2026* — risks specific to agents.
 - *Model Context Protocol Specification*, modelcontextprotocol.io — hosts, clients and servers exposing tools, resources and prompts.
+- Huyen (2025), *AI Engineering* — building, evaluating and operating applications on foundation models.
 - Section 19.5 in the security trilogy: *Security Architecture Handbook*, [Chapter 20, Security Architecture for AI Systems]({SEC:20}); *Detection and Incident Response Handbook*, [Chapter 21, Detection and Response in the Age of AI]({DIR:21}).
 - Section 19.6 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 20, Exercises and Adversary Emulation]({DIR:20}).
 - Section 19.8 in the security trilogy: *Security Architecture Handbook*, [Chapter 20, Security Architecture for AI Systems]({SEC:20}).

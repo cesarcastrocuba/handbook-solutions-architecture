@@ -661,8 +661,33 @@ During a migration, the legacy billing system must keep writing to a shared tabl
 ☐  Have recurring exceptions prompted a revision of the principle?
 :::
 
-## 2.17 Further Reading
+## 2.17 Chapter Review
 
+### 2.17.1 Key Takeaways
+
+- A principle is a durable decision preference with a rationale, observable consequences and an
+  exception route; without them it is a slogan that teams ignore or escalate.
+- Writing and maintaining a principle costs effort, so decide which principles are binding and earn
+  the full anatomy, and which stay as short guidance.
+- The core principles cover business alignment, simplicity, modularity, data ownership, integration
+  by contract, security and privacy by design, resilience, scalability, observability, evolvability,
+  standardization and accountability.
+- A principle needs a guardrail, such as a dependency check, an access policy or a required ADR,
+  that makes compliance observable in delivery.
+- When two accepted principles conflict, revise the principle, grant a time-bound exception or
+  accept a bounded compromise, and record which.
+
+### 2.17.2 Review Questions
+
+1. What distinguishes a principle from a slogan, and what must its anatomy contain (Section 2.1)?
+2. How should the way module boundaries are enforced change with the size of the team (Section 2.4)?
+3. Which strengths of data ownership can be chosen, and what does each enforce (Section 2.5)?
+4. What are the three ways to resolve a conflict between two accepted principles, and when does each
+   fit (Section 2.15)?
+5. In the payments platform example, how did the team handle the legacy billing system that broke
+   the single-writer principle during the migration (Section 2.16)?
+
+## 2.18 Further Reading
 - The Open Group (2022), *The TOGAF Standard* — structure of architecture principles (statement, rationale, implications).
 - Hohpe (2020), *The Software Architect Elevator* — principles, decisions and organizational context.
 - Richards and Ford (2025), *Fundamentals of Software Architecture* — architecture characteristics and trade-offs.

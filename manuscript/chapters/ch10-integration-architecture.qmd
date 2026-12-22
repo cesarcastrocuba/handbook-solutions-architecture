@@ -649,8 +649,37 @@ Close the review only with evidence: a signed ICD, versioned schemas, an ADR for
 ☐  Does every platform or legacy connection have an owned contract, tested mappings and a reviewed exit path?
 :::
 
-## 10.8 Further Reading
+## 10.8 Chapter Review
 
+### 10.8.1 Key Takeaways
+
+- Integration architecture is the architecture of failure semantics: the contract says who owns each
+  invariant and what happens on duplicate, reorder or timeout.
+- An integration style combines an interaction pattern, a transport and a failure model, and it
+  follows the boundary and ownership decisions.
+- A contract is the set of documents and tests that make an interface's behavior reviewable before
+  use and verifiable after change; breaking changes are delivered by expand and contract, a parallel
+  version or a new type.
+- Reliable delivery protects two things: the publication of a committed fact (transactional outbox)
+  and its application exactly once to business state (inbox or idempotency key).
+- An unknown outcome is resolved by a status query and reconciliation, not by a blind retry.
+- What sits between two systems (nothing, a bus or iPaaS, an orchestrator or an adapter) is a
+  separate decision from the contract.
+
+### 10.8.2 Review Questions
+
+1. How can a caller learn the outcome of a request, and when is each option appropriate
+   (Section 10.1)?
+2. What are the ways to deliver a breaking change, and why is expand and contract usually preferred
+   (Section 10.2)?
+3. Which two things does reliable delivery protect, and where can duplicate protection live
+   (Section 10.3)?
+4. When the outcome of a remote call is unknown, why is a blind retry dangerous, and how should the
+   workflow recover (Section 10.4)?
+5. In the order and payment sequence, where can the same message arrive twice or out of order, and
+   what mitigates each case (Section 10.7)?
+
+## 10.9 Further Reading
 - Hohpe and Woolf (2003), *Enterprise Integration Patterns* — messaging patterns and vocabulary.
 - Richardson (2018), *Microservices Patterns* — transactional outbox, sagas and API composition.
 - Garcia-Molina and Salem (1987), “Sagas” — the original saga model.
@@ -661,3 +690,5 @@ Close the review only with evidence: a signed ICD, versioned schemas, an ADR for
 - RFC 4130 (AS2) — secure exchange of business documents over HTTP.
 - IETF RFC 6455 (2011), *The WebSocket Protocol*; WHATWG, *HTML Living Standard*, “Server-sent events” — real-time channels to clients.
 - Fowler (2017), “What do you mean by ‘Event-Driven’?” — event notification, event-carried state transfer and related patterns.
+- Zimmermann, Stocker, Lübke, Zdun and Pautasso (2023), *Patterns for API Design* — patterns for message-based API contracts and their evolution.
+- Bellemare (2020), *Building Event-Driven Microservices* — event streams as the integration backbone between services.
