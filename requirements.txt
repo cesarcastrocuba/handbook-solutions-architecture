@@ -1,5 +1,4 @@
 # Pinned shared toolkit. Direct VCS install from the public HandbookForge repository.
 # No parent checkout, no editable install, no copied toolkit code or schemas.
-# PREVIEW PIN, do not merge: HandbookForge PR 84 head (learning inside the book, HF-DEC-018), unreleased.
-# Repin to the HandbookForge release that ships HF-DEC-018 before merging.
-handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@b5771065ed78a611f1258e7348720c882ae37a3c
+# HandbookForge v0.46.0 (712516b): learning inside the book (HF-DEC-018) on DesignForge 0.18.0; web reference cards without background.
+handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@712516b1f291218e393280118937f5e0dbebbe25
