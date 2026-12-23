@@ -2,4 +2,4 @@
 # No parent checkout, no editable install, no copied toolkit code or schemas.
 # PREVIEW PIN, do not merge: HandbookForge PR 84 head (learning inside the book, HF-DEC-018), unreleased.
 # Repin to the HandbookForge release that ships HF-DEC-018 before merging.
-handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@c3a99f3765c37cdf6ecf9faacfe9ce7eb49ff358
+handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@2e2faa51a87e74f38467120bfe638cd6f407d315
