@@ -49,9 +49,9 @@ trade-offs and open risks.
 - reveal: u m m1 @utility | p p1 @acknowledged | a a1 @outage | i i1 @charge
 
 In the worked example, the team evaluates the payment design with a utility tree. Three scenarios
-rate high: orders acknowledged within two seconds, orders accepted during a provider outage, and no
-second charge after a timeout. Accepting the order first and authorizing payment later wins. Under
-load, acknowledgment drops from two point six seconds to zero point four.
+rate high. Orders are acknowledged within two seconds. Orders are still taken during a provider
+outage. And a timeout never causes a second charge. The design that takes the order first, and the
+payment later, wins. Under load, orders are acknowledged more than six times faster.
 
 ## 4. Review checklist
 

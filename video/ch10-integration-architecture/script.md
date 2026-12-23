@@ -62,8 +62,8 @@ no new attempt is made. Payments queries the provider, and reconciliation closes
 
 Before a review, ask four questions. Does every interface have named owners and a versioned
 contract? Is the integration style justified against latency, coupling and failure? Are the outbox
-and the idempotent consumer protected separately? And are unknown outcomes resolved by
-reconciliation, not blind retries?
+and the idempotent consumer protected separately? And are unknown outcomes settled by
+reconciliation, instead of by trying again?
 
 ## 5. Closing
 

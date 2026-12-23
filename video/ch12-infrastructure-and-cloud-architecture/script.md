@@ -62,9 +62,9 @@ standby and measures the result, and a separate restore test covers corrupted da
   and DNS @fault | Recovery targets match exercises @targets | *Every environment rebuilt from code
   @rebuilt
 
-Before a review, ask four questions. Is shared responsibility mapped to named controls and owners?
-Do fault domains cover data, identity, DNS and third parties? Do recovery targets come from business
-impact and match measured exercises? And can every environment be rebuilt from code?
+Before a review, ask four questions. Does each shared responsibility have a control and an owner? Do
+fault domains cover data, identity, domain names and third parties? Do recovery targets come from
+business impact and match measured exercises? And can every environment be rebuilt from code?
 
 ## 5. Closing
 
