@@ -49,11 +49,11 @@ verified with evidence.
 - figure: ch04-review-flow
 - reveal: b @brief | q @alternatives | d @evidence | y @conditionally | v @deployment | n
 
-In the worked example, a team proposes a customer-data replica in a second region. Automated policy
-checks encryption, backup and network first. Because the data crosses a residency boundary, a
-focused review follows. It starts from a one-page brief and asks about alternatives, failure modes
-and evidence. The replica is approved conditionally, with a deletion control, a residency test and
-a named risk owner, all verified after deployment.
+In the worked example, a team brings a one-page brief: a customer-data replica in a second region.
+Automated policy checks encryption, backup and network first. The data crosses a residency
+boundary, so a focused review asks about alternatives, failure modes and evidence. The replica is
+approved conditionally, with a deletion control, a residency test and a named risk owner, all
+verified after deployment.
 
 ## 4. Review checklist
 
