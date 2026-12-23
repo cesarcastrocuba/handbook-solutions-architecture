@@ -1,4 +1,4 @@
 # Pinned shared toolkit. Direct VCS install from the public HandbookForge repository.
 # No parent checkout, no editable install, no copied toolkit code or schemas.
 # HandbookForge PR 83 (feat/book-cards, unreleased): reference cards of the book and its chapters (HF-DEC-017). Repin to the release before merging.
-handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@0fdab76065f0b5793bae82788847864f858fcd45
+handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@27bc6a684496f1e47dea7ce6924153bacf2a74f1
