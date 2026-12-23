@@ -1,4 +1,5 @@
 # Pinned shared toolkit. Direct VCS install from the public HandbookForge repository.
 # No parent checkout, no editable install, no copied toolkit code or schemas.
-# HandbookForge v0.45.0 (b69ccc3): reference cards of the book and its chapters (HF-DEC-017), drawn by DiagramForge 0.8.0.
-handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@b69ccc336ff2ba15aa06f00ff64e90abce4a9932
+# PREVIEW PIN, do not merge: HandbookForge PR 84 head (learning inside the book, HF-DEC-018), unreleased.
+# Repin to the HandbookForge release that ships HF-DEC-018 before merging.
+handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@6b1a7c5c17b84bdf4e5d4b3aed28660e0bdba94a
