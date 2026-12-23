@@ -22,6 +22,7 @@ packt = "packt"
 wil = "wil"
 technics = "technics"
 mis = "mis"
+ded = "ded"
 
 [files]
 extend-exclude = ["*.lock", "*.svg", "*.json", "*.bundle", "*.dot"]
