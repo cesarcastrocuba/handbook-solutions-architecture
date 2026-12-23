@@ -1,6 +1,6 @@
 # Appendix L — Answers to the Review Questions
 
-This appendix gives a short answer to each review question at the end of Chapters 1 to 19. Each
+This appendix gives a short answer to each review question at the end of every chapter. Each
 answer restates what the cited section says and ends with that section, which gives the full
 reasoning, the decision table and the worked example. Try each question before reading its answer.
 
