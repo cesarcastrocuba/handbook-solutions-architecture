@@ -5,7 +5,7 @@
 | Title | Solutions Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 6.4.0 |
+| Version | 6.5.0 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -63,6 +63,7 @@
 | 6.2.1 | December 2026 | Section 19.9 links to its worked case, the enterprise knowledge assistant, on the companion case site (toolkit 0.42.0) |
 | 6.3.0 | December 2026 | Chapter review: every chapter closes with Key Takeaways and five Review Questions, each naming the section that answers it, before Further Reading, which moves one number on; References grow from 189 to 205 entries with current editions (*Team Topologies*, 2nd ed.; *Infrastructure as Code*, 3rd ed.) and new works on facilitating decisions, architecture metrics, coupling, API patterns, policy as code, modernization, AI engineering and the DORA 2025 report (standard profile 1.2.0, toolkit 0.43.0) |
 | 6.4.0 | December 2026 | Balance edition: nine new units for the shortest chapters (3.3.5 Decision Timing, 3.4.3 Keeping Records Where the Work Happens, 6.1.4 Risks, Non-Risks, Sensitivity Points and Trade-off Points, 6.3.5 Reporting Evaluation Results, 8.4.3 From Obligations to Controls and Evidence, 8.4.4 Tracking Regulatory Change, 18.1.5 Decommissioning and Retirement, 18.3.3 Measuring Modernization Progress, 18.3.4 Funding Evolution); about 140 long sentences split for readability, mainly in chapter 17; toolkit 0.44.1 |
+| 6.5.0 | December 2026 | Reference cards: the Introduction opens the book with a card of its parts and chapters, and every chapter has a card after "When to Use This Chapter" (its key figures, review checklist, options compared, main table, sections as steps, levels or the cycle of its Key Takeaway, chosen from what the chapter holds), each quoting the chapter word for word; in the PDF and Word editions each card has a page of its own (toolkit 0.45.0) |
 
 Section and chapter numbers in this history follow the current numbering, so each reference leads to the content it describes.
 
