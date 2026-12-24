@@ -1,72 +1,71 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 7d454315657273a244f814f342fa057982ee3128
+book_commit: c6c4073e7a6ea6fa404e684411fbda6f0af3121e
 subject:
   kind: chapter
   source: manuscript/chapters/ch04-architecture-governance.qmd
 language: en
-target_seconds: 88
+target_seconds: 80
 voice: owner-clone
-status: approved
+status: draft
 ---
 
 # Solutions Architecture Handbook: chapter 4, Architecture Governance
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them. Card format pilot: the `card`
+layout and the part names (`main`, `what`, `takeaways`, `sections`) wait for the card's part
+identifiers, so this script cannot be built yet.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
-- caption: Decision rights, guardrails and feedback.
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
+- caption: Governance is a feedback system.
 
-Governance is not a committee that approves every change. It is a feedback system that allocates
-decision rights and produces evidence.
+Architecture governance. Governance is a feedback system that allocates decision rights and produces
+evidence; if it slows every change without improving risk decisions, it is not governing.
 
-## 2. Review in proportion to risk
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 4.1, the risk-tiered operating model, revealed from the proposal to the feedback loop
-- source: 4.1 Governance Operating Model
-- figure: governance
-- reveal: p @change | a @automated | c @classification | t1 @low | t2 @medium | t3 @irreversible |
-  r @recorded | v @verified
+- layout: card
+- visual: the chapter's reference card, landscape, revealed part by part: the main block, What it
+  is, Key takeaways, then the section chips
+- source: the chapter's reference card (edition 6.7.0, `cards/web/ch4-light.svg`)
+- card: ch4
+- reveal: main @checklist | what @what | takeaways @authority | sections @sections
 
-A change proposal first passes automated guardrails. A risk classification then routes it. Low
-risk, the team decides. Medium risk, the platform and data owners are consulted. High risk or
-irreversible, a focused review, and a risk owner accepts it. The decision is recorded, then
-verified with evidence.
+Here is the chapter at a glance. At its center, the review checklist: published decision classes and
+review times, repeatable rules automated, every exception with an owner and an expiry, conditions
+verified after deployment, evidence ready for audits, and one owning team per component. What it is:
+a system of decision rights, guardrails and feedback, not a committee that approves every change.
+The key ideas: authority follows the scope and reversibility of a change, and governance is measured
+by cycle time, not by meeting volume. Eleven sections cover it.
 
-## 3. Worked example: a regional data replica
-
-- layout: figure
-- visual: Figure 4.4, the review flow, revealed along the replica's path to verified conditions
-- source: 4.11 Worked Example: Risk-Based Review of a Regional Data Replica, and 4.4 Architecture
-  Review and Assurance
-- figure: ch04-review-flow
-- reveal: b @brief | q @alternatives | d @evidence | y @conditionally | v @deployment | n
-
-In the worked example, a team brings a one-page brief: a customer-data replica in a second region.
-Automated policy checks encryption, backup and network first. The data crosses a residency
-boundary, so a focused review asks about alternatives, failure modes and evidence. The replica is
-approved conditionally, with a deletion control, a residency test and a named risk owner, all
-verified after deployment.
-
-## 4. Review checklist
+## 3. A question to answer
 
 - layout: list
-- visual: four of the chapter's six review questions, one by one
-- source: Architecture Review Checklist, Governance
-- screen: Decision classes and review times published @published | Repeatable rules automated
-  @automated | Exceptions with owner and expiry @exception | *Conditions verified after deployment
-  @verified
+- visual: one review question, as a challenge, and where its answer is
+- source: Chapter Review, Review Questions (question 2, Section 4.3); Appendix L
+- screen: *Block, warn, or leave it to a drift audit? @guardrail | The answer: Appendix L @appendix
 
-Before a review, ask four questions. Are decision classes and review times published? Are
-repeatable rules automated? Does every exception have an owner, controls and an expiry date? And
-are approval conditions verified after deployment?
+Now a question from the chapter review. When should a guardrail block a change, warn about it, or be
+left to a scheduled drift audit? Pause and answer it. The answer is in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: a regional data replica @example | Practice: flashcards, quiz, mind map,
+  guided tour @practice | *Study this book @study
+
+To see it applied, the worked example takes a customer-data replica in a second region through a
+focused review, approved with conditions that are checked after deployment. Then practice the
+chapter with its flashcards, quiz, mind map and guided tour, then Study this book.
 
 ## 5. Closing
 

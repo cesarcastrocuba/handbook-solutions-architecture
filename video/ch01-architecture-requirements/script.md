@@ -1,84 +1,75 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 9a1ec2316e6710b53ce898cfd822d776b7aa89d1
+book_commit: c6c4073e7a6ea6fa404e684411fbda6f0af3121e
 subject:
   kind: chapter
   source: manuscript/chapters/ch01-architecture-requirements.qmd
 language: en
-target_seconds: 88
+target_seconds: 80
 voice: owner-clone
-status: approved
+status: draft
 ---
 
 # Solutions Architecture Handbook: chapter 1, Architecture Requirements
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them. Card format pilot: the `card`
+layout and the part names (`main`, `what`, `takeaways`, `sections`) wait for the card's part
+identifiers, so this script cannot be built yet.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
-- caption: Turning goals into requirements you can test.
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
+- caption: Quality bounded by its requirements.
 
-Every architectural decision rests on its requirements. A requirement earns its place only when it
-names the outcome, the conditions, the measure and the evidence.
+Architecture requirements. The quality of an architecture is bounded by the quality of its
+requirements: a requirement earns its place only when it names the outcome, the conditions, the
+measure and the evidence.
 
-## 2. A testable requirement
+## 2. The chapter at a glance
 
-- layout: list
-- visual: the six parts of a useful requirement, one by one; the measure is highlighted
-- source: chapter opening, and 1.3 Quality Attribute Scenarios and Budgets
-- screen: Source @source | Stimulus @stimulus | Environment @environment | Artifact @artifact |
-  Response @response | *Measure @measure
+- layout: card
+- visual: the chapter's reference card, landscape, revealed part by part: the main block, What it
+  is, Key takeaways, then the section chips
+- source: the chapter's reference card (edition 6.7.0, `cards/web/ch1-light.svg`)
+- card: ch1
+- reveal: main @budget | what @what | takeaways @quality | sections @sections
 
-"The platform must be scalable" cannot be tested. A useful requirement names its source, stimulus,
-environment, artifact, response and measure.
+Here is the chapter at a glance. At its center, a latency budget for a two-second acknowledgment:
+two hundred milliseconds for the edge, two hundred and fifty for the checkout API, two hundred for
+the order store write, and the rest as headroom. The payment call stays off the critical path. What
+it is: requirements are the inputs that justify every decision. The key ideas: a quality attribute
+becomes testable as a six-part scenario, and every constraint is recorded with its source and owner.
+Six sections build it up.
 
-## 3. Constraint, assumption or preference
-
-- layout: figure
-- visual: Figure 1.4, revealed from the candidate statement to where each kind is recorded
-- source: 1.4 Architecture Constraints
-- figure: ch01-constraints
-- reveal: cand @candidate | q @imposed | mand @mandatory | asm @assumption | pref @preference |
-  reg @register | log @log | exc @exception
-
-Then sort every candidate statement. Is it imposed from outside? A mandatory obligation goes into
-the constraint register. An assumption goes into the assumption log until it is confirmed. A
-preference can be challenged. And when a constraint blocks the better design, it follows an
-exception route.
-
-## 4. Worked example: always-on checkout
-
-- layout: figure
-- visual: Figure 1.3, the chapter's worked example revealed from the request to the evidence
-- source: 1.6 Worked Example, and 1.3 Quality Attribute Scenarios and Budgets
-- figure: ch01-scenario-budget
-- reveal: goal @stakeholder | scn @scenario | b1 b2 b3 @budgets | dec @pending | ev @tested
-
-In the worked example, a stakeholder asks for an always-on checkout. The architect turns it into a
-quality scenario: ninety-nine point nine percent of valid checkout requests return a durable order identifier within
-two seconds. The two seconds are split into budgets for the edge, the order store and the payment
-adapter. Payment is confirmed later, so the order is acknowledged as payment pending, and the design
-is tested under zone loss and provider timeouts.
-
-## 5. Review checklist
+## 3. A question to answer
 
 - layout: list
-- visual: the four questions of the chapter's review checklist, one by one
-- source: Architecture Review Checklist, Requirements
-- screen: Measurable scenario: workload, boundary, percentile @measurable | Constraints apart from
-  assumptions and preferences @constraints | Conflicting goals prioritized @conflicting |
-  *Linked to a decision and a verification @link
+- visual: one review question, as a challenge, and where its answer is
+- source: Chapter Review, Review Questions (question 1, Section 1.3); Appendix L
+- screen: *What turns “highly available” into a testable requirement? @adjective | The answer:
+  Appendix L @appendix
 
-Before a review, ask four questions. Is each significant requirement a measurable scenario? Are
-constraints kept apart from assumptions and preferences? Are conflicting quality goals
-prioritized? And does every significant requirement link to a decision and a verification?
+Now a question from the chapter review. What turns an adjective such as highly available into a
+requirement that a design can be tested against? Pause and answer it. The answer is in Appendix L.
 
-## 6. Closing
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: always-on checkout @example | Practice: flashcards, quiz, mind map, guided
+  tour @practice | *Study this book @study
+
+To see it applied, the worked example turns an always-on checkout into an acceptance contract, with
+budgets, and tests under zone loss. Then practice the chapter with its flashcards, quiz, mind map
+and guided tour, then Study this book.
+
+## 5. Closing
 
 - layout: closing
 - visual: the book's name and address

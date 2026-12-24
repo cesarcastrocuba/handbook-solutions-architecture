@@ -1,72 +1,72 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 7d454315657273a244f814f342fa057982ee3128
+book_commit: c6c4073e7a6ea6fa404e684411fbda6f0af3121e
 subject:
   kind: chapter
   source: manuscript/chapters/ch02-architecture-principles.qmd
 language: en
-target_seconds: 88
+target_seconds: 80
 voice: owner-clone
-status: approved
+status: draft
 ---
 
 # Solutions Architecture Handbook: chapter 2, Architecture Principles
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them. Card format pilot: the `card`
+layout and the part names (`main`, `what`, `takeaways`, `sections`) wait for the card's part
+identifiers, so this script cannot be built yet.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
-- caption: Decision preferences that teams can apply and test.
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
+- caption: A preference with a rationale.
 
-A principle is a durable preference for making decisions. Without a rationale and an exception
-route, it is only a slogan.
+Architecture principles. A principle is a durable decision preference, with a rationale, observable
+consequences and an exception route; without them, it is a slogan that teams ignore.
 
-## 2. Anatomy of a principle
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 2.1, the principle and its six elements, revealed as the narration names them
-- source: 2.1 Purpose and Anatomy of a Principle
-- figure: ch02-principle-anatomy
-- reveal: p @principle | s @statement | r @rationale | i @implications | g @guardrails |
-  e @exception | o @owner | n @slogan
+- layout: card
+- visual: the chapter's reference card, landscape, revealed part by part: the main block, What it
+  is, Key takeaways, then the section chips
+- source: the chapter's reference card (edition 6.7.0, `cards/web/ch2-light.svg`)
+- card: ch2
+- reveal: main @choice | what @what | takeaways @guardrail | sections @sections
 
-A usable principle states six things. The statement, in one scoped sentence. The rationale it
-serves. The implications, including their cost. Guardrails that make adherence measurable. The
-exception conditions and who approves them. And the owner who revises it. Miss one, and it turns
-into a slogan.
+Here is the chapter at a glance. At its center, a choice: how much structure does each principle
+earn? Full anatomy for every principle, when several teams depend on them. Full anatomy only for
+binding principles, when most decisions are local. Or no published principles, for one team with few
+reusable decisions. What it is: a durable preference for making decisions, not an unconditional
+rule. The key idea: a principle needs a guardrail, such as a dependency check or a required decision
+record, that makes compliance observable. Sixteen sections cover it.
 
-## 3. Worked example: a payments platform
-
-- layout: list
-- visual: the three principles of the payments team, then the time-limited exception, highlighted
-- source: 2.16 Worked Example: Principles for a Payments Platform
-- screen: Single writer for authoritative state @writer | Every money-moving operation is
-  idempotent @idempotent | Prefer asynchronous integration across domains @asynchronous |
-  *Time-limited exception with reconciliation @migration
-
-In the worked example, a payments team publishes three principles. A single writer for
-authoritative state. Every money-moving operation is idempotent. And asynchronous integration
-across domains. During a migration, the legacy billing system must keep writing to a shared table
-for six months. The team records an exception that expires on a fixed date, and a nightly
-reconciliation compares both systems.
-
-## 4. Review checklist
+## 3. A question to answer
 
 - layout: list
-- visual: the four questions of the chapter's review checklist, one by one
-- source: Architecture Review Checklist, Principles
-- screen: Rationale, guardrails, exceptions and an owner @rationale | Principles apart from
-  policies and standards @policies | Exceptions time-limited and tracked @tracked |
-  *Recurring exceptions revise the principle @recurring
+- visual: one review question, as a challenge, and where its answer is
+- source: Chapter Review, Review Questions (question 4, Section 2.15); Appendix L
+- screen: *Two principles conflict: three ways to resolve it? @conflict | The answer: Appendix L
+  @appendix
 
-Before a review, ask four questions. Does each principle have a rationale, guardrails, exceptions
-and an owner? Is it kept apart from policies and standards? Are exceptions time-limited and
-tracked? And have recurring exceptions led to a revision of the principle?
+Now a question from the chapter review. When two accepted principles conflict, what are the three
+ways to resolve it, and when does each fit? Pause and answer it. The answer is in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: a payments platform @example | Practice: flashcards, quiz, mind map,
+  guided tour @practice | *Study this book @study
+
+To see it applied, the worked example writes principles for a payments platform, with an exception
+that expires during a migration. Then practice the chapter with its flashcards, quiz, mind map and
+guided tour, then Study this book.
 
 ## 5. Closing
 
