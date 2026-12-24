@@ -486,6 +486,7 @@ reasoning, the decision table and the worked example. Try each question before r
    approval gates; a multi-agent system only when permissions or context must be separated or work is
    truly parallel and evaluation shows a gain (Section 19.8).
 5. The user authenticates through the enterprise identity provider, tenant and group claims are
-   propagated, and document ACLs are applied as filters during retrieval and again before output. The
+   propagated, and document ACLs are applied as filters during retrieval, before any passage reaches the
+   prompt. The
    orchestration service has a workload identity and read-only tool scopes, and the query and decision
    are audited; tests cover cross-tenant queries (Section 19.9).
