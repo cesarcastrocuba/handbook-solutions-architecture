@@ -1,13 +1,13 @@
 ---
 book: solutions-architecture-handbook
-book_commit: f2bf1b567460c87b1eb05e0e7b22bbf654a30bdb
+book_commit: be86590fb8999f11a7029ee5dd9102f5cc8806a6
 subject:
   kind: chapter
   source: manuscript/chapters/ch04-architecture-governance.qmd
 language: en
 target_seconds: 80
 voice: owner-clone
-status: draft
+status: approved
 ---
 
 # Solutions Architecture Handbook: chapter 4, Architecture Governance
