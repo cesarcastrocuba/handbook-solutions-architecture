@@ -5,7 +5,7 @@
 | Title | Solutions Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 6.7.1 |
+| Version | 6.7.2 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -67,6 +67,7 @@
 | 6.6.0 | December 2026 | Learning inside the book: every chapter closes its Review Questions with a "Practice this chapter" box (on the web, tiles to the chapter's flashcards, quiz, mind map and guided tour; in PDF, Word and EPUB, the study page's address and a QR code); a "Study this book" page with the flashcards for Anki and as CSV, paths by role and progress kept in the browser; Appendix L with a short answer to every review question (toolkit 0.46.0) |
 | 6.7.0 | December 2026 | Study this book: the study material becomes a section of the sidebar with five pages (Overview, Paths by role, Practice by chapter, Final exam, Downloads) that stay out of the reading progress; each chapter's and each path's study page opens inside the book with its parts as tabs, and the mind map opens full screen. New: a final exam of forty questions drawn from the whole book, flashcards that come back by spaced repetition, a review of the missed questions, and a certificate for each path, printed or saved as PDF, once its steps are read and its quiz reaches 70 %. Everything stays in the reader's browser. Built with HandbookForge 0.47.0. |
 | 6.7.1 | December 2026 | Study pages read like the book's pages: their opening lines in the body colour, the parts of each chapter's and path's study page listed as Contents in the right column, More to study opening with the chapter itself and naming the handbook of each section in other books, Practice by chapter before Paths by role, and a Your exam panel beside the final exam that shows each question's section only once it is answered. Built with HandbookForge 0.47.1. |
+| 6.7.2 | December 2026 | Corrections: the interface control document of Appendix A.4 allows voiding an authorization, as A.1 requires; the knowledge assistant applies document permissions before a passage reaches the prompt, not on the output (Section 19.9, its review question and answer) |
 
 Section and chapter numbers in this history follow the current numbering, so each reference leads to the content it describes.
 
