@@ -1,6 +1,6 @@
 ---
 book: solutions-architecture-handbook
-book_commit: c6c4073e7a6ea6fa404e684411fbda6f0af3121e
+book_commit: f2bf1b567460c87b1eb05e0e7b22bbf654a30bdb
 subject:
   kind: chapter
   source: manuscript/chapters/ch02-architecture-principles.qmd
@@ -15,8 +15,8 @@ status: draft
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
 text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
 card and reveals its parts (`reveal`) as the narration names them. Card format pilot: the `card`
-layout and the part names (`main`, `what`, `takeaways`, `sections`) wait for the card's part
-identifiers, so this script cannot be built yet.
+layout (MediaForge PR 66) and the card drawn with its parts (DiagramForge 0.9.0) are not released
+yet, so this script cannot be built yet.
 
 ## 1. Title
 
@@ -35,7 +35,8 @@ consequences and an exception route; without them, it is a slogan that teams ign
   is, Key takeaways, then the section chips
 - source: the chapter's reference card (edition 6.7.0, `cards/web/ch2-light.svg`)
 - card: ch2
-- reveal: main @choice | what @what | takeaways @guardrail | sections @sections
+- reveal: main @choice | panel-info @what | panel-takeaways @guardrail | panel-when sections
+  @sections
 
 Here is the chapter at a glance. At its center, a choice: how much structure does each principle
 earn? Full anatomy for every principle, when several teams depend on them. Full anatomy only for
