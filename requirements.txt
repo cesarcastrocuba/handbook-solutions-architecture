@@ -1,4 +1,4 @@
 # Pinned shared toolkit. Direct VCS install from the public HandbookForge repository.
 # No parent checkout, no editable install, no copied toolkit code or schemas.
-# HandbookForge v0.47.0 (938d884): "Study this book" sidebar section, framed study pages with tabs, final exam and path certificates (HF-DEC-019) on DesignForge 0.19.0.
-handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@938d884e7429850220376e0eb7ecf881cf1ef5ee
+# HandbookForge v0.49.0 (40cc252): learning inside the book, a mind-map control bar and per-chapter downloads on the study pages, paths by role that read named parts (HF-DEC-018, HF-DEC-020).
+handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@40cc25225ae6515daf0938ff9e0a4d9de459c4fb

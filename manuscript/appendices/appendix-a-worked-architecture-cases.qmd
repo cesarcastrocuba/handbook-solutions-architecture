@@ -47,8 +47,8 @@
 | Clause | Content |
 | :--- | :--- |
 | Interface | PAYMENT-AUTH-v1: Payments service → external payment provider |
-| Contract | POST /authorizations; the OpenAPI specification is the authoritative schema; amounts are integers in minor units; currencies use ISO 4217 codes |
-| Identity and authorization | Mutual authentication and scoped service authorization; credentials rotate without downtime; access limited to authorization and status inquiry |
+| Contract | POST /authorizations and an operation to void an authorization; the OpenAPI specification is the authoritative schema; amounts are integers in minor units; currencies use ISO 4217 codes |
+| Identity and authorization | Mutual authentication and scoped service authorization; credentials rotate without downtime; access limited to authorizing, voiding an authorization and status inquiry |
 | Idempotency | `payment_attempt_id` is sent as the provider idempotency key; a repeated key with a conflicting payload is rejected or escalated per the provider contract |
 | Timeouts and unknown outcomes | A network timeout does not imply decline; the caller queries authorization status before any new attempt |
 | Correlation and observability | Every request carries `traceparent` and a non-sensitive correlation identifier; payment card data is never logged |
