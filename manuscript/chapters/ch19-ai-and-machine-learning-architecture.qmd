@@ -677,7 +677,7 @@ An enterprise wants employees to ask questions across policies, procedures and p
 
 1. **Requirements and quality scenarios.** A user receives a cited answer or explicit refusal; 95% of reviewed answers are grounded; p95 first token is under two seconds; no unauthorized document is shown; confidential content is not used for training; cost per resolved question is measured; a human queue handles uncertain or high-impact cases. These extend Chapter 1, 1.3.
 2. **Data boundaries and provenance.** Identify authoritative repositories, owners, rights, classification, freshness and retention; exclude sources without rights or quality. Record source IDs and versions, and propagate edits and deletions. Chapter 9, 9.3.1 and 9.2.4 define the evidence.
-3. **Identity and authorization.** Authenticate through the enterprise identity provider, propagate tenant and group claims, and apply document ACLs during retrieval and before output. Give the orchestration service a workload identity and read-only tool scopes; audit the query and decision. Chapter 13, 13.4 and 13.9 provide the controls.
+3. **Identity and authorization.** Authenticate through the enterprise identity provider, propagate tenant and group claims, and apply document ACLs during retrieval, before any passage reaches the prompt. Give the orchestration service a workload identity and read-only tool scopes; audit the query and decision. Chapter 13, 13.4 and 13.9 provide the controls.
 4. **Retrieval architecture.** Chunk documents with headings and metadata; embed and index; combine vector and keyword retrieval; apply ACL filters; rerank; assemble citations. Figure 19.3 shows the path. Test stale documents, exact identifiers and cross-tenant queries.
 5. **Model selection.** Compare managed, self-hosted and hybrid fallback options against quality, latency, cost, residency and operations. Start managed only if terms and residency are acceptable; record the decision as an ADR (Chapter 3, 3.4) and preserve a fallback and exit path.
 6. **Evaluation strategy.** Build a golden set with expected sources, acceptable answers, refusals and adversarial prompts. Use offline gates before release and sampled online review after. Chapters 6 and 16 describe evaluation and testing.
@@ -753,8 +753,8 @@ An enterprise wants employees to ask questions across policies, procedures and p
    both (Section 19.5)?
 4. How does a wrong action by an agent differ from a wrong answer, and how much dynamic planning
    should a solution allow (Section 19.8)?
-5. In the knowledge assistant example, how are document permissions applied during retrieval and
-   before output (Section 19.9)?
+5. In the knowledge assistant example, where are document permissions applied, and why is a
+   filter on the output not enough (Section 19.9)?
 
 ## 19.11 Further Reading
 - OWASP GenAI Security Project (2026), *OWASP Top 10 for LLM Applications*, 2026 edition — application security risks for LLM systems.
