@@ -1,4 +1,4 @@
 # Pinned shared toolkit. Direct VCS install from the public HandbookForge repository.
 # No parent checkout, no editable install, no copied toolkit code or schemas.
-# HandbookForge v0.47.1 (e472f09): study pages read like the book's pages (Contents in the right column, This chapter first in More to study, handbook names in other books, Your exam panel; HF-DEC-019) on DesignForge 0.19.0.
-handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@e472f09dc5384fb825ce3996ee0ea8d5b9bf0000
+# HandbookForge v0.48.0 (a008e03): reference cards upright with their boxes as text, drawn in Word with native shapes and text boxes as in the PDF (HF-DEC-017) on DiagramForge 0.9.0.
+handbookforge @ git+https://github.com/cesarcastrocuba/handbookforge.git@a008e03a5f0b8361802b30d05d9c9c967cc1d37b
