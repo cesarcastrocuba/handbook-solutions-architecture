@@ -1,6 +1,6 @@
 ---
 book: solutions-architecture-handbook
-book_commit: c6c4073e7a6ea6fa404e684411fbda6f0af3121e
+book_commit: ac8631bf3c041a6364576c3576ed788871b34b1c
 subject:
   kind: chapter
   source: manuscript/chapters/ch03-architecture-decisions.qmd
@@ -14,9 +14,9 @@ status: approved
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
 text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
-card and reveals its parts (`reveal`) as the narration names them. Card format pilot: the `card`
-layout (MediaForge PR 66) and the card drawn with its parts (DiagramForge 0.9.0) are not released
-yet, so this script cannot be built yet.
+card and reveals its parts (`reveal`) as the narration names them. Card format pilot: building it
+needs the `card` layout of MediaForge and the edition's site (`book-html.zip`) unpacked into
+`_site/`.
 
 ## 1. Title
 
@@ -33,7 +33,8 @@ revisit trigger travel with it.
 - layout: card
 - visual: the chapter's reference card, landscape, revealed part by part: the main block, What it
   is, Key takeaways, then the section chips
-- source: the chapter's reference card (edition 6.7.0, `cards/web/ch3-light.svg`)
+- source: the chapter's reference card (edition 6.9.0,
+  `handbook-render/cards/web/ch3-landscape-light.svg`)
 - card: ch3
 - reveal: main @vocabulary | panel-info @what | panel-takeaways @evaluate | panel-when sections
   @sections
