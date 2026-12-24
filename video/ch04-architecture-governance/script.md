@@ -1,6 +1,6 @@
 ---
 book: solutions-architecture-handbook
-book_commit: be86590fb8999f11a7029ee5dd9102f5cc8806a6
+book_commit: c6c4073e7a6ea6fa404e684411fbda6f0af3121e
 subject:
   kind: chapter
   source: manuscript/chapters/ch04-architecture-governance.qmd
