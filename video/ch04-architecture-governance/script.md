@@ -39,22 +39,26 @@ evidence; if it slows every change without improving risk decisions, it is not g
 - reveal: main @checklist | panel-info @what | panel-takeaways @authority | panel-when sections
   @sections
 
-Here is the chapter at a glance. At its center, the review checklist: published decision classes and
-review times, repeatable rules automated, every exception with an owner and an expiry, conditions
-verified after deployment, evidence ready for audits, and one owning team per component. What it is:
-a system of decision rights, guardrails and feedback, not a committee that approves every change.
-The key ideas: authority follows the scope and reversibility of a change, and governance is measured
-by cycle time, not by meeting volume. Eleven sections cover it.
+Here is the chapter at a glance. At its center, the review checklist: published decision classes,
+repeatable rules automated, every exception with an owner and an expiry, and conditions verified
+after deployment. What it is: a system of decision rights, guardrails and feedback, not a committee
+that approves every change. The key ideas: authority follows the scope and reversibility of a
+change, and governance is measured by cycle time, not by meeting volume. Eleven sections cover it.
 
-## 3. A question to answer
+## 3. A question and its answer
 
 - layout: list
-- visual: one review question, as a challenge, and where its answer is
-- source: Chapter Review, Review Questions (question 2, Section 4.3); Appendix L
-- screen: *Block, warn, or leave it to a drift audit? @guardrail | The answer: Appendix L @appendix
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 2, Section 4.3); the answer in Appendix L
+- screen: *Block, warn, or leave it to a drift audit? @guardrail | Answer: block a deterministic
+  rule, warn when context matters, audit after deployment @deterministic | More questions in the
+  chapter review @more
 
-Now a question from the chapter review. When should a guardrail block a change, warn about it, or be
-left to a scheduled drift audit? Pause and answer it. The answer is in Appendix L.
+A question from the chapter review: when should a guardrail block a change, warn, or leave it to a
+drift audit? Think about it. Block when the rule is deterministic and the risk material; warn when
+context matters; audit when violations only appear after deployment. The chapter review has more
+questions, answered in Appendix L.
 
 ## 4. See it, then practice it
 
@@ -66,7 +70,7 @@ left to a scheduled drift audit? Pause and answer it. The answer is in Appendix 
   guided tour @practice | *Study this book @study
 
 To see it applied, the worked example takes a customer-data replica in a second region through a
-focused review, approved with conditions that are checked after deployment. Then practice the
+focused review, approved with conditions checked after deployment. Then practice the
 chapter with its flashcards, quiz, mind map and guided tour, then Study this book.
 
 ## 5. Closing

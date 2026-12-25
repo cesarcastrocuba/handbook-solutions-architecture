@@ -41,21 +41,23 @@ measure and the evidence.
 
 Here is the chapter at a glance. At its center, a latency budget for a two-second acknowledgment:
 two hundred milliseconds for the edge, two hundred and fifty for the checkout API, two hundred for
-the order store write, and the rest as headroom. The payment call stays off the critical path. What
-it is: requirements are the inputs that justify every decision. The key ideas: a quality attribute
-becomes testable as a six-part scenario, and every constraint is recorded with its source and owner.
-Six sections build it up.
+the order store write, and the rest as headroom. What it is: requirements are the inputs that
+justify every decision. The key ideas: a quality attribute becomes testable as a six-part scenario,
+and every constraint is recorded with its source and owner. Six sections build it up.
 
-## 3. A question to answer
+## 3. A question and its answer
 
 - layout: list
-- visual: one review question, as a challenge, and where its answer is
-- source: Chapter Review, Review Questions (question 1, Section 1.3); Appendix L
-- screen: *What turns “highly available” into a testable requirement? @adjective | The answer:
-  Appendix L @appendix
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 1, Section 1.3); the answer in Appendix L
+- screen: *What turns “highly available” into a testable requirement? @highly | Answer: a six-part
+  quality attribute scenario @scenario | More questions in the chapter review @more
 
-Now a question from the chapter review. What turns an adjective such as highly available into a
-requirement that a design can be tested against? Pause and answer it. The answer is in Appendix L.
+A question from the chapter review: what turns highly available into a testable requirement? Think
+about it. A quality attribute scenario: a source, a stimulus, an environment, an artifact, a
+response, and a measure for that response. The chapter review has more questions, answered in
+Appendix L.
 
 ## 4. See it, then practice it
 

@@ -40,22 +40,26 @@ consequences and an exception route; without them, it is a slogan that teams ign
   @sections
 
 Here is the chapter at a glance. At its center, a choice: how much structure does each principle
-earn? Full anatomy for every principle, when several teams depend on them. Full anatomy only for
-binding principles, when most decisions are local. Or no published principles, for one team with few
-reusable decisions. What it is: a durable preference for making decisions, not an unconditional
-rule. The key idea: a principle needs a guardrail, such as a dependency check or a required decision
-record, that makes compliance observable. Sixteen sections cover it.
+earn? Full anatomy for every principle when several teams depend on them, only for binding
+principles when most decisions are local, or no published principles for a single delivery team.
+What it is: a durable preference for making decisions, not an unconditional rule. The key idea: a
+principle needs a guardrail, such as a dependency check, that makes compliance observable. Sixteen
+sections cover it.
 
-## 3. A question to answer
+## 3. A question and its answer
 
 - layout: list
-- visual: one review question, as a challenge, and where its answer is
-- source: Chapter Review, Review Questions (question 4, Section 2.15); Appendix L
-- screen: *Two principles conflict: three ways to resolve it? @conflict | The answer: Appendix L
-  @appendix
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 4, Section 2.15); the answer in Appendix L
+- screen: *Two principles conflict: how do you resolve it? @conflict | Answer: revise it, grant a
+  time-bound exception, or make a bounded compromise @revise | More questions in the chapter review
+  @more
 
-Now a question from the chapter review. When two accepted principles conflict, what are the three
-ways to resolve it, and when does each fit? Pause and answer it. The answer is in Appendix L.
+A question from the chapter review: when two principles conflict, how do you resolve it? Think about
+it. Revise the principle if it is too absolute, grant a time-bound exception for one justified case,
+or make a bounded compromise when both outcomes are mandatory. The chapter review has more
+questions, answered in Appendix L.
 
 ## 4. See it, then practice it
 

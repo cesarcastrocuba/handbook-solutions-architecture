@@ -46,17 +46,19 @@ with a significant and lasting effect on structure, qualities, operations or cos
 evaluate at least two viable alternatives, and supersede a decision that stops holding instead of
 silently editing it. Six sections cover it.
 
-## 3. A question to answer
+## 3. A question and its answer
 
 - layout: list
-- visual: one review question, as a challenge, and where its answer is
-- source: Chapter Review, Review Questions (question 1, Section 3.1); Appendix L
-- screen: *Decision record, RFC, log entry or review note? @decide | The answer: Appendix L
-  @appendix
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 1, Section 3.1); the answer in Appendix L
+- screen: *Decision record, log entry or review note? @record | Answer: significance and
+  reversibility decide @significance | More questions in the chapter review @more
 
-Now a question from the chapter review. How do you decide whether a choice needs a decision record,
-a request for comments, a log entry, or only a code review note? Pause and answer it. The answer is
-in Appendix L.
+A question from the chapter review: does a choice need a decision record, a log entry, or just a
+review note? Think about it. It depends on significance and reversibility: a record for a
+significant, hard-to-reverse choice, a log entry for a local, reversible one, and a review note for
+a convention inside one team. The chapter review has more questions, answered in Appendix L.
 
 ## 4. See it, then practice it
 
