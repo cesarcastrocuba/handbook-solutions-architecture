@@ -36,14 +36,15 @@ evidence; if it slows every change without improving risk decisions, it is not g
 - source: the chapter's reference card (edition 6.9.0,
   `handbook-render/cards/web/ch4-landscape-light.svg`)
 - card: ch4
-- reveal: main @checklist | panel-info @what | panel-takeaways @authority | panel-when sections
+- reveal: main @checklist | panel-info @short | panel-takeaways @authority | panel-when sections
   @sections
 
 Here is the chapter at a glance. At its center, the review checklist: published decision classes,
 repeatable rules automated, every exception with an owner and an expiry, and conditions verified
-after deployment. What it is: a system of decision rights, guardrails and feedback, not a committee
-that approves every change. The key ideas: authority follows the scope and reversibility of a
-change, and governance is measured by cycle time, not by meeting volume. Eleven sections cover it.
+after deployment. In short, governance is a system of decision rights, guardrails and feedback, not
+a committee that approves every change. The key ideas: authority follows the scope and reversibility
+of a change, and governance is measured by cycle time, not by meeting volume. Eleven sections cover
+it.
 
 ## 3. A question and its answer
 

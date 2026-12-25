@@ -36,15 +36,15 @@ consequences and an exception route; without them, it is a slogan that teams ign
 - source: the chapter's reference card (edition 6.9.0,
   `handbook-render/cards/web/ch2-landscape-light.svg`)
 - card: ch2
-- reveal: main @choice | panel-info @what | panel-takeaways @guardrail | panel-when sections
+- reveal: main @choice | panel-info @short | panel-takeaways @guardrail | panel-when sections
   @sections
 
 Here is the chapter at a glance. At its center, a choice: how much structure does each principle
 earn? Full anatomy for every principle when several teams depend on them, only for binding
-principles when most decisions are local, or no published principles for a single delivery team.
-What it is: a durable preference for making decisions, not an unconditional rule. The key idea: a
-principle needs a guardrail, such as a dependency check, that makes compliance observable. Sixteen
-sections cover it.
+principles when most decisions are local, or no published principles for a single delivery team. In
+short, a principle is a durable preference for making decisions, not an unconditional rule. The key
+idea: a principle needs a guardrail, such as a dependency check, that makes compliance observable.
+Sixteen sections cover it.
 
 ## 3. A question and its answer
 

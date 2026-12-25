@@ -37,13 +37,13 @@ measure and the evidence.
 - source: the chapter's reference card (edition 6.9.0,
   `handbook-render/cards/web/ch1-landscape-light.svg`)
 - card: ch1
-- reveal: main @budget | panel-info @what | panel-takeaways @quality | panel-when sections @sections
+- reveal: main @budget | panel-info @short | panel-takeaways @quality | panel-when sections @sections
 
 Here is the chapter at a glance. At its center, a latency budget for a two-second acknowledgment:
 two hundred milliseconds for the edge, two hundred and fifty for the checkout API, two hundred for
-the order store write, and the rest as headroom. What it is: requirements are the inputs that
-justify every decision. The key ideas: a quality attribute becomes testable as a six-part scenario,
-and every constraint is recorded with its source and owner. Six sections build it up.
+the order store write, and the rest as headroom. In short, requirements are the inputs that justify
+every decision. The key ideas: a quality attribute becomes testable as a six-part scenario, and
+every constraint is recorded with its source and owner. Six sections build it up.
 
 ## 3. A question and its answer
 

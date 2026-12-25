@@ -36,15 +36,15 @@ revisit trigger travel with it.
 - source: the chapter's reference card (edition 6.9.0,
   `handbook-render/cards/web/ch3-landscape-light.svg`)
 - card: ch3
-- reveal: main @vocabulary | panel-info @what | panel-takeaways @evaluate | panel-when sections
+- reveal: main @vocabulary | panel-info @short | panel-takeaways @evaluate | panel-when sections
   @sections
 
 Here is the chapter at a glance. At its center, the decision vocabulary: requirements, constraints
 and concerns lead to alternatives. A decision commits to one, with its rationale. Patterns are
-reusable approaches, and mechanisms are the concrete implementation. What it is: a deliberate choice
-with a significant and lasting effect on structure, qualities, operations or cost. The key ideas:
-evaluate at least two viable alternatives, and supersede a decision that stops holding instead of
-silently editing it. Six sections cover it.
+reusable approaches, and mechanisms are the concrete implementation. In short, a decision is a
+deliberate choice with a significant and lasting effect on structure, qualities, operations or cost.
+The key ideas: evaluate at least two viable alternatives, and supersede a decision that stops
+holding instead of silently editing it. Six sections cover it.
 
 ## 3. A question and its answer
 
