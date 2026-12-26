@@ -239,7 +239,7 @@ The drift check in Figure 5.6 compares names and relationships in the views with
 | Kind | Examples | Note |
 | :--- | :--- | :--- |
 | Diagram languages | D2, Graphviz, Mermaid, PlantUML (with C4-PlantUML) | Quick to edit; element names repeated in each diagram |
-| Model-based, as code | Structurizr DSL, LikeC4 | One model, many views; supports the C4 model |
+| Model-based, as code | LikeC4, Structurizr DSL | One model, many views; supports the C4 model |
 | Documentation sites from text | Antora, Docusaurus, MkDocs, Quarto | Publication with versions and checks |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.

@@ -57,11 +57,11 @@ machine as a fifth model between container and virtual machine:
 
 | Model | Examples | Note |
 | :--- | :--- | :--- |
-| Virtual machine | Amazon EC2, Azure Virtual Machines, Google Compute Engine; VMware vSphere, KVM, Proxmox VE, Hyper-V on premises | Full operating system per workload |
+| Virtual machine | Amazon EC2, Azure Virtual Machines, Google Compute Engine; Hyper-V, KVM, Proxmox VE, VMware vSphere on premises | Full operating system per workload |
 | Container runtime and build | containerd, CRI-O, Docker, Podman | Runs images; orchestration in 12.3.2 |
-| Micro-virtual machine | Firecracker, Kata Containers, Cloud Hypervisor | Own kernel per workload, start in under a second; used under many functions and sandboxes |
+| Micro-virtual machine | Cloud Hypervisor, Firecracker, Kata Containers | Own kernel per workload, start in under a second; used under many functions and sandboxes |
 | Managed application platform | AWS App Runner, Azure App Service and Container Apps, Google Cloud Run, Heroku | Code or image in, scaling handled |
-| Function | AWS Lambda, Azure Functions, Google Cloud Run functions, Cloudflare Workers | Event-driven, short work |
+| Function | AWS Lambda, Azure Functions, Cloudflare Workers, Google Cloud Run functions | Event-driven, short work |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -291,9 +291,9 @@ Figure 12.4 applies the selection criteria of Section 12.1.2 in order, stopping 
 | :--- | :--- | :--- |
 | Kubernetes, managed | Amazon EKS, Azure Kubernetes Service, Google Kubernetes Engine, Oracle Kubernetes Engine | Most container platforms; the provider runs the control plane |
 | Kubernetes distributions | k3s, Red Hat OpenShift, SUSE Rancher Kubernetes Engine, VMware Tanzu | On premises, edge or one platform across clouds |
-| Orchestrators other than Kubernetes | Amazon ECS, HashiCorp Nomad, Docker Swarm | Simpler operation for fewer, uniform workloads; Nomad also schedules non-container jobs |
+| Orchestrators other than Kubernetes | Amazon ECS, Docker Swarm, HashiCorp Nomad | Simpler operation for fewer, uniform workloads; Nomad also schedules non-container jobs |
 | Serverless containers | AWS Fargate, Azure Container Apps, Google Cloud Run | No cluster to operate; limited control of scheduling and networking |
-| Fleet and cluster management | Argo CD, Flux, Rancher, Red Hat Advanced Cluster Management, Amazon EKS Anywhere, Azure Arc, Google Kubernetes Engine fleet management | Many clusters with one configuration, policy and upgrade process |
+| Fleet and cluster management | Amazon EKS Anywhere, Argo CD, Azure Arc, Flux, Google Kubernetes Engine fleet management, Rancher, Red Hat Advanced Cluster Management | Many clusters with one configuration, policy and upgrade process |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -653,11 +653,11 @@ and the provider's documentation decides.
 | Building block | Amazon Web Services | Google Cloud | Microsoft Azure | Open source |
 | :--- | :--- | :--- | :--- | :--- |
 | Message queue | Amazon SQS | Pub/Sub | Azure Service Bus queues | RabbitMQ |
-| Event streaming | Amazon Kinesis, Amazon MSK | Pub/Sub, Managed Service for Apache Kafka | Azure Event Hubs | Apache Kafka |
-| Object storage | Amazon S3 | Cloud Storage | Azure Blob Storage | MinIO, Ceph |
-| Relational database, managed | Amazon RDS, Amazon Aurora | Cloud SQL, AlloyDB | Azure Database for PostgreSQL and MySQL, Azure SQL Database | PostgreSQL, MySQL |
-| Key management | AWS KMS | Cloud KMS | Azure Key Vault | OpenBao, HashiCorp Vault |
-| Content delivery and edge protection | Amazon CloudFront, AWS WAF | Cloud CDN, Cloud Armor | Azure Front Door | Varnish, ModSecurity |
+| Event streaming | Amazon Kinesis, Amazon MSK | Managed Service for Apache Kafka, Pub/Sub | Azure Event Hubs | Apache Kafka |
+| Object storage | Amazon S3 | Cloud Storage | Azure Blob Storage | Ceph, MinIO |
+| Relational database, managed | Amazon Aurora, Amazon RDS | AlloyDB, Cloud SQL | Azure Database for PostgreSQL and MySQL, Azure SQL Database | MySQL, PostgreSQL |
+| Key management | AWS KMS | Cloud KMS | Azure Key Vault | HashiCorp Vault, OpenBao |
+| Content delivery and edge protection | Amazon CloudFront, AWS WAF | Cloud Armor, Cloud CDN | Azure Front Door | ModSecurity, Varnish |
 | Workload identity | IAM roles | Service accounts, Workload Identity Federation | Managed identities | SPIFFE and SPIRE |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
