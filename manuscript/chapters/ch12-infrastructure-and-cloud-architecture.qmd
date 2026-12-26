@@ -52,6 +52,29 @@ Workload placement for a solution follows the enterprise cloud strategy: which p
 
 : Execution models and their trade-offs
 
+**Market examples (as of December 2026).** Products for each execution model, with the micro-virtual
+machine as a fifth model between container and virtual machine:
+
+| Model | Examples | Note |
+| :--- | :--- | :--- |
+| Virtual machine | Amazon EC2, Azure Virtual Machines, Google Compute Engine; Hyper-V, KVM, Proxmox VE, VMware vSphere on premises | Full operating system per workload |
+| Container runtime and build | containerd, CRI-O, Docker, Podman | Runs images; orchestration in 12.3.2 |
+| Micro-virtual machine | Cloud Hypervisor, Firecracker, Kata Containers | Own kernel per workload, start in under a second; used under many functions and sandboxes |
+| Managed application platform | AWS App Runner, Azure App Service and Container Apps, Google Cloud Run, Heroku | Code or image in, scaling handled |
+| Function | AWS Lambda, Azure Functions, Cloudflare Workers, Google Cloud Run functions | Event-driven, short work |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+Docker made container images the common packaging format; Podman runs the same images without a
+central daemon and without root by default, and containerd and CRI-O are the runtimes under most
+orchestrators. A container shares the host kernel with its neighbours. A micro-virtual machine gives
+each workload its own small kernel while keeping container-like start times, which is why function
+platforms and sandboxes for untrusted code, including code written by AI agents, use them. Docker's
+own sandboxes for coding agents follow the same idea. The *Security Architecture Handbook* compares
+the levels of isolation in {SEC:13.3.5}. Choose a micro-virtual machine where the code is not fully
+trusted or tenants must be separated; ordinary containers are enough for the organization's own
+reviewed services.
+
 **Why it is needed.** Adopting Kubernetes without a platform operating model creates avoidable toil, and functions chosen for cost at low volume become expensive or impossible at steady high volume with long-running work. The evidence is a prototype comparing at least two realistic platforms on deployment, scaling, patching, recovery and total cost, with the rejected option and its measured reason recorded. Chapter 19 (19.4.4) applies hosting and shared-responsibility decisions to managed and self-hosted model endpoints.
 
 ### 12.1.3 Networking and Connectivity
@@ -262,6 +285,28 @@ Figure 12.4 applies the selection criteria of Section 12.1.2 in order, stopping 
 
 **What it includes.** Each workload declares resource requests and limits, readiness and liveness checks with different meanings, a graceful shutdown that drains work, and a disruption budget that keeps enough replicas during maintenance. Spread replicas across fault domains (12.4.1). Autoscale on a signal that reflects load, and account for the time required to add nodes. Separate workloads with namespaces, quotas, network policies and workload identities, and restrict privileged containers through admission control (13.5.7). Pin images by digest from a trusted registry. Prefer provider-managed data stores for state; running a database on the cluster makes the team responsible for storage, failover and backup. Decide the number of clusters on blast radius, compliance and upgrade risk: a single large cluster is simpler and concentrates failure, while many clusters isolate failure and multiply fleet operations. Plan the upgrade cycle, because orchestrator versions go out of support on a fixed schedule, and test workloads and add-ons against each new version.
 
+**Market examples (as of December 2026).** Orchestrators and the tools that manage fleets of clusters:
+
+| Kind | Examples | Fits |
+| :--- | :--- | :--- |
+| Kubernetes, managed | Amazon EKS, Azure Kubernetes Service, Google Kubernetes Engine, Oracle Kubernetes Engine | Most container platforms; the provider runs the control plane |
+| Kubernetes distributions | k3s, Red Hat OpenShift, SUSE Rancher Kubernetes Engine, VMware Tanzu | On premises, edge or one platform across clouds |
+| Orchestrators other than Kubernetes | Amazon ECS, Docker Swarm, HashiCorp Nomad | Simpler operation for fewer, uniform workloads; Nomad also schedules non-container jobs |
+| Serverless containers | AWS Fargate, Azure Container Apps, Google Cloud Run | No cluster to operate; limited control of scheduling and networking |
+| Fleet and cluster management | Amazon EKS Anywhere, Argo CD, Azure Arc, Flux, Google Kubernetes Engine fleet management, Rancher, Red Hat Advanced Cluster Management | Many clusters with one configuration, policy and upgrade process |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+Kubernetes is the default because its interfaces are standard and every cloud offers it as a managed
+service; its cost is the platform skill it requires. Distributions add installation, upgrades,
+security defaults and support, and suit estates that run outside one cloud. Nomad, ECS and Swarm
+schedule containers with far fewer moving parts, which suits a small number of teams with uniform
+services; they offer fewer extensions and a smaller ecosystem. Serverless containers remove the
+cluster altogether and fit services that need no special networking. Once there are more than a few
+clusters, fleet management matters more than the orchestrator: GitOps tools such as Argo CD and Flux
+apply the same declared state to every cluster (Section 12.3.4), and fleet managers add inventory,
+policy and coordinated upgrades.
+
 **Why it is needed.** An orchestrator restarts a failing container, but it cannot compensate for missing health checks, unbounded resources or a workload that loses data when terminated. The evidence is declared resources and probes for each workload, a node-drain test without user impact, a tested version upgrade and a recorded rationale for the cluster topology.
 
 ### 12.3.3 Service Mesh and Workload Networking
@@ -420,6 +465,26 @@ A solution's cloud costs are allocated, reported and optimized within an enterpr
 : Infrastructure as Code controls
 
 Figure 12.6 follows an infrastructure change from definition through apply to drift detection, where the controls in the table are exercised.
+
+**Market examples (as of December 2026).** Languages and tools for infrastructure as code, and tools
+that generate it:
+
+| Kind | Examples | Note |
+| :--- | :--- | :--- |
+| Declarative, for many providers | OpenTofu, Terraform | One language and many providers; Terraform under the Business Source License, OpenTofu its open-source fork under the Linux Foundation |
+| Declarative, for one cloud | AWS CloudFormation, Bicep (Azure) | Native to the cloud; no separate state to protect |
+| General programming languages | AWS CDK, Pulumi | Loops, types and tests of an ordinary language; generate or drive the declarative layer |
+| Generators from diagrams or with AI | AWS Infrastructure Composer, Bicep MCP server, Lucid diagram to code, Pulumi Neo, Terraform MCP server, TerraVision | Code drawn on a canvas, written by an agent with the provider's schemas, or proposed as a pull request |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+The first three rows are where the definitions live; the fourth is how a draft of them is made.
+Generated code is a proposal like any other change: it passes review, the plan step and the policy
+gate of the table above before anything is applied. The plan shows what the generator did not
+mention, such as a public address or a deleted resource. Agents that write infrastructure work
+under the rules of the *Secure Software Delivery Handbook* in {SSD:16}, with credentials that can
+plan but not apply. The canvas tools remain useful for a first draft and for explaining a design;
+the reviewed code, not the drawing, is what gets deployed.
 
 ![Figure 12.6 — Infrastructure change from definition to drift detection](../../assets/diagrams/rendered/ch08-iac-flow.png){#fig-12-6 width="100%" fig-alt="Infrastructure change flow: versioned definitions, a reviewed change, a reviewed plan, a policy gate that sends failures back to review, and application to the environment. Drift detection reconciles the environment, and any manual change is turned back into code."}
 
@@ -590,6 +655,43 @@ Treat high-risk findings like any other governance condition (4.4): they are clo
 **Why it is needed.** A review without owners and dates produces a list nobody closes, and one closed by editing answers produces false assurance. The evidence is a dated review report per workload, a findings register with owners, and evidence of closure — a test result, a configuration change or a measurement.
 
 **Example.** The checkout workload is reviewed against the hosting provider's framework at design time. Two high-risk findings — an unowned certificate renewal and a single-zone queue — enter the risk register with owners and dates. Both are closed with evidence: a renewal automation test and a zone-failure exercise.
+
+### 12.7.4 Equivalent Services Across Providers
+
+**Definition.** A service equivalence map names, for each building block of a design, the service
+that each cloud provider offers for it, and an open-source alternative where one exists.
+
+**Purpose.** It lets a design be described once by building block and then translated to the
+provider chosen, and it shows where the offers genuinely differ.
+
+**What it includes.** The map below covers the building blocks used most often in this handbook.
+Equivalent does not mean identical: limits, consistency, pricing and regional availability differ,
+and the provider's documentation decides.
+
+**Market examples (as of December 2026).**
+
+| Building block | Amazon Web Services | Google Cloud | Microsoft Azure | Open source |
+| :--- | :--- | :--- | :--- | :--- |
+| Message queue | Amazon SQS | Pub/Sub | Azure Service Bus queues | RabbitMQ |
+| Event streaming | Amazon Kinesis, Amazon MSK | Managed Service for Apache Kafka, Pub/Sub | Azure Event Hubs | Apache Kafka |
+| Object storage | Amazon S3 | Cloud Storage | Azure Blob Storage | Ceph, MinIO |
+| Relational database, managed | Amazon Aurora, Amazon RDS | AlloyDB, Cloud SQL | Azure Database for PostgreSQL and MySQL, Azure SQL Database | MySQL, PostgreSQL |
+| Key management | AWS KMS | Cloud KMS | Azure Key Vault | HashiCorp Vault, OpenBao |
+| Content delivery and edge protection | Amazon CloudFront, AWS WAF | Cloud Armor, Cloud CDN | Azure Front Door | ModSecurity, Varnish |
+| Workload identity | IAM roles | Service accounts, Workload Identity Federation | Managed identities | SPIFFE and SPIRE |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+**Why it is needed.** Designs written in one provider's vocabulary are hard to review, compare or move.
+Naming the building block first keeps the architectural decision separate from the product choice,
+and naming the equivalents shows the cost of a change of provider early, when the exit plan of
+Section 17.11.2 is written.
+
+**Example.** The reference checkout's design names "message queue for payment callbacks" and "object
+storage for receipts" as building blocks. The deployment view then names the services of the chosen
+provider. When the payments team assessed a second region with another provider for resilience,
+the map showed that the queue and the storage translated directly, while the workload identity and
+key management needed redesign, and the estimate started from there.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Closing framework findings by editing the questionnaire answer. The report turns green, the single-zone database is still single-zone, and the next reviewer inherits a false assurance. Record findings as risks with owners and dates, and close them only with a test result, a configuration change or a measurement.

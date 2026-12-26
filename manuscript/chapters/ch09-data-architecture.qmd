@@ -174,6 +174,28 @@ Deleting the primary row is not deletion: replicas, derived views, search indexe
 
 Pipelines move and transform data through ingestion, validation, transformation, orchestration and publication. Specify batch or streaming behavior, idempotency, replay and backfill, schema evolution, late or duplicate records, and the freshness each consumer needs. Publish data products with an owner and contract rather than letting every consumer copy raw tables. Reuse the data-flow, quality and lineage practices in 9.2.3 and 9.3; the transport mechanics belong to Chapter 10, and platform cost is part of the economics in Chapter 18.
 
+**Market examples (as of December 2026).** Processing engines and table formats:
+
+| Kind | Examples | Fits |
+| :--- | :--- | :--- |
+| Distributed batch processing | Apache Hadoop (HDFS and MapReduce), Apache Spark | Large transformations over files; Hadoop mostly in existing estates |
+| Stream processing | Apache Flink, Apache Kafka Streams, Spark Structured Streaming | Continuous results with state and event time |
+| Portable pipeline model | Apache Beam | One pipeline definition run on several engines |
+| Open table formats | Apache Hudi, Apache Iceberg, Delta Lake | Warehouse behaviour (transactions, schema evolution, time travel) on files in object storage |
+| Managed services | Amazon EMR, AWS Glue, Azure Databricks, Databricks, Google Cloud Dataproc and Dataflow, Microsoft Fabric, Snowflake | The same engines or formats without running clusters |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+Hadoop introduced distributed storage and batch processing on commodity machines; most new
+platforms keep its ideas and replace its components with object storage and Spark. Spark processes
+large data sets in memory and serves batch, SQL and machine learning in one engine. Flink is built for
+streams first: it keeps state per key, handles late events by event time and suits continuous
+results such as stock positions. Beam separates the pipeline from the engine, which helps when the
+engine may change. Open table formats are what turned a data lake into a lakehouse: they add
+transactions and schema evolution to files, so several engines can read and write the same tables.
+Choose the engine from the freshness the consumers need (batch or stream) and the format from who
+else must read the data; an open format keeps the engine replaceable.
+
 **Why it is needed.** A platform without owners, contracts and lifecycle rules produces the classic failure: several teams build their own extracts of the same source, disagree on definitions, and nobody can say which number is authoritative. Pipelines without idempotency and replay turn a failed night into a manual repair. The evidence is a catalogued platform with an owner per data product, replay and backfill tests, and a stated freshness target measured against the consumers' needs.
 
 **Example.** In the reference checkout, the order flow is authoritative in the operational store, while the analytics team publishes a governed `order_facts` product rebuilt nightly. When a duplicate OrderAccepted event is injected, the projection still shows one order because the pipeline is keyed by `order_id` and version; when the customer exercises erasure, the extract and the analytical copy expire on their own lifecycle rules.

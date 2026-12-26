@@ -274,6 +274,7 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | Metric | A numeric measurement recorded over time and identified by a name and a set of labels. | 14.1.1 |
 | MFA | Multi-factor authentication: authentication that requires more than one independent factor. | 13.2.2 |
 | Micro-frontend | A part of a user interface that an independent team builds and deploys separately and that is composed into one experience. | 11.6.3 |
+| Micro-virtual machine | A lightweight virtual machine with its own minimal kernel that starts in under a second, used to isolate functions, sandboxes and untrusted code. | 12.1.2 |
 | Microservice | An independently deployable service with its own data and release cadence, extracted when a boundary justifies the distributed cost. | 11.1.2 |
 | ML | Machine learning: systems that learn patterns from data rather than following explicit rules. | 19.1.1 |
 | MLOps | The practices that automate evaluation, release, registry and monitoring for model-based systems. | 19.6.7 |
@@ -301,6 +302,7 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | OIDC | OpenID Connect: an identity layer on OAuth 2.0 that authenticates users and issues identity tokens. | 13.2.3 |
 | On-call | The rotation of engineers who are paged and able to act on alerts. | 14.3.1 |
 | Online evaluation | The measurement of behavior in production, using canaries, sampled review, user feedback, groundedness checks and safety events. | 19.6.2 |
+| Open table format | A file-based table format, such as Apache Iceberg, Delta Lake or Apache Hudi, that adds transactions and schema evolution to data in object storage. | 9.2.6 |
 | Operational artifact | The runbooks, playbooks, SLOs, dashboards, alert catalogs, deployment and rollback plans, DR plans and handover material that define how a service is operated. | C.2.5 |
 | Operational readiness | The state in which a named team can detect, diagnose, restore and verify a service without discovering its dependencies during an incident. | 15.3.1 |
 | Operational security | The recurring work that keeps a running estate as hardened as its design intended: patching, vulnerability response, privileged access, audit retention and access revocation. | 15.5 |

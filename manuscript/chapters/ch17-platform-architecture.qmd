@@ -655,6 +655,26 @@ Figure 17.11 shows a typical split. The organization builds the golden-path temp
 
 ![Figure 17.11 — A typical sourcing split across platform planes](../../assets/diagrams/rendered/platform-sourcing.png){#fig-17-11 width="100%" fig-alt="Three sourcing columns. Built in-house, for what only the organization can supply: golden-path templates, the policy set, and portal and orchestration integration. Composed from open source: the developer portal and catalog and the policy engine. Bought or used as provider services: the pipeline service, managed runtime and databases, and identity and secrets."}
 
+**Market examples (as of December 2026).** Platforms and portals that an internal platform can be
+composed from:
+
+| Kind | Examples | What it provides |
+| :--- | :--- | :--- |
+| Developer portal and catalog | Backstage (open source), Cortex, Port, Roadie, Spotify Portal for Backstage | Service catalog, templates, documentation and scorecards |
+| Commercial container platform | Red Hat OpenShift, SUSE Rancher Prime, VMware Tanzu Platform | Runtime, security defaults, upgrades and support as one product |
+| Application platform on Kubernetes | Cloud Foundry Korifi, Crossplane, Kratix, KubeVela | Higher-level abstractions and self-service resources |
+| Provider services | Managed Kubernetes, pipelines, registries and secrets of each cloud | Runtime and building blocks without operating them |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+A portal is the front door: it shows what exists and starts golden-path templates, and it is often
+the first part built. Commercial container platforms buy an integrated runtime with support, which
+suits organizations without a large platform team, at the price of a product roadmap set by the
+vendor. Application platforms on Kubernetes let the platform team offer "a database" or "a service"
+instead of raw resources; they are powerful and need engineering effort. Provider services remain
+the base in most compositions. Open-source portals and engines are free to use and expensive to
+operate well, which is why several companies sell hosted versions of them.
+
 **Why it is needed.** A platform team that builds commodity capabilities spends its time on maintenance and falls behind the providers it imitates, while the organization-specific work — golden paths, policies, integration — waits. The evidence is a sourcing decision per capability with its lifetime cost and the reason for any capability built in-house.
 
 ### 17.11.2 Selection, Lock-In and Exit
@@ -663,7 +683,7 @@ Figure 17.11 shows a typical split. The organization builds the golden-path temp
 
 **Purpose.** Platform choices last longer than most solution choices, because every workload comes to depend on them. Evaluating them with explicit criteria and an exit plan keeps that dependency a decision rather than an accident.
 
-**What it includes.** Assess each candidate with the platform assessment schema (Appendix B.13) and compare vendors with the evaluation matrix (B.8) and the method of 18.2.6. Include the capability contract the candidate allows the platform to offer, its fit with the existing foundation, its upgrade cadence and the skills it requires. Identify the assets that would be hard to move — workflow definitions, policy code, catalog metadata, custom plugins — and prefer open formats and standard interfaces for them. Write an exit plan with its estimated effort and test a small part of it, such as exporting the catalog or running a policy set in another engine (18.2.4).
+**What it includes.** Assess each candidate with the platform assessment schema (Appendix B.13) and compare vendors with the evaluation matrix (B.8) and the method of 18.2.6. Include the capability contract the candidate allows the platform to offer, its fit with the existing foundation, its upgrade cadence and the skills it requires. Identify the assets that would be hard to move — workflow definitions, policy code, catalog metadata, custom plugins — and prefer open formats and standard interfaces for them. Write an exit plan with its estimated effort and test a small part of it, such as exporting the catalog or running a policy set in another engine (18.2.4). In the European Union, the Data Act supports the exit plan with contractual rights: providers of data processing services must support switching, and from 12 January 2027 they may no longer charge for it.
 
 **Why it is needed.** A platform product chosen on features alone can become the most expensive dependency in the estate, because leaving it means changing every workload. The evidence is a completed assessment, a recorded decision with its rejected alternatives, and an exit plan with a tested step.
 

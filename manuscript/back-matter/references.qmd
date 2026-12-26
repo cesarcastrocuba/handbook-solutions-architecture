@@ -246,3 +246,27 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 - OWASP GenAI Security Project. *OWASP Top 10 for Agentic Applications for 2026*. genai.owasp.org, 2025.
 - Huyen, C. *AI Engineering: Building Applications with Foundation Models*. O’Reilly, 2025.
 
+## Documentation for the Market Examples
+
+The tables marked "Market examples (as of December 2026)" name products as examples, not as
+recommendations. Their documentation is updated continuously and is cited without a date.
+
+- Amazon Web Services, Google Cloud, Microsoft Azure and Oracle Cloud Infrastructure. Product
+  documentation of the services named in Sections 9.2.6, 10.6.3, 12.1.2, 12.3.2, 12.7.4 and 14.1.2.
+- Apache Software Foundation. Documentation of Apache Beam, Camel, Flink, Hadoop, Hudi, Iceberg,
+  Kafka, Spark and Subversion.
+- Cloud Native Computing Foundation projects: Argo CD, Backstage, containerd, CRI-O, Crossplane,
+  Flux, Jaeger, KubeVela, Kubernetes, OpenTelemetry, Prometheus, SPIFFE and SPIRE.
+- Delta Lake project. *Delta Lake documentation*.
+- Open-source projects, from their repositories: C4-PlantUML, Ceph, Cloud Hypervisor, D2, Docker,
+  Firecracker, Forgejo, Git, Gitea, Graphviz, Grafana Loki, Mimir and Tempo, k3s, Kata Containers,
+  Kratix, LikeC4, Mercurial, Mermaid, MinIO, MkDocs, n8n, OpenBao, OpenSearch, PlantUML, Podman,
+  Proxmox VE, Quarto, RabbitMQ, Structurizr, Varnish.
+- Infrastructure diagrams and infrastructure as code, from their documentation: AWS CDK, AWS
+  CloudFormation, AWS Infrastructure Composer, Bicep and its Visualizer and MCP server (Microsoft),
+  Cloudcraft (Datadog), Lucid Cloud Accelerator and diagram to code, OpenTofu, Pulumi and Pulumi Neo,
+  Terraform and the Terraform MCP server (HashiCorp), TerraVision.
+- Vendors, from their product documentation: Atlassian Bitbucket, Boomi, Cortex, Databricks,
+  Datadog, Dynatrace, Elastic, GitHub, GitLab, Grafana Labs, HashiCorp Nomad and Vault, Heroku,
+  Honeycomb, Informatica, MuleSoft, New Relic, Perforce, Port, Red Hat OpenShift, Roadie, SAP,
+  Snowflake, Splunk, SUSE Rancher, VMware, Workato, Zapier.
