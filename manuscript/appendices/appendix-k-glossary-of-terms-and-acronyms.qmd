@@ -267,7 +267,6 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | LRU | Least recently used: an eviction policy that removes the entries unused for the longest time. | 11.3.4 |
 | Maintainability | The cost, risk and lead time of making a correct change. | 1.2.8; 2.12 |
 | MCP | Model Context Protocol: an open protocol connecting AI host applications to servers that expose tools, resources and prompts. | 19.8.2 |
-| Micro-virtual machine | A lightweight virtual machine with its own minimal kernel that starts in under a second, used to isolate functions, sandboxes and untrusted code. | 12.1.2 |
 | MDM | Master data management: governance of shared reference entities and identity resolution across systems. | 9.3.7 |
 | Media handling | Controls on data through storage, transport and destruction of physical and removable media. | 13.4.6 |
 | Mediation topology | The arrangement of connections and intermediaries through which systems exchange data. | 10.6.1 |
@@ -275,6 +274,7 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | Metric | A numeric measurement recorded over time and identified by a name and a set of labels. | 14.1.1 |
 | MFA | Multi-factor authentication: authentication that requires more than one independent factor. | 13.2.2 |
 | Micro-frontend | A part of a user interface that an independent team builds and deploys separately and that is composed into one experience. | 11.6.3 |
+| Micro-virtual machine | A lightweight virtual machine with its own minimal kernel that starts in under a second, used to isolate functions, sandboxes and untrusted code. | 12.1.2 |
 | Microservice | An independently deployable service with its own data and release cadence, extracted when a boundary justifies the distributed cost. | 11.1.2 |
 | ML | Machine learning: systems that learn patterns from data rather than following explicit rules. | 19.1.1 |
 | MLOps | The practices that automate evaluation, release, registry and monitoring for model-based systems. | 19.6.7 |
