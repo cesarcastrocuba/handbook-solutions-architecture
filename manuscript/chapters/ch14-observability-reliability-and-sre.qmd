@@ -64,6 +64,25 @@ Audit records (13.7.2) are not telemetry: they are evidence of who did what, mus
 - redaction of sensitive fields before ingestion, and a cardinality budget for label values;
 - one transport path. OpenTelemetry is the common vendor-neutral standard for instrumentation and transport, which keeps the choice of analysis back end reversible: services emit once and a collector exports to whichever stores the organization operates.
 
+**Market examples (as of December 2026).** OpenTelemetry is the vendor-neutral standard; the back ends
+that store and query its signals differ:
+
+| Kind | Examples | Note |
+| :--- | :--- | :--- |
+| Standard and collector | OpenTelemetry SDKs and Collector | One instrumentation for every back end |
+| Open-source back ends | Grafana Loki, Mimir and Tempo; Jaeger; Prometheus; OpenSearch | Run and scale them yourself |
+| Observability services | Datadog, Dynatrace, Elastic Observability, Grafana Cloud, Honeycomb, New Relic, Splunk Observability Cloud | Managed storage, query and alerting |
+| Cloud provider services | Amazon CloudWatch, Azure Monitor, Google Cloud Observability | Close to that cloud's resources |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+Instrumenting with OpenTelemetry keeps the choice of back end open: the Collector can send the same
+signals to two back ends during a migration. Open-source back ends cost operation and scale well for
+teams that can run them. Services charge by volume and offer the fastest start and the richest
+analysis. Cloud services see their own resources best and are weaker across clouds. The choice
+follows the volume of data and the skills of the operating team; the standard follows from this
+section.
+
 **Why it is needed.** Without conventions the data exists but cannot be joined: two services name the same dependency differently, a message consumer starts a new trace instead of continuing one, and the investigation falls back to comparing timestamps across dashboards. Inconsistent attribute names also defeat reuse of dashboards and alert rules later.
 
 **Evidence.** one representative transaction traced across synchronous and asynchronous boundaries, with logs and metrics correlated by identifier.

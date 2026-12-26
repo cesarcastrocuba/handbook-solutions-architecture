@@ -526,6 +526,24 @@ Figure 10.6 places the same two systems in each topology, so the difference that
 
 **What it includes.** Evaluate a connector by the operations it covers, its bulk and rate-limit behavior, how it reports partial failure and who maintains it when the far-end API changes. Do not assume delivery semantics; establish the platform's defaults for retry, ordering and duplicates and design idempotency accordingly (10.3.2). Decide where the runtime executes, because a hybrid agent inside the network is also a privileged component at a trust boundary. Establish where payloads are processed and retained, including run history and error logs, since these can create an unplanned copy or transfer of personal data (13.9.5). Require a software lifecycle: flows stored in a reviewable form, separate environments, automated tests and controlled promotion (15.1.4). Model licensing at peak against its actual metric, such as connections, messages, flows or environments (18.2.3). Where non-specialists build flows, bound what they may touch: approved connectors, no restricted data without review, a named owner and a retirement date. Boomi and MuleSoft Anypoint Platform are examples of products in this space.
 
+**Market examples (as of December 2026).** Integration platforms by kind:
+
+| Kind | Examples | Fits |
+| :--- | :--- | :--- |
+| Integration platform as a service | Boomi, Informatica Intelligent Data Management Cloud, MuleSoft Anypoint Platform, SAP Integration Suite, Workato | Many SaaS and packaged applications with maintained connectors |
+| Cloud provider integration services | AWS Step Functions and EventBridge, Azure Logic Apps, Google Cloud Application Integration | Integration inside one cloud |
+| Low-code automation | Microsoft Power Automate, n8n, Zapier | Departmental automation by a wider group of authors |
+| Open-source integration frameworks | Apache Camel, Spring Integration | Integration as code, run by the team |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+An iPaaS sells connectors and a managed runtime: its value is that someone else maintains the
+connection when the far-end API changes. Cloud integration services are cheaper and well integrated
+inside their cloud, and weaker at connecting packaged applications. Low-code automation spreads
+integration to people outside IT, which helps until a departmental flow becomes business-critical
+without engineering controls. Open-source frameworks give full control and need developers. The
+evaluation criteria above apply to all of them; the kind decides who builds and who runs the flows.
+
 **Why it is needed.** A flow that nobody can diff, test or promote is production code without engineering controls, and it usually surfaces during an incident or an audit. A connector also inherits an API contract the team did not write. The evidence is a flow in version control with a passing test run, a connector assessment, a data-handling record for run history, and a cost model at projected peak.
 
 ### 10.6.4 Serverless Functions and Workflow Orchestration

@@ -267,6 +267,7 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | LRU | Least recently used: an eviction policy that removes the entries unused for the longest time. | 11.3.4 |
 | Maintainability | The cost, risk and lead time of making a correct change. | 1.2.8; 2.12 |
 | MCP | Model Context Protocol: an open protocol connecting AI host applications to servers that expose tools, resources and prompts. | 19.8.2 |
+| Micro-virtual machine | A lightweight virtual machine with its own minimal kernel that starts in under a second, used to isolate functions, sandboxes and untrusted code. | 12.1.2 |
 | MDM | Master data management: governance of shared reference entities and identity resolution across systems. | 9.3.7 |
 | Media handling | Controls on data through storage, transport and destruction of physical and removable media. | 13.4.6 |
 | Mediation topology | The arrangement of connections and intermediaries through which systems exchange data. | 10.6.1 |
@@ -301,6 +302,7 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | OIDC | OpenID Connect: an identity layer on OAuth 2.0 that authenticates users and issues identity tokens. | 13.2.3 |
 | On-call | The rotation of engineers who are paged and able to act on alerts. | 14.3.1 |
 | Online evaluation | The measurement of behavior in production, using canaries, sampled review, user feedback, groundedness checks and safety events. | 19.6.2 |
+| Open table format | A file-based table format, such as Apache Iceberg, Delta Lake or Apache Hudi, that adds transactions and schema evolution to data in object storage. | 9.2.6 |
 | Operational artifact | The runbooks, playbooks, SLOs, dashboards, alert catalogs, deployment and rollback plans, DR plans and handover material that define how a service is operated. | C.2.5 |
 | Operational readiness | The state in which a named team can detect, diagnose, restore and verify a service without discovering its dependencies during an incident. | 15.3.1 |
 | Operational security | The recurring work that keeps a running estate as hardened as its design intended: patching, vulnerability response, privileged access, audit retention and access revocation. | 15.5 |

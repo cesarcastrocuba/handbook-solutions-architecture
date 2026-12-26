@@ -413,6 +413,24 @@ Figure 11.5 compares what the same cross-cutting change costs in each topology, 
 
 How a change reaches a shared main branch — trunk-based development, GitHub flow, GitFlow or release branches — is a separate decision, owned by 15.1.3. The repository model only determines how many repositories and review cycles a change has to cross; the branching strategy determines how often code integrates and how a release is cut.
 
+**Market examples (as of December 2026).** Version control systems and repository hosting:
+
+| Kind | Examples | Note |
+| :--- | :--- | :--- |
+| Distributed version control | Git, Mercurial | Git is the default; every clone holds the full history |
+| Centralized version control | Apache Subversion, Perforce Helix Core | Large binary assets, file locking, existing estates |
+| Repository hosting and collaboration | Azure Repos (Azure DevOps), Bitbucket, Gitea and Forgejo (open source), GitHub, GitLab | Pull requests, code owners, branch protection, pipelines |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+Git won because branching and merging are cheap and every developer works offline with the full
+history; most tools and pipelines assume it. Mercurial offers a similar model with a smaller
+ecosystem. Centralized systems remain strong where repositories hold large binary files, such as
+game assets or design files, and where exclusive locks are needed. Hosting platforms add the review,
+ownership and automation features this section relies on: code owners, protected branches and
+required checks. They also bundle pipelines and issue tracking, which simplifies tooling and raises
+the cost of leaving. The *Secure Software Delivery Handbook* treats their security settings.
+
 **Why it is needed.** A topology chosen by preference produces either a repository nobody can build in ten minutes or a cross-repository change that takes a week and drifts versions. The evidence is a documented topology decision with its alternative, a code-owners file enforced by the platform, a dependency check in CI, and a registry where every shared library carries a version and a deprecation window.
 
 **Example.** In the reference checkout, Order, Payments and Pricing start in one repository with affected-only builds and a code-owners file per module. When Pricing gains its own roadmap, its package moves to a domain repository and is published as a versioned library; Order pins the version, and a MAJOR increment starts a migration rather than breaking the build overnight.

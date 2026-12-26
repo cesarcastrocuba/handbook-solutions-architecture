@@ -234,6 +234,21 @@ A solution description stays useful when the detail beneath it is kept by the te
 
 The drift check in Figure 5.6 compares names and relationships in the views with an export of what is deployed; any difference is either fixed or explained in the change.
 
+**Market examples (as of December 2026).** Tools for diagrams and models as text:
+
+| Kind | Examples | Note |
+| :--- | :--- | :--- |
+| Diagram languages | D2, Graphviz, Mermaid, PlantUML (with C4-PlantUML) | Quick to edit; element names repeated in each diagram |
+| Model-based, as code | Structurizr DSL, LikeC4 | One model, many views; supports the C4 model |
+| Documentation sites from text | Antora, Docusaurus, MkDocs, Quarto | Publication with versions and checks |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+Diagram languages draw one picture from one text file; they suit sequence diagrams and small views.
+Model-based tools keep one model of elements and relationships and generate every view from it, so
+a renamed service changes everywhere at once; they suit C4 views of a whole system. Documentation
+site generators turn the text sources into a portal with versions. Most teams combine one of each.
+
 **Why it is needed.** Documentation kept in a separate tool with separate approvals falls behind at the first release after it is written, and readers learn to distrust it. Hand-drawn diagrams also multiply small inconsistencies: the same service ends up with three names because three people drew it. The evidence is documentation changes in the same review history as the code, a passing documentation build and a drift report with no unexplained differences.
 
 ### 5.3.4 Communicating Architecture to Different Audiences
