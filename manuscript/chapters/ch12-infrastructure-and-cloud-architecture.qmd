@@ -636,20 +636,6 @@ Treat high-risk findings like any other governance condition (4.4): they are clo
 
 **Example.** The checkout workload is reviewed against the hosting provider's framework at design time. Two high-risk findings — an unowned certificate renewal and a single-zone queue — enter the risk register with owners and dates. Both are closed with evidence: a renewal automation test and a zone-failure exercise.
 
-::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
-Closing framework findings by editing the questionnaire answer. The report turns green, the single-zone database is still single-zone, and the next reviewer inherits a false assurance. Record findings as risks with owners and dates, and close them only with a test result, a configuration change or a measurement.
-:::
-
-::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
-Choose how many frameworks to apply.
-
-| Option | Choose when | Consequences |
-| :--- | :--- | :--- |
-| One primary framework per workload | The workload runs mainly on one provider | Comparable findings and one vocabulary; other providers' concerns mapped in |
-| One framework plus provider lenses | The workload has a specific profile such as serverless or AI | Deeper relevant questions; more findings to triage |
-| Several frameworks in parallel | A contractual obligation names each provider's review | Maximum coverage; duplicated findings and conflicting vocabulary |
-:::
-
 ### 12.7.4 Equivalent Services Across Providers
 
 **Definition.** A service equivalence map names, for each building block of a design, the service
@@ -686,6 +672,20 @@ storage for receipts" as building blocks. The deployment view then names the ser
 provider. When the payments team assessed a second region with another provider for resilience,
 the map showed that the queue and the storage translated directly, while the workload identity and
 key management needed redesign, and the estimate started from there.
+
+::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
+Closing framework findings by editing the questionnaire answer. The report turns green, the single-zone database is still single-zone, and the next reviewer inherits a false assurance. Record findings as risks with owners and dates, and close them only with a test result, a configuration change or a measurement.
+:::
+
+::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
+Choose how many frameworks to apply.
+
+| Option | Choose when | Consequences |
+| :--- | :--- | :--- |
+| One primary framework per workload | The workload runs mainly on one provider | Comparable findings and one vocabulary; other providers' concerns mapped in |
+| One framework plus provider lenses | The workload has a specific profile such as serverless or AI | Deeper relevant questions; more findings to triage |
+| Several frameworks in parallel | A contractual obligation names each provider's review | Maximum coverage; duplicated findings and conflicting vocabulary |
+:::
 
 ## 12.8 Worked Example: Selecting a Recovery Topology
 
