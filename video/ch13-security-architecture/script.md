@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 695296048ca68c0d88701a7d56b35600468fc07d
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch13-security-architecture.qmd
 language: en
-target_seconds: 80
+target_seconds: 85
 voice: owner-clone
 status: approved
 ---
@@ -13,57 +13,62 @@ status: approved
 # Solutions Architecture Handbook: chapter 13, Security Architecture
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them; building it needs the edition's
+site (`book-html.zip`) unpacked into `_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
-- caption: Controls traced to threats.
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
+- caption: Designed against threats, proven with evidence.
 
-Security is designed against specific threats and proven with evidence. Every control traces to a
-threat, has an owner and is verified.
+Security architecture. Security is designed against specific threats and proven with evidence in the
+deployed topology.
 
-## 2. The threat modeling loop
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 13.1, the loop revealed from assets to residual risk
-- source: 13.1 Threat Modeling and Security Requirements
-- figure: ch09-threat-model-loop
-- reveal: a @assets | b @boundaries | c @rank | d @controls | e @verify | f @residual
+- layout: card
+- visual: the chapter's reference card, revealed part by part while the camera moves in on each: the
+  main block, What it is, Key takeaways, then When to use this chapter and the section chips
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch13-landscape-light.svg`)
+- card: ch13
+- reveal: main @levels | panel-info @short | panel-takeaways @ideas | panel-when sections @sections
 
-Threat modeling is a loop. Start with assets, actors and data flows. Draw the trust boundaries and
-abuse paths. Rank the threats. Map controls to owners and tests. Verify them with reviews, scans and
-penetration tests. And an accountable owner accepts the residual risk, explicitly.
+Here is the chapter at a glance. At its center, three levels of verification: basic for any web
+application, standard for most business applications, and advanced for critical systems. In short,
+security architecture starts with assets, trust boundaries, threat actors and misuse paths. The key
+ideas: authorization is where most serious access failures happen, and an accountable owner accepts
+residual risk. Ten sections cover it.
 
-## 3. Worked example: a partner API
-
-- layout: figure
-- visual: Figure 13.10, revealed from the partner system to the audit log
-- source: 13.10 Worked Example: Threat-Modeling a Partner API
-- figure: partner-threat-model
-- reveal: partner @partner | gw @gateway | t @threats | ord db @ownership | sec @secrets | aud
-  @audit
-
-In the worked example, a partner submits purchase orders through an API gateway. The threats are
-credential theft, replay, cross-tenant access, schema abuse and denial of service. The gateway
-authenticates, validates and limits the rate. The order service checks tenant ownership and replay.
-Secrets rotate automatically, and every submission leaves an audit record.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: four of the chapter's review questions, one by one
-- source: Architecture Review Checklist, Security
-- screen: Boundaries and ranked threats current @boundaries | Authorization per resource and tenant
-  @resource | Short-lived, rotatable credentials @credentials | *Vulnerabilities ranked by
-  exploitation @exploitation
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 1); the answer in Appendix L
+- screen: *How much threat modeling for a change? @threat | Answer: depth follows the change @depth
+  | More questions in the chapter review @more
 
-Before a review, ask four questions. Are trust boundaries, assets and ranked threats documented and
-current? Is authorization enforced per resource and tenant? Are credentials short-lived and
-rotatable? And are vulnerabilities prioritized by exploitation and context, not by score alone?
+A question from the chapter review: how much threat modeling does a change justify? Think about it.
+Depth follows the change. A change inside one trust boundary gets a light review, a new interface a
+workshop, and a high-impact design a full attack-tree study. The chapter review has more questions,
+answered in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: a partner interface @example | Practice: flashcards, quiz, mind map,
+  guided tour @practice | *Study this book @study
+
+To see it applied, the worked example protects a partner interface against credential theft, replay
+and cross-tenant access. Then practice the chapter with its flashcards, quiz, mind map and guided
+tour, then Study this book.
 
 ## 5. Closing
 

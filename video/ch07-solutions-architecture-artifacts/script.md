@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 695296048ca68c0d88701a7d56b35600468fc07d
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch07-solutions-architecture-artifacts.qmd
 language: en
-target_seconds: 80
+target_seconds: 85
 voice: owner-clone
 status: approved
 ---
@@ -13,56 +13,62 @@ status: approved
 # Solutions Architecture Handbook: chapter 7, Solutions Architecture Artifacts
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them; building it needs the edition's
+site (`book-html.zip`) unpacked into `_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
-- caption: Evidence for decisions, sized to the risk.
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
+- caption: Evidence for decisions, not deliverables.
 
-Artifacts are evidence for decisions, not deliverables. Size them to the risk, link them by
-identifier, and treat a contradiction between two of them as a defect.
+Solutions architecture artifacts. Artifacts are evidence for decisions, not deliverables in
+themselves: size them to the risk of the change.
 
-## 2. The artifact chain
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 7.1, the chain revealed step by step, then the two transversal artifacts
-- source: 7.1 Artifact Catalog and Traceability
-- figure: chain
-- reveal: a @objective | b @requirements | c @high | d @low | e @tests | f @runbooks | t @decision
+- layout: card
+- visual: the chapter's reference card, revealed part by part while the camera moves in on each: the
+  main block, What it is, Key takeaways, then When to use this chapter and the section chips
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch7-landscape-light.svg`)
+- card: ch7
+- reveal: main @record | panel-info @short | panel-takeaways @ideas | panel-when sections @sections
 
-The chain runs from the objective, to the product requirements and scenarios, the high-level design,
-the low-level design, the tests, and the runbooks. Decision records and interface agreements cross
-every step.
+Here is the chapter at a glance. At its center, the record for requirements and quality scenarios:
+its purpose, owner, minimum content and quality criteria. In short, artifacts record what a solution
+must achieve, how it is structured and why, and how it runs and recovers. The key ideas: approval of
+a design is not readiness, and a contradiction between two artifacts is a defect. Seven sections
+cover it.
 
-## 3. Worked example: a payment capability
-
-- layout: list
-- visual: the artifacts of a new capability, then the much smaller set for a later change
-- source: 7.7 Worked Example: Right-Sizing Artifacts for a Payment Capability
-- screen: Full chain for a new capability @full | ADR: asynchronous confirmation @asynchronous | ICD
-  with the provider @interface | Readiness review before the first cohort @readiness | *A report
-  field: contract update and tests @later
-
-In the worked example, a new payment capability gets the full chain: requirements, a high-level
-design, and a decision record for asynchronous confirmation. An interface agreement fixes the
-provider contract, and a readiness review comes before go-live. A later change that only adds a
-field to an internal report needs just a contract update and tests.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: four of the chapter's review questions, one by one
-- source: Architecture Review Checklist, Artifacts
-- screen: Proportional to risk @proportional | Owner, status, location, trigger @owner | Linked by
-  identifier @identifier | *Linked artifacts agree @agree
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 1); the answer in Appendix L
+- screen: *How much documentation before implementation? @documentation | Answer: as much as risk
+  and reach require @risk | More questions in the chapter review @more
 
-Before a review, ask four questions. Is the artifact set proportional to the risk? Does each
-artifact have an owner, status, location and review trigger? Are artifacts linked by identifier, not
-copied? And do linked artifacts agree on thresholds, contracts and decisions?
+A question from the chapter review: how much design documentation should come before implementation?
+Think about it. As much as the change's risk and reach require: a short design note for a reversible
+change, and the full artifact chain for a new capability. The chapter review has more questions,
+answered in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: a new payment capability @example | Practice: flashcards, quiz, mind map,
+  guided tour @practice | *Study this book @study
+
+To see it applied, the worked example gives a new payment capability the full chain, and a later
+report change almost nothing. Then practice the chapter with its flashcards, quiz, mind map and
+guided tour, then Study this book.
 
 ## 5. Closing
 

@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 695296048ca68c0d88701a7d56b35600468fc07d
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch16-testing-and-quality-verification.qmd
 language: en
-target_seconds: 80
+target_seconds: 85
 voice: owner-clone
 status: approved
 ---
@@ -13,57 +13,61 @@ status: approved
 # Solutions Architecture Handbook: chapter 16, Testing and Quality Verification
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them; building it needs the edition's
+site (`book-html.zip`) unpacked into `_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
-- caption: Evidence behind every claim.
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
+- caption: The evidence behind every claim.
 
-Tests are the evidence behind every architectural claim. Run each at the cheapest level that can see
-the defect, and keep a red result believable.
+Testing and quality verification. Tests are the evidence behind every architectural claim: derive
+them from the priority quality scenarios.
 
-## 2. From scenario to gate
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 16.3, revealed from a quality scenario to the gate decision
-- source: 16.3 Quality Attribute Testing
-- figure: ch14-quality-verification-map
-- reveal: q @scenario | m1 @load | m2 @fault | m3 @security | m4 @migration | e1 e2 e3 @environment
-  | gate @gate
+- layout: card
+- visual: the chapter's reference card, revealed part by part while the camera moves in on each: the
+  main block, What it is, Key takeaways, then When to use this chapter and the section chips
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch16-landscape-light.svg`)
+- card: ch16
+- reveal: main @method | panel-info @short | panel-takeaways @ideas | panel-when sections @sections
 
-Start from a priority quality scenario. Choose the methods that can prove it: load tests, fault
-injection, security scans or a migration rehearsal. Run each in the cheapest environment that can
-see the problem, from the pipeline to production with a canary. Every result ends in a gate decision
-with recorded evidence.
+Here is the chapter at a glance. At its center, each quality attribute and the method that produces
+its evidence: load tests for performance, fault injection for resilience, timed restores, contract
+tests and architecture tests. In short, a test strategy states how the solution is shown to meet its
+requirements. The key ideas: the test portfolio follows where the risk sits, and flaky tests are
+quarantined with an owner and an expiry. Five sections cover it.
 
-## 3. Worked example: the checkout tests
-
-- layout: list
-- visual: three scenario tests with their gates, then the regression they caught
-- source: 16.5 Worked Example: The Checkout Test Strategy
-- screen: Load test at 120% of peak @load | Provider blocked: no lost order @blocking | 10,000
-  forced timeouts @thousand | *A 40 ms regression traced @regression
-
-In the worked example, a load test at one hundred and twenty percent of peak blocks any release
-slower than two seconds. Fault injection blocking the provider stops it if any order is lost. Ten
-thousand forced timeouts must give no duplicate charge. Before one release, the load test showed a
-regression of forty milliseconds, traced to a connection-pool change.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: four of the chapter's review questions, one by one
-- source: Architecture Review Checklist, Testing
-- screen: Every scenario linked to tests @scenario | Strategy proportionate to risk @strategy |
-  Flaky tests quarantined @flaky | *Results by version @version
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 1); the answer in Appendix L
+- screen: *What shapes a test portfolio? @shape | Answer: where the risk sits @cheapest | More
+  questions in the chapter review @more
 
-Before a review, ask four questions. Is every priority quality scenario linked to test evidence? Is
-the test strategy proportionate to risk? Are flaky tests measured, quarantined with an owner and an
-expiry? And can each release show its results by version?
+A question from the chapter review: why should the shape of a test portfolio follow the
+architecture's risk? Think about it. Because each test runs at the cheapest level that can see the
+defect, and defects sit where the risk is, often in the interactions. The chapter review has more
+questions, answered in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: the checkout test strategy @example | Practice: flashcards, quiz, mind
+  map, guided tour @practice | *Study this book @study
+
+To see it applied, the worked example blocks any release slower than two seconds at peak load. Then
+practice the chapter with its flashcards, quiz, mind map and guided tour, then Study this book.
 
 ## 5. Closing
 

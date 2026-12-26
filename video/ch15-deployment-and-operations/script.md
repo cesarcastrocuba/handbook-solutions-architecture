@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 695296048ca68c0d88701a7d56b35600468fc07d
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch15-deployment-and-operations.qmd
 language: en
-target_seconds: 80
+target_seconds: 85
 voice: owner-clone
 status: approved
 ---
@@ -13,57 +13,63 @@ status: approved
 # Solutions Architecture Handbook: chapter 15, Deployment and Operations
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them; building it needs the edition's
+site (`book-html.zip`) unpacked into `_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
-- caption: Small, reversible, evidenced releases.
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
+- caption: Small, reversible, well-evidenced releases.
 
-Safe change comes from small, reversible releases with evidence, not from heavier approval. Decide
-in advance how each change is rolled back.
+Deployment and operations. Safe change comes from small, reversible, well-evidenced releases, not
+from heavier approval.
 
-## 2. One artifact through the gates
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 15.1, the pipeline revealed from the signed commit to production
-- source: 15.1 Delivery Pipelines and Release Strategies
-- figure: ch11-pipeline-gates
-- reveal: c @commit | b @once | r @registry | g @gates | s @staging | p @production | rb @fix | n
-  @provenance
+- layout: card
+- visual: the chapter's reference card, revealed part by part while the camera moves in on each: the
+  main block, What it is, Key takeaways, then When to use this chapter and the section chips
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch15-landscape-light.svg`)
+- card: ch15
+- reveal: main @environments | panel-info @short | panel-takeaways @idea | panel-when sections
+  @sections
 
-A reviewed, signed commit is built once into an immutable artifact. The registry keeps it signed and
-versioned. Tests, scans and policy gates decide whether it moves on, to staging, then to production
-with a canary. A failure ends in a rollback or a fix forward, and a provenance record keeps the
-evidence.
+Here is the chapter at a glance. At its center, how many environments a delivery path needs:
+ephemeral previews plus one production-like environment, the classic four, or production plus a
+shared pre-production, depending on the risk of the change. In short, deployment architecture
+decides how changes reach production safely and how teams reverse them. The key idea: a deployed
+service is not an operable one. Six sections cover it.
 
-## 3. Worked example: a breaking schema change
-
-- layout: figure
-- visual: Figure 15.4, expand, migrate and contract across three releases
-- source: 15.6 Worked Example: A Breaking Schema Change without Downtime
-- figure: ch11-schema-evolution
-- reveal: r1 @expand | r2 @migrate | r3 @contract | fw @there
-
-In the worked example, a name column is split in three releases. Expand first, adding the given and
-family name columns while old code keeps working. Then migrate: write both, backfill in small
-verified batches, and move every reader. Only then contract, dropping the old column in a separate
-release. From there, recovery is a fix forward, not a rollback.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: four of the chapter's review questions, one by one
-- source: Architecture Review Checklist, Deployment
-- screen: One signed artifact everywhere @artifact | Old and new versions coexist @coexist |
-  Rollback limits stated @limits | *Readiness demonstrated, not documented @readiness
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 2); the answer in Appendix L
+- screen: *Release flag, canary or configuration? @flag | Answer: by what varies and what can go
+  wrong @visible | More questions in the chapter review @more
 
-Before a review, ask four questions. Is the same signed artifact promoted through every environment?
-Can old and new versions coexist with the current schema? Are rollback limits stated, including
-irreversible data changes? And has operational readiness been demonstrated, not just documented?
+A question from the chapter review: when should a change be exposed through a release flag, a
+canary, or deploy-time configuration? Think about it. A flag when the change must ship before it is
+visible, a canary when the risk is behavioral and measurable, and configuration when it varies per
+environment. The chapter review has more questions, answered in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: a schema change @example | Practice: flashcards, quiz, mind map, guided
+  tour @practice | *Study this book @study
+
+To see it applied, the worked example splits a column in three releases: expand, migrate and
+contract. Then practice the chapter with its flashcards, quiz, mind map and guided tour, then Study
+this book.
 
 ## 5. Closing
 

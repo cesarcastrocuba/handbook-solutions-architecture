@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 695296048ca68c0d88701a7d56b35600468fc07d
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch14-observability-reliability-and-sre.qmd
 language: en
-target_seconds: 80
+target_seconds: 85
 voice: owner-clone
 status: approved
 ---
@@ -13,58 +13,63 @@ status: approved
 # Solutions Architecture Handbook: chapter 14, Observability, Reliability and SRE
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them; building it needs the edition's
+site (`book-html.zip`) unpacked into `_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
-- caption: Objectives users can feel.
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
+- caption: Objectives, not component health.
 
-Reliability is managed through a few user-centric objectives, not component health. Let the error
-budget decide when reliability comes first.
+Observability, reliability and site reliability engineering. Reliability is managed through a few
+user-centric objectives, not through component health.
 
-## 2. The error-budget loop
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 14.2, the loop revealed from the indicator to releases and reliability work
-- source: 14.2 Service-Level Management
-- figure: slo-loop
-- reveal: sli @edge | slo @objective | alert @alerts | inc @incidents | pm @postmortem | pol @policy
-  | rel @releases
+- layout: card
+- visual: the chapter's reference card, revealed part by part while the camera moves in on each: the
+  main block, What it is, Key takeaways, then When to use this chapter
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch14-landscape-light.svg`)
+- card: ch14
+- reveal: main @parts | panel-info @short | panel-takeaways @ideas panel-when
 
-Measure the indicator at the edge, where users feel it. The objective sets an error budget.
-Burn-rate alerts page on fast consumption and open a ticket on slow consumption. Incidents get a
-response and a postmortem with actions. When the budget is spent, the policy pauses risky releases,
-and reliability work comes first.
+Here is the chapter at a glance. At its center, six parts: telemetry architecture, service-level
+management, incident response, reliability and capacity engineering, business observability, and a
+worked example with an objective that changes behavior. In short, observability infers internal
+behavior from telemetry, and reliability engineering turns business expectations into measurable
+objectives. The key ideas: page on symptoms that threaten the objective, and let the error budget
+decide when reliability work comes before new releases.
 
-## 3. Worked example: an objective that changes behavior
-
-- layout: list
-- visual: the objective, its alerts and policy, then the game day
-- source: 14.6 Worked Example: An SLO that Changes Behavior
-- screen: Objective for order acceptance @acceptance | Burn-rate alerts @burn | Budget spent: risky
-  releases pause @pause | Game day: provider latency @game | *Pending orders, not lost orders
-  @pending
-
-In the worked example, the team sets an objective for order acceptance, measured at the edge.
-Burn-rate alerts page on fast consumption. When the budget is spent, risky releases pause. A game
-day injects payment-provider latency, and the dashboard must tell orders correctly held as pending
-from lost or duplicated ones.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: four of the chapter's review questions, one by one
-- source: Architecture Review Checklist, Reliability
-- screen: Indicators of user-visible outcomes @visible | Alerts on burn rate, with an owner @alerts
-  | Error-budget policy agreed @policy | *Capacity for degraded dependencies @capacity
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 2); the answer in Appendix L
+- screen: *What should page a person? @page | Answer: symptoms that threaten the objective @symptoms
+  | More questions in the chapter review @more
 
-Before a review, ask four questions. Do the indicators measure user-visible outcomes? Are alerts
-based on burn rate, each with an owner and a runbook? Is there an agreed policy for an exhausted
-error budget? And is capacity planned for bursts and degraded dependencies?
+A question from the chapter review: what should page a person? Think about it. Symptoms that
+threaten the objective. Burn-rate alerts track customer impact with few false alarms, while
+component thresholds are noisy and work better as tickets. The chapter review has more questions,
+answered in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: an objective that changes behavior @example | Practice: flashcards, quiz,
+  mind map, guided tour @practice | *Study this book @study
+
+To see it applied, the worked example pauses risky releases when the budget is spent, and tests it
+with a game day. Then practice the chapter with its flashcards, quiz, mind map and guided tour, then
+Study this book.
 
 ## 5. Closing
 

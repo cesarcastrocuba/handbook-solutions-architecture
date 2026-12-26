@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 695296048ca68c0d88701a7d56b35600468fc07d
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch10-integration-architecture.qmd
 language: en
-target_seconds: 80
+target_seconds: 85
 voice: owner-clone
 status: approved
 ---
@@ -13,57 +13,62 @@ status: approved
 # Solutions Architecture Handbook: chapter 10, Integration Architecture
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them; building it needs the edition's
+site (`book-html.zip`) unpacked into `_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
 - caption: The architecture of failure semantics.
 
-Integration architecture is the architecture of failure semantics. The contract says what happens on
-a duplicate, a reorder or a timeout.
+Integration architecture. It is the architecture of failure semantics: the contract says what
+happens on a duplicate, a reorder or a timeout.
 
-## 2. Publish once, process once
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 10.3, the transactional outbox and the idempotent consumer, revealed in order
-- source: 10.3 Reliable Delivery and Distributed Consistency
-- figure: outbox
-- reveal: t ob @transaction | rl @relay | b @broker | ib @inbox | ef @effect
+- layout: card
+- visual: the chapter's reference card, revealed part by part while the camera moves in on each: the
+  main block, What it is, Key takeaways, then When to use this chapter and the section chips
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch10-landscape-light.svg`)
+- card: ch10
+- reveal: main @carries | panel-info @short | panel-takeaways @ideas | panel-when sections @sections
 
-The order and its event are written in one transaction, to the orders table and the outbox. A relay
-publishes the event to the broker, at least once. The consumer records each event identifier in an
-inbox, so a duplicate produces the business effect only once.
+Here is the chapter at a glance. At its center, what carries an interface: a direct contract, an
+enterprise bus, a workflow orchestrator, or a dedicated adapter, each with its cost. In short,
+integration architecture defines the contracts and failure semantics between systems that evolve
+independently. The key ideas: deliver breaking changes by expand and contract, and resolve an
+unknown outcome by a status query and reconciliation. Seven sections cover it.
 
-## 3. Worked example: an unknown payment outcome
-
-- layout: figure
-- visual: Figure 10.4, revealed from the payment command to reconciliation
-- source: 10.7 Worked Example: Order and Payment Integration
-- figure: ch06-unknown-outcome
-- reveal: req @payment | ded @deduplicates | call @provider | out @outcome | ok @authorized | unk
-  @unknown | q @queries | rec @reconciliation
-
-In the worked example, the order workflow sends a payment command with a stable attempt identifier.
-Payments deduplicates it and calls the provider with that identifier as idempotency key. If the
-outcome is authorized or declined, it is published. If it is unknown, the order stays pending, and
-no new attempt is made. Payments queries the provider, and reconciliation closes the case.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: four of the chapter's review questions, one by one
-- source: Architecture Review Checklist, Integration
-- screen: Owners and a versioned contract @owners | Style justified @style | Outbox and idempotent
-  consumer @outbox | *Unknown outcomes reconciled @unknown
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 4); the answer in Appendix L
+- screen: *Unknown outcome: why not retry blindly? @unknown | Answer: query the status and reconcile
+  @side | More questions in the chapter review @more
 
-Before a review, ask four questions. Does every interface have named owners and a versioned
-contract? Is the integration style justified against latency, coupling and failure? Are the outbox
-and the idempotent consumer protected separately? And are unknown outcomes settled by
-reconciliation, instead of by trying again?
+A question from the chapter review: when the outcome of a remote call is unknown, why is a blind
+retry dangerous? Think about it. Because the remote side effect may already have happened, and a
+blind retry duplicates it. The workflow queries the status and reconciles instead. The chapter
+review has more questions, answered in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: order and payment @example | Practice: flashcards, quiz, mind map, guided
+  tour @practice | *Study this book @study
+
+To see it applied, the worked example keeps an order pending when the payment outcome is unknown,
+until reconciliation closes it. Then practice the chapter with its flashcards, quiz, mind map and
+guided tour, then Study this book.
 
 ## 5. Closing
 

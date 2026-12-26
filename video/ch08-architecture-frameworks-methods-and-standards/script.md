@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 695296048ca68c0d88701a7d56b35600468fc07d
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch08-architecture-frameworks-methods-and-standards.qmd
 language: en
-target_seconds: 80
+target_seconds: 85
 voice: owner-clone
 status: approved
 ---
@@ -13,56 +13,63 @@ status: approved
 # Solutions Architecture Handbook: chapter 8, Architecture Frameworks, Methods and Standards
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them; building it needs the edition's
+site (`book-html.zip`) unpacked into `_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
-- caption: Tools for concerns, not a checklist.
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
+- caption: Tools for specific concerns.
 
-Frameworks are tools for specific concerns, not a production checklist. Keep one authoritative
-source per concern, and confirm which regulations really apply.
+Architecture frameworks, methods and standards. They are tools for specific concerns, not a
+production checklist.
 
-## 2. Frameworks in layers
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 8.1, the four layers revealed from enterprise direction to standards
-- source: 8.1 Positioning the Main Frameworks
-- figure: ch15-positioning
-- reveal: ent @enterprise | sol @solution | dec @decisions | std @standards
+- layout: card
+- visual: the chapter's reference card, revealed part by part while the camera moves in on each: the
+  main block, What it is, Key takeaways, then When to use this chapter and the section chips
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch8-landscape-light.svg`)
+- card: ch8
+- reveal: main @checklist | panel-info @short | panel-takeaways @ideas | panel-when sections
+  @sections
 
-Frameworks sit in layers. Enterprise direction, for portfolios and transformation. Solution
-description, for one system and its stakeholders. Decisions and evidence, for what was chosen and
-proved. And standards and assurance, which place obligations on every layer.
+Here is the chapter at a glance. At its center, a review checklist: each framework used for a
+concern nothing else covers, one authoritative source per concern, methods chosen for their purpose,
+and regulations confirmed by legal owners. In short, frameworks, methods, notations and standards
+work at different levels and complement each other. The key ideas: name the purpose of a method
+first, and keep one authoritative source per concern. Five sections cover it.
 
-## 3. Worked example: combining frameworks
-
-- layout: list
-- visual: how a modernization program combines frameworks, then the rule of one source per concern
-- source: 8.5 Worked Example: Combining Frameworks in Practice
-- screen: Enterprise method for direction @program | arc42 and C4 for each solution @solution | ADRs
-  linked to enterprise constraints @records | *One authoritative source per concern @source
-
-In the worked example, a modernization program frames capabilities and transitions with an
-enterprise method. Each solution team describes its system with arc forty-two and C four views, and
-records decisions linked to enterprise constraints. Each concern has one source: the requirements
-for intent, the description for structure, and the decision log for choices.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: four of the chapter's review questions, one by one
-- source: Architecture Review Checklist, Frameworks
-- screen: Each framework for a concern no other covers @framework | One authoritative source per
-  concern @authoritative | Tailored to scale and risk @tailored | *Applicable regulations confirmed
-  @legal
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 4); the answer in Appendix L
+- screen: *Who decides whether a regulation applies? @regulation | Answer: legal, privacy and
+  compliance owners @legal | More questions in the chapter review @more
 
-Before a review, ask four questions. Is each framework used for a concern no other artifact covers?
-Is there one authoritative source per concern? Are framework activities tailored to scale and risk?
-And have legal owners confirmed which regulations apply?
+A question from the chapter review: who decides whether a regulation applies to a solution? Think
+about it. The legal, privacy and compliance owners decide. The architect turns each obligation into
+requirements, controls with owners, and evidence that they operate. The chapter review has more
+questions, answered in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: a modernization program @example | Practice: flashcards, quiz, mind map,
+  guided tour @practice | *Study this book @study
+
+To see it applied, the worked example splits a modernization program between enterprise planning and
+solution teams, with one source per concern. Then practice the chapter with its flashcards, quiz,
+mind map and guided tour, then Study this book.
 
 ## 5. Closing
 

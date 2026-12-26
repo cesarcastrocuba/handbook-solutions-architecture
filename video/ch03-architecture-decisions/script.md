@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 7d454315657273a244f814f342fa057982ee3128
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch03-architecture-decisions.qmd
 language: en
-target_seconds: 88
+target_seconds: 80
 voice: owner-clone
 status: approved
 ---
@@ -13,59 +13,65 @@ status: approved
 # Solutions Architecture Handbook: chapter 3, Architecture Decisions
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them. Card format pilot: building it
+needs the `card` layout of MediaForge and the edition's site (`book-html.zip`) unpacked into
+`_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
-- caption: Choices that keep their reasons.
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
+- caption: Decisions that travel with their reasons.
 
-A decision lasts only when its alternatives, criteria, consequences and revisit trigger travel with
-it. The record is the evidence of that reasoning.
+Architecture decisions. A decision is durable only when its alternatives, criteria, consequences and
+revisit trigger travel with it.
 
-## 2. Is it significant?
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 3.1, the significance screen, revealed from the candidate choice to the record type
-- source: 3.1 Architectural Significance
-- figure: ch03-significance
-- reveal: c @candidate | q @boundary | std @standard | h @expensive | adr @record | log @log
+- layout: card
+- visual: the chapter's reference card, landscape, revealed part by part: the main block, What it
+  is, Key takeaways, then the section chips
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch3-landscape-light.svg`)
+- card: ch3
+- reveal: main @vocabulary | panel-info @short | panel-takeaways @evaluate | panel-when sections
+  @sections
 
-Start with the candidate choice. Does it change a boundary, a quality attribute, an operating
-obligation or a migration cost? If not, a team standard is enough. If it does and is expensive to
-reverse, record an architecture decision record. If it is cheap to reverse, a decision log entry is
-enough.
+Here is the chapter at a glance. At its center, the decision vocabulary: requirements, constraints
+and concerns lead to alternatives. A decision commits to one, with its rationale. Patterns are
+reusable approaches, and mechanisms are the concrete implementation. In short, a decision is a
+deliberate choice with a significant and lasting effect on structure, qualities, operations or cost.
+The key ideas: evaluate at least two viable alternatives, and supersede a decision that stops
+holding instead of silently editing it. Six sections cover it.
 
-## 3. Worked example: modular monolith first
-
-- layout: list
-- visual: the three alternatives compared on the same criteria; the chosen one is highlighted, then
-  the extraction triggers
-- source: 3.6 Worked Example: Modular Monolith before Microservices
-- screen: Conventional monolith @conventional | *Modular monolith @modular | Independent services
-  @independently | Extraction triggers and a six-month review @triggers
-
-In the worked example, one team builds a new commerce product. It compares a conventional
-monolith, a modular monolith, and independently deployed services, on the same criteria. The
-modular monolith wins: local transactions and low operating cost, with enforced module boundaries.
-The record names the extraction triggers, such as separate teams or divergent release cadences,
-and a six-month review.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: the four questions of the chapter's review checklist, one by one
-- source: Architecture Review Checklist, Decisions
-- screen: The requirement or risk behind it @requirement | Two credible alternatives, same criteria
-  @alternatives | Consequences, owner, status, triggers @consequences | *Evidence attached, not
-  asserted @evidence
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 1, Section 3.1); the answer in Appendix L
+- screen: *Decision record, log entry or review note? @record | Answer: significance and
+  reversibility decide @significance | More questions in the chapter review @more
 
-Before a review, ask four questions. Can you name the requirement or risk behind the decision?
-Were at least two credible alternatives compared on the same criteria? Are consequences, owner,
-status and triggers recorded? And is the evidence attached, rather than asserted?
+A question from the chapter review: does a choice need a decision record, a log entry, or just a
+review note? Think about it. It depends on significance and reversibility: a record for a
+significant, hard-to-reverse choice, a log entry for a local, reversible one, and a review note for
+a convention inside one team. The chapter review has more questions, answered in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: modular monolith first @example | Practice: flashcards, quiz, mind map,
+  guided tour @practice | *Study this book @study
+
+To see it applied, the worked example chooses a modular monolith before microservices, and names the
+triggers for extracting a service. Then practice the chapter with its flashcards, quiz, mind map and
+guided tour, then Study this book.
 
 ## 5. Closing
 
