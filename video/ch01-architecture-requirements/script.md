@@ -1,6 +1,6 @@
 ---
 book: solutions-architecture-handbook
-book_commit: ac8631bf3c041a6364576c3576ed788871b34b1c
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch01-architecture-requirements.qmd
@@ -34,7 +34,7 @@ measure and the evidence.
 - layout: card
 - visual: the chapter's reference card, landscape, revealed part by part: the main block, What it
   is, Key takeaways, then the section chips
-- source: the chapter's reference card (edition 6.9.0,
+- source: the chapter's reference card (edition 6.12.0,
   `handbook-render/cards/web/ch1-landscape-light.svg`)
 - card: ch1
 - reveal: main @budget | panel-info @short | panel-takeaways @quality | panel-when sections @sections

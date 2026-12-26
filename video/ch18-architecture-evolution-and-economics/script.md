@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 695296048ca68c0d88701a7d56b35600468fc07d
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch18-architecture-evolution-and-economics.qmd
 language: en
-target_seconds: 80
+target_seconds: 85
 voice: owner-clone
 status: approved
 ---
@@ -13,55 +13,62 @@ status: approved
 # Solutions Architecture Handbook: chapter 18, Architecture Evolution and Economics
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them; building it needs the edition's
+site (`book-html.zip`) unpacked into `_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
-- caption: Incremental, reversible, measured.
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
+- caption: Incremental, reversible and measured.
 
-Change is cheapest when it is incremental, reversible and measured. Compare options on multi-year
-cost and benefit, not on the license price.
+Architecture evolution and economics. Change is cheapest when it is incremental, reversible and
+measured.
 
-## 2. Sourcing economics
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 18.2, revealed from the capability to the unit cost
-- source: 18.2 Architecture Economics and Sourcing
-- figure: ch13-economics
-- reveal: d @capability | b u m @building | c @total | a @record | x @protect | e @unit
+- layout: card
+- visual: the chapter's reference card, revealed part by part while the camera moves in on each: the
+  main block, What it is, Key takeaways, then When to use this chapter
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch18-landscape-light.svg`)
+- card: ch18
+- reveal: main @parts | panel-info @short | panel-takeaways @ideas panel-when
 
-For each capability, compare building, buying and a managed service. Count one-time and recurring
-cost, risk and exit. Compare the multi-year total cost and benefit, and record the choice with its
-assumptions. Protect an exit plan, and track the unit cost as demand grows.
+Here is the chapter at a glance. At its center, four parts: modernization and migration,
+architecture economics and sourcing, sustainable evolution and roadmaps, and a worked example that
+modernizes a legacy order capability. In short, evolutionary architecture makes the cost of change
+visible and manageable. The key ideas: old and new can coexist when each slice has one authoritative
+writer, and options are compared on multi-year cost, risk, reversibility and exit, not on license
+price.
 
-## 3. Worked example: a legacy order capability
-
-- layout: figure
-- visual: Figure 18.1, the strangler fig migration revealed part by part
-- source: 18.4 Worked Example: Modernizing a Legacy ERP Order Capability
-- figure: strangler
-- reveal: cl f @slice | n @new | l @legacy | acl @anti-corruption | rc @reconciliation
-
-In the worked example, a twenty-year-old ERP is replaced one slice at a time. A routing layer sends
-each slice to the new implementation or to the legacy system. An anti-corruption layer translates
-the old status codes. Reconciliation compares both sides in a parallel run, and each slice keeps a
-rollback window until its legacy function retires.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: four of the chapter's review questions, one by one
-- source: Architecture Review Checklist, Evolution
-- screen: Option justified by value @value | One writer per slice @writer | Multi-year cost
-  comparisons @comparisons | *Retirement criteria for legacy @retirement
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 1); the answer in Appendix L
+- screen: *Why is a single replacement the riskiest? @replacement | Answer: all the risk in one
+  window @window | More questions in the chapter review @more
 
-Before a review, ask four questions. Is the modernization option justified by capability value? Does
-each slice have a single writer, reconciliation and rollback? Are cost comparisons multi-year,
-including operations and exit? And does the roadmap include retirement criteria for legacy assets?
+A question from the chapter review: why is a single replacement release usually the riskiest way to
+modernize? Think about it. It concentrates integration and cutover risk in one window, and leaves a
+long gap before the first real evidence. The chapter review has more questions, answered in Appendix
+L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: a legacy order capability @example | Practice: flashcards, quiz, mind map,
+  guided tour @practice | *Study this book @study
+
+To see it applied, the worked example replaces an old order system one slice at a time. Then
+practice the chapter with its flashcards, quiz, mind map and guided tour, then Study this book.
 
 ## 5. Closing
 

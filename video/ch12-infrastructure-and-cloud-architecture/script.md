@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 695296048ca68c0d88701a7d56b35600468fc07d
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch12-infrastructure-and-cloud-architecture.qmd
 language: en
-target_seconds: 80
+target_seconds: 85
 voice: owner-clone
 status: approved
 ---
@@ -13,58 +13,63 @@ status: approved
 # Solutions Architecture Handbook: chapter 12, Infrastructure and Cloud Architecture
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them; building it needs the edition's
+site (`book-html.zip`) unpacked into `_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
 - caption: Isolation, recovery and connectivity.
 
-Infrastructure architecture maps workload requirements to isolation, recovery and connectivity.
-Redundancy without recoverable state, identity and access is not resilience.
+Infrastructure and cloud architecture. It maps workload requirements to isolation, recovery and
+connectivity decisions: choose the foundation before the products.
 
-## 2. Recovery strategies
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 12.5, the recovery strategies revealed from backup to active-active
-- source: 12.4 Availability, Recovery and Continuity
-- figure: ch08-recovery-topologies
-- reveal: b @backup | pl @pilot | ws @warm | aa @active | cost @cost
+- layout: card
+- visual: the chapter's reference card, revealed part by part while the camera moves in on each: the
+  main block, What it is, Key takeaways, then When to use this chapter and the section chips
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch12-landscape-light.svg`)
+- card: ch12
+- reveal: main @checklist | panel-info @short | panel-takeaways @ideas | panel-when sections
+  @sections
 
-Recovery strategies form a ladder. Backup and restore, measured in hours. A pilot light, with core
-data replicated and compute started on failover. A warm standby, a scaled-down copy promoted on
-failover. And active-active, with writes in several regions. Cost and complexity rise at every step,
-and only measured exercises prove the result.
+Here is the chapter at a glance. At its center, a review checklist: shared responsibility mapped to
+owners, recovery targets that match measured exercises, and every environment rebuilt from code. In
+short, cloud architecture is a set of reliability, security and economic decisions, not a diagram of
+managed services. The key ideas: redundancy without recoverable state is not resilience, and
+recovery is proven by drills, not diagrams. Eight sections cover it.
 
-## 3. Worked example: a recovery topology
-
-- layout: list
-- visual: the recovery targets, the three options compared and the choice, then the exercises
-- source: 12.8 Worked Example: Selecting a Recovery Topology
-- screen: RTO thirty minutes, RPO five minutes @thirty | Single region: fails on regional loss
-  @single | Active-active: conflicts not needed @active | *Warm standby selected @wins | Quarterly
-  failover and restore exercises @quarterly
-
-In the worked example, a critical API must recover within thirty minutes, losing at most five
-minutes of data. A single region cannot survive a regional loss. Active-active would work, but adds
-conflict handling the domain does not need. Warm standby wins. A quarterly exercise promotes the
-standby and measures the result, and a separate restore test covers corrupted data.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: four of the chapter's review questions, one by one
-- source: Architecture Review Checklist, Infrastructure
-- screen: Shared responsibility mapped to owners @responsibility | Fault domains include identity
-  and DNS @fault | Recovery targets match exercises @targets | *Every environment rebuilt from code
-  @rebuilt
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 3); the answer in Appendix L
+- screen: *How can recovery be proven? @recovery | Answer: by exercises, each proving something
+  different @exercises | More questions in the chapter review @more
 
-Before a review, ask four questions. Does each shared responsibility have a control and an owner? Do
-fault domains cover data, identity, domain names and third parties? Do recovery targets come from
-business impact and match measured exercises? And can every environment be rebuilt from code?
+A question from the chapter review: how can recovery be proven? Think about it. By exercises, each
+proving something different. A restore drill proves the backup, a failover proves the topology, and
+a tabletop reviews plans but proves no technology. The chapter review has more questions, answered
+in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: a recovery topology @example | Practice: flashcards, quiz, mind map,
+  guided tour @practice | *Study this book @study
+
+To see it applied, the worked example chooses warm standby for a thirty-minute recovery, and proves
+it every quarter. Then practice the chapter with its flashcards, quiz, mind map and guided tour,
+then Study this book.
 
 ## 5. Closing
 

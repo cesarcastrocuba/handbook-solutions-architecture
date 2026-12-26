@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 695296048ca68c0d88701a7d56b35600468fc07d
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch17-platform-architecture.qmd
 language: en
-target_seconds: 80
+target_seconds: 85
 voice: owner-clone
 status: approved
 ---
@@ -13,56 +13,62 @@ status: approved
 # Solutions Architecture Handbook: chapter 17, Platform Architecture
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them; building it needs the edition's
+site (`book-html.zip`) unpacked into `_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
 - caption: A product with users, a contract and an owner.
 
-A platform is a product with users, a contract and an owner, not a collection of shared tools.
-Design it from measured demand.
+Platform architecture. A platform is a product with users, a contract and an owner, not a collection
+of shared tools.
 
-## 2. Who is responsible for what
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 17.3, the capability contract, then each side of the boundary
-- source: 17.3 Responsibilities and Team Interactions
-- figure: platform-responsibility
-- reveal: c @contract | p1 p2 p3 @runs | w1 w2 w3 @keeps
+- layout: card
+- visual: the chapter's reference card, revealed part by part while the camera moves in on each: the
+  main block, What it is, Key takeaways, then When to use this chapter and the section chips
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch17-landscape-light.svg`)
+- card: ch17
+- reveal: main @checklist | panel-info @short | panel-takeaways @idea | panel-when sections
+  @sections
 
-Between the platform and each team stands a capability contract, with a responsibility matrix,
-objectives and limits. The platform runs the runtime, patches it and provides baseline controls and
-identity. The team keeps authorization, its own configuration and objectives, and its restore
-exercises.
+Here is the chapter at a glance. At its center, a review checklist: scope justified by measured
+demand, an owner and a contract for each capability, and isolation chosen per risk class. In short,
+an internal platform is architecture that other solutions stand on. The key idea: a platform
+succeeds when teams choose it as the easiest correct way to work. Thirteen sections cover it.
 
-## 3. Worked example: a platform for the checkout
-
-- layout: list
-- visual: the starting point, the first roadmap, the exception, then the result after a year
-- source: 17.13 Worked Example: A Platform for the Reference Checkout
-- screen: Five teams, three weeks per service @five | Golden path, identity, dashboards @golden |
-  Payments keeps its own pipeline @payments | *Two days to production @two
-
-In the worked example, five teams take three weeks to launch a service. Discovery sets the first
-roadmap: a golden path, workload identity, dashboards and audit logging. Payments keeps its own
-pipeline for card data. After a year, a new service reaches production in two days, with no rise in
-failed changes.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: four of the chapter's review questions, one by one
-- source: Architecture Review Checklist, Platform
-- screen: Scope from measured demand @scope | Owner, contract, lifecycle @owner | Responsibility
-  split confirmed @responsibility | *Workloads serve without the control plane @control
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 2); the answer in Appendix L
+- screen: *Voluntary, outcome mandate or mandatory? @voluntary | Answer: by the risk a second
+  implementation creates @unproven | More questions in the chapter review @more
 
-Before a review, ask four questions. Is the platform's scope justified by measured demand? Does each
-capability have an owner and a published contract? Is the responsibility split with each team
-documented and confirmed? And do workloads keep serving when the platform's control plane is down?
+A question from the chapter review: when should using a platform capability be voluntary, an outcome
+mandate, or mandatory? Think about it. Voluntary when its value is unproven, an outcome mandate when
+a control is required, and mandatory when a second implementation would itself create risk. The
+chapter review has more questions, answered in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: the reference checkout platform @example | Practice: flashcards, quiz,
+  mind map, guided tour @practice | *Study this book @study
+
+To see it applied, the worked example cuts the time to launch a service from three weeks to two
+days. Then practice the chapter with its flashcards, quiz, mind map and guided tour, then Study this
+book.
 
 ## 5. Closing
 

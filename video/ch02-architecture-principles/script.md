@@ -1,6 +1,6 @@
 ---
 book: solutions-architecture-handbook
-book_commit: ac8631bf3c041a6364576c3576ed788871b34b1c
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch02-architecture-principles.qmd
@@ -33,7 +33,7 @@ consequences and an exception route; without them, it is a slogan that teams ign
 - layout: card
 - visual: the chapter's reference card, landscape, revealed part by part: the main block, What it
   is, Key takeaways, then the section chips
-- source: the chapter's reference card (edition 6.9.0,
+- source: the chapter's reference card (edition 6.12.0,
   `handbook-render/cards/web/ch2-landscape-light.svg`)
 - card: ch2
 - reveal: main @choice | panel-info @short | panel-takeaways @guardrail | panel-when sections

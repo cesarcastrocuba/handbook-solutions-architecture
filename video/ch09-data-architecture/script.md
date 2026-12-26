@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 695296048ca68c0d88701a7d56b35600468fc07d
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch09-data-architecture.qmd
 language: en
-target_seconds: 80
+target_seconds: 85
 voice: owner-clone
 status: approved
 ---
@@ -13,57 +13,62 @@ status: approved
 # Solutions Architecture Handbook: chapter 9, Data Architecture
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them; building it needs the edition's
+site (`book-html.zip`) unpacked into `_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
 - caption: The architecture of authority.
 
-Data architecture decides who owns each fact, what consistency it needs, and how every copy is
-governed. A schema without an owner is a future inconsistency.
+Data architecture. It is the architecture of authority: who owns each fact, and how every copy is
+governed.
 
-## 2. Authority and copies
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 9.3, revealed from the system of record to reconciliation
-- source: 9.2 Data Modeling, Storage and Flows
-- figure: ch05-authority-and-copies
-- reveal: so @owner | c @contract | d @delivered | cp @copies | u @consumer | rec @reconciled
+- layout: card
+- visual: the chapter's reference card, revealed part by part while the camera moves in on each: the
+  main block, What it is, Key takeaways, then When to use this chapter
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch9-landscape-light.svg`)
+- card: ch9
+- reveal: main @parts | panel-info @short | panel-takeaways @ideas panel-when
 
-Every business fact has one owner, its system of record. A data contract defines its meaning,
-classification and compatibility. It is delivered as an API, an event or a data product, and copies
-follow: replicas, caches and indexes. Each consumer weighs freshness, and copies are reconciled
-against the authority.
+Here is the chapter at a glance. At its center, five parts: data principles, modeling, storage and
+flows, trusted data, distributed data fundamentals, and a worked example on customer data. In short,
+data architecture begins with semantic ownership: which domain is authoritative for a fact. The key
+ideas: publish a data principle only with its enforcement, and decide the failure behavior of a
+critical write path before choosing the datastore.
 
-## 3. Worked example: customer data
-
-- layout: list
-- visual: who owns which customer fact, how the contract changes and how deletion spreads
-- source: 9.5 Worked Example: Customer Data with Explicit Ownership
-- screen: CRM owns identity @owns | Billing owns invoices @billing | Search index: derived, never
-  authoritative @search | New optional field: compatible @optional | *Deletion reaches every copy
-  @deletion
-
-In the worked example, CRM owns the customer's identity, and Billing owns invoices and payment
-status. The search index is only a projection, never the authority. A new optional field is added
-compatibly, while renaming the customer identifier needs a new contract version. And deletion
-requests reach every derived store.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: four of the chapter's review questions, one by one
-- source: Architecture Review Checklist, Data
-- screen: One authority per fact @authority | Consistency chosen per invariant @consistency |
-  Contracts define semantics @semantics | *Deletion covers every copy @deletion
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 1); the answer in Appendix L
+- screen: *How is a data principle enforced? @enforced | Answer: a gate, an approver or an expiring
+  exception @gate | More questions in the chapter review @more
 
-Before a review, ask four questions. Is there one accountable authority per fact? Is consistency
-chosen per invariant, with reconciliation where state can diverge? Do data contracts define
-semantics, not only schema? And does deletion cover replicas, indexes, archives and backups?
+A question from the chapter review: how must a data principle be enforced before it is published?
+Think about it. Decide its enforcement first: an automated gate when it can be checked, a named
+approver when it needs judgment, or an exception with an expiry. The chapter review has more
+questions, answered in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: customer data with explicit ownership @example | Practice: flashcards,
+  quiz, mind map, guided tour @practice | *Study this book @study
+
+To see it applied, the worked example gives each customer fact one owner, and sends deletion
+requests to every derived store. Then practice the chapter with its flashcards, quiz, mind map and
+guided tour, then Study this book.
 
 ## 5. Closing
 

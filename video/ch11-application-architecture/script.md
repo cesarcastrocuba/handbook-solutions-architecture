@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 695296048ca68c0d88701a7d56b35600468fc07d
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch11-application-architecture.qmd
 language: en
-target_seconds: 80
+target_seconds: 85
 voice: owner-clone
 status: approved
 ---
@@ -13,56 +13,62 @@ status: approved
 # Solutions Architecture Handbook: chapter 11, Application Architecture
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them; building it needs the edition's
+site (`book-html.zip`) unpacked into `_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
-- caption: Boundaries that protect invariants.
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
+- caption: Boundaries that stay meaningful.
 
-A service boundary is useful only when it protects an invariant and an ownership boundary, not
-merely because it can be deployed.
+Application architecture. A service boundary is useful only when it protects an invariant and an
+ownership boundary.
 
-## 2. From module to service
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 11.1, revealed from a cohesive responsibility to the split to avoid
-- source: 11.1 Decomposition and Architectural Styles
-- figure: ch07-decomposition
-- reveal: c @cohesive | m @module | q @independent | k @keep | s @service | x @entity
+- layout: card
+- visual: the chapter's reference card, revealed part by part while the camera moves in on each: the
+  main block, What it is, Key takeaways, then When to use this chapter and the section chips
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch11-landscape-light.svg`)
+- card: ch11
+- reveal: main @cache | panel-info @short | panel-takeaways @ideas | panel-when sections @sections
 
-Start from a cohesive responsibility with an invariant and an owner. Make it a module inside one
-deployment. Is independent scale, release cadence or team autonomy truly needed? If not, keep the
-module, enforced by dependency rules. If so, its port becomes a service contract. Never split one
-service per database entity.
+Here is the chapter at a glance. At its center, where a cache can live: from the client and the edge
+to the process and a distributed cache, each with its consistency concern. In short, application
+architecture translates domain responsibilities into modules and deployable units. The key ideas: a
+module becomes a service only when a trigger justifies it, one extraction at a time. Eight sections
+cover it.
 
-## 3. Worked example: the order service
-
-- layout: figure
-- visual: Figure 11.2, ports and adapters revealed from the domain outwards
-- source: 11.8 Worked Example: Internal Design of the Order Service
-- figure: ch07-hexagonal
-- reveal: dom @domain | app @application | ports @ports | db prov @adapters | http msg @controller
-
-In the worked example, the order service follows a hexagonal design. The domain enforces the order
-state machine. The application layer checks the idempotency key and saves the order with its outbox
-record. The domain defines ports for the repository, payment and events. Adapters implement them,
-from the database to the provider client and the HTTP controller.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: four of the chapter's review questions, one by one
-- source: Architecture Review Checklist, Application
-- screen: Boundaries follow ownership and invariants @boundaries | Dependencies point inward @inward
-  | Explicit state transitions @transitions | *One deadline across the chain @deadline
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 1); the answer in Appendix L
+- screen: *When does a module become a service? @module | Answer: when a measured need justifies it
+  @scaling | More questions in the chapter review @more
 
-Before a review, ask four questions. Do deployable boundaries follow ownership and invariants? Are
-dependencies directed inward and checked automatically? Are state transitions explicit, including
-pending and unknown outcomes? And are resilience controls composed against one deadline?
+A question from the chapter review: when should a module become a service, and why extract one at a
+time? Think about it. When independent scaling, isolation or release cadence is measured and needed.
+Extracting one at a time keeps the change reversible. The chapter review has more questions,
+answered in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: the order service @example | Practice: flashcards, quiz, mind map, guided
+  tour @practice | *Study this book @study
+
+To see it applied, the worked example gives the order service a hexagonal design, with the state
+machine in the domain. Then practice the chapter with its flashcards, quiz, mind map and guided
+tour, then Study this book.
 
 ## 5. Closing
 

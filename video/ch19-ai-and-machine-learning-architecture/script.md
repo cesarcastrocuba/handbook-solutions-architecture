@@ -1,11 +1,11 @@
 ---
 book: solutions-architecture-handbook
-book_commit: 695296048ca68c0d88701a7d56b35600468fc07d
+book_commit: 81975f801e1f78e5b2fb1ed121826501d69d6411
 subject:
   kind: chapter
   source: manuscript/chapters/ch19-ai-and-machine-learning-architecture.qmd
 language: en
-target_seconds: 80
+target_seconds: 85
 voice: owner-clone
 status: approved
 ---
@@ -13,58 +13,63 @@ status: approved
 # Solutions Architecture Handbook: chapter 19, AI and Machine Learning Architecture
 
 Each scene has a layout, what is shown, the book passage it is based on (`source`), and the spoken
-text. Only the spoken text is narrated and captioned. A `figure` scene draws the chapter's own
-figure from `assets/diagrams/src/` and reveals its parts (`reveal`) as the narration names them.
+text. Only the spoken text is narrated and captioned. The `card` scene shows the chapter's reference
+card and reveals its parts (`reveal`) as the narration names them; building it needs the edition's
+site (`book-html.zip`) unpacked into `_site/`.
 
 ## 1. Title
 
 - layout: title
-- visual: the book's name, the chapter heading and one line on what the chapter covers
-- source: chapter opening and Key Takeaway
-- caption: The system around the model.
+- visual: the book's name, the chapter heading and the card's subtitle
+- source: the chapter card's header and the first Key Takeaway
+- caption: Provenance, authorization, evaluation and fallback.
 
-An artificial intelligence system is only as trustworthy as its data provenance, authorization,
-evaluation and fallback. The system around the model decides.
+Artificial intelligence and machine learning architecture. It is only as trustworthy as its data
+provenance, authorization, evaluation and fallback.
 
-## 2. The smallest pattern that works
+## 2. The chapter at a glance
 
-- layout: figure
-- visual: Figure 19.2, the questions and patterns revealed in order
-- source: 19.2 AI Solution Architecture Patterns
-- figure: ch16-patterns
-- reveal: q1 @knowledge | rag @retrieval | q2 @behavior | ft @fine-tuning | q3 @multi-step | ag
-  @agentic | det @deterministic | hitl @human
+- layout: card
+- visual: the chapter's reference card, revealed part by part while the camera moves in on each: the
+  main block, What it is, Key takeaways, then When to use this chapter and the section chips
+- source: the chapter's reference card (edition 6.12.0,
+  `handbook-render/cards/web/ch19-landscape-light.svg`)
+- card: ch19
+- reveal: main @takeaway | panel-info @short | panel-takeaways @ideas | panel-when sections
+  @sections
 
-Choose the smallest pattern that closes the measured gap. Do answers need current or protected
-knowledge? Use retrieval. Is there a behavior gap that context cannot close? Consider fine-tuning.
-Is bounded, multi-step tool use required? Then an agentic workflow. Otherwise, a simpler
-deterministic solution. And keep a human in the loop when the impact requires it.
+Here is the chapter at a glance. At its center, the key takeaway: model quality is one attribute,
+and the system around the model decides whether the capability is safe, affordable and operable. In
+short, the architecture decides which data may be used, who may ask, and how output is verified. The
+key ideas: for retrieval, the knowledge plane is the architecture, and models are selected with
+evidence from the actual workload. Nine sections cover it.
 
-## 3. Worked example: a knowledge assistant
-
-- layout: figure
-- visual: Figure 19.3, the request revealed from the question to the answer, escalation and audit
-- source: 19.9 Worked Example: Enterprise Knowledge Assistant
-- figure: ai-rag-request-flow
-- reveal: q @questions | auth @permissions | ret @retrieval | rank @reranked | prompt @prompt |
-  model @model | guard @guardrails | ans @cites | human @expert | trace @audited
-
-In the worked example, employees ask questions across policies and product documents. Their identity
-and document permissions are checked before retrieval. Results are reranked and filtered, then a
-prompt is assembled with citations. The model's output passes guardrails, and the answer cites its
-sources or refuses. Uncertain cases go to a human expert, and every step is audited.
-
-## 4. Review checklist
+## 3. A question and its answer
 
 - layout: list
-- visual: four of the chapter's review questions, one by one
-- source: Architecture Review Checklist, AI
-- screen: Retrieval authorized per user @authorized | Versions bound in a release manifest @manifest
-  | Prompt injection tested @injection | *Human approval for high-impact actions @approval
+- visual: one review question, its answer from the chapter, and a pointer to the other review
+  questions
+- source: Chapter Review, Review Questions (question 4); the answer in Appendix L
+- screen: *A wrong action versus a wrong answer? @action | Answer: an action can change a system of
+  record @ignored | More questions in the chapter review @more
 
-Before a review, ask four questions. Is retrieval authorized per user and tenant at query time? Are
-the model, prompt, index and evaluation set bound in one release manifest? Are prompt injection and
-untrusted content tested? And are high-impact actions gated by human approval?
+A question from the chapter review: how does a wrong action by an agent differ from a wrong answer?
+Think about it. A wrong answer can be read and ignored, while a wrong action can change a system of
+record. So an agent gets narrow tools, budgets and approval gates. The chapter review has more
+questions, answered in Appendix L.
+
+## 4. See it, then practice it
+
+- layout: list
+- visual: the worked example in one line, then the chapter's practice box and the Study this book
+  section
+- source: the worked example, the Practice this chapter box and Study this book
+- screen: Worked example: a knowledge assistant @example | Practice: flashcards, quiz, mind map,
+  guided tour @practice | *Study this book @study
+
+To see it applied, the worked example applies document permissions before retrieval, and the
+assistant cites its sources or refuses. Then practice the chapter with its flashcards, quiz, mind
+map and guided tour, then Study this book.
 
 ## 5. Closing
 
