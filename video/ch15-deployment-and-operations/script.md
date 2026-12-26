@@ -24,7 +24,7 @@ site (`book-html.zip`) unpacked into `_site/`.
 - source: the chapter card's header and the first Key Takeaway
 - caption: Small, reversible, well-evidenced releases.
 
-Deployment and operations. Safe change comes from small, reversible, well-evidenced releases, not
+Deployment and operations. Safe change comes from small, reversible releases with clear evidence, not
 from heavier approval.
 
 ## 2. The chapter at a glance
