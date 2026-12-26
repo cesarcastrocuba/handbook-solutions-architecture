@@ -466,6 +466,26 @@ A solution's cloud costs are allocated, reported and optimized within an enterpr
 
 Figure 12.6 follows an infrastructure change from definition through apply to drift detection, where the controls in the table are exercised.
 
+**Market examples (as of December 2026).** Languages and tools for infrastructure as code, and tools
+that generate it:
+
+| Kind | Examples | Note |
+| :--- | :--- | :--- |
+| Declarative, for many providers | OpenTofu, Terraform | One language and many providers; Terraform under the Business Source License, OpenTofu its open-source fork under the Linux Foundation |
+| Declarative, for one cloud | AWS CloudFormation, Bicep (Azure) | Native to the cloud; no separate state to protect |
+| General programming languages | AWS CDK, Pulumi | Loops, types and tests of an ordinary language; generate or drive the declarative layer |
+| Generators from diagrams or with AI | AWS Infrastructure Composer, Bicep MCP server, Lucid diagram to code, Pulumi Neo, Terraform MCP server, TerraVision | Code drawn on a canvas, written by an agent with the provider's schemas, or proposed as a pull request |
+
+Examples, not recommendations; names and offers change, so check the provider's current documentation.
+
+The first three rows are where the definitions live; the fourth is how a draft of them is made.
+Generated code is a proposal like any other change: it passes review, the plan step and the policy
+gate of the table above before anything is applied. The plan shows what the generator did not
+mention, such as a public address or a deleted resource. Agents that write infrastructure work
+under the rules of the *Secure Software Delivery Handbook* in {SSD:16}, with credentials that can
+plan but not apply. The canvas tools remain useful for a first draft and for explaining a design;
+the reviewed code, not the drawing, is what gets deployed.
+
 ![Figure 12.6 — Infrastructure change from definition to drift detection](../../assets/diagrams/rendered/ch08-iac-flow.png){#fig-12-6 width="100%" fig-alt="Infrastructure change flow: versioned definitions, a reviewed change, a reviewed plan, a policy gate that sends failures back to review, and application to the environment. Drift detection reconciles the environment, and any manual change is turned back into code."}
 
 **Why it is needed.** An environment that cannot be rebuilt cannot be recovered, audited or scaled, and a manual change made during an incident is invisible to the next reviewer. The evidence is an isolated environment rebuilt from source without undocumented manual steps, a policy gate that has blocked a real change, and a drift report that is acted on.
