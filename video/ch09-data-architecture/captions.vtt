@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:02.620
+Data architecture.
+
+00:00:02.820 --> 00:00:05.280
+It is the architecture
+of authority: who owns
+
+00:00:05.280 --> 00:00:08.280
+each fact, and how every copy is governed.
+
+00:00:09.070 --> 00:00:11.110
+Here is the chapter at a glance.
+
+00:00:11.270 --> 00:00:14.710
+At its center, five parts:
+data principles, modeling,
+
+00:00:14.710 --> 00:00:17.810
+storage and flows, trusted
+data, distributed data
+
+00:00:17.810 --> 00:00:20.710
+fundamentals, and a worked
+example on customer data.
+
+00:00:21.030 --> 00:00:23.890
+In short, data architecture
+begins with semantic
+
+00:00:23.890 --> 00:00:26.870
+ownership: which domain is
+authoritative for a fact.
+
+00:00:26.970 --> 00:00:31.710
+The key ideas: publish a data principle
+only with its enforcement, and decide
+
+00:00:31.710 --> 00:00:35.830
+the failure behavior of a critical write
+path before choosing the datastore.
+
+00:00:36.543 --> 00:00:39.343
+A question from the
+chapter review: how must a
+
+00:00:39.343 --> 00:00:42.183
+data principle be enforced
+before it is published?
+
+00:00:42.263 --> 00:00:43.223
+Think about it.
+
+00:00:43.223 --> 00:00:47.503
+Decide its enforcement first: an
+automated gate when it can be checked,
+
+00:00:47.543 --> 00:00:51.683
+a named approver when it needs judgment,
+or an exception with an expiry.
+
+00:00:52.483 --> 00:00:56.043
+The chapter review has more
+questions, answered in Appendix L.
+
+00:00:56.763 --> 00:01:00.123
+To see it applied, the worked
+example gives each customer fact
+
+00:01:00.123 --> 00:01:04.003
+one owner, and sends deletion
+requests to every derived store.
+
+00:01:04.283 --> 00:01:06.963
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:06.963 --> 00:01:09.983
+mind map and guided tour,
+then Study this book.
+
+00:01:10.703 --> 00:01:13.643
+The full chapter, with its
+tables and its sources,
+
+00:01:13.643 --> 00:01:16.043
+is in the Solutions Architecture Handbook.

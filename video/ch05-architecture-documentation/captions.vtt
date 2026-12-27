@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:02.960
+Architecture documentation.
+
+00:00:03.540 --> 00:00:07.800
+Document for decisions, not for
+completeness: a small set of owned,
+
+00:00:07.800 --> 00:00:12.100
+consistently named views beats a
+complete catalog that nobody trusts.
+
+00:00:12.970 --> 00:00:15.050
+Here is the chapter at a glance.
+
+00:00:15.290 --> 00:00:19.850
+At its center, four parts: architecture
+views and communication, dynamic
+
+00:00:19.850 --> 00:00:24.970
+views and quality scenarios, documentation
+practice, and a worked example.
+
+00:00:25.330 --> 00:00:29.110
+In short, documentation answers
+stakeholder concerns with
+
+00:00:29.110 --> 00:00:32.670
+the smallest coherent set of
+views, and keeps them true.
+
+00:00:32.890 --> 00:00:36.990
+The key ideas: choose views by
+stakeholder concern, and check
+
+00:00:36.990 --> 00:00:40.570
+the description against the
+deployed system after every change.
+
+00:00:41.263 --> 00:00:43.703
+A question from the
+chapter review: how much
+
+00:00:43.703 --> 00:00:46.443
+dynamic behavior should
+a critical flow model?
+
+00:00:46.643 --> 00:00:47.643
+Think about it.
+
+00:00:47.743 --> 00:00:51.903
+A flow that crosses a trust boundary,
+holds money or depends on a third
+
+00:00:51.903 --> 00:00:56.363
+party needs its failure branches, because
+recovery reviews are made on them.
+
+00:00:56.523 --> 00:01:00.363
+The chapter review has more
+questions, answered in Appendix L.
+
+00:01:00.853 --> 00:01:03.593
+To see it applied, the worked
+example keeps only the views
+
+00:01:03.593 --> 00:01:07.533
+that carry risk, and finds
+one provider named three ways.
+
+00:01:07.713 --> 00:01:10.593
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:10.593 --> 00:01:13.653
+mind map and guided tour,
+then Study this book.
+
+00:01:14.413 --> 00:01:17.353
+The full chapter, with its
+tables and its sources,
+
+00:01:17.353 --> 00:01:19.753
+is in the Solutions Architecture Handbook.

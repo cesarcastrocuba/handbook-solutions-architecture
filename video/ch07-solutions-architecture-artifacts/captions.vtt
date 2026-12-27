@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.560
+Solutions architecture artifacts.
+
+00:00:03.960 --> 00:00:06.720
+Artifacts are evidence for
+decisions, not deliverables
+
+00:00:06.720 --> 00:00:10.060
+in themselves: size them
+to the risk of the change.
+
+00:00:10.770 --> 00:00:12.910
+Here is the chapter at a glance.
+
+00:00:13.130 --> 00:00:17.310
+At its center, the record for
+requirements and quality scenarios:
+
+00:00:17.410 --> 00:00:21.230
+its purpose, owner, minimum
+content and quality criteria.
+
+00:00:21.730 --> 00:00:25.370
+In short, artifacts record
+what a solution must achieve,
+
+00:00:25.370 --> 00:00:29.110
+how it is structured and why,
+and how it runs and recovers.
+
+00:00:29.570 --> 00:00:32.730
+The key ideas: approval of
+a design is not readiness,
+
+00:00:32.750 --> 00:00:35.110
+and a contradiction between
+two artifacts is a defect.
+
+00:00:35.110 --> 00:00:37.070
+Seven sections cover it.
+
+00:00:37.543 --> 00:00:40.523
+A question from the chapter
+review: how much design
+
+00:00:40.523 --> 00:00:43.203
+documentation should come
+before implementation?
+
+00:00:43.723 --> 00:00:44.763
+Think about it.
+
+00:00:44.783 --> 00:00:48.903
+As much as the change's risk and
+reach require: a short design note for
+
+00:00:48.903 --> 00:00:52.903
+a reversible change, and the full
+artifact chain for a new capability.
+
+00:00:53.143 --> 00:00:56.623
+The chapter review has more
+questions, answered in Appendix L.
+
+00:00:57.193 --> 00:01:00.253
+To see it applied, the worked
+example gives a new payment
+
+00:01:00.253 --> 00:01:04.813
+capability the full chain, and a
+later report change almost nothing.
+
+00:01:05.013 --> 00:01:07.733
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:07.733 --> 00:01:10.693
+mind map and guided tour,
+then Study this book.
+
+00:01:11.433 --> 00:01:14.373
+The full chapter, with its
+tables and its sources,
+
+00:01:14.373 --> 00:01:16.773
+is in the Solutions Architecture Handbook.

@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:02.640
+Architecture decisions.
+
+00:00:02.880 --> 00:00:05.140
+A decision is durable only
+when its alternatives,
+
+00:00:05.140 --> 00:00:08.680
+criteria, consequences and
+revisit trigger travel with it.
+
+00:00:09.150 --> 00:00:11.210
+Here is the chapter at a glance.
+
+00:00:11.390 --> 00:00:14.910
+At its center, the decision
+vocabulary: requirements,
+
+00:00:14.910 --> 00:00:17.770
+constraints and concerns
+lead to alternatives.
+
+00:00:18.090 --> 00:00:20.930
+A decision commits to
+one, with its rationale.
+
+00:00:21.590 --> 00:00:23.650
+Patterns are reusable approaches, and
+
+00:00:23.650 --> 00:00:26.130
+mechanisms are the
+concrete implementation.
+
+00:00:26.550 --> 00:00:29.750
+In short, a decision is a
+deliberate choice with a significant
+
+00:00:29.750 --> 00:00:34.030
+and lasting effect on structure,
+qualities, operations or cost.
+
+00:00:34.190 --> 00:00:37.930
+The key ideas: evaluate at least
+two viable alternatives, and
+
+00:00:37.930 --> 00:00:42.470
+supersede a decision that stops
+holding instead of silently editing it.
+
+00:00:42.530 --> 00:00:44.070
+Six sections cover it.
+
+00:00:44.553 --> 00:00:47.453
+A question from the chapter
+review: does a choice need
+
+00:00:47.453 --> 00:00:51.313
+a decision record, a log
+entry, or just a review note?
+
+00:00:51.313 --> 00:00:52.273
+Think about it.
+
+00:00:52.273 --> 00:00:55.733
+It depends on significance and
+reversibility: a record for a
+
+00:00:55.733 --> 00:00:59.733
+significant, hard-to-reverse
+choice, a log entry for a local,
+
+00:00:59.733 --> 00:01:03.833
+reversible one, and a review note
+for a convention inside one team.
+
+00:01:04.073 --> 00:01:07.993
+The chapter review has more
+questions, answered in Appendix L.
+
+00:01:08.536 --> 00:01:12.236
+To see it applied, the worked
+example chooses a modular monolith
+
+00:01:12.236 --> 00:01:16.516
+before microservices, and names the
+triggers for extracting a service.
+
+00:01:16.876 --> 00:01:19.596
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:19.596 --> 00:01:22.536
+mind map and guided tour,
+then Study this book.
+
+00:01:23.286 --> 00:01:26.226
+The full chapter, with its
+tables and its sources,
+
+00:01:26.226 --> 00:01:28.626
+is in the Solutions Architecture Handbook.

@@ -610,5 +610,9 @@
       "published": "2026-12-27T00:40:48+00:00",
       "youtube": "https://www.youtube.com/watch?v=qQMQDTbs8DM"
     }
-  ]
+  ],
+  "links": {
+    "feed": "https://raw.githubusercontent.com/cesarcastrocuba/handbook-solutions-architecture/HEAD/podcast/en.xml",
+    "spotify": "https://open.spotify.com/show/4Zp16IdsNe0vcWqANg5Eap"
+  }
 }

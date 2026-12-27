@@ -1,0 +1,96 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:04.220
+Artificial intelligence and
+machine learning architecture.
+
+00:00:04.360 --> 00:00:07.360
+It is only as trustworthy
+as its data provenance,
+
+00:00:07.360 --> 00:00:10.540
+authorization, evaluation and fallback.
+
+00:00:11.120 --> 00:00:13.260
+Here is the chapter at a glance.
+
+00:00:13.460 --> 00:00:16.940
+At its center, the key
+takeaway: model quality is one
+
+00:00:16.940 --> 00:00:19.560
+attribute, and the system
+around the model decides
+
+00:00:19.560 --> 00:00:23.720
+whether the capability is
+safe, affordable and operable.
+
+00:00:23.900 --> 00:00:27.420
+In short, the architecture
+decides which data may
+
+00:00:27.420 --> 00:00:31.040
+be used, who may ask, and
+how output is verified.
+
+00:00:31.220 --> 00:00:35.400
+The key ideas: for retrieval, the
+knowledge plane is the architecture,
+
+00:00:35.440 --> 00:00:38.360
+and models are selected with
+evidence from the actual workload.
+
+00:00:38.360 --> 00:00:40.520
+Nine sections cover it.
+
+00:00:40.993 --> 00:00:43.813
+A question from the
+chapter review: how does a
+
+00:00:43.813 --> 00:00:46.873
+wrong action by an agent
+differ from a wrong answer?
+
+00:00:47.053 --> 00:00:48.053
+Think about it.
+
+00:00:48.153 --> 00:00:50.593
+A wrong answer can be
+read and ignored, while
+
+00:00:50.593 --> 00:00:53.213
+a wrong action can change
+a system of record.
+
+00:00:53.533 --> 00:00:57.373
+So an agent gets narrow tools,
+budgets and approval gates.
+
+00:00:57.473 --> 00:01:00.833
+The chapter review has more
+questions, answered in Appendix L.
+
+00:01:01.553 --> 00:01:05.113
+To see it applied, the worked
+example applies document permissions
+
+00:01:05.113 --> 00:01:09.273
+before retrieval, and the assistant
+cites its sources or refuses.
+
+00:01:09.753 --> 00:01:12.493
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:12.493 --> 00:01:15.433
+mind map and guided tour,
+then Study this book.
+
+00:01:16.173 --> 00:01:19.113
+The full chapter, with its
+tables and its sources,
+
+00:01:19.113 --> 00:01:21.513
+is in the Solutions Architecture Handbook.

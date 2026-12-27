@@ -1,0 +1,84 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.400
+Architecture evolution and economics.
+
+00:00:03.960 --> 00:00:07.500
+Change is cheapest when it is
+incremental, reversible and measured.
+
+00:00:08.270 --> 00:00:10.410
+Here is the chapter at a glance.
+
+00:00:10.730 --> 00:00:15.570
+At its center, four parts: modernization
+and migration, architecture
+
+00:00:15.570 --> 00:00:19.150
+economics and sourcing,
+sustainable evolution and roadmaps,
+
+00:00:19.150 --> 00:00:22.870
+and a worked example that modernizes
+a legacy order capability.
+
+00:00:23.310 --> 00:00:28.890
+In short, evolutionary architecture makes
+the cost of change visible and manageable.
+
+00:00:29.710 --> 00:00:34.570
+The key ideas: old and new can
+coexist when each slice has one
+
+00:00:34.570 --> 00:00:37.710
+authoritative writer, and options
+are compared on multi-year
+
+00:00:37.710 --> 00:00:41.970
+cost, risk, reversibility and
+exit, not on license price.
+
+00:00:42.730 --> 00:00:45.790
+A question from the chapter
+review: why is a single
+
+00:00:45.790 --> 00:00:49.030
+replacement release usually
+the riskiest way to modernize?
+
+00:00:49.030 --> 00:00:50.010
+Think about it.
+
+00:00:50.010 --> 00:00:52.930
+It concentrates integration
+and cutover risk in one window,
+
+00:00:52.930 --> 00:00:56.230
+and leaves a long gap before
+the first real evidence.
+
+00:00:56.430 --> 00:00:59.690
+The chapter review has more
+questions, answered in Appendix L.
+
+00:01:00.279 --> 00:01:02.939
+To see it applied, the
+worked example replaces
+
+00:01:02.939 --> 00:01:05.839
+an old order system one slice at a time.
+
+00:01:05.859 --> 00:01:08.799
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:08.859 --> 00:01:11.699
+mind map and guided tour,
+then Study this book.
+
+00:01:12.369 --> 00:01:15.309
+The full chapter, with its
+tables and its sources,
+
+00:01:15.309 --> 00:01:17.709
+is in the Solutions Architecture Handbook.
