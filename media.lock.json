@@ -1,0 +1,604 @@
+{
+  "schema": "mediaforge.media-lock/1",
+  "videos": [
+    {
+      "id": "en/ch01-architecture-requirements",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch01-architecture-requirements.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 1, Architecture Requirements",
+      "seconds": 83.8,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch01-architecture-requirements.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch01-architecture-requirements.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch01-architecture-requirements.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch01-architecture-requirements.mp3"
+      },
+      "sha256": {
+        "mp4": "8372fd9d54bccb312645c6da654dcdbddbe1cb9be6212ced5d1cc75723de85df",
+        "poster": "2c45cae1cf1990602d0ba32bb620e477aafd73a73bd08a21b12b9c7c81ed45dd",
+        "vtt": "aef64715d184e6ed60c3637bd0e319e92b9e52d130112e7febee1aa5998198fd",
+        "mp3": "b42b1d1b8b61c98abce87a599fc1af6f77119f8c80cfa5ec922cbf610da487f2"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 6983546,
+        "poster": 99556,
+        "vtt": 2160,
+        "mp3": 974172
+      },
+      "published": "2026-12-27T00:37:52+00:00"
+    },
+    {
+      "id": "en/ch02-architecture-principles",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch02-architecture-principles.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 2, Architecture Principles",
+      "seconds": 86.0,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch02-architecture-principles.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch02-architecture-principles.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch02-architecture-principles.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch02-architecture-principles.mp3"
+      },
+      "sha256": {
+        "mp4": "7feb4cabfdd2f86aab5aae407251f6a7dfcb60ac0c0513aef690806dcc1d9685",
+        "poster": "7a84cdb0e9411b42fbd5735e8d987f1f1df1587b0dfcaf2f7ffed0d5fbabb3b2",
+        "vtt": "315024e63baad6ec04fa9f8cf63ad0d1395c1100168de99942879ee32ff2ea49",
+        "mp3": "c631b0dce410f05bac7998a5bd4ce82ba40c2000fa810294c0936b739eea1847"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7478474,
+        "poster": 92743,
+        "vtt": 2302,
+        "mp3": 1000501
+      },
+      "published": "2026-12-27T00:38:01+00:00"
+    },
+    {
+      "id": "en/ch03-architecture-decisions",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch03-architecture-decisions.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 3, Architecture Decisions",
+      "seconds": 89.9,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch03-architecture-decisions.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch03-architecture-decisions.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch03-architecture-decisions.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch03-architecture-decisions.mp3"
+      },
+      "sha256": {
+        "mp4": "bd68173f57ec2698e27e1af901471acdd7d286b2497fa23a40871ce06d40cc09",
+        "poster": "4af40ddd03161fb3666ae177b76d7e8160b01d94fa01c77f2b91bd42ffc06442",
+        "vtt": "dd2cbc47dc024d09999eb33cda4bdc06fa0dd46ae86c0b4ba835daa4b7524a6b",
+        "mp3": "da6443bcd6a6231bfc0c15dbc4db2315a36a84d2fb90b5eb2d7f054b4ad6bcd3"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7752247,
+        "poster": 97077,
+        "vtt": 2338,
+        "mp3": 1047834
+      },
+      "published": "2026-12-27T00:38:07+00:00"
+    },
+    {
+      "id": "en/ch04-architecture-governance",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch04-architecture-governance.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 4, Architecture Governance",
+      "seconds": 87.1,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch04-architecture-governance.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch04-architecture-governance.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch04-architecture-governance.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch04-architecture-governance.mp3"
+      },
+      "sha256": {
+        "mp4": "9807f56c50cccb364e29f11d9751850e22ee2947dd68e34f718360108e330c8b",
+        "poster": "4a400811416e4a25f341acf7abfe6cf41c09d11937aa837166a10cd767bc0ed4",
+        "vtt": "e6a92486f831e48d8efffdbb62060a9ac0ca8b936ca9499278bd8306ffcf18d5",
+        "mp3": "fddd0fe586b78fff04a8aedd9557e10e306d7ebc3d69c68b2d47e9d50b4d6a86"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7484362,
+        "poster": 97409,
+        "vtt": 2258,
+        "mp3": 1013354
+      },
+      "published": "2026-12-27T00:38:16+00:00"
+    },
+    {
+      "id": "en/ch05-architecture-documentation",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch05-architecture-documentation.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 5, Architecture Documentation",
+      "seconds": 81.1,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch05-architecture-documentation.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch05-architecture-documentation.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch05-architecture-documentation.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch05-architecture-documentation.mp3"
+      },
+      "sha256": {
+        "mp4": "39d3e3df8d2935b5890f0fb732c7fa9f73676440df3a497d8c73691528f295fd",
+        "poster": "b60ad2b3bc93286ee4f39b2539c924b34b8fcadcf58c5554efa10e59ab0e9ae8",
+        "vtt": "014e2dc6f42868406664bb5d42e88d7ffbaabeaf030bc3f80c6e9e51abdd838c",
+        "mp3": "e51c009658c20c9f7f4b8e61fe79be131b6441ebe6c8da72fa915dec7b9ba478"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7626010,
+        "poster": 104455,
+        "vtt": 1994,
+        "mp3": 941572
+      },
+      "published": "2026-12-27T00:38:22+00:00"
+    },
+    {
+      "id": "en/ch06-architecture-evaluation",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch06-architecture-evaluation.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 6, Architecture Evaluation",
+      "seconds": 84.3,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch06-architecture-evaluation.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch06-architecture-evaluation.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch06-architecture-evaluation.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch06-architecture-evaluation.mp3"
+      },
+      "sha256": {
+        "mp4": "6a8252e15a322c7804ec3f9911105ced06fb474cb6ede68254be47d5bb8cbd6c",
+        "poster": "99c4e060be8c4d8e0f9602c05fb343df4868528d03ad04c0ae69e74f158c580c",
+        "vtt": "ddf176f66d00388aa341ed7e87f8764baf34762cd012aad6d6b7ab7376c1a0eb",
+        "mp3": "cf689bfcc05394a06e9e39ee8aadec277154abf804531509424ca32d11004f5b"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7998265,
+        "poster": 95506,
+        "vtt": 2149,
+        "mp3": 979499
+      },
+      "published": "2026-12-27T00:38:29+00:00"
+    },
+    {
+      "id": "en/ch07-solutions-architecture-artifacts",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch07-solutions-architecture-artifacts.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 7, Solutions Architecture Artifacts",
+      "seconds": 78.1,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch07-solutions-architecture-artifacts.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch07-solutions-architecture-artifacts.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch07-solutions-architecture-artifacts.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch07-solutions-architecture-artifacts.mp3"
+      },
+      "sha256": {
+        "mp4": "5738ac24f2abc19be0bd9ffca49f15d35ebb9628538d79508a4d070f27406a5c",
+        "poster": "bf701d11b0b39cb6c5b67f2cd0d72a5c2bacd2bd0e9b178626fa1ccd0996bcee",
+        "vtt": "5e4285e94cf3957ba2816eb2aaf0c9b7549b64cc085c0a08ebbf14c89553f909",
+        "mp3": "91383f731b314e3a04a1926e1ddd05c73ae3d3efc32d827de5f491f212ad2829"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7513765,
+        "poster": 104485,
+        "vtt": 2002,
+        "mp3": 905843
+      },
+      "published": "2026-12-27T00:38:37+00:00"
+    },
+    {
+      "id": "en/ch08-architecture-frameworks-methods-and-standards",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch08-architecture-frameworks-methods-and-standards.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 8, Architecture Frameworks, Methods and Standards",
+      "seconds": 80.4,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch08-architecture-frameworks-methods-and-standards.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch08-architecture-frameworks-methods-and-standards.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch08-architecture-frameworks-methods-and-standards.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch08-architecture-frameworks-methods-and-standards.mp3"
+      },
+      "sha256": {
+        "mp4": "30408f1e818d1b4c1509b2b801d56dca6118b21cc56ffed9c2b802b6a75de7e2",
+        "poster": "86ac78b4455979f8f454df6bcbb2e368b339f5aa28d0e697430f015d445233de",
+        "vtt": "ff02c76c8e7774d15272cf316abf9edd194ea065b8c64980193a34b23e41aaac",
+        "mp3": "337e35d11b39dc59fe05255887c2fd335e943c51008a0616209ea8ac086b3822"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7374990,
+        "poster": 122937,
+        "vtt": 2095,
+        "mp3": 932815
+      },
+      "published": "2026-12-27T00:38:56+00:00"
+    },
+    {
+      "id": "en/ch09-data-architecture",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch09-data-architecture.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 9, Data Architecture",
+      "seconds": 77.4,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch09-data-architecture.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch09-data-architecture.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch09-data-architecture.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch09-data-architecture.mp3"
+      },
+      "sha256": {
+        "mp4": "16b6a09d93caea173261df127e957edfcec1c56264687ec57952cac2ee0c24e4",
+        "poster": "0b0acc8c82244648bed0332ed255b397adba4ca7b3ebeea4d3becae8d6e31ea4",
+        "vtt": "1275c35973d8368df0e435d23b16ffe7efb326b861933347e44a687968d375fd",
+        "mp3": "1f17c2b22a2f25cd852a0167c5523131fac1530280ad83fdb7fb06976c622eb8"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7806276,
+        "poster": 87411,
+        "vtt": 2006,
+        "mp3": 897050
+      },
+      "published": "2026-12-27T00:39:04+00:00"
+    },
+    {
+      "id": "en/ch10-integration-architecture",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch10-integration-architecture.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 10, Integration Architecture",
+      "seconds": 82.1,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch10-integration-architecture.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch10-integration-architecture.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch10-integration-architecture.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch10-integration-architecture.mp3"
+      },
+      "sha256": {
+        "mp4": "c22444c26d50b80c724c866803a622d2cc0b7e05829282759da786f8749c5605",
+        "poster": "fef7fd8a5f049a1d4b22df3bcad91b7ddb07eecc5008371fb0993fb3d0d06709",
+        "vtt": "a4d0ced65926574192120c47a3f688ec72652377f072921382489b9f1854dafb",
+        "mp3": "2edc1c00897630ff54e7ef1da98940d4b969400e5ca24eac77ba1910e24a7c14"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7562869,
+        "poster": 97352,
+        "vtt": 2111,
+        "mp3": 953483
+      },
+      "published": "2026-12-27T00:39:11+00:00"
+    },
+    {
+      "id": "en/ch11-application-architecture",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch11-application-architecture.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 11, Application Architecture",
+      "seconds": 73.9,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch11-application-architecture.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch11-application-architecture.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch11-application-architecture.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch11-application-architecture.mp3"
+      },
+      "sha256": {
+        "mp4": "0c6c4b53a0ac10e2c755484178d2e48cc0edb2cf0aa4743525553544109d0876",
+        "poster": "1c45698a59e0a6fca39cf7cd5ae01662ddfc63804f114e93f18e24c79e35ef07",
+        "vtt": "1b1d7af9f5bffa4f93074a56f58f99054316fa798ae47744103174f0e2307e9a",
+        "mp3": "519afdbd0b5215900ebd9f56eb829aad737c391ee3874ea20013723c1421572f"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7484714,
+        "poster": 96525,
+        "vtt": 1965,
+        "mp3": 855054
+      },
+      "published": "2026-12-27T00:39:19+00:00"
+    },
+    {
+      "id": "en/ch12-infrastructure-and-cloud-architecture",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch12-infrastructure-and-cloud-architecture.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 12, Infrastructure and Cloud Architecture",
+      "seconds": 84.1,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch12-infrastructure-and-cloud-architecture.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch12-infrastructure-and-cloud-architecture.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch12-infrastructure-and-cloud-architecture.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch12-infrastructure-and-cloud-architecture.mp3"
+      },
+      "sha256": {
+        "mp4": "153966abb5530f13e22d6b2e92aab2383b17c316be35d3b74a4b1e10e0b905a7",
+        "poster": "df367885c550b4a2a4352dc0e2531bb862e6c100713254a7f603bbe71fd93134",
+        "vtt": "e69b8714c60dad9bc88fcfda258fa98deec622e0e8d920b60d2ec40e4ed2742b",
+        "mp3": "399d7a5a1f10ca8779b48df50381c10c3c235b60989c35f8577d98496b62a346"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 8054722,
+        "poster": 109057,
+        "vtt": 2060,
+        "mp3": 977633
+      },
+      "published": "2026-12-27T00:39:26+00:00"
+    },
+    {
+      "id": "en/ch13-security-architecture",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch13-security-architecture.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 13, Security Architecture",
+      "seconds": 78.8,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch13-security-architecture.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch13-security-architecture.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch13-security-architecture.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch13-security-architecture.mp3"
+      },
+      "sha256": {
+        "mp4": "06ee72ff8bdde39e151f0e097f06ca9f004d560b39db6e953808b94f05e3bdff",
+        "poster": "5e519de11b365c864df501611484e44b7cafdc576886abe45e84c039cd6e2fc5",
+        "vtt": "d5b000ac6a86b503ed6b43bb192452f992ef2cf4dc853f765564ee3b511741f9",
+        "mp3": "f25dfa444eaca3206e87696ac7b5a22b766cd155192e2329aadcb57d8c874913"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 6770900,
+        "poster": 99198,
+        "vtt": 2073,
+        "mp3": 914296
+      },
+      "published": "2026-12-27T00:39:33+00:00"
+    },
+    {
+      "id": "en/ch14-observability-reliability-and-sre",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch14-observability-reliability-and-sre.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 14, Observability, Reliability and SRE",
+      "seconds": 86.2,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch14-observability-reliability-and-sre.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch14-observability-reliability-and-sre.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch14-observability-reliability-and-sre.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch14-observability-reliability-and-sre.mp3"
+      },
+      "sha256": {
+        "mp4": "cf7f379c59df059d2ab806a21de96fc62f93b86973d96e1e0184e4f047882940",
+        "poster": "0f269a0ffcb9e4f8b2746ec7c6d8083c3e61b8a75cb24af46a67f5e3009168e4",
+        "vtt": "5dac40552e0d92c64f5d22aba7ce9c7b738587d9adf158523eafeda454609f1a",
+        "mp3": "fb20fded4bf6556b98c60880b88a0ae788bc276a088f39c02d696e7e316cf175"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 8029872,
+        "poster": 106964,
+        "vtt": 2122,
+        "mp3": 1003648
+      },
+      "published": "2026-12-27T00:39:40+00:00"
+    },
+    {
+      "id": "en/ch15-deployment-and-operations",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch15-deployment-and-operations.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 15, Deployment and Operations",
+      "seconds": 76.1,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch15-deployment-and-operations.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch15-deployment-and-operations.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch15-deployment-and-operations.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch15-deployment-and-operations.mp3"
+      },
+      "sha256": {
+        "mp4": "9ebf01742d9f38cf28e552748fa2e5a291aa92e93bf04bca2fedb51f4e14eeb4",
+        "poster": "173978fca25a573ff35a6da0caf999e1562fa9da4d7e2a0c73a38da7475595c8",
+        "vtt": "d1297ae7a21a87b7606ddb7e85f6279e2c326713aba6fbc4e6b68fbe6b793e62",
+        "mp3": "c2fc498a82b90be4c73c58c4e5d938b3deffbe3b6960f125bc411e7319f3a027"
+      },
+      "script_commit": "0b55f402acff604514ac2898daa3d569d9f10194",
+      "bytes": {
+        "mp4": 6857688,
+        "poster": 102646,
+        "vtt": 2070,
+        "mp3": 881699
+      },
+      "published": "2026-12-27T00:39:47+00:00"
+    },
+    {
+      "id": "en/ch16-testing-and-quality-verification",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch16-testing-and-quality-verification.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 16, Testing and Quality Verification",
+      "seconds": 78.4,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch16-testing-and-quality-verification.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch16-testing-and-quality-verification.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch16-testing-and-quality-verification.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch16-testing-and-quality-verification.mp3"
+      },
+      "sha256": {
+        "mp4": "cc3eadb2ec9883582dc3e6b954f336288f120301ac51e0c3b419103d9bb35ace",
+        "poster": "5e9e01ff8511e36d6e469b3d1649a3b0f80dda4c7a01a7a9770de9914bad1dba",
+        "vtt": "62ad1c1671d4c1b9776b32bb1192cef67d2b8e8803bdd8eca705c83e59d0d21f",
+        "mp3": "5d214e8c90d08a592b4cc07d64baea3a09254feff57678006394c75feec1c28a"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7654072,
+        "poster": 103466,
+        "vtt": 2054,
+        "mp3": 908978
+      },
+      "published": "2026-12-27T00:39:54+00:00"
+    },
+    {
+      "id": "en/ch17-platform-architecture",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch17-platform-architecture.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 17, Platform Architecture",
+      "seconds": 74.2,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch17-platform-architecture.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch17-platform-architecture.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch17-platform-architecture.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch17-platform-architecture.mp3"
+      },
+      "sha256": {
+        "mp4": "c2928fd92260783d0781df4dd416b785d4d487d5eab52b2adfa31c92fe6afdf0",
+        "poster": "d5b3d132ca908352e314f67089ed9bbd87187a9266ce8418432eec398726ee38",
+        "vtt": "2d7bb922c6bd632578bec2b2c9c439b48297c7b45a79bae4733860b7a68c5123",
+        "mp3": "6c4595e18c8f16996807dc87104a83cb0cb281bc5ba3f4f4903f7aa11a456894"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7445258,
+        "poster": 95766,
+        "vtt": 1962,
+        "mp3": 858812
+      },
+      "published": "2026-12-27T00:40:10+00:00"
+    },
+    {
+      "id": "en/ch18-architecture-evolution-and-economics",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch18-architecture-evolution-and-economics.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 18, Architecture Evolution and Economics",
+      "seconds": 79.0,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch18-architecture-evolution-and-economics.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch18-architecture-evolution-and-economics.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch18-architecture-evolution-and-economics.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch18-architecture-evolution-and-economics.mp3"
+      },
+      "sha256": {
+        "mp4": "6cb3c3a97aa3dce76c920c3495f2c42112cad311e9fa9f651fd9ad0edd04077b",
+        "poster": "08a7953cd567e9cb44bea4c76175459a1921ae20987e2f2e21b6a6f1423a63d5",
+        "vtt": "f4a4ea2e61a542aaf30fd6056c2374e0859a650838d15fdc5166882c965d1235",
+        "mp3": "ebc929386a6d1c845f3cfe8947e90695a2afc64cff1e74c495ea07713e241e60"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7811722,
+        "poster": 111138,
+        "vtt": 1959,
+        "mp3": 916819
+      },
+      "published": "2026-12-27T00:40:18+00:00"
+    },
+    {
+      "id": "en/ch19-ai-and-machine-learning-architecture",
+      "subject": {
+        "kind": "chapter",
+        "source": "manuscript/chapters/ch19-ai-and-machine-learning-architecture.qmd"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: chapter 19, AI and Machine Learning Architecture",
+      "seconds": 82.8,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch19-ai-and-machine-learning-architecture.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch19-ai-and-machine-learning-architecture.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch19-ai-and-machine-learning-architecture.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-ch19-ai-and-machine-learning-architecture.mp3"
+      },
+      "sha256": {
+        "mp4": "950162230175e04f40355c39b7054d7c46bb88226b47dcd578038a96e4a5a7d5",
+        "poster": "d051be6b8ec0f53778b107c9919ab2c4fd94445a9c6c6e9cd90183fd9d9baf32",
+        "vtt": "d6b08d4eb935d84398955d2aebf1790b161dc6f032c0ef95fc2a0a2905db5e1f",
+        "mp3": "d6f2ce7e42b84dbdb98e45d2adbb654dc71f7d65a8147c8a3915aa6c1e917c99"
+      },
+      "script_commit": "fc434cafcd81ba39d57d4314a0ca0d526da3fdbb",
+      "bytes": {
+        "mp4": 7174369,
+        "poster": 113879,
+        "vtt": 2139,
+        "mp3": 962586
+      },
+      "published": "2026-12-27T00:40:33+00:00"
+    },
+    {
+      "id": "en/overview",
+      "subject": {
+        "kind": "overview"
+      },
+      "language": "en",
+      "title": "Solutions Architecture Handbook: overview",
+      "seconds": 120.2,
+      "files": {
+        "mp4": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-overview.mp4",
+        "poster": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-overview.jpg",
+        "vtt": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-overview.vtt",
+        "mp3": "https://github.com/cesarcastrocuba/handbook-solutions-architecture/releases/download/v6.13.0/en-overview.mp3"
+      },
+      "sha256": {
+        "mp4": "f3d61b163bb16eafbedb1113944b620c62f3691595c02d1879fa1b7d7e438bef",
+        "poster": "2dc29cc9e87b8fda8116c7b5974c8b111b2bf22aecf79b0007a9404ef3de035c",
+        "vtt": "a5a86fbe0fe8fb8764f80a416d0cc81a90bfa8da24bb8862b2371460db9ca213",
+        "mp3": "5acc50a62f4b03c7a0a3b1c12d6fe8eac4a611935bfc1fb406b8c5704ea7fc22"
+      },
+      "script_commit": "8610faefbddaeacffbf4dd3f090c28bed99f371d",
+      "bytes": {
+        "mp4": 5079071,
+        "poster": 125963,
+        "vtt": 3047,
+        "mp3": 1411120
+      },
+      "published": "2026-12-27T00:40:48+00:00"
+    }
+  ]
+}
