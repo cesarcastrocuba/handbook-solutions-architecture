@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:02.800
+Security architecture.
+
+00:00:03.000 --> 00:00:05.940
+Security is designed
+against specific threats and
+
+00:00:05.940 --> 00:00:08.800
+proven with evidence in
+the deployed topology.
+
+00:00:09.510 --> 00:00:11.230
+Here is the chapter at a glance.
+
+00:00:11.430 --> 00:00:14.250
+At its center, three levels
+of verification: basic
+
+00:00:14.250 --> 00:00:16.830
+for any web application,
+standard for most business
+
+00:00:16.830 --> 00:00:19.390
+applications, and advanced
+for critical systems.
+
+00:00:20.830 --> 00:00:24.510
+In short, security architecture
+starts with assets,
+
+00:00:24.510 --> 00:00:27.990
+trust boundaries, threat
+actors and misuse paths.
+
+00:00:28.370 --> 00:00:31.730
+The key ideas: authorization
+is where most serious access
+
+00:00:31.730 --> 00:00:35.270
+failures happen, and an accountable
+owner accepts residual risk.
+
+00:00:35.270 --> 00:00:37.270
+Ten sections cover it.
+
+00:00:37.747 --> 00:00:40.127
+A question from the chapter review: how
+
+00:00:40.127 --> 00:00:42.647
+much threat modeling
+does a change justify?
+
+00:00:42.827 --> 00:00:43.667
+Think about it.
+
+00:00:43.667 --> 00:00:45.267
+Depth follows the change.
+
+00:00:45.487 --> 00:00:49.487
+A change inside one trust boundary
+gets a light review, a new interface
+
+00:00:49.487 --> 00:00:53.687
+a workshop, and a high-impact
+design a full attack-tree study.
+
+00:00:53.927 --> 00:00:57.487
+The chapter review has more
+questions, answered in Appendix L.
+
+00:00:58.077 --> 00:01:01.777
+To see it applied, the worked
+example protects a partner interface
+
+00:01:01.777 --> 00:01:05.337
+against credential theft,
+replay and cross-tenant access.
+
+00:01:05.737 --> 00:01:08.457
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:08.457 --> 00:01:11.417
+mind map and guided tour,
+then Study this book.
+
+00:01:12.138 --> 00:01:15.078
+The full chapter, with its
+tables and its sources,
+
+00:01:15.078 --> 00:01:17.478
+is in the Solutions Architecture Handbook.

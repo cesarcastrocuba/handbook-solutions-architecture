@@ -1,0 +1,132 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:04.520
+A solution rarely fails
+because of one bad technology.
+
+00:00:04.780 --> 00:00:08.420
+It fails because nobody wrote
+down what it had to achieve, why
+
+00:00:08.420 --> 00:00:12.000
+it was designed that way, or how
+anyone would know it was ready.
+
+00:00:12.750 --> 00:00:16.430
+The Solutions Architecture Handbook
+is a practitioner reference for
+
+00:00:16.430 --> 00:00:21.010
+designing, evaluating, documenting
+and governing solution architectures.
+
+00:00:21.430 --> 00:00:23.870
+It is written to be
+consulted during real design
+
+00:00:23.870 --> 00:00:27.150
+work and reviews, not
+read once and forgotten.
+
+00:00:28.052 --> 00:00:31.392
+Solutions architecture sits
+between two neighbours.
+
+00:00:31.392 --> 00:00:34.912
+Enterprise architecture looks at
+the whole organization over years.
+
+00:00:35.212 --> 00:00:38.092
+Software architecture
+looks inside one system.
+
+00:00:38.332 --> 00:00:41.672
+A solution spans several
+systems and teams, over months
+
+00:00:41.672 --> 00:00:44.712
+to a few years, and that
+is the focus of this book.
+
+00:00:45.452 --> 00:00:49.212
+It starts with how architecture
+is practised: requirements,
+
+00:00:49.212 --> 00:00:52.912
+principles, decisions, governance,
+documentation and evaluation.
+
+00:00:53.252 --> 00:00:56.392
+Then come the technical
+domains: data, integration,
+
+00:00:56.412 --> 00:00:59.592
+application, infrastructure
+and cloud, and security.
+
+00:00:59.772 --> 00:01:03.432
+Then operation and verification,
+and finally platforms,
+
+00:01:03.532 --> 00:01:05.792
+evolution and economics,
+and artificial intelligence.
+
+00:01:06.593 --> 00:01:09.253
+The thread through every
+chapter is evidence.
+
+00:01:09.573 --> 00:01:12.273
+Turn business needs into
+measurable requirements.
+
+00:01:12.473 --> 00:01:16.313
+Compare alternatives with explicit
+criteria and record the decision.
+
+00:01:16.753 --> 00:01:18.893
+Review a design and decide,
+on evidence, whether
+
+00:01:18.893 --> 00:01:21.753
+it is ready to build, release or operate.
+
+00:01:21.913 --> 00:01:24.353
+Every chapter ends with
+a review checklist.
+
+00:01:25.051 --> 00:01:29.791
+Examples share one online checkout,
+with order, inventory, payment
+
+00:01:29.791 --> 00:01:32.971
+and notification services, five
+hundred orders per second at
+
+00:01:32.971 --> 00:01:37.271
+peak, and one rule above all: no
+customer is ever charged twice.
+
+00:01:38.031 --> 00:01:41.091
+It is written first for
+solutions architects, and also
+
+00:01:41.091 --> 00:01:44.391
+for the engineers who build
+and run the solution, and for
+
+00:01:44.391 --> 00:01:47.171
+the managers who need to ask
+the right review questions.
+
+00:01:48.091 --> 00:01:51.811
+The handbook is free to read
+online, and it has two companions:
+
+00:01:51.951 --> 00:01:54.991
+the Software and the Enterprise
+Architecture Handbooks.
+
+00:01:55.391 --> 00:01:58.871
+This voice was generated with
+artificial intelligence from my own.

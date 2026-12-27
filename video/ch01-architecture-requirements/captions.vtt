@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:02.960
+Architecture requirements.
+
+00:00:03.160 --> 00:00:06.060
+The quality of an architecture
+is bounded by the quality of its
+
+00:00:06.060 --> 00:00:09.440
+requirements: a requirement earns
+its place only when it names
+
+00:00:09.440 --> 00:00:12.800
+the outcome, the conditions,
+the measure and the evidence.
+
+00:00:13.660 --> 00:00:15.780
+Here is the chapter at a glance.
+
+00:00:16.020 --> 00:00:20.002
+At its center, a latency budget for
+a two-second acknowledgment: two
+
+00:00:20.002 --> 00:00:23.700
+hundred milliseconds for the edge,
+two hundred and fifty for the checkout
+
+00:00:23.700 --> 00:00:27.760
+API, two hundred for the order store
+write, and the rest as headroom.
+
+00:00:28.000 --> 00:00:32.340
+In short, requirements are the
+inputs that justify every decision.
+
+00:00:32.700 --> 00:00:36.680
+The key ideas: a quality attribute
+becomes testable as a six-part
+
+00:00:36.680 --> 00:00:41.000
+scenario, and every constraint is
+recorded with its source and owner.
+
+00:00:41.320 --> 00:00:42.960
+Six sections build it up.
+
+00:00:43.530 --> 00:00:45.850
+A question from the
+chapter review: what turns
+
+00:00:45.850 --> 00:00:48.550
+highly available into
+a testable requirement?
+
+00:00:48.730 --> 00:00:49.730
+Think about it.
+
+00:00:49.730 --> 00:00:54.290
+A quality attribute scenario: a
+source, a stimulus, an environment,
+
+00:00:54.290 --> 00:00:57.590
+an artifact, a response, and
+a measure for that response.
+
+00:00:57.690 --> 00:01:01.110
+The chapter review has more
+questions, answered in Appendix L.
+
+00:01:01.709 --> 00:01:05.809
+To see it applied, the worked
+example turns an always-on checkout
+
+00:01:05.809 --> 00:01:10.409
+into an acceptance contract, with
+budgets, and tests under zone loss.
+
+00:01:10.729 --> 00:01:13.449
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:13.449 --> 00:01:16.389
+mind map and guided tour,
+then Study this book.
+
+00:01:17.140 --> 00:01:20.080
+The full chapter, with its
+tables and its sources,
+
+00:01:20.080 --> 00:01:22.480
+is in the Solutions Architecture Handbook.

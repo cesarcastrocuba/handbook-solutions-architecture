@@ -1,0 +1,104 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:02.620
+Architecture principles.
+
+00:00:02.940 --> 00:00:05.740
+A principle is a durable
+decision preference, with a
+
+00:00:05.740 --> 00:00:08.460
+rationale, observable
+consequences and an exception
+
+00:00:08.460 --> 00:00:11.640
+route; without them, it is
+a slogan that teams ignore.
+
+00:00:12.370 --> 00:00:14.490
+Here is the chapter at a glance.
+
+00:00:14.790 --> 00:00:19.170
+At its center, a choice: how much
+structure does each principle earn?
+
+00:00:19.570 --> 00:00:22.670
+Full anatomy for every principle
+when several teams depend
+
+00:00:22.670 --> 00:00:26.330
+on them, only for binding
+principles when most decisions are
+
+00:00:26.330 --> 00:00:30.230
+local, or no published principles
+for a single delivery team.
+
+00:00:30.430 --> 00:00:32.810
+In short, a principle
+is a durable preference
+
+00:00:32.810 --> 00:00:35.990
+for making decisions, not
+an unconditional rule.
+
+00:00:36.150 --> 00:00:39.170
+The key idea: a principle
+needs a guardrail, such as
+
+00:00:39.170 --> 00:00:42.330
+a dependency check, that
+makes compliance observable.
+
+00:00:42.750 --> 00:00:44.450
+Sixteen sections cover it.
+
+00:00:44.970 --> 00:00:47.430
+A question from the
+chapter review: when two
+
+00:00:47.430 --> 00:00:49.870
+principles conflict,
+how do you resolve it?
+
+00:00:49.870 --> 00:00:50.930
+Think about it.
+
+00:00:50.970 --> 00:00:54.130
+Revise the principle if it
+is too absolute, grant a
+
+00:00:54.130 --> 00:00:57.250
+time-bound exception for
+one justified case, or make
+
+00:00:57.250 --> 00:01:00.350
+a bounded compromise when
+both outcomes are mandatory.
+
+00:01:00.530 --> 00:01:04.570
+The chapter review has more
+questions, answered in Appendix L.
+
+00:01:05.092 --> 00:01:08.532
+To see it applied, the worked
+example writes principles for a
+
+00:01:08.532 --> 00:01:12.692
+payments platform, with an exception
+that expires during a migration.
+
+00:01:12.912 --> 00:01:15.632
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:15.632 --> 00:01:18.592
+mind map and guided tour,
+then Study this book.
+
+00:01:19.333 --> 00:01:22.273
+The full chapter, with its
+tables and its sources,
+
+00:01:22.273 --> 00:01:24.673
+is in the Solutions Architecture Handbook.

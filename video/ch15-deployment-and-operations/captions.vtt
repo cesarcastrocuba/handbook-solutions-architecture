@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.000
+Deployment and operations.
+
+00:00:03.320 --> 00:00:05.460
+Safe change comes from
+small, reversible releases
+
+00:00:05.460 --> 00:00:08.240
+with clear evidence, not
+from heavier approval.
+
+00:00:08.990 --> 00:00:11.110
+Here is the chapter at a glance.
+
+00:00:11.430 --> 00:00:15.750
+At its center, how many environments
+a delivery path needs: ephemeral
+
+00:00:15.750 --> 00:00:19.790
+previews plus one production-like
+environment, the classic four, or
+
+00:00:19.790 --> 00:00:23.370
+production plus a shared pre-production,
+depending on the risk of the change.
+
+00:00:23.670 --> 00:00:26.450
+In short, deployment
+architecture decides how changes
+
+00:00:26.450 --> 00:00:29.910
+reach production safely
+and how teams reverse them.
+
+00:00:29.990 --> 00:00:33.490
+The key idea: a deployed
+service is not an operable one.
+
+00:00:33.490 --> 00:00:34.990
+Six sections cover it.
+
+00:00:35.463 --> 00:00:38.423
+A question from the chapter review:
+when should a change be exposed
+
+00:00:38.423 --> 00:00:42.283
+through a release flag, a canary,
+or deploy-time configuration?
+
+00:00:42.583 --> 00:00:43.543
+Think about it.
+
+00:00:43.723 --> 00:00:46.843
+A flag when the change must
+ship before it is visible,
+
+00:00:47.063 --> 00:00:49.823
+a canary when the risk is
+behavioral and measurable,
+
+00:00:49.983 --> 00:00:52.563
+and configuration when it
+varies per environment.
+
+00:00:52.823 --> 00:00:56.323
+The chapter review has more
+questions, answered in Appendix L.
+
+00:00:56.813 --> 00:00:59.793
+To see it applied, the worked
+example splits a column
+
+00:00:59.793 --> 00:01:03.133
+in three releases: expand,
+migrate and contract.
+
+00:01:03.273 --> 00:01:05.973
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:05.973 --> 00:01:08.693
+mind map and guided tour,
+then Study this book.
+
+00:01:09.423 --> 00:01:12.363
+The full chapter, with its
+tables and its sources,
+
+00:01:12.363 --> 00:01:14.763
+is in the Solutions Architecture Handbook.

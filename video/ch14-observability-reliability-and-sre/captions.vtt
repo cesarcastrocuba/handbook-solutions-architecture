@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:05.820
+Observability, reliability and
+site reliability engineering.
+
+00:00:05.820 --> 00:00:08.120
+Reliability is managed
+through a few user-centric
+
+00:00:08.120 --> 00:00:10.760
+objectives, not through component health.
+
+00:00:11.480 --> 00:00:13.620
+Here is the chapter at a glance.
+
+00:00:14.020 --> 00:00:18.940
+At its center, six parts: telemetry
+architecture, service-level management,
+
+00:00:18.940 --> 00:00:22.760
+incident response, reliability
+and capacity engineering, business
+
+00:00:22.760 --> 00:00:26.820
+observability, and a worked example
+with an objective that changes behavior.
+
+00:00:27.260 --> 00:00:32.200
+In short, observability infers
+internal behavior from telemetry, and
+
+00:00:32.200 --> 00:00:37.500
+reliability engineering turns business
+expectations into measurable objectives.
+
+00:00:37.840 --> 00:00:42.160
+The key ideas: page on symptoms
+that threaten the objective, and let
+
+00:00:42.160 --> 00:00:46.980
+the error budget decide when reliability
+work comes before new releases.
+
+00:00:47.880 --> 00:00:51.620
+A question from the chapter
+review: what should page a person?
+
+00:00:51.620 --> 00:00:52.600
+Think about it.
+
+00:00:52.720 --> 00:00:53.720
+Symptoms that threaten the objective.
+
+00:00:53.720 --> 00:00:57.800
+Burn-rate alerts track customer
+impact with few false alarms,
+
+00:00:57.800 --> 00:01:01.580
+while component thresholds are
+noisy and work better as tickets.
+
+00:01:01.980 --> 00:01:05.400
+The chapter review has more
+questions, answered in Appendix L.
+
+00:01:06.079 --> 00:01:09.619
+To see it applied, the worked
+example pauses risky releases
+
+00:01:09.619 --> 00:01:13.159
+when the budget is spent,
+and tests it with a game day.
+
+00:01:13.219 --> 00:01:16.079
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:16.079 --> 00:01:19.059
+mind map and guided tour,
+then Study this book.
+
+00:01:19.589 --> 00:01:22.529
+The full chapter, with its
+tables and its sources,
+
+00:01:22.529 --> 00:01:24.929
+is in the Solutions Architecture Handbook.

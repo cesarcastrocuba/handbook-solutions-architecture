@@ -1,0 +1,87 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:02.640
+Platform architecture.
+
+00:00:02.820 --> 00:00:05.340
+A platform is a product
+with users, a contract
+
+00:00:05.340 --> 00:00:08.140
+and an owner, not a
+collection of shared tools.
+
+00:00:08.900 --> 00:00:11.000
+Here is the chapter at a glance.
+
+00:00:11.120 --> 00:00:16.260
+At its center, a review checklist:
+scope justified by measured demand, an
+
+00:00:16.260 --> 00:00:21.340
+owner and a contract for each capability,
+and isolation chosen per risk class.
+
+00:00:21.700 --> 00:00:23.820
+In short, an internal platform is
+
+00:00:23.820 --> 00:00:26.380
+architecture that other
+solutions stand on.
+
+00:00:26.500 --> 00:00:28.840
+The key idea: a platform
+succeeds when teams
+
+00:00:28.840 --> 00:00:31.060
+choose it as the easiest
+correct way to work.
+
+00:00:31.060 --> 00:00:33.020
+Thirteen sections cover it.
+
+00:00:33.653 --> 00:00:36.753
+A question from the chapter review:
+when should using a platform
+
+00:00:36.753 --> 00:00:40.613
+capability be voluntary, an
+outcome mandate, or mandatory?
+
+00:00:40.813 --> 00:00:41.873
+Think about it.
+
+00:00:42.193 --> 00:00:46.233
+Voluntary when its value is unproven,
+an outcome mandate when a control is
+
+00:00:46.233 --> 00:00:50.673
+required, and mandatory when a second
+implementation would itself create risk.
+
+00:00:50.673 --> 00:00:54.493
+The chapter review has more
+questions, answered in Appendix L.
+
+00:00:55.039 --> 00:00:57.999
+To see it applied, the
+worked example cuts the time
+
+00:00:57.999 --> 00:01:00.839
+to launch a service from
+three weeks to two days.
+
+00:01:01.059 --> 00:01:04.019
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:04.019 --> 00:01:06.959
+mind map and guided tour,
+then Study this book.
+
+00:01:07.519 --> 00:01:10.459
+The full chapter, with its
+tables and its sources,
+
+00:01:10.459 --> 00:01:12.859
+is in the Solutions Architecture Handbook.

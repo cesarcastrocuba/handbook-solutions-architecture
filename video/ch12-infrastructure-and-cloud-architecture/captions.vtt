@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:03.600
+Infrastructure and cloud architecture.
+
+00:00:03.660 --> 00:00:07.220
+It maps workload requirements
+to isolation, recovery and
+
+00:00:07.220 --> 00:00:10.840
+connectivity decisions: choose the
+foundation before the products.
+
+00:00:11.430 --> 00:00:13.510
+Here is the chapter at a glance.
+
+00:00:13.750 --> 00:00:19.110
+At its center, a review checklist: shared
+responsibility mapped to owners, recovery
+
+00:00:19.110 --> 00:00:24.330
+targets that match measured exercises,
+and every environment rebuilt from code.
+
+00:00:24.610 --> 00:00:29.030
+In short, cloud architecture is
+a set of reliability, security
+
+00:00:29.030 --> 00:00:33.450
+and economic decisions, not a
+diagram of managed services.
+
+00:00:33.710 --> 00:00:37.530
+The key ideas: redundancy
+without recoverable state is not
+
+00:00:37.530 --> 00:00:41.870
+resilience, and recovery is
+proven by drills, not diagrams.
+
+00:00:42.010 --> 00:00:43.590
+Eight sections cover it.
+
+00:00:45.133 --> 00:00:48.733
+A question from the chapter
+review: how can recovery be proven?
+
+00:00:48.753 --> 00:00:49.693
+Think about it.
+
+00:00:49.693 --> 00:00:52.513
+By exercises, each proving
+something different.
+
+00:00:52.673 --> 00:00:55.653
+A restore drill proves the
+backup, a failover proves the
+
+00:00:55.653 --> 00:00:59.613
+topology, and a tabletop reviews
+plans but proves no technology.
+
+00:01:00.093 --> 00:01:03.573
+The chapter review has more
+questions, answered in Appendix L.
+
+00:01:04.253 --> 00:01:07.793
+To see it applied, the worked
+example chooses warm standby
+
+00:01:07.793 --> 00:01:11.113
+for a thirty-minute recovery,
+and proves it every quarter.
+
+00:01:11.233 --> 00:01:14.093
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:14.093 --> 00:01:16.873
+mind map and guided tour,
+then Study this book.
+
+00:01:17.423 --> 00:01:20.363
+The full chapter, with its
+tables and its sources,
+
+00:01:20.363 --> 00:01:22.763
+is in the Solutions Architecture Handbook.

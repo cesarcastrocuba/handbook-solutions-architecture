@@ -1,0 +1,96 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:02.740
+Architecture governance.
+
+00:00:03.160 --> 00:00:05.740
+Governance is a feedback
+system that allocates decision
+
+00:00:05.740 --> 00:00:09.080
+rights and produces evidence;
+if it slows every change
+
+00:00:09.080 --> 00:00:12.420
+without improving risk
+decisions, it is not governing.
+
+00:00:13.200 --> 00:00:15.200
+Here is the chapter at a glance.
+
+00:00:15.460 --> 00:00:18.600
+At its center, the review
+checklist: published decision
+
+00:00:18.600 --> 00:00:22.360
+classes, repeatable rules
+automated, every exception with an
+
+00:00:22.360 --> 00:00:26.100
+owner and an expiry, and conditions
+verified after deployment.
+
+00:00:26.340 --> 00:00:29.720
+In short, governance is a system
+of decision rights, guardrails
+
+00:00:29.720 --> 00:00:33.100
+and feedback, not a committee
+that approves every change.
+
+00:00:33.300 --> 00:00:36.980
+The key ideas: authority follows
+the scope and reversibility of a
+
+00:00:36.980 --> 00:00:40.860
+change, and governance is measured
+by cycle time, not by meeting volume.
+
+00:00:40.860 --> 00:00:42.680
+Eleven sections cover it.
+
+00:00:43.163 --> 00:00:46.423
+A question from the chapter
+review: when should a guardrail
+
+00:00:46.423 --> 00:00:50.123
+block a change, warn, or
+leave it to a drift audit?
+
+00:00:50.383 --> 00:00:51.383
+Think about it.
+
+00:00:51.563 --> 00:00:55.503
+Block when the rule is deterministic
+and the risk material; warn when
+
+00:00:55.503 --> 00:00:59.843
+context matters; audit when violations
+only appear after deployment.
+
+00:00:59.913 --> 00:01:03.943
+The chapter review has more
+questions, answered in Appendix L.
+
+00:01:04.480 --> 00:01:08.980
+To see it applied, the worked example
+takes a customer-data replica in a second
+
+00:01:08.980 --> 00:01:13.600
+region through a focused review, approved
+with conditions checked after deployment.
+
+00:01:13.940 --> 00:01:16.700
+Then practice the chapter
+with its flashcards, quiz,
+
+00:01:16.700 --> 00:01:19.660
+mind map and guided tour,
+then Study this book.
+
+00:01:20.410 --> 00:01:23.350
+The full chapter, with its
+tables and its sources,
+
+00:01:23.350 --> 00:01:25.750
+is in the Solutions Architecture Handbook.
