@@ -29,7 +29,8 @@
         "vtt": 2160,
         "mp3": 974172
       },
-      "published": "2026-12-27T00:37:52+00:00"
+      "published": "2026-12-27T00:37:52+00:00",
+      "youtube": "https://www.youtube.com/watch?v=l0lX2Ml9q-c"
     },
     {
       "id": "en/ch02-architecture-principles",
@@ -59,7 +60,8 @@
         "vtt": 2302,
         "mp3": 1000501
       },
-      "published": "2026-12-27T00:38:01+00:00"
+      "published": "2026-12-27T00:38:01+00:00",
+      "youtube": "https://www.youtube.com/watch?v=heEHJMpFtQk"
     },
     {
       "id": "en/ch03-architecture-decisions",
@@ -89,7 +91,8 @@
         "vtt": 2338,
         "mp3": 1047834
       },
-      "published": "2026-12-27T00:38:07+00:00"
+      "published": "2026-12-27T00:38:07+00:00",
+      "youtube": "https://www.youtube.com/watch?v=znuSKa22gE8"
     },
     {
       "id": "en/ch04-architecture-governance",
@@ -119,7 +122,8 @@
         "vtt": 2258,
         "mp3": 1013354
       },
-      "published": "2026-12-27T00:38:16+00:00"
+      "published": "2026-12-27T00:38:16+00:00",
+      "youtube": "https://www.youtube.com/watch?v=AOpyTgcNLrs"
     },
     {
       "id": "en/ch05-architecture-documentation",
@@ -149,7 +153,8 @@
         "vtt": 1994,
         "mp3": 941572
       },
-      "published": "2026-12-27T00:38:22+00:00"
+      "published": "2026-12-27T00:38:22+00:00",
+      "youtube": "https://www.youtube.com/watch?v=XkEPHN_sQgM"
     },
     {
       "id": "en/ch06-architecture-evaluation",
@@ -179,7 +184,8 @@
         "vtt": 2149,
         "mp3": 979499
       },
-      "published": "2026-12-27T00:38:29+00:00"
+      "published": "2026-12-27T00:38:29+00:00",
+      "youtube": "https://www.youtube.com/watch?v=KxUzRfFj1_A"
     },
     {
       "id": "en/ch07-solutions-architecture-artifacts",
@@ -209,7 +215,8 @@
         "vtt": 2002,
         "mp3": 905843
       },
-      "published": "2026-12-27T00:38:37+00:00"
+      "published": "2026-12-27T00:38:37+00:00",
+      "youtube": "https://www.youtube.com/watch?v=wiVFTRryOME"
     },
     {
       "id": "en/ch08-architecture-frameworks-methods-and-standards",
@@ -239,7 +246,8 @@
         "vtt": 2095,
         "mp3": 932815
       },
-      "published": "2026-12-27T00:38:56+00:00"
+      "published": "2026-12-27T00:38:56+00:00",
+      "youtube": "https://www.youtube.com/watch?v=rj8tFM02PdQ"
     },
     {
       "id": "en/ch09-data-architecture",
@@ -269,7 +277,8 @@
         "vtt": 2006,
         "mp3": 897050
       },
-      "published": "2026-12-27T00:39:04+00:00"
+      "published": "2026-12-27T00:39:04+00:00",
+      "youtube": "https://www.youtube.com/watch?v=jzZioEoZpWU"
     },
     {
       "id": "en/ch10-integration-architecture",
@@ -598,7 +607,8 @@
         "vtt": 3047,
         "mp3": 1411120
       },
-      "published": "2026-12-27T00:40:48+00:00"
+      "published": "2026-12-27T00:40:48+00:00",
+      "youtube": "https://www.youtube.com/watch?v=qQMQDTbs8DM"
     }
   ],
   "links": {
