@@ -691,3 +691,5 @@ During a migration, the legacy billing system must keep writing to a shared tabl
 - The Open Group (2022), *The TOGAF Standard* — structure of architecture principles (statement, rationale, implications).
 - Hohpe (2020), *The Software Architect Elevator* — principles, decisions and organizational context.
 - Richards and Ford (2025), *Fundamentals of Software Architecture* — architecture characteristics and trade-offs.
+- Section 2.5 in the data trilogy: *Data Governance Handbook*, [Section 3.2, Owners, Stewards and Custodians]({DG:3.2}).
+- Section 2.8 in the data trilogy: *Data Governance Handbook*, [Section 10.1, Privacy Principles and Lawful Basis]({DG:10.1}); *Data Engineering Handbook*, [Section 16.2, Masking and Tokenization Implemented]({DE:16.2}).

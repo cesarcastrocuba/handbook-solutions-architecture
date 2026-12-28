@@ -788,3 +788,4 @@ Infrastructure is defined as code, replication lag is monitored against the RPO,
 - Section 12.4 in the security trilogy: *Security Architecture Handbook*, [Chapter 21, Cyber Resilience Architecture]({SEC:21}); *Detection and Incident Response Handbook*, [Chapter 12, Triage, Investigation and Case Management]({DIR:12}) and [Chapter 15, Containment, Eradication and Recovery]({DIR:15}).
 - Section 12.5 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 16, Infrastructure as Code Security]({SSD:16}).
 - Section 12.6 in the security trilogy: *Security Architecture Handbook*, [Chapter 18, Operational Technology, Stores and IoT]({SEC:18}).
+- Section 12.4 in the data trilogy: *Data Architecture Handbook*, [Section 18.5, Disaster Recovery Patterns]({DA:18.5}); *Data Governance Handbook*, [Section 17.1, Recovery Objectives per Data Set]({DG:17.1}).
