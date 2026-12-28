@@ -308,7 +308,8 @@
         "vtt": 2111,
         "mp3": 953483
       },
-      "published": "2026-12-27T00:39:11+00:00"
+      "published": "2026-12-27T00:39:11+00:00",
+      "youtube": "https://www.youtube.com/watch?v=Gz7_SAZKxzA"
     },
     {
       "id": "en/ch11-application-architecture",
@@ -338,7 +339,8 @@
         "vtt": 1965,
         "mp3": 855054
       },
-      "published": "2026-12-27T00:39:19+00:00"
+      "published": "2026-12-27T00:39:19+00:00",
+      "youtube": "https://www.youtube.com/watch?v=Gnnxe-wZNIQ"
     },
     {
       "id": "en/ch12-infrastructure-and-cloud-architecture",
@@ -368,7 +370,8 @@
         "vtt": 2060,
         "mp3": 977633
       },
-      "published": "2026-12-27T00:39:26+00:00"
+      "published": "2026-12-27T00:39:26+00:00",
+      "youtube": "https://www.youtube.com/watch?v=VaM5t5Wlv2I"
     },
     {
       "id": "en/ch13-security-architecture",
@@ -398,7 +401,8 @@
         "vtt": 2073,
         "mp3": 914296
       },
-      "published": "2026-12-27T00:39:33+00:00"
+      "published": "2026-12-27T00:39:33+00:00",
+      "youtube": "https://www.youtube.com/watch?v=m874EjKdJ3s"
     },
     {
       "id": "en/ch14-observability-reliability-and-sre",
@@ -428,7 +432,8 @@
         "vtt": 2122,
         "mp3": 1003648
       },
-      "published": "2026-12-27T00:39:40+00:00"
+      "published": "2026-12-27T00:39:40+00:00",
+      "youtube": "https://www.youtube.com/watch?v=MsDDzGd33j0"
     },
     {
       "id": "en/ch15-deployment-and-operations",
@@ -458,7 +463,8 @@
         "vtt": 2070,
         "mp3": 881699
       },
-      "published": "2026-12-27T00:39:47+00:00"
+      "published": "2026-12-27T00:39:47+00:00",
+      "youtube": "https://www.youtube.com/watch?v=kPZTbhwDMtU"
     },
     {
       "id": "en/ch16-testing-and-quality-verification",
@@ -488,7 +494,8 @@
         "vtt": 2054,
         "mp3": 908978
       },
-      "published": "2026-12-27T00:39:54+00:00"
+      "published": "2026-12-27T00:39:54+00:00",
+      "youtube": "https://www.youtube.com/watch?v=Q7sMdOU8lPY"
     },
     {
       "id": "en/ch17-platform-architecture",
@@ -518,7 +525,8 @@
         "vtt": 1962,
         "mp3": 858812
       },
-      "published": "2026-12-27T00:40:10+00:00"
+      "published": "2026-12-27T00:40:10+00:00",
+      "youtube": "https://www.youtube.com/watch?v=w_0zeU379ec"
     },
     {
       "id": "en/ch18-architecture-evolution-and-economics",
@@ -548,7 +556,8 @@
         "vtt": 1959,
         "mp3": 916819
       },
-      "published": "2026-12-27T00:40:18+00:00"
+      "published": "2026-12-27T00:40:18+00:00",
+      "youtube": "https://www.youtube.com/watch?v=PvA7Nm0FNoQ"
     },
     {
       "id": "en/ch19-ai-and-machine-learning-architecture",
@@ -578,7 +587,8 @@
         "vtt": 2139,
         "mp3": 962586
       },
-      "published": "2026-12-27T00:40:33+00:00"
+      "published": "2026-12-27T00:40:33+00:00",
+      "youtube": "https://www.youtube.com/watch?v=bk9vrlAff0o"
     },
     {
       "id": "en/overview",
