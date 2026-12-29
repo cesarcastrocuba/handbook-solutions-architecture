@@ -2,6 +2,7 @@
 
 The glossary is **Table K.1**. Terms are grouped by first letter; the last column links to the section that defines each term.
 
+<!-- library:glossary terms -->
 | Term | Meaning | Defined in |
 | :--- | :--- | :--- |
 | 4+1 view model | Kruchten’s view model: logical, development, process and physical views, exercised by scenarios that expose where they disagree. | 5.1.3 |
@@ -132,7 +133,7 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | CSRF | Cross-site request forgery: a browser is induced to send an authenticated request that the user did not intend. | G.7 |
 | Current-state baseline | The documented current state — capabilities, applications, interfaces, data, volumes, constraints and incidents — from which requirements are derived. | 1.5.1 |
 | CVSS | Common Vulnerability Scoring System: a 0.0–10.0 rating of the technical severity of a vulnerability. | 13.6.1 |
-| DAST | Dynamic application security testing: testing a running application from the outside. | 13.5.3 |
+| Dynamic testing (DAST) | Dynamic application security testing: testing a running application from the outside. | 13.5.3 |
 | Data artifact | The models, dictionaries, data contracts, lineage maps, classification matrices and retention schedules that make the meaning, ownership and obligations of data explicit. | 7.4.2 |
 | Data auditing | The record of who read or changed sensitive data, kept as evidence for access review and investigation. | 9.3.9 |
 | Data contract | The versioned agreement between a data owner and its consumers covering schema, meaning, quality, freshness, permitted use and compatibility. | 9.3.3 |
@@ -221,7 +222,7 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | Hub and spoke | A mediation topology in which systems connect to a central hub that holds routing and mappings. | 10.6.1 |
 | Human oversight | The allocation of decision authority: which decisions may be automated, which need review, who is accountable and how a person can contest an outcome. | 19.5.6 |
 | IaC | Infrastructure as code: provisioning and configuration defined in reviewed, versioned files applied by a pipeline. | 12.5.1 |
-| IAST | Interactive application security testing: instrumentation inside a running application during testing. | 13.5.3 |
+| Interactive testing (IAST) | Interactive application security testing: instrumentation inside a running application during testing. | 13.5.3 |
 | ICD | Interface control document: the cross-team operational agreement for an interface, covering ownership, semantics, timeouts, errors and versioning. | 10.2.3; 7.4.1 |
 | ICT | Information and communications technology: the technology estate and services that DORA regulates. | 8.4.1 |
 | Idempotency | The property that repeating an operation has the same business effect as performing it once. | 10.3.2 |
@@ -266,7 +267,7 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | Low-code automation | Integration or workflow capability exposed through visual tools to a wider group of authors. | 10.6.3 |
 | LRU | Least recently used: an eviction policy that removes the entries unused for the longest time. | 11.3.4 |
 | Maintainability | The cost, risk and lead time of making a correct change. | 1.2.8; 2.12 |
-| MCP | Model Context Protocol: an open protocol connecting AI host applications to servers that expose tools, resources and prompts. | 19.8.2 |
+| Model Context Protocol (MCP) | Model Context Protocol: an open protocol connecting AI host applications to servers that expose tools, resources and prompts. | 19.8.2 |
 | MDM | Master data management: governance of shared reference entities and identity resolution across systems. | 9.3.7 |
 | Media handling | Controls on data through storage, transport and destruction of physical and removable media. | 13.4.6 |
 | Mediation topology | The arrangement of connections and intermediaries through which systems exchange data. | 10.6.1 |
@@ -274,7 +275,7 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | Metric | A numeric measurement recorded over time and identified by a name and a set of labels. | 14.1.1 |
 | MFA | Multi-factor authentication: authentication that requires more than one independent factor. | 13.2.2 |
 | Micro-frontend | A part of a user interface that an independent team builds and deploys separately and that is composed into one experience. | 11.6.3 |
-| Micro-virtual machine | A lightweight virtual machine with its own minimal kernel that starts in under a second, used to isolate functions, sandboxes and untrusted code. | 12.1.2 |
+| Micro virtual machine | A lightweight virtual machine with its own minimal kernel that starts in under a second, used to isolate functions, sandboxes and untrusted code. | 12.1.2 |
 | Microservice | An independently deployable service with its own data and release cadence, extracted when a boundary justifies the distributed cost. | 11.1.2 |
 | ML | Machine learning: systems that learn patterns from data rather than following explicit rules. | 19.1.1 |
 | MLOps | The practices that automate evaluation, release, registry and monitoring for model-based systems. | 19.6.7 |
@@ -380,7 +381,7 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | SAFe | Scaled Agile Framework: defines roles and practices for agile delivery across many teams. | 8.2.5 |
 | Saga | A saga coordinates a business workflow across independently committed local transactions, using compensating actions instead of distributed transactions. | 10.4.3 |
 | SAML | Security Assertion Markup Language: an XML-based standard for exchanging authentication and authorization assertions. | 13.2.3 |
-| SAST | Static application security testing: analyzing source code or binaries without running the application. | 13.5.3 |
+| Static analysis (SAST) | Static application security testing: analyzing source code or binaries without running the application. | 13.5.3 |
 | SBOM | Software bill of materials: the inventory of components and dependencies in a build. | 13.5.6 |
 | SCA | Software composition analysis: identifying known vulnerabilities and licence obligations in third-party dependencies. | 13.5.3 |
 | Scalability | The ability to sustain a higher workload by adding resources or by changing how work and data are partitioned. | 1.2.6; 2.10 |
@@ -414,7 +415,7 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | SLA | Service level agreement: the contractual commitment behind a service level objective. | 14.2.1 |
 | SLI | Service level indicator: the ratio of good events to valid events that measures user-visible behavior. | 14.2.1 |
 | SLO | Service level objective: the target for a service level indicator over a stated window. | 14.2.1 |
-| SoA | Statement of Applicability: the ISO/IEC 27001 document that states which Annex A controls apply and why. | 4.9 |
+| Statement of applicability | Statement of Applicability: the ISO/IEC 27001 document that states which Annex A controls apply and why. | 4.9 |
 | SOC 2 | Service Organization Control 2: an assurance report on a provider’s controls against the AICPA Trust Services Criteria. | 13.8.2 |
 | SoD | Segregation of duties: separating the roles that request, approve and verify an action so no single person controls it end to end. | 15.4.5 |
 | Span | One unit of work within a distributed trace, with start time, duration, attributes and status. | 14.1.1 |
@@ -449,7 +450,7 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | Test strategy | A short living document that fixes what is verified, at which level, with which environments and data, and against which gate — proportionate to risk, and far shorter than a catalog of test cases. | 16.1.1 |
 | Thinnest viable platform | The smallest set of conventions, templates and services that meets the current demand of consuming teams. | 17.1.2 |
 | Threat modeling | A structured examination of how a design can be abused, who could do it and which controls reduce the risk. | 13.1.1; 19.5.1 |
-| Three Lines Model | A model that separates control owners in delivery, oversight functions and independent internal audit. | 4.9 |
+| Three lines model | A model that separates control owners in delivery, oversight functions and independent internal audit. | 4.9 |
 | Throughput | The volume of work the system sustains over time. | 19.4.2 |
 | TLS | Transport Layer Security: the protocol that encrypts and authenticates network connections. | 13.4.2 |
 | TOGAF | The Open Group Architecture Framework: an enterprise architecture standard with concepts, governance guidance and the ADM. | 8.2.1 |
@@ -492,3 +493,5 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | Zero Trust | An access model that verifies every request explicitly and grants the least privilege needed, without trusting network location. | 13.4.1 |
 
 : Glossary of terms and acronyms
+
+<!-- /library -->

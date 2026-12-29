@@ -688,8 +688,18 @@ During a migration, the legacy billing system must keep writing to a shared tabl
    the single-writer principle during the migration (Section 2.16)?
 
 ## 2.18 Further Reading
-- The Open Group (2022), *The TOGAF Standard* — structure of architecture principles (statement, rationale, implications).
-- Hohpe (2020), *The Software Architect Elevator* — principles, decisions and organizational context.
-- Richards and Ford (2025), *Fundamentals of Software Architecture* — architecture characteristics and trade-offs.
-- Section 2.5 in the data trilogy: *Data Governance Handbook*, [Section 3.2, Owners, Stewards and Custodians]({DG:3.2}).
-- Section 2.8 in the data trilogy: *Data Governance Handbook*, [Section 10.1, Privacy Principles and Lawful Basis]({DG:10.1}); *Data Engineering Handbook*, [Section 16.2, Masking and Tokenization Implemented]({DE:16.2}).
+<!-- library:further-reading ch02 -->
+- The Open Group. *The TOGAF Standard, 10th Edition*. 2022. Structure of architecture principles
+  (statement, rationale, implications).
+- Hohpe, G. *The Software Architect Elevator*. O'Reilly Media, 2020. Principles, decisions and
+  organizational context.
+- Richards, M. and Ford, N. *Fundamentals of Software Architecture*, 2nd ed. O'Reilly Media, 2025.
+  Architecture characteristics and trade-offs.
+
+<!-- /library -->
+
+- Section 2.5 in the data trilogy: *Data Governance Handbook*, [Section 3.2, Owners, Stewards and
+  Custodians]({DG:3.2}).
+- Section 2.8 in the data trilogy: *Data Governance Handbook*, [Section 10.1, Privacy Principles and
+  Lawful Basis]({DG:10.1}); *Data Engineering Handbook*, [Section 16.2, Masking and Tokenization
+  Implemented]({DE:16.2}).

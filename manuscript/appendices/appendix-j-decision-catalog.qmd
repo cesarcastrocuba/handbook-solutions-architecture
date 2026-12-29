@@ -103,7 +103,7 @@ This catalog lists the recurring decisions from the Decision & Trade-off callout
 | Decision | Options compared | Section |
 | :--- | :--- | :--- |
 | How much framework should a program adopt? | Lightweight set: quality scenarios, C4, ADRs, tests; Solution set plus arc42 and a review method; Enterprise framework (TOGAF ADM, ArchiMate) on top | 8.1 |
-| Which description framework should a solution use? | C4 views plus ADRs; arc42 with C4 views and ADRs; ISO/IEC/IEEE 42010 viewpoints on top of arc42 | 8.2 |
+| Which description framework should a solution use? | C4 views plus ADRs; arc42 with C4 views and ADRs; [ISO/IEC/IEEE 42010]{source=iso-iec-ieee-42010} viewpoints on top of arc42 | 8.2 |
 | How much evaluation does a design need? | Peer review against a checklist; Scenario workshop on the top scenarios; Full ATAM, with CBAM where options differ in cost | 8.3 |
 | How should regulatory obligations be tracked? | Obligations in the requirements register; A control and evidence matrix per solution; Enterprise compliance platform with solution mappings | 8.4 |
 

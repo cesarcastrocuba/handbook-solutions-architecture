@@ -28,8 +28,8 @@ Table 8.1 places each framework at one of these layers and states its primary sc
 | Framework or practice | Type and layer | Primary scope | Use it for |
 | :--- | :--- | :--- | :--- |
 | TOGAF Standard (ADM) | Enterprise architecture method and governance framework | Enterprise transformation | Capability planning, target and transition architectures, governance |
-| ArchiMate | Modeling language | Enterprise landscape | Relating business, application and technology elements |
-| ISO/IEC/IEEE 42010 | International standard | Architecture descriptions | Organizing descriptions by stakeholders, concerns, viewpoints and views |
+| [ArchiMate]{source=archimate-3-2} | Modeling language | Enterprise landscape | Relating business, application and technology elements |
+| [ISO/IEC/IEEE 42010]{source=iso-iec-ieee-42010} | International standard | Architecture descriptions | Organizing descriptions by stakeholders, concerns, viewpoints and views |
 | arc42 | Documentation template | One software system | Structuring a system architecture description |
 | C4 model | Diagramming approach | Software structure | Context, container and component views |
 | ADRs | Architecture decision record practice | Individual decisions | Recording rationale and consequences |
@@ -80,7 +80,7 @@ This chapter positions enterprise frameworks from the solutions architect's poin
 
 ### 8.2.2 ISO/IEC/IEEE 42010
 
-**Definition.** ISO/IEC/IEEE 42010 defines what an architecture description should contain: identified stakeholders and their concerns, viewpoints that frame those concerns, views that apply the viewpoints, and correspondences that keep views consistent.
+**Definition.** [ISO/IEC/IEEE 42010]{source=iso-iec-ieee-42010} defines what an architecture description should contain: identified stakeholders and their concerns, viewpoints that frame those concerns, views that apply the viewpoints, and correspondences that keep views consistent.
 
 **Purpose.** The standard informs how a description is organized so that each stakeholder can find the view that answers their concern, and how consistency between views is maintained. It is the reference an architect uses when reviewing whether a document set is a description or a pile of diagrams.
 
@@ -120,11 +120,11 @@ This chapter positions enterprise frameworks from the solutions architect's poin
 
 ### 8.2.6 Industry Reference Models
 
-**Definition.** Industry reference models are published vocabularies, capability maps and interface standards that a sector shares, such as BIAN for banking or HL7 FHIR for healthcare.
+**Definition.** Industry reference models are published vocabularies, capability maps and interface standards that a sector shares, such as BIAN for banking or [HL7 FHIR]{source=hl7-fhir} for healthcare.
 
 **Purpose.** Reference models inform design reuse and partner integration. Adopting a common vocabulary reduces mapping effort, shortens integration projects and makes a capability map comparable with peers and products. They are a starting point, not a mandate.
 
-**What it includes.** A reference model with a versioned release: BIAN’s service landscape for banking; TM Forum Open Digital Architecture and Open APIs for telecommunications; HL7 FHIR for health data; ACORD for insurance; ISA-95 for manufacturing integration (Table 8.2).
+**What it includes.** A reference model with a versioned release: BIAN’s service landscape for banking; TM Forum Open Digital Architecture and Open APIs for telecommunications; HL7 FHIR for health data; ACORD for insurance; [ISA-95]{source=iec-62264} for manufacturing integration (Table 8.2).
 
 | Industry | Reference model | Provides |
 | :--- | :--- | :--- |
@@ -151,7 +151,7 @@ Which description framework should a solution use?
 | :--- | :--- | :--- |
 | C4 views plus ADRs | Small team, reversible change, internal stakeholders | Fast to produce and easy to keep current; weaker support for formal stakeholder-concern traceability |
 | arc42 with C4 views and ADRs | Multiple teams, external interfaces or regulated evidence | Complete concern structure and reviewable decisions; more sections to maintain and a risk of template filling |
-| ISO/IEC/IEEE 42010 viewpoints on top of arc42 | Formal review, safety or regulated contexts | Explicit stakeholders, concerns and correspondences; additional modeling effort that pays back only where assurance is required |
+| [ISO/IEC/IEEE 42010]{source=iso-iec-ieee-42010} viewpoints on top of arc42 | Formal review, safety or regulated contexts | Explicit stakeholders, concerns and correspondences; additional modeling effort that pays back only where assurance is required |
 :::
 
 ## 8.3 Modeling, Design and Evaluation Methods
@@ -176,7 +176,7 @@ Collaborative modelling methods, such as domain storytelling and event storming,
 
 ### 8.3.2 ArchiMate
 
-**Definition.** ArchiMate, also from The Open Group, is a modeling language for relationships among business, application and technology elements.
+**Definition.** [ArchiMate]{source=archimate-3-2}, also from The Open Group, is a modeling language for relationships among business, application and technology elements.
 
 **Purpose.** ArchiMate informs enterprise landscapes, capability-to-application traceability and transformation roadmaps. It gives a precise vocabulary for relationships — serving, realizing, accessing — so that an impact question (“what applications support this capability?”) can be answered from a model rather than from interviews.
 
@@ -220,7 +220,7 @@ Collaborative modelling methods, such as domain storytelling and event storming,
 | Evaluate | ATAM, scenario-based workshop, lightweight review | Risks, sensitivity and trade-off points | 6.2, 8.3.1 |
 | Compare economics | CBAM, multi-year TCO | Benefit-per-cost ranking of options | 18.2 |
 | Assure continuously | Review checklists, fitness functions, audits | Evidence that decisions hold | 4.4, 6.3.1 |
-| Describe | ISO/IEC/IEEE 42010, arc42, C4, ArchiMate | Views addressing stakeholder concerns | 5.1, 5.3, 8.2 |
+| Describe | [ISO/IEC/IEEE 42010]{source=iso-iec-ieee-42010}, arc42, C4, [ArchiMate]{source=archimate-3-2} | Views addressing stakeholder concerns | 5.1, 5.3, 8.2 |
 
 : Methods by purpose and their outputs
 
@@ -260,12 +260,12 @@ A solution maps its obligations to controls for its own scope. Enterprises map t
 
 | Instrument | Nature and scope | Architectural implications | Evidence and see |
 | :--- | :--- | :--- | :--- |
-| GDPR (Regulation (EU) 2016/679) | EU law; processing of personal data of people in the EU | Privacy by design, minimization, data-subject rights, transfers, breach notification | Record of processing, DPIA; 13.9, 9.2.4 |
-| ePrivacy Directive (2002/58/EC) | EU law, transposed nationally; electronic communications, cookies and device storage | Consent before non-essential tracking; confidentiality of communications | Consent records; 13.9 |
-| NIS2 (Directive (EU) 2022/2555) | EU law; essential and important entities in listed sectors | Cyber risk management, supply-chain security, incident reporting within tight deadlines | Risk assessments, incident reports; 13.7.1, 13.8 |
-| DORA (Regulation (EU) 2022/2554) | EU law, applicable from January 2025; financial entities and critical ICT providers | ICT risk management, resilience testing, incident reporting, third-party risk and exit strategies | Test results, register of ICT contracts; 12.4, 18.2.4 |
-| EU AI Act (Regulation (EU) 2024/1689) | EU law, phased application, amended by Regulation (EU) 2026/1744, which moved the main high-risk obligations to December 2027 (Annex III areas) and August 2028 (regulated products); obligations scale with an AI system’s risk class | Risk management, data governance, logging, transparency and human oversight for high-risk systems | Technical documentation, logs; Chapter 19 |
-| European Accessibility Act (Directive (EU) 2019/882) | EU law, applicable from June 2025; listed products and services such as e-commerce and banking | Accessible user interfaces and documents, usually demonstrated against EN 301 549 | Accessibility conformance reports; 1.2.11 |
+| GDPR ([Regulation (EU) 2016/679]{source=eu-regulation-2016-679}) | EU law; processing of personal data of people in the EU | Privacy by design, minimization, data-subject rights, transfers, breach notification | Record of processing, DPIA; 13.9, 9.2.4 |
+| [ePrivacy Directive]{source=eu-directive-2002-58} (2002/58/EC) | EU law, transposed nationally; electronic communications, cookies and device storage | Consent before non-essential tracking; confidentiality of communications | Consent records; 13.9 |
+| NIS2 ([Directive (EU) 2022/2555]{source=eu-directive-2022-2555}) | EU law; essential and important entities in listed sectors | Cyber risk management, supply-chain security, incident reporting within tight deadlines | Risk assessments, incident reports; 13.7.1, 13.8 |
+| DORA ([Regulation (EU) 2022/2554]{source=eu-regulation-2022-2554}) | EU law, applicable from January 2025; financial entities and critical ICT providers | ICT risk management, resilience testing, incident reporting, third-party risk and exit strategies | Test results, register of ICT contracts; 12.4, 18.2.4 |
+| EU AI Act ([Regulation (EU) 2024/1689]{source=eu-regulation-2024-1689}) | EU law, phased application, amended by Regulation (EU) 2026/1744, which moved the main high-risk obligations to December 2027 (Annex III areas) and August 2028 (regulated products); obligations scale with an AI system’s risk class | Risk management, data governance, logging, transparency and human oversight for high-risk systems | Technical documentation, logs; Chapter 19 |
+| [European Accessibility Act]{source=eu-directive-2019-882} (Directive (EU) 2019/882) | EU law, applicable from June 2025; listed products and services such as e-commerce and banking | Accessible user interfaces and documents, usually demonstrated against [EN 301 549]{source=etsi-2026-en-301-549} | Accessibility conformance reports; 1.2.11 |
 | HIPAA | US federal law; covered entities and business associates handling protected health information | Administrative, physical and technical safeguards; business associate agreements | Risk analysis, audit logs; 13.7.2 |
 | CCPA as amended by CPRA | California law; businesses meeting statutory thresholds | Consumer rights to know, delete, correct and opt out of sale or sharing | Request handling records; 13.9.3 |
 | LGPD (Law 13,709/2018) | Brazilian law; processing of personal data in Brazil | Legal bases, data-subject rights, transfers, incident reporting | Processing records; 13.9 |
@@ -284,19 +284,19 @@ A solution maps its obligations to controls for its own scope. Enterprises map t
 
 | Instrument | Nature and scope | Architectural implications | Evidence and see |
 | :--- | :--- | :--- | :--- |
-| PCI DSS v4.0.1 | Contractual industry standard; entities storing, processing or transmitting card data | Minimize scope through segmentation and tokenization; strong access control and logging | Report on Compliance or SAQ, AoC; 13.8 |
-| ISO/IEC 27001:2022 and 27002:2022 | Certifiable information security management system; control guidance | Risk-based control selection and Statement of Applicability | Certificate scope, SoA; 4.9, 13.8 |
+| [PCI DSS]{source=pci-dss-4-0-1} v4.0.1 | Contractual industry standard; entities storing, processing or transmitting card data | Minimize scope through segmentation and tokenization; strong access control and logging | Report on Compliance or SAQ, AoC; 13.8 |
+| [ISO/IEC 27001:2022]{source=iso-iec-27001} and 27002:2022 | Certifiable information security management system; control guidance | Risk-based control selection and Statement of Applicability | Certificate scope, SoA; 4.9, 13.8 |
 | ISO/IEC 27017:2026 and 27018:2025 | Cloud security controls; protection of personal data in public-cloud processing | Shared-responsibility mapping; processor controls for personal data | Certification or attestation scope; 13.8 |
-| ISO 22301:2019 | Certifiable business continuity management system | Business impact analysis, recovery objectives and exercises | BIA, exercise reports; 12.4 |
-| ISO/IEC 42001:2023 | Certifiable AI management system | Governance, risk and lifecycle controls for AI systems | AI policy, impact assessments; Chapter 19 |
-| ISO/IEC 42005:2025 | Guidance for AI system impact assessment | Who is affected by an AI system and how, assessed before deployment and on change | Impact assessment records; 19.5.6 |
-| ETSI EN 304 223 V2.1.1 (2025) | European standard; baseline cyber security requirements for AI models and systems | Security requirements across design, development, deployment, maintenance and end of life | Requirement-to-control mapping; 19.5.1 |
-| NIST CSF 2.0 (2024) and SP 800 series | Voluntary framework (Govern, Identify, Protect, Detect, Respond, Recover); SP 800-53 controls, SP 800-207 Zero Trust, SP 800-218 secure development and its SP 800-218A profile for generative AI | Common vocabulary for security outcomes; detailed control and engineering guidance | Profiles and gap analyses; 13.1.2, 13.4.1, 13.5.1 |
+| [ISO 22301:2019]{source=iso-22301} | Certifiable business continuity management system | Business impact analysis, recovery objectives and exercises | BIA, exercise reports; 12.4 |
+| [ISO/IEC 42001:2023]{source=iso-iec-42001} | Certifiable AI management system | Governance, risk and lifecycle controls for AI systems | AI policy, impact assessments; Chapter 19 |
+| [ISO/IEC 42005:2025]{source=iso-iec-42005} | Guidance for AI system impact assessment | Who is affected by an AI system and how, assessed before deployment and on change | Impact assessment records; 19.5.6 |
+| [ETSI EN 304 223]{source=etsi-en-304-223} V2.1.1 (2025) | European standard; baseline cyber security requirements for AI models and systems | Security requirements across design, development, deployment, maintenance and end of life | Requirement-to-control mapping; 19.5.1 |
+| [NIST CSF 2.0]{source=nist-csf-2} (2024) and SP 800 series | Voluntary framework (Govern, Identify, Protect, Detect, Respond, Recover); [SP 800-53]{source=nist-sp-800-53r5} controls, SP 800-207 Zero Trust, SP 800-218 secure development and its [SP 800-218A]{source=nist-2024-secure-software-development} profile for generative AI | Common vocabulary for security outcomes; detailed control and engineering guidance | Profiles and gap analyses; 13.1.2, 13.4.1, 13.5.1 |
 | SOC 1 and SOC 2 (AICPA) | Independent attestation reports; financial-reporting controls and Trust Services Criteria | Type II reports evidence controls operating over a period | Reports with bridge letters; 13.8 |
 | CSA Cloud Controls Matrix | Cloud control framework with the CAIQ questionnaire | Cloud control mapping for providers and customers | CAIQ responses; 13.8 |
-| CIS Benchmarks | Consensus hardening configurations | Baseline configurations enforced as code | Compliance scans; 12.5, 15.3 |
-| OWASP ASVS 5.0.0 (2025) | Application security verification standard | Selected level becomes verifiable requirements and tests | Requirement-to-test mapping; 13.5.2 |
-| WCAG 2.2 and EN 301 549 | W3C accessibility guidelines; European harmonized accessibility standard | Accessible interaction design, verified by automated and manual testing | Conformance reports; 1.2.11 |
+| [CIS Benchmarks]{source=cis-benchmarks} | Consensus hardening configurations | Baseline configurations enforced as code | Compliance scans; 12.5, 15.3 |
+| OWASP [ASVS]{source=owasp-2025-application-security-verification} 5.0.0 (2025) | Application security verification standard | Selected level becomes verifiable requirements and tests | Requirement-to-test mapping; 13.5.2 |
+| [WCAG 2.2]{source=w3c-2023-web-content-accessibility} and [EN 301 549]{source=etsi-2026-en-301-549} | W3C accessibility guidelines; European harmonized accessibility standard | Accessible interaction design, verified by automated and manual testing | Conformance reports; 1.2.11 |
 
 : Standards, frameworks and assurance schemes
 
@@ -314,7 +314,7 @@ A solution maps its obligations to controls for its own scope. Enterprises map t
 
 **Why it is needed.** Without a mapping, each audit starts from nothing and asks teams for evidence they already produced for another audit. Gaps stay hidden until an assessor finds them. The evidence is a mapping in which every applicable clause points to a control and to evidence that can be retrieved within the audit period.
 
-**Example.** One control, card data replaced by a token at the payment page, meets a PCI DSS scope requirement, a GDPR data minimization duty and a contract clause with the acquirer. The mapping points all three to the same tokenization test and the same quarterly scope review.
+**Example.** One control, card data replaced by a token at the payment page, meets a [PCI DSS]{source=pci-dss-4-0-1} scope requirement, a [GDPR]{source=eu-regulation-2016-679} data minimization duty and a contract clause with the acquirer. The mapping points all three to the same tokenization test and the same quarterly scope review.
 
 ### 8.4.4 Tracking Regulatory Change
 
@@ -326,7 +326,7 @@ A solution maps its obligations to controls for its own scope. Enterprises map t
 
 **Why it is needed.** Obligations found late are met with rushed workarounds that become permanent. Assessments without dates are trusted after the text has changed. The evidence is a register with current versions and dates, and roadmap items that trace to it.
 
-**Example.** The register shows the Cyber Resilience Act's reporting duties from September 2026 and its main obligations from December 2027, and records that the AI Act's high-risk dates were moved in 2026 (19.5.6). Each entry names the assessment date and the roadmap wave that holds the resulting work.
+**Example.** The register shows the Cyber Resilience Act's reporting duties from September 2026 and its main obligations from December 2027, and records that the [AI Act]{source=eu-regulation-2024-1689}'s high-risk dates were moved in 2026 (19.5.6). Each entry names the assessment date and the roadmap wave that holds the resulting work.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
 Citing a regulation by name in a design document without confirming applicability or the current edition. A paragraph on the EU AI Act appears in a solution that has no AI system, the real obligation in a sector regulation is missed, and readers learn to skip the compliance section. Record applicability, edition and owner, and date the assessment so it can be re-checked.
@@ -346,7 +346,7 @@ How should regulatory obligations be tracked?
 
 *In practice:* This example shows an enterprise modernization program that uses the TOGAF ADM for direction, then documents each solution with arc42, C4 views and ADRs.
 
-For a typical solution, a proportionate combination is: PRD and quality scenarios for intent; an arc42-structured HLD with C4 views for description; ADRs for decisions; ICDs and API/event specifications for interfaces; tests and fitness functions for evidence; runbooks for operations. Enterprise programs add TOGAF-based capability and transition planning, and ArchiMate where enterprise modeling governance warrants it.
+For a typical solution, a proportionate combination is: PRD and quality scenarios for intent; an arc42-structured HLD with C4 views for description; ADRs for decisions; ICDs and API/event specifications for interfaces; tests and fitness functions for evidence; runbooks for operations. Enterprise programs add TOGAF-based capability and transition planning, and [ArchiMate]{source=archimate-3-2} where enterprise modeling governance warrants it.
 
 Designate one authoritative source per concern so that overlapping artifacts do not drift (Table 8.6).
 
@@ -354,7 +354,7 @@ Designate one authoritative source per concern so that overlapping artifacts do 
 | :--- | :--- | :--- |
 | Enterprise capability and transition | Capability and transition roadmap | TOGAF ADM, ArchiMate |
 | Solution intent and scope | PRD and quality scenarios | Product practice, QAW |
-| System structure and behavior | arc42 description with C4 views | ISO/IEC/IEEE 42010 viewpoints, C4 |
+| System structure and behavior | arc42 description with C4 views | [ISO/IEC/IEEE 42010]{source=iso-iec-ieee-42010} viewpoints, C4 |
 | Significant decisions | ADR log | ADR practice, ATAM outputs |
 | Interfaces | ICD with machine-readable specification | arc42 cross-cutting concepts, API standards |
 | Evidence of quality | Test reports, fitness functions, SLOs | ATAM risks, well-architected reviews |
@@ -386,7 +386,7 @@ Designate one authoritative source per concern so that overlapping artifacts do 
 - Frameworks, methods, notations and standards are tools for specific concerns, not a production
   checklist; choose each one for a concern that no other artifact covers.
 - Enterprise frameworks such as the TOGAF ADM set direction and guardrails, while description
-  frameworks such as ISO/IEC/IEEE 42010, arc42 and C4 make one system understandable.
+  frameworks such as [ISO/IEC/IEEE 42010]{source=iso-iec-ieee-42010}, arc42 and C4 make one system understandable.
 - Name the purpose of a method first (elicitation, design, decision, evaluation, economics or
   assurance) so that an evaluation method is not used to design and a template is not used to
   decide.
@@ -398,7 +398,7 @@ Designate one authoritative source per concern so that overlapping artifacts do 
 
 1. How much framework should a program adopt, and what does an enterprise framework add on top of a
    lightweight solution set (Section 8.1)?
-2. How do the TOGAF ADM, ISO/IEC/IEEE 42010, arc42 and C4 hand work to each other (Section 8.2)?
+2. How do the TOGAF ADM, [ISO/IEC/IEEE 42010]{source=iso-iec-ieee-42010}, arc42 and C4 hand work to each other (Section 8.2)?
 3. Why should a method be chosen by its purpose, and which methods fit design, evaluation and
    economic comparison (Section 8.3)?
 4. Who decides whether a regulation applies to a solution, and what does the architect do with the
@@ -407,10 +407,18 @@ Designate one authoritative source per concern so that overlapping artifacts do 
    work, and what does the concern-to-source map prevent (Section 8.5)?
 
 ## 8.7 Further Reading
-- The Open Group (2022), *The TOGAF Standard*, 10th Edition, and *ArchiMate 3.2 Specification*.
-- ISO/IEC/IEEE 42010:2022 — architecture description.
-- Kazman, Klein and Clements (2000), *ATAM* — scenario-based architecture evaluation.
-- Brandolini, *Introducing EventStorming*; Evans (2003), *Domain-Driven Design*.
-- Zachman International, *The Zachman Framework*; Scaled Agile, Inc., *SAFe* (scaledagileframework.com).
-- Barbacci et al. (2003), *Quality Attribute Workshops (QAWs), Third Edition*; Cervantes and Kazman (2016), *Designing Software Architectures* — ADD 3.0.
-- Official texts: EUR-Lex for EU regulations and directives; PCI Security Standards Council; ISO; NIST; W3C *WCAG 2.2*; ETSI *EN 301 549*.
+<!-- library:further-reading ch08 -->
+- The Open Group. *The TOGAF Standard, 10th Edition*. 2022. With *ArchiMate 3.2 Specification*.
+- ISO/IEC/IEEE 42010:2022. *Software, Systems and Enterprise — Architecture Description*.
+  Architecture description.
+- Kazman, R., Klein, M. and Clements, P. *ATAM: Method for Architecture Evaluation*. Technical
+  Report CMU/SEI-2000-TR-004, Software Engineering Institute, Carnegie Mellon University, 2000.
+  Scenario-based architecture evaluation.
+- Brandolini, A. *Introducing EventStorming*. Leanpub. With Evans (2003), *Domain-Driven Design*.
+- Zachman, J. A. *The Zachman Framework for Enterprise Architecture*. Zachman International. With
+  Scaled Agile, Inc., *SAFe* (scaledagileframework.com).
+- Barbacci, M. et al. *Quality Attribute Workshops (QAWs), Third Edition*. Technical Report
+  CMU/SEI-2003-TR-016, Software Engineering Institute, Carnegie Mellon University, 2003. With
+  Cervantes and Kazman (2016), *Designing Software Architectures*: ADD 3.0.
+
+<!-- /library -->

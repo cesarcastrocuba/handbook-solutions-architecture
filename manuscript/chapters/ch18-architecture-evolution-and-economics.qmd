@@ -171,7 +171,7 @@ Buy what is not differentiating; build what creates competitive advantage or whe
 
 **Purpose.** Portability is an insurance decision. It informs which boundaries deserve abstraction, how much provider-specific value the organization is willing to forgo, and what an exit would cost in time and risk. It matters most where a dependency supports a critical function, where regulation requires an exit strategy, or where provider terms can change the economics of the solution.
 
-**What it includes.** A deliberate choice of the boundaries to protect, typically data formats and core domain contracts, and an exit plan for each critical dependency. The exit plan names data export formats and a tested export, contractual terms for termination and data return, a candidate alternative, and the estimated migration effort. Some regulations require such plans: the EU Digital Operational Resilience Act (DORA, Regulation (EU) 2022/2554) requires financial entities to have exit strategies for ICT services that support critical or important functions (Article 28(8)), backed by contractual exit provisions (Article 30).
+**What it includes.** A deliberate choice of the boundaries to protect, typically data formats and core domain contracts, and an exit plan for each critical dependency. The exit plan names data export formats and a tested export, contractual terms for termination and data return, a candidate alternative, and the estimated migration effort. Some regulations require such plans: the EU [Digital Operational Resilience Act]{source=eu-regulation-2022-2554} (DORA, Regulation (EU) 2022/2554) requires financial entities to have exit strategies for ICT services that support critical or important functions (Article 28(8)), backed by contractual exit provisions (Article 30).
 
 **Why it is needed.** Avoiding all provider-specific features can sacrifice significant value and produce a costly lowest-common-denominator platform, while assuming portability without testing the export produces a plan that fails at the moment it is needed. The evidence is an exercised export and a named alternative, not a design principle.
 
@@ -358,9 +358,18 @@ One slice moves at a time. Each slice has entry criteria, a data-ownership decis
    migration measured (Section 18.4)?
 
 ## 18.6 Further Reading
-- Fowler (2004), “Strangler Fig Application” and Newman (2019), *Monolith to Microservices* — incremental migration.
-- Cunningham (1992), “The WyCash Portfolio Management System” — origin of the technical debt metaphor.
-- Storment and Fuller (2023), *Cloud FinOps* — unit economics and cost accountability.
-- Fowler (2009), “Technical Debt Quadrant” (martinfowler.com).
-- Kazman, Asundi and Klein (2002), *Making Architecture Design Decisions: An Economic Approach* (CMU/SEI-2002-TR-035) — CBAM.
-- Tune and Perrin (2024), *Architecture Modernization* — aligning modernization with strategy, domains and teams.
+<!-- library:further-reading ch18 -->
+- Fowler, M. "Strangler Fig Application". martinfowler.com, 2004, revised 2024. With Newman (2019),
+  *Monolith to Microservices*: incremental migration.
+- Cunningham, W. "The WyCash Portfolio Management System". *OOPSLA '92 Experience Report*, 1992.
+  Origin of the technical debt metaphor.
+- Storment, J.R. and Fuller, M. *Cloud FinOps*. O'Reilly Media, 2nd edition, 2023. Unit economics
+  and cost accountability.
+- Fowler, M. “Technical Debt Quadrant.” martinfowler.com, 2009.
+- Kazman, R., Asundi, J. and Klein, M. *Making Architecture Design Decisions: An Economic Approach*.
+  Technical Report CMU/SEI-2002-TR-035, Software Engineering Institute, Carnegie Mellon University,
+  2002. CBAM.
+- Tune, N. and Perrin, J.-G. *Architecture Modernization: Socio-Technical Alignment of Software,
+  Strategy, and Structure*. Manning, 2024. Aligning modernization with strategy, domains and teams.
+
+<!-- /library -->

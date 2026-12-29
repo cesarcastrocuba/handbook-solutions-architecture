@@ -19,8 +19,8 @@ This appendix collects the detailed reference tables that support Chapter 13.
 
 | Protocol | Purpose | Format and typical use |
 | :--- | :--- | :--- |
-| SAML 2.0 | Web browser SSO (authentication) | XML assertions; enterprise and SaaS integrations |
-| OpenID Connect (OIDC) | Authentication built on OAuth 2.0 | JWT ID tokens; web, mobile and single-page applications |
+| [SAML 2.0]{source=saml-2-0} | Web browser SSO (authentication) | XML assertions; enterprise and SaaS integrations |
+| [OpenID Connect]{source=openid-connect-core} (OIDC) | Authentication built on [OAuth 2.0]{source=ietf-2012-rfc-6749-oauth} | JWT ID tokens; web, mobile and single-page applications |
 | OAuth 2.0 | Delegated authorization to call APIs | Access tokens; not an authentication protocol by itself |
 | Kerberos | Network authentication inside a domain | Tickets; on-premises Windows and legacy environments |
 | LDAP | Directory access | Directory queries; binding with a password is not federation |
@@ -31,32 +31,32 @@ NTLM, which Microsoft has deprecated, should not be used in new designs.
 
 | OAuth 2.0 flow | Use | Status |
 | :--- | :--- | :--- |
-| Authorization code with PKCE | Web, mobile and single-page applications acting for a user | Recommended for user-facing clients |
+| Authorization code with [PKCE]{source=rfc-7636} | Web, mobile and single-page applications acting for a user | Recommended for user-facing clients |
 | Client credentials | Service-to-service calls without a user | Recommended, with short-lived tokens |
-| Device authorization (RFC 8628) | Devices with limited input, such as TVs and CLIs | Recommended for that case |
-| Implicit grant | Former browser flow | Deprecated (RFC 9700) |
+| Device authorization ([RFC 8628]{source=rfc-8628}) | Devices with limited input, such as TVs and CLIs | Recommended for that case |
+| Implicit grant | Former browser flow | Deprecated ([RFC 9700]{source=rfc-9700}) |
 | Resource owner password credentials | Application collects the user’s password | Deprecated (RFC 9700) |
 
 : OAuth 2.0 flows and their status
 
-OAuth 2.1, still a draft at the time of writing, folds the current best practice into the core specification. Sender-constrained tokens bind a token to a client certificate (RFC 8705) or a proof-of-possession key (DPoP, RFC 9449).
+OAuth 2.1, still a draft at the time of writing, folds the current best practice into the core specification. Sender-constrained tokens bind a token to a client certificate ([RFC 8705]{source=rfc-8705}) or a proof-of-possession key (DPoP, [RFC 9449]{source=rfc-9449}).
 
 ## G.3 OWASP Resources and ASVS
 
 | OWASP resource | Use |
 | :--- | :--- |
 | Top 10:2025 | Awareness of the most critical web application risk categories |
-| API Security Top 10 (2023) | Risks specific to APIs, led by broken object-level authorization |
-| ASVS 5.0 | Verifiable security requirements in three levels of increasing rigor |
-| Web Security Testing Guide (WSTG) | Methodology for testing web applications |
-| SAMM | Maturity model for a software security program |
+| [API Security Top 10]{source=owasp-api-security-top-10-2023} (2023) | Risks specific to APIs, led by broken object-level authorization |
+| [ASVS]{source=owasp-2025-application-security-verification} 5.0 | Verifiable security requirements in three levels of increasing rigor |
+| Web Security Testing Guide ([WSTG]{source=owasp-wstg-4-2}) | Methodology for testing web applications |
+| [SAMM]{source=owasp-samm-2} | Maturity model for a software security program |
 | Cheat Sheet Series | Concise implementation guidance by topic |
 
 : OWASP resources and their use
 
 **Top 10:2025 categories:** Broken Access Control; Security Misconfiguration; Software Supply Chain Failures; Cryptographic Failures; Injection; Insecure Design; Authentication Failures; Software or Data Integrity Failures; Security Logging and Alerting Failures; Mishandling of Exceptional Conditions.
 
-**ASVS 5.0 chapters:** Encoding and Sanitization; Validation and Business Logic; Web Frontend Security; API and Web Service; File Handling; Authentication; Session Management; Authorization; Self-contained Tokens; OAuth and OIDC; Cryptography; Secure Communication; Configuration; Data Protection; Secure Coding and Architecture; Security Logging and Error Handling; WebRTC.
+**ASVS 5.0 chapters:** Encoding and Sanitization; Validation and Business Logic; Web Frontend Security; API and Web Service; File Handling; Authentication; Session Management; Authorization; Self-contained Tokens; OAuth and [OIDC]{source=openid-connect-core}; Cryptography; Secure Communication; Configuration; Data Protection; Secure Coding and Architecture; Security Logging and Error Handling; WebRTC.
 
 **Using ASVS across the lifecycle:**
 
@@ -103,13 +103,13 @@ OAuth 2.1, still a draft at the time of writing, folds the current best practice
 
 - Dedicated test accounts for each role and tenant, so that horizontal and vertical privilege escalation can be attempted.
 - Configured session handling: login sequence, token refresh and logout detection.
-- API definitions (OpenAPI) supplied so that APIs are covered, not only browsable pages.
+- API definitions ([OpenAPI]{source=openapi-initiative-openapi-specification}) supplied so that APIs are covered, not only browsable pages.
 - A production-like test environment with synthetic data, never production customer data.
 - Agreed scope, rate limits and exclusions for destructive operations.
 
 ## G.5 Vulnerability Scoring and Remediation
 
-| CVSS severity | Score range |
+| [CVSS]{source=cvss-4-0} severity | Score range |
 | :--- | :--- |
 | None | 0.0 |
 | Low | 0.1–3.9 |
@@ -146,7 +146,7 @@ The tools below are examples of each category, current as of October 2026, liste
 | IAST | — | Contrast Security, Black Duck Seeker |
 | Threat modeling | OWASP Threat Dragon, Microsoft Threat Modeling Tool | IriusRisk |
 | Cloud security posture | Prowler | Microsoft Defender for Cloud, AWS Security Hub, Google Security Command Center |
-| Testing methodology | OWASP WSTG, OWASP ASVS | — |
+| Testing methodology | OWASP [WSTG]{source=owasp-wstg-4-2}, OWASP [ASVS]{source=owasp-2025-application-security-verification} | — |
 
 : Security testing tool categories: reference examples
 

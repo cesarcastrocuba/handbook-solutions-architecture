@@ -137,11 +137,11 @@ The table states the question each attribute answers and the measure that makes 
 | Auditability | Can a reviewer reconstruct who did what, when and under which authority? | Transactions reconstructable from the audit trail alone; tamper evidence |
 | Maintainability | How safely and quickly can the system change? | Change lead time; defect and rework rate; coupling |
 | Observability | Can operators understand behavior and diagnose failures? | Signal coverage; time to detect and recover |
-| Usability and accessibility | Can intended users complete their tasks, including with assistive technology? | Task success; WCAG 2.2 conformance where applicable |
+| Usability and accessibility | Can intended users complete their tasks, including with assistive technology? | Task success; [WCAG 2.2]{source=w3c-2023-web-content-accessibility} conformance where applicable |
 
 : Quality attributes and the question each one answers
 
-ISO/IEC 25010:2023 groups availability, fault tolerance and recoverability as sub-characteristics of reliability. This handbook separates them because they drive different decisions, but state the mapping when a standard taxonomy is required. Privacy and auditability are separated for the same reason: one limits how long data is kept, the other requires that some records survive long enough to be examined, and a single “compliance” label hides that conflict.
+[ISO/IEC 25010:2023]{source=iso-iec-25010} groups availability, fault tolerance and recoverability as sub-characteristics of reliability. This handbook separates them because they drive different decisions, but state the mapping when a standard taxonomy is required. Privacy and auditability are separated for the same reason: one limits how long data is kept, the other requires that some records survive long enough to be examined, and a single “compliance” label hides that conflict.
 
 Chapter 19 (19.1.4) extends this attribute set with AI-specific measures such as task quality, groundedness, safety, cost per outcome and freshness.
 
@@ -255,7 +255,7 @@ A solutions architect states quality attributes for the whole solution and negot
 
 **What it includes.** The user population and its range of abilities, the critical journeys, and the supported assistive technologies, browsers and input methods. Measurable acceptance criteria complete it, for example keyboard-only checkout, validation errors announced correctly by a screen reader, and completion-rate thresholds from user testing.
 
-**Why it is needed.** Accessibility is a design constraint across interaction, content and error handling, not a final audit. Retrofitting it usually means reworking components and flows that were built around a pointer and a large screen. Where obligations apply, use WCAG 2.2 Level AA and EN 301 549 as measurable baselines, and test keyboard-only use, screen-reader announcements, zoom and reflow, contrast and error recovery. Automated checks are necessary but insufficient; validate representative journeys with assistive technology and real users. Evidence: automated scan results, manual test scripts, assistive-technology results and representative user testing, each with defects and owners, kept in the definition of done and in regression checks.
+**Why it is needed.** Accessibility is a design constraint across interaction, content and error handling, not a final audit. Retrofitting it usually means reworking components and flows that were built around a pointer and a large screen. Where obligations apply, use [WCAG 2.2]{source=w3c-2023-web-content-accessibility} Level AA and [EN 301 549]{source=etsi-2026-en-301-549} as measurable baselines, and test keyboard-only use, screen-reader announcements, zoom and reflow, contrast and error recovery. Automated checks are necessary but insufficient; validate representative journeys with assistive technology and real users. Evidence: automated scan results, manual test scripts, assistive-technology results and representative user testing, each with defects and owners, kept in the definition of done and in regression checks.
 
 ### 1.2.12 Privacy
 
@@ -579,8 +579,17 @@ Because a provider outage would otherwise consume the whole budget, the team dec
    than from component uptime, and why did payment confirmation become asynchronous (Section 1.6)?
 
 ## 1.8 Further Reading
-- Bass, Clements and Kazman (2021), *Software Architecture in Practice* — quality attribute scenarios and architecturally significant requirements.
-- ISO/IEC 25010:2023 — product quality model and quality characteristics.
-- ISO/IEC/IEEE 29148:2018 — requirements engineering processes and requirement quality.
-- Software Engineering Institute (2003), *Quality Attribute Workshops (QAW)*, CMU/SEI-2003-TR-016 — scenario elicitation and prioritization.
-- W3C (2023), *WCAG 2.2* — measurable accessibility criteria.
+<!-- library:further-reading ch01 -->
+- Bass, L., Clements, P. and Kazman, R. *Software Architecture in Practice*, 4th ed. Addison-Wesley,
+  2021. Quality attribute scenarios and architecturally significant requirements.
+- ISO/IEC 25010:2023. *Systems and Software Engineering — Systems and Software Quality Requirements
+  and Evaluation (SQuaRE) — Product Quality Model*. Product quality model and quality
+  characteristics.
+- ISO/IEC/IEEE 29148:2018. *Systems and software engineering — Life cycle processes — Requirements
+  engineering*. Requirements engineering processes and requirement quality.
+- Barbacci, M. et al. *Quality Attribute Workshops (QAWs), Third Edition*. Technical Report
+  CMU/SEI-2003-TR-016, Software Engineering Institute, Carnegie Mellon University, 2003. Scenario
+  elicitation and prioritization.
+- W3C. *Web Content Accessibility Guidelines (WCAG) 2.2*. 2023. Measurable accessibility criteria.
+
+<!-- /library -->

@@ -183,11 +183,11 @@ Pipelines move and transform data through ingestion, validation, transformation,
 
 | Kind | Examples | Fits |
 | :--- | :--- | :--- |
-| Distributed batch processing | Apache Hadoop (HDFS and MapReduce), Apache Spark | Large transformations over files; Hadoop mostly in existing estates |
-| Stream processing | Apache Flink, Apache Kafka Streams, Spark Structured Streaming | Continuous results with state and event time |
-| Portable pipeline model | Apache Beam | One pipeline definition run on several engines |
-| Open table formats | Apache Hudi, Apache Iceberg, Delta Lake | Warehouse behaviour (transactions, schema evolution, time travel) on files in object storage |
-| Managed services | Amazon EMR, AWS Glue, Azure Databricks, Databricks, Google Cloud Dataproc and Dataflow, Microsoft Fabric, Snowflake | The same engines or formats without running clusters |
+| Distributed batch processing | [Apache Hadoop]{product=apache-hadoop} (HDFS and MapReduce), [Apache Spark]{product=apache-spark} | Large transformations over files; Hadoop mostly in existing estates |
+| Stream processing | [Apache Flink]{product=apache-flink}, [Apache Kafka Streams]{product=apache-kafka-streams}, [Spark Structured Streaming]{product=apache-spark} | Continuous results with state and event time |
+| Portable pipeline model | [Apache Beam]{product=apache-beam} | One pipeline definition run on several engines |
+| Open table formats | [Apache Hudi]{product=apache-hudi}, [Apache Iceberg]{product=apache-iceberg}, [Delta Lake]{product=delta-lake} | Warehouse behaviour (transactions, schema evolution, time travel) on files in object storage |
+| Managed services | [Amazon EMR]{product=amazon-emr}, [AWS Glue]{product=aws-glue}, [Azure Databricks]{product=azure-databricks}, [Databricks]{product=databricks}, [Google Cloud Dataproc]{product=google-cloud-dataproc} and [Dataflow]{product=google-cloud-dataflow}, [Microsoft Fabric]{product=microsoft-fabric}, [Snowflake]{product=snowflake} | The same engines or formats without running clusters |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -456,7 +456,7 @@ Distributed data trade-offs at solution level become transaction boundaries and 
 | :--- | :--- | :--- |
 | Read uncommitted | — | Dirty reads |
 | Read committed | Dirty reads | Non-repeatable reads, lost updates, write skew |
-| Repeatable read | Non-repeatable reads | Phantoms (per the SQL standard); behavior varies by product |
+| Repeatable read | Non-repeatable reads | Phantoms (per the [SQL standard]{source=iso-iec-9075}); behavior varies by product |
 | Snapshot isolation | Reads from a consistent snapshot; lost updates in many implementations | Write skew |
 | Serializable | All of the above | — (at the cost of more contention or aborted transactions) |
 
@@ -580,15 +580,33 @@ A new optional `preferred_language` field is added compatibly; renaming `custome
    store (Section 9.5)?
 
 ## 9.7 Further Reading
-- Kleppmann and Riccomini (2026), *Designing Data-Intensive Applications* — replication, partitioning, consistency and stream processing.
-- DAMA International (2017), *DAMA-DMBOK* — data governance, quality, metadata and master data.
-- Helland (2007), “Life beyond Distributed Transactions” — entities, idempotence and consistency without distributed transactions.
-- Dehghani (2022), *Data Mesh* — domain-owned data products.
-- Abadi (2012), “Consistency Tradeoffs in Modern Distributed Database System Design” — PACELC; Berenson et al. (1995), “A Critique of ANSI SQL Isolation Levels”.
-- Ongaro and Ousterhout (2014), “In Search of an Understandable Consensus Algorithm” — Raft.
-- Petrov (2019), *Database Internals* — storage engines, replication and consensus inside distributed databases.
-- Akidau, Chernyak and Lax (2018), *Streaming Systems* — event time, windows and correctness in stream processing.
-- Section 9.1 in the data trilogy: *Data Architecture Handbook*, [Section 1.3, Quality Attributes of Data Systems]({DA:1.3}).
-- Section 9.2 in the data trilogy: *Data Architecture Handbook*, [Section 2.1, Conceptual, Logical and Physical Models]({DA:2.1}) and [Section 3.5, A Decision Method]({DA:3.5}) and [Section 4.1, Block, File and Object Storage]({DA:4.1}).
-- Section 9.3 in the data trilogy: *Data Governance Handbook*, [Section 7.1, Quality Dimensions]({DG:7.1}) and [Section 9.1, Business and Technical Lineage]({DG:9.1}).
-- Section 9.4 in the data trilogy: *Data Architecture Handbook*, [Section 10.1, Replication]({DA:10.1}) and [Section 10.3, Consistency Models and Consensus]({DA:10.3}).
+<!-- library:further-reading ch09 -->
+- Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media,
+  2026. Replication, partitioning, consistency and stream processing.
+- DAMA International. *DAMA-DMBOK: Data Management Body of Knowledge*. Technics Publications, 2nd
+  edition, 2017. Data governance, quality, metadata and master data.
+- Helland, P. “Life beyond Distributed Transactions: an Apostate’s Opinion.” Conference on
+  Innovative Data Systems Research (CIDR), 2007. Entities, idempotence and consistency without
+  distributed transactions.
+- Dehghani, Z. *Data Mesh: Delivering Data-Driven Value at Scale*. O'Reilly Media, 2022.
+  Domain-owned data products.
+- Abadi, D. “Consistency Tradeoffs in Modern Distributed Database System Design.” *IEEE Computer*
+  45(2), 2012. PACELC; with Berenson et al. (1995), "A Critique of ANSI SQL Isolation Levels".
+- Ongaro, D. and Ousterhout, J. “In Search of an Understandable Consensus Algorithm.” USENIX Annual
+  Technical Conference, 2014. Raft.
+- Petrov, A. *Database Internals*. O’Reilly, 2019. Storage engines, replication and consensus inside
+  distributed databases.
+- Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018. Event time, windows and
+  correctness in stream processing.
+
+<!-- /library -->
+
+- Section 9.1 in the data trilogy: *Data Architecture Handbook*, [Section 1.3, Quality Attributes of
+  Data Systems]({DA:1.3}).
+- Section 9.2 in the data trilogy: *Data Architecture Handbook*, [Section 2.1, Conceptual, Logical
+  and Physical Models]({DA:2.1}) and [Section 3.5, A Decision Method]({DA:3.5}) and [Section 4.1,
+  Block, File and Object Storage]({DA:4.1}).
+- Section 9.3 in the data trilogy: *Data Governance Handbook*, [Section 7.1, Quality
+  Dimensions]({DG:7.1}) and [Section 9.1, Business and Technical Lineage]({DG:9.1}).
+- Section 9.4 in the data trilogy: *Data Architecture Handbook*, [Section 10.1,
+  Replication]({DA:10.1}) and [Section 10.3, Consistency Models and Consensus]({DA:10.3}).

@@ -379,7 +379,7 @@ Choose what the governance report measures.
 
 **Definition.** Audit readiness is the ability to evidence, on request, that controls were designed adequately and operated effectively over a stated period.
 
-**Purpose.** Solutions are audited by internal and external auditors, by regulators and by customers with contractual audit rights, often against ISO/IEC 27001 or SOC 2. Architecture determines how expensive and how convincing that evidence is, so auditability is designed with the system.
+**Purpose.** Solutions are audited by internal and external auditors, by regulators and by customers with contractual audit rights, often against [ISO/IEC 27001]{source=iso-iec-27001} or SOC 2. Architecture determines how expensive and how convincing that evidence is, so auditability is designed with the system.
 
 **What it includes.** Three lines of accountability, a control map, system-generated evidence, continuous compliance and findings. In the Three Lines Model, delivery and operations teams, architects included, own the controls as the first line; risk and compliance set policy and oversight as the second; internal audit provides independent assurance as the third. Architects design controls and their evidence but do not audit their own work.
 
@@ -546,11 +546,22 @@ A team proposes a customer-data replica in a second region. Automated policy fir
    into a focused review, and what evidence closed it (Section 4.11)?
 
 ## 4.13 Further Reading
-- Ford, Parsons, Kua and Sadalage (2022), *Building Evolutionary Architectures* — fitness functions and automated governance.
-- The Open Group (2022), *The TOGAF Standard* — architecture governance and compliance reviews.
-- Hohpe (2020), *The Software Architect Elevator* — governance as an enabler of delivery.
-- Conway (1968), “How Do Committees Invent?” — system structure and communication structure.
-- Skelton and Pais (2025), *Team Topologies*, 2nd ed. — team types, interaction modes and cognitive load.
-- Forsgren et al. (2021), “The SPACE of Developer Productivity” — dimensions of developer productivity.
-- The Institute of Internal Auditors (2020), *The IIA’s Three Lines Model*.
-- Ray (2024), *Policy as Code* — guardrails and compliance checks written, tested and versioned as code.
+<!-- library:further-reading ch04 -->
+- Ford, N., Parsons, R., Kua, P. and Sadalage, P. *Building Evolutionary Architectures*. O'Reilly
+  Media, 2nd edition, 2022. Fitness functions and automated governance.
+- The Open Group. *The TOGAF Standard, 10th Edition*. 2022. Architecture governance and compliance
+  reviews.
+- Hohpe, G. *The Software Architect Elevator*. O'Reilly Media, 2020. Governance as an enabler of
+  delivery.
+- Conway, M. "How Do Committees Invent?". *Datamation*, 14(4), 1968. System structure and
+  communication structure.
+- Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019. Team types, interaction modes and
+  cognitive load.
+- Forsgren, N., Storey, M.-A., Maddila, C., Zimmermann, T., Houck, B. and Butler, J. "The SPACE of
+  Developer Productivity". *ACM Queue*, 19(1), 2021. Dimensions of developer productivity.
+- Institute of Internal Auditors. *The IIA's Three Lines Model: An Update of the Three Lines of
+  Defense*. 2020.
+- Ray, J. *Policy as Code: Improving Cloud Native Security*. O'Reilly, 2024. Guardrails and
+  compliance checks written, tested and versioned as code.
+
+<!-- /library -->

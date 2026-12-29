@@ -383,8 +383,16 @@ The modular monolith is chosen: it preserves local transactions and low operatio
    and what do its extraction triggers do (Section 3.6)?
 
 ## 3.8 Further Reading
-- Nygard (2011), “Documenting Architecture Decisions” — the original lightweight ADR format.
-- Ford, Richards, Sadalage and Dehghani (2021), *Software Architecture: The Hard Parts* — trade-off analysis in distributed systems.
-- Keeling (2017), *Design It\!* — decision-making activities and design studios.
-- Cervantes and Kazman (2016), *Designing Software Architectures: A Practical Approach* — Attribute-Driven Design 3.0, iterative attribute-driven decomposition.
-- Harmel-Law (2024), *Facilitating Software Architecture* — the advice process and decentralized decision-making with ADRs.
+<!-- library:further-reading ch03 -->
+- Nygard, M. "Documenting Architecture Decisions". Cognitect blog, 2011. The original lightweight
+  ADR format.
+- Ford, N., Richards, M., Sadalage, P. and Dehghani, Z. *Software Architecture: The Hard Parts*.
+  O'Reilly Media, 2021. Trade-off analysis in distributed systems.
+- Keeling, M. *Design It! From Programmer to Software Architect*. Pragmatic Bookshelf, 2017.
+  Decision-making activities and design studios.
+- Cervantes, H. and Kazman, R. *Designing Software Architectures: A Practical Approach*.
+  Addison-Wesley, 2016. Attribute-Driven Design 3.0, iterative attribute-driven decomposition.
+- Harmel-Law, A. *Facilitating Software Architecture*. O’Reilly, 2024. The advice process and
+  decentralized decision-making with ADRs.
+
+<!-- /library -->

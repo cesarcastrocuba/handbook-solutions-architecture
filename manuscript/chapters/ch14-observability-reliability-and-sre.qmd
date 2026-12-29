@@ -59,7 +59,7 @@ Audit records (13.7.2) are not telemetry: they are evidence of who did what, mus
 **What it includes.** One standard, applied to every signal:
 
 - consistent service names and **semantic attributes**, following published conventions for HTTP, databases and messaging rather than local naming;
-- **trace-context propagation** (W3C Trace Context, `traceparent`) through HTTP calls, messages and scheduled jobs, so that spans produced by different processes join into one trace;
+- **trace-context propagation** ([W3C Trace Context]{source=w3c-2021-trace-context}, `traceparent`) through HTTP calls, messages and scheduled jobs, so that spans produced by different processes join into one trace;
 - a sampling policy and a retention period per signal, and a named owner for each dashboard and each alert;
 - redaction of sensitive fields before ingestion, and a cardinality budget for label values;
 - one transport path. OpenTelemetry is the common vendor-neutral standard for instrumentation and transport, which keeps the choice of analysis back end reversible: services emit once and a collector exports to whichever stores the organization operates.
@@ -69,10 +69,10 @@ that store and query its signals differ:
 
 | Kind | Examples | Note |
 | :--- | :--- | :--- |
-| Standard and collector | OpenTelemetry SDKs and Collector | One instrumentation for every back end |
-| Open-source back ends | Grafana Loki, Mimir and Tempo; Jaeger; Prometheus; OpenSearch | Run and scale them yourself |
-| Observability services | Datadog, Dynatrace, Elastic Observability, Grafana Cloud, Honeycomb, New Relic, Splunk Observability Cloud | Managed storage, query and alerting |
-| Cloud provider services | Amazon CloudWatch, Azure Monitor, Google Cloud Observability | Close to that cloud's resources |
+| Standard and collector | OpenTelemetry SDKs and the [OpenTelemetry Collector]{product=opentelemetry-collector} | One instrumentation for every back end |
+| Open-source back ends | [Grafana Loki]{product=grafana-loki}, [Mimir]{product=grafana-mimir} and [Tempo]{product=grafana-tempo}; [Jaeger]{product=jaeger}; [Prometheus]{product=prometheus}; [OpenSearch]{product=opensearch} | Run and scale them yourself |
+| Observability services | [Datadog]{product=datadog}, [Dynatrace]{product=dynatrace}, [Elastic Observability]{product=elastic-observability}, [Grafana Cloud]{product=grafana-cloud}, [Honeycomb]{product=honeycomb}, [New Relic]{product=new-relic}, [Splunk Observability Cloud]{product=splunk-observability-cloud} | Managed storage, query and alerting |
+| Cloud provider services | [Amazon CloudWatch]{product=amazon-cloudwatch}, [Azure Monitor]{product=azure-monitor}, [Google Cloud Observability]{product=google-cloud-observability} | Close to that cloud's resources |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -430,13 +430,35 @@ A game day injects payment-provider latency. The dashboard must distinguish orde
    why were pools and queues sized for the degraded case using Little's law (Section 14.6)?
 
 ## 14.8 Further Reading
-- Beyer et al. (2016), *Site Reliability Engineering* and (2018) *The Site Reliability Workbook* — SLIs, SLOs, error budgets, burn-rate alerting and incident management.
-- Majors, Fong-Jones and Miranda (2022), *Observability Engineering*.
-- W3C (2021), *Trace Context* and the OpenTelemetry project — interoperable telemetry.
-- Rosenthal and Jones (2020), *Chaos Engineering: System Resiliency in Practice*.
-- Gregg (2020), *Systems Performance*, 2nd ed. — performance methodology and analysis.
-- Dean and Barroso (2013), “The Tail at Scale” — tail latency in large fan-out systems.
-- Blank-Edelman (2024), *Becoming SRE* — adopting site reliability engineering as an individual and as an organization.
-- Section 14.1 in the security trilogy: *Detection and Incident Response Handbook*, [Section 5.3, Pipelines, Routing and Cost]({DIR:5.3}), [Chapter 7, Endpoint and Workload Detection]({DIR:7}), [Chapter 9, Cloud and SaaS Detection]({DIR:9}) and [Chapter 10, Network, Email and Application Detection]({DIR:10}).
-- Section 14.3 in the security trilogy: *Detection and Incident Response Handbook*, [Section 1.4, Security Operations and Reliability Operations]({DIR:1.4}), [Section 2.3, From Tiers to Engineering-Led Teams]({DIR:2.3}), [Section 2.4, Staffing, Shifts and Sustainability]({DIR:2.4}), [Section 4.2, Roles and On-Call]({DIR:4.2}), [Chapter 12, Triage, Investigation and Case Management]({DIR:12}), [Chapter 13, Automation and Orchestration]({DIR:13}), [Chapter 14, Digital Forensics]({DIR:14}), [Chapter 16, Incident Playbooks]({DIR:16}) and [Chapter 17, Crisis Management and Communication]({DIR:17}).
-- Section 14.5 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 19, Post-Incident Learning]({DIR:19}).
+<!-- library:further-reading ch14 -->
+- Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.). *Site Reliability
+  Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016. With Beyer et al. (2018),
+  *The Site Reliability Workbook*: SLIs, SLOs, error budgets, burn-rate alerting and incident
+  management.
+- Majors, C., Fong-Jones, L. and Miranda, G. *Observability Engineering*. O'Reilly, 2022.
+- W3C. *Trace Context*. W3C Recommendation, 2021. With the OpenTelemetry project: interoperable
+  telemetry.
+- Rosenthal, C. and Jones, N. *Chaos Engineering: System Resiliency in Practice*. O'Reilly Media,
+  2020.
+- Gregg, B. *Systems Performance: Enterprise and the Cloud*, 2nd ed. Addison-Wesley, 2020.
+  Performance methodology and analysis.
+- Dean, J. and Barroso, L. A. "The Tail at Scale". *Communications of the ACM*, 56(2), 2013. Tail
+  latency in large fan-out systems.
+- Blank-Edelman, D. N. *Becoming SRE*. O’Reilly, 2024. Adopting site reliability engineering as an
+  individual and as an organization.
+
+<!-- /library -->
+
+- Section 14.1 in the security trilogy: *Detection and Incident Response Handbook*, [Section 5.3,
+  Pipelines, Routing and Cost]({DIR:5.3}), [Chapter 7, Endpoint and Workload Detection]({DIR:7}),
+  [Chapter 9, Cloud and SaaS Detection]({DIR:9}) and [Chapter 10, Network, Email and Application
+  Detection]({DIR:10}).
+- Section 14.3 in the security trilogy: *Detection and Incident Response Handbook*, [Section 1.4,
+  Security Operations and Reliability Operations]({DIR:1.4}), [Section 2.3, From Tiers to
+  Engineering-Led Teams]({DIR:2.3}), [Section 2.4, Staffing, Shifts and Sustainability]({DIR:2.4}),
+  [Section 4.2, Roles and On-Call]({DIR:4.2}), [Chapter 12, Triage, Investigation and Case
+  Management]({DIR:12}), [Chapter 13, Automation and Orchestration]({DIR:13}), [Chapter 14, Digital
+  Forensics]({DIR:14}), [Chapter 16, Incident Playbooks]({DIR:16}) and [Chapter 17, Crisis
+  Management and Communication]({DIR:17}).
+- Section 14.5 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 19,
+  Post-Incident Learning]({DIR:19}).

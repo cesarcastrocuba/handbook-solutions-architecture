@@ -202,7 +202,7 @@ Quality attribute tests at solution level exercise the whole call chain. Compone
 
 **Purpose.** The strategy decides which techniques run where and which findings block a release, so security verification is part of every change rather than a late event before launch. Chapter 13 owns the controls and the techniques (13.5.3); this unit places them in the test portfolio.
 
-**What it includes.** Derive tests from the threat model (13.1.1) and the security requirements, using ASVS (13.5.2) as the requirement catalog where it fits. Run static analysis, dependency and container scanning and secret detection on every change. Run authenticated dynamic testing (13.5.4) and API fuzzing against a deployed environment before promotion, and schedule penetration tests (13.5.5) for major releases, new external surfaces and high-risk changes. Write security regressions as ordinary tests, such as an authorization test showing that one customer cannot read another customer’s order. Set gates by severity and exploitability, with fix deadlines and exceptions that carry an owner and an expiry (13.6.2, 13.6.3). Keep test credentials and data synthetic, and test the pipeline’s own security as part of the supply chain (13.5.6).
+**What it includes.** Derive tests from the threat model (13.1.1) and the security requirements, using [ASVS]{source=owasp-2025-application-security-verification} (13.5.2) as the requirement catalog where it fits. Run static analysis, dependency and container scanning and secret detection on every change. Run authenticated dynamic testing (13.5.4) and API fuzzing against a deployed environment before promotion, and schedule penetration tests (13.5.5) for major releases, new external surfaces and high-risk changes. Write security regressions as ordinary tests, such as an authorization test showing that one customer cannot read another customer’s order. Set gates by severity and exploitability, with fix deadlines and exceptions that carry an owner and an expiry (13.6.2, 13.6.3). Keep test credentials and data synthetic, and test the pipeline’s own security as part of the supply chain (13.5.6).
 
 **Why it is needed.** A defect found only by the annual penetration test arrives months after it was introduced, when fixing it is expensive, and gates that fail on every low-severity finding get switched off. The evidence is security tests mapped to threats and requirements, scan results and gate decisions per change, penetration-test findings tracked to closure, and exceptions with expiry dates.
 
@@ -218,7 +218,7 @@ Quality attribute tests at solution level exercise the whole call chain. Compone
 
 ### 16.3.4 Accessibility and Usability Testing
 
-**Definition.** Accessibility testing verifies that people with disabilities can use the solution, against a standard such as WCAG 2.2; usability testing observes representative users completing real tasks.
+**Definition.** Accessibility testing verifies that people with disabilities can use the solution, against a standard such as [WCAG 2.2]{source=w3c-2023-web-content-accessibility}; usability testing observes representative users completing real tasks.
 
 **Purpose.** Both are quality attributes with legal, commercial and ethical weight (1.2.11), and both fail late and expensively when they are left to a final review. The strategy decides which checks are automated and where people must test.
 
@@ -402,15 +402,25 @@ The reference checkout’s strategy is small and explicit: roughly 2,000 unit an
    was the flaky contract test handled (Section 16.5)?
 
 ## 16.7 Further Reading
-- Crispin and Gregory (2008), *Agile Testing*.
-- Vocke (2018), “The Practical Test Pyramid” (martinfowler.com).
-- Humble and Farley (2010), *Continuous Delivery*.
-- Meszaros (2007), *xUnit Test Patterns: Refactoring Test Code*.
-- Jia and Harman (2011), “An Analysis and Survey of the Development of Mutation Testing,” *IEEE Transactions on Software Engineering* 37(5).
-- Luo, Hariri, Eloussi and Marinov (2014), “An Empirical Analysis of Flaky Tests,” *Proceedings of the 22nd ACM SIGSOFT International Symposium on Foundations of Software Engineering*.
-- ISO/IEC/IEEE 29119-1:2022, *Software and systems engineering — Software testing — Part 1: General concepts*.
-- Rosenthal and Jones (2020), *Chaos Engineering: System Resiliency in Practice*.
-- OWASP *Web Security Testing Guide*; W3C *Web Content Accessibility Guidelines (WCAG) 2.2*.
-- Pact documentation (docs.pact.io) — consumer-driven contract testing.
-- Section 16.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 9, Penetration Testing, Bug Bounty and Disclosure Programmes]({SSD:9}).
-- Section 16.2 in the data trilogy: *Data Engineering Handbook*, [Section 16.5, Test Data without Personal Data]({DE:16.5}).
+<!-- library:further-reading ch16 -->
+- Crispin, L. and Gregory, J. *Agile Testing*. Addison-Wesley, 2008.
+- Vocke, H. “The Practical Test Pyramid.” martinfowler.com, 2018.
+- Humble, J. and Farley, D. *Continuous Delivery*. Addison-Wesley, 2010.
+- Meszaros, G. *xUnit Test Patterns: Refactoring Test Code*. Addison-Wesley, 2007.
+- Jia, Y. and Harman, M. "An Analysis and Survey of the Development of Mutation Testing". *IEEE
+  Transactions on Software Engineering*, 2011.
+- Luo, Q. et al. "An Empirical Analysis of Flaky Tests". *FSE*, 2014.
+- ISO/IEC/IEEE 29119-1:2022. *Software and systems engineering — Software testing — Part 1: General
+  concepts*.
+- Rosenthal, C. and Jones, N. *Chaos Engineering: System Resiliency in Practice*. O'Reilly Media,
+  2020.
+- OWASP Foundation. *OWASP Web Security Testing Guide*, version 4.2. OWASP, 2020. With W3C, *Web
+  Content Accessibility Guidelines (WCAG) 2.2*.
+- Pact Foundation. *Pact documentation*. docs.pact.io. Consumer-driven contract testing.
+
+<!-- /library -->
+
+- Section 16.3 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 9, Penetration
+  Testing, Bug Bounty and Disclosure Programmes]({SSD:9}).
+- Section 16.2 in the data trilogy: *Data Engineering Handbook*, [Section 16.5, Test Data without
+  Personal Data]({DE:16.5}).
