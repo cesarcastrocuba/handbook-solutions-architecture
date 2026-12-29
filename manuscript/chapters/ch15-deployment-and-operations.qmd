@@ -490,7 +490,7 @@ Assuming every release can be rolled back. Once a migration drops a column, rewr
 - Forsgren, N., Humble, J. and Kim, G. *Accelerate: The Science of Lean Software and DevOps*. IT
   Revolution, 2018. Delivery performance research.
 - Kim, G., Humble, J., Debois, P., Willis, J. and Forsgren, N. *The DevOps Handbook*. 2nd edition,
-  IT Revolution, 2021. Recommended acquisition. Flow, feedback and learning practices.
+  IT Revolution, 2021. Flow, feedback and learning practices.
 - Ambler, S. and Sadalage, P. *Refactoring Databases: Evolutionary Database Design*. Addison-Wesley,
   2006. Expand-and-contract schema evolution.
 - Hodgson, P. “Feature Toggles (aka Feature Flags).” martinfowler.com, 2017. Categories and
