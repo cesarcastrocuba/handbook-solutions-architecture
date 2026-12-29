@@ -121,7 +121,7 @@ Sources are grouped by topic. Books are cited with their latest edition known at
   Doctoral dissertation, University of California, Irvine, 2000.
 - Fowler, M. “CQRS.” martinfowler.com, 2011.
 - Fowler, M. “What do you mean by ‘Event-Driven’?” martinfowler.com, 2017.
-- Garcia-Molina, H. and Salem, K. “Sagas.” Proceedings of ACM SIGMOD, 1987.
+- Garcia-Molina, H. and Salem, K. "Sagas". *ACM SIGMOD*, 1987.
 - Google. *API Improvement Proposals (AIP)*. aip.dev.
 - Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003.
 - IANA. *Time Zone Database*. iana.org/time-zones.

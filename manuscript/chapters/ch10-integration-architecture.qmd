@@ -703,7 +703,7 @@ Close the review only with evidence: a signed ICD, versioned schemas, an ADR for
   patterns and vocabulary.
 - Richardson, C. *Microservices Patterns*. Manning, 2019. Transactional outbox, sagas and API
   composition.
-- Garcia-Molina, H. and Salem, K. “Sagas.” Proceedings of ACM SIGMOD, 1987. The original saga model.
+- Garcia-Molina, H. and Salem, K. "Sagas". *ACM SIGMOD*, 1987. The original saga model.
 - OpenAPI Initiative. *OpenAPI Specification*, version 3.1. With the AsyncAPI and CloudEvents
   specifications: machine-readable contract formats.
 - Fielding, R., Nottingham, M. and Reschke, J. (eds.). *RFC 9110: HTTP Semantics*. IETF, June 2022.
