@@ -5,7 +5,7 @@
 | Title | Solutions Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 6.14.0 |
+| Version | 6.14.1 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -75,6 +75,7 @@
 | 6.12.0 | December 2026 | On the web, Reference Cards listed right after the Overview in Study this book, with a box on the Overview, a link to each chapter's card from the study pages, an index and a full-screen button under each card (toolkit 0.51.0) |
 | 6.13.0 | December 2026 | Market examples: Chapters 5, 9, 10, 11, 12, 14 and 17 add dated tables of market examples, each with an explanation of the categories: tools for diagrams as code and diagrams produced from infrastructure, processing engines and open table formats, integration platforms, version control and repository hosting, execution models with the micro-virtual machine, Kubernetes and its alternatives with fleet management, infrastructure as code with the tools that generate it, observability back ends and platform components. Section 12.7.4 maps equivalent services across cloud providers, and Section 17.11.2 adds the end of switching charges under the Data Act. Products are named only in these tables, as examples and not recommendations. The glossary and the references follow, and the link lock moves to the current editions of the other books. |
 | 6.14.0 | December 2026 | Shared library: the references, the further reading and the glossary are generated from the shared records of the handbook library, and the standards, laws and market products named in the text are linked to those records; reference lines that named several works now list one work each. The catalog appendices I and J are regenerated. Every chapter was reviewed, with no corrections needed (toolkit 0.53.0). |
+| 6.14.1 | December 2026 | Corrections after review: the checkout examples of Chapter 1 now agree with Chapter 10 and Appendix A on availability, payment timeouts and order states, and Chapter 18 adds a full worked plan, current FinOps (FOCUS) and carbon measurement (ISO/IEC 21031). Six figures, the OpenAPI 3.2 reference and the ISO/IEC 25010:2023 names are updated. |
 | 6.13.2 | December 2026 | Links to the data trilogy: Chapter 9 opens with a paragraph on the three data handbooks, and the Further Reading of Chapters 2, 9, 12, 13, 15, 16 and 19 lists the sections of the *Data Governance Handbook*, the *Data Architecture Handbook* and the *Data Engineering Handbook* that go deeper (23 links). The link lock is refreshed. No other text changes. |
 | 6.13.1 | December 2026 | On the web, each chapter page offers the narrated video of the chapter, with captions, and its audio; the home page offers the overview video and audio and links the podcast. The text of the book is unchanged. |
 

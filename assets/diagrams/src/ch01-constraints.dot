@@ -1,18 +1,20 @@
 digraph G { 
  
   rankdir=LR;
- {rank=same; cand; q}
- {rank=same; mand; asm; pref}
- {rank=same; reg; log; exc}
  cand [label="Candidate statement\nfrom stakeholder,\nlaw or platform"];
- q [label="Imposed\nfrom outside?", shape=diamond, style="filled"];
- mand [label="Mandatory\nlaw, contract,\nplatform mandate"];
+ q1 [label="Imposed and\nmandatory?", shape=diamond, style="filled"];
+ q2 [label="Confirmed?", shape=diamond, style="filled"];
+ mand [label="Constraint\nlaw, contract,\nplatform mandate"];
  asm [label="Assumption\nnot yet confirmed"];
  pref [label="Preference\nchallengeable"];
  reg [label="Constraint register\nsource, authority,\nexpiry, design impact"];
  log [label="Assumption log\nowner, evidence date,\nconfidence, impact"];
  exc [label="Exception route\napprover, expiry,\nresidual risk"];
- cand->q [constraint=false]; q->mand; q->asm; q->pref;
- mand->reg; asm->log;
- reg->exc [label=" blocks the\n better design", style=dashed];
+ {rank=same; mand; q2}
+ {rank=same; reg; asm; pref}
+ cand->q1;
+ q1->mand [label="yes"]; q1->q2 [label="no"];
+ q2->asm [label="no"]; q2->pref [label="yes"];
+ mand->reg [label="record"]; asm->log [label="record"];
+ reg->exc [label="blocks the\nbetter design", style=dashed, minlen=2];
 }

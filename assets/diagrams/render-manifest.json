@@ -11,9 +11,9 @@
       "styled_source_sha256": "1ae1f7dc5cae3775a5e444336697345909e066b4b3dcc97156a6c6a53971c606"
     },
     "ch01-constraints": {
-      "png_sha256": "4cb4c0ea0e352e4318e76f6d0c02e9749a5e2fab5c48e5e20268b67beba08745",
-      "source_sha256": "ef90356fb05a7af251608e021765147269c5b04e5ff7090176d6395dfbc06b82",
-      "styled_source_sha256": "297692ac3aff0b9338f0dd741b2c0347236ff40eede28738ea0436c2d76f8b74"
+      "png_sha256": "b835cac993ff3f70980dd2e62e5c482386652a8b163c516d18d21c85a94592b7",
+      "source_sha256": "c7921aec448e1401fc43471e0e86ec26b45ec7d77bd964d6b6fa8dad75cf94e8",
+      "styled_source_sha256": "57906ff91b7a70d28099c95bb089d07f64582001c2089a26811772b63eab108b"
     },
     "ch01-functional-requirements": {
       "png_sha256": "1594512366733cdcf8c2278309c8af99a182efc0814376d665a464a9a24a0b93",
@@ -26,9 +26,9 @@
       "styled_source_sha256": "02a9a7554dd1a3e81acbffd4f6182023c5e1f4e1fd52e4d5fbf108fac81d836b"
     },
     "ch01-scenario-budget": {
-      "png_sha256": "5a6178b8242296efc45a7d2f3dc574a6da489c4518a9873053962270d8e704b0",
-      "source_sha256": "0ceba932580cc79cee48b9b9f489ddabef3d8ed68b1a321e323a1839da245e76",
-      "styled_source_sha256": "cb36bbe3dd6f5c55b3f844887a37f9ac8e8caa8cac434db5fc862dfb1d99a0ce"
+      "png_sha256": "48a83aafe93d6539bab9c0f3d579eaaa67624f566d5a926ea77686703eb0041b",
+      "source_sha256": "b1c524864ef3f2401b1be4ee60e5819a4fbd81e44e250421f3d029c335cb44be",
+      "styled_source_sha256": "e91f38efe4332aeb3243c33e4aecee04ac638ac86ac37218e2a08bc80403067c"
     },
     "ch01-traceability": {
       "png_sha256": "69b7085e8666e03aac2938cf34cdbe43e3249be5dda66b1b42d9a61eb10d8a76",
@@ -211,14 +211,14 @@
       "styled_source_sha256": "fd14435aba4784f9b319afc5c2786f2e8e3d88242873b66d94dac7534227429e"
     },
     "ch06-integration-health": {
-      "png_sha256": "7ed5a68b4983fb90166ac0646ba9265988b6a17eedbd1dabbcd92d703e2bed9a",
-      "source_sha256": "c046478ebdc5aaf4c8328c7200dda03a32f5ea5c08200dfb7dbcb66f13d2db8a",
-      "styled_source_sha256": "02ea7ceaf99b3957967a15851ee4ef5caac0ae09fc820cddbb62cdd74640742b"
+      "png_sha256": "75c7004d887dbb77a9a93b7e52b0e71f539333c9e0a09b40307198e0ca8e7e16",
+      "source_sha256": "59f90d70c446924fa82f46a75123984beaa0f178a67c118f5ef693e1a473c648",
+      "styled_source_sha256": "4e7f0bad6d7065a0c756568adbd02beb121310992eb1f5ee1993d6ea6bf1f543"
     },
     "ch06-mediation-selection": {
-      "png_sha256": "8603e7d6c6950ec23aaf5389901dacc4faee9acd0300924c9833f028ab65e6a8",
-      "source_sha256": "2a1ab71bccdca91a626abd166020f1edef3a73ca933158b7c2004ed8cd7f402d",
-      "styled_source_sha256": "8aadc427e526127cf56e0232bfbc84a8f2b0bb7863c5b21d5ec36b533e7a0d36"
+      "png_sha256": "7d5ba0c8eb6b34576a816ac890d1213c17c99433224b8283fb063be3799171fc",
+      "source_sha256": "07c7b7ddaf6ab44f94afeae23392d19058e1f506340430a18f09a6407bbf8465",
+      "styled_source_sha256": "4255519f05a7678b8e32d09c9fc1a4be7ae3d75c0f2ea0ab6f24ea4ac95dc2fd"
     },
     "ch06-mediation-topologies": {
       "png_sha256": "4da093cf4eebdfd898692f5b1f77548e99d403b2ff353da96ba5f5b59209e9ed",
@@ -466,9 +466,9 @@
       "styled_source_sha256": "8cedc43415e84dc7b0138bce364b4ea04966a6e85b1bbb20fd0dcb697a9d21a8"
     },
     "ch13-economics": {
-      "png_sha256": "d8f570db17d864c209b538fe311ad105d7268aaf3c46522e7abdde8c3d104cd6",
-      "source_sha256": "ae98b404f3fa75b72043b5176fabcc3dfb5ae230f2c892e3bfc20f42537abac6",
-      "styled_source_sha256": "fff348f88b1b4a2c3c9136bf160c2eaf2f52a9758907c1077cf369ed6dfa3684"
+      "png_sha256": "cf08d5f02d876f06f9f5390da8bc81077ef33053880fd9389cdc71acdee5a542",
+      "source_sha256": "74da34f058bc0c7e69ce2e34ccbba8cf317660fc6282f75bfb0250b1c2ef25d7",
+      "styled_source_sha256": "177940a5692c719c860f6b9319b4ba503eda1f5dec9bf23483b5797fd6759d82"
     },
     "ch13-roadmap": {
       "png_sha256": "41611cb518219a637431ef912b2896b6cf62885ebbfb74d5d9c3e3eed187bc22",
@@ -651,9 +651,9 @@
       "styled_source_sha256": "7648159c96ede69a507228f95d9023463f246e972d4d5c0a01fe540921ec610f"
     },
     "strangler": {
-      "png_sha256": "ee5b8c9949f482901310abb7c65303a3d4269f9768d3450a45733ca02b080c2c",
-      "source_sha256": "2e41c0e705470b76420ad74beb216e1e09ae3b91a3ddbcf5668b0efc83613d18",
-      "styled_source_sha256": "679fb105a07d596a6a048c25007deecf4aab1ca00d4f121a5b8b114bc81723f2"
+      "png_sha256": "07a4290fadd023ec54690f8ec0e7d3829493a5ee44bdb493fc918902fef6234d",
+      "source_sha256": "c7dd97b6555dc0ac5c6941ca7b3f957b2871ede333257e45de12087872d367fe",
+      "styled_source_sha256": "6b831724c03d029f5e823620892cf1f46ceb65492ec18d43b8952d3e03f72bc5"
     }
   },
   "style": {

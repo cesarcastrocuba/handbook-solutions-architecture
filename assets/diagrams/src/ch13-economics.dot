@@ -2,9 +2,9 @@ digraph G {
 
  rankdir=TB;
  d [label="Capability with\na sourcing\ndecision"];
- b [label="Build one-time,\nrecurring, risk\nand exit cost"];
- u [label="Buy or SaaS\nlicense,\nintegration,\nrisk and exit\ncost"];
- m [label="Managed service\nconsumption,\ndependency, risk\nand exit cost"];
+ b [label="Build\none-time, recurring,\nrisk and exit cost\ndriver: team capacity"];
+ u [label="Buy or SaaS\none-time, recurring,\nrisk and exit cost\ndriver: license and\nintegration"];
+ m [label="Managed service\none-time, recurring,\nrisk and exit cost\ndriver: consumption\nand dependency"];
  c [label="Multi-year TCO\nand benefit per\ncost", shape=diamond, style="filled"];
  a [label="ADR: selected\noption,\nassumptions,\nreview trigger"];
  x [label="Exit plan and\nprotected\nportability\nboundary"];

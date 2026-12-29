@@ -23,8 +23,9 @@ reasoning, the decision table and the worked example. Try each question before r
    prevents silent architectural drift (Section 1.5).
 5. The journey — submit an order and receive a stable order identifier — is what the customer
    experiences, so availability is defined and measured there. Payment confirmation became
-   asynchronous because a provider outage would otherwise consume the whole budget: the customer gets
-   an acknowledged order in `PAYMENT_PENDING` instead of a false success or a timeout (Section 1.6).
+   asynchronous because a provider outage would otherwise consume the whole budget. The customer gets
+   an acknowledged order in `ACCEPTED` instead of a false success or a timeout. The order moves to
+   `PAYMENT_PENDING` while payment is confirmed (Section 1.6).
 
 ## L.2 Chapter 2. Architecture Principles
 

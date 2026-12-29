@@ -151,7 +151,7 @@ Several chapters use the same online checkout to illustrate decisions. Its assum
 
 - An Order service accepts orders; an Inventory service reserves stock; a Payments service calls an external payment provider; a Notification service informs customers.
 - Peak load is 500 order submissions per second. Order acknowledgment must complete within 2 seconds at the 99th percentile, and an acknowledged order must be durable.
-- The availability objective is 99.9% of valid checkout requests receiving a durable order identifier within 2 seconds, measured over a rolling 28-day window.
+- The availability objective is 99.9% of valid checkout requests receiving a durable order identifier, measured over a rolling 28-day window. Availability and latency are separate objectives.
 - No customer may be charged twice for one payment attempt, identified by a stable `payment_attempt_id`.
 - Order states are ACCEPTED → PAYMENT\_PENDING → CONFIRMED or REJECTED; payment attempt outcomes are AUTHORIZED, DECLINED or UNKNOWN.
 
