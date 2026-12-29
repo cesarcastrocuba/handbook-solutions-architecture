@@ -1701,6 +1701,14 @@
       "label": "EPSS",
       "title": "Exploit Prediction Scoring System (EPSS)"
     },
+    "focus-specification": {
+      "citation": "FinOps Foundation. *FinOps Open Cost and Usage Specification (FOCUS)*. Consulted December 2026.",
+      "kind": "standard",
+      "label": "FOCUS",
+      "title": "FinOps Open Cost and Usage Specification (FOCUS)",
+      "url": "https://focus.finops.org/",
+      "year": 2026
+    },
     "ford-2021-software-architecture-hard": {
       "citation": "Ford, N., Richards, M., Sadalage, P. and Dehghani, Z. *Software Architecture: The Hard Parts*. O'Reilly Media, 2021.",
       "kind": "book",
@@ -1915,6 +1923,17 @@
       "title": "Information Technology — Service Management — Part 1: Service Management System Requirements",
       "url": "https://www.iso.org/standard/70636.html",
       "year": 2018
+    },
+    "iso-iec-21031": {
+      "aliases": [
+        "ISO/IEC 21031"
+      ],
+      "citation": "ISO/IEC 21031:2024. *Information Technology — Software Carbon Intensity (SCI) Specification*.",
+      "kind": "standard",
+      "label": "ISO/IEC 21031:2024",
+      "title": "Information Technology — Software Carbon Intensity (SCI) Specification",
+      "url": "https://www.iso.org/standard/86612.html",
+      "year": 2024
     },
     "iso-iec-25010": {
       "aliases": [
@@ -2363,6 +2382,16 @@
       "citation": "Ongaro, D. and Ousterhout, J. “In Search of an Understandable Consensus Algorithm.” USENIX Annual Technical Conference, 2014.",
       "kind": "web",
       "year": 2014
+    },
+    "openapi-3-2": {
+      "aliases": [
+        "OpenAPI 3.2.0"
+      ],
+      "citation": "OpenAPI Initiative. *OpenAPI Specification 3.2.0*. September 2025.",
+      "kind": "standard",
+      "label": "OpenAPI 3.2",
+      "title": "OpenAPI Specification 3.2.0",
+      "year": 2025
     },
     "openapi-initiative-openapi-specification": {
       "aliases": [

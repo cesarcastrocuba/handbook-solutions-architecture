@@ -144,6 +144,7 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 - Nygard, M. T. *Release It! Design and Deploy Production-Ready Software*. Pragmatic Bookshelf, 2nd
   edition, 2018.
 - OpenAPI Initiative. *OpenAPI Specification*, version 3.1.
+- OpenAPI Initiative. *OpenAPI Specification 3.2.0*. September 2025.
 - Preston-Werner, T. *Semantic Versioning*, version 2.0.0.
 - Richardson, C. *Microservices Patterns*. Manning, 2019.
 - Unicode Consortium. *Unicode Common Locale Data Repository (CLDR)*. cldr.unicode.org.
@@ -172,11 +173,13 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 - European Telecommunications Standards Institute. *ETSI EN 303 645: Cyber Security for Consumer
   Internet of Things — Baseline Requirements*. ETSI, current version.
 - FinOps Foundation. *FinOps Framework*. Consulted December 2026.
+- FinOps Foundation. *FinOps Open Cost and Usage Specification (FOCUS)*. Consulted December 2026.
 - Fournier, C. and Nowland, I. *Platform Engineering: A Guide for Technical, Product, and People
   Leaders*. O'Reilly Media, 2024.
 - Google Cloud. *Google Cloud Well-Architected Framework*. Consulted December 2026.
 - IETF. RFC 7239, *Forwarded HTTP Extension*, 2014.
 - ISO 22301:2019. *Security and Resilience — Business Continuity Management Systems — Requirements*.
+- ISO/IEC 21031:2024. *Information Technology — Software Carbon Intensity (SCI) Specification*.
 - Kubernetes Documentation. *Multi-tenancy*. kubernetes.io/docs/concepts/security/multi-tenancy.
 - Microsoft. *Architect multitenant solutions on Azure*.
   learn.microsoft.com/azure/architecture/guide/multitenant/overview.

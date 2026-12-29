@@ -458,7 +458,7 @@ Integration observability must show whether business state converges. Measure de
 
 Figure 10.5 separates the two views the table brings together: transport health shows whether messages move, while business convergence shows whether the outcomes they carry are correct.
 
-![Figure 10.5 — Two views of integration health](../../assets/diagrams/rendered/ch06-integration-health.png){#fig-10-5 width="100%" fig-alt="Two groups of indicators. Transport health — broker up, consumer lag within threshold, low dead-letter rate — is necessary but not sufficient. Business convergence — orders completed per unit of demand, proof of duplicate suppression, and reconciliation age and open discrepancies — is what the SLO promises. Trace and correlation identifiers across HTTP, events and batches link the two."}
+![Figure 10.5 — Two views of integration health](../../assets/diagrams/rendered/ch06-integration-health.png){#fig-10-5 width="100%" fig-alt="Two groups of indicators. Transport health — broker up, consumer lag within threshold, low dead-letter rate — is necessary but not sufficient. Business convergence — orders completed per unit of demand, a local count of duplicate suppression, and reconciliation age and open discrepancies — is what the SLO promises. Trace and correlation identifiers across HTTP, events and batches link the two."}
 
 **Why it is needed.** A team that monitors only the broker will report a healthy integration while orders sit unresolved, and a team that monitors only business outcomes will not know why. The security side has the same shape: a gateway that authenticates every call does not stop one tenant reading another's order. The evidence is an SLO stated on a business outcome, dashboards that separate transport from convergence, traces that follow a case end to end, and authorization tests that attempt cross-tenant access.
 
@@ -588,7 +588,7 @@ Never write directly to a legacy database unless its owner approves it and the a
 
 **What it includes.** Figure 10.7 gives the selection path and Table 10.9 the questions that distinguish candidates. Record the decision in an ADR per interface class. Keep portable assets outside the platform where possible: [OpenAPI]{source=openapi-initiative-openapi-specification} or [AsyncAPI]{source=asyncapi-spec} contracts (10.2), mapping specifications and golden test messages. These make an exit a re-implementation against known behavior instead of an archaeology exercise (18.2.4). Migrate off a platform one interface at a time with a routing façade, a parallel run and reconciliation of both paths (18.1.2), and retire each flow explicitly so the old runtime actually shrinks.
 
-![Figure 10.7 — Choosing where an interface is mediated](../../assets/diagrams/rendered/ch06-mediation-selection.png){#fig-10-7 width="100%" fig-alt="Decision flow for mediation. A multi-step process with waits or compensation uses a workflow orchestrator whose steps call the owners. If both sides are owned and modern, a direct contract with simple transport. If a maintained connector exists within platform limits, an approved bus or iPaaS does mapping only; otherwise a dedicated adapter with an anti-corruption layer, recorded as an exception with an ADR."}
+![Figure 10.7 — Choosing where an interface is mediated](../../assets/diagrams/rendered/ch06-mediation-selection.png){#fig-10-7 width="100%" fig-alt="Decision flow for mediation. A multi-step process with waits or compensation uses a workflow orchestrator whose steps call the owners. If both sides are owned and modern, a direct contract with simple transport. If a maintained connector exists within platform limits, an approved bus or iPaaS does mapping only. Otherwise the case is recorded as an exception with an ADR, and then a dedicated adapter with an anti-corruption layer is built."}
 
 Table 10.9 turns the path into assessment questions; each answer should be supported by a test, a measurement or a contract term.
 
@@ -704,8 +704,8 @@ Close the review only with evidence: a signed ICD, versioned schemas, an ADR for
 - Richardson, C. *Microservices Patterns*. Manning, 2019. Transactional outbox, sagas and API
   composition.
 - Garcia-Molina, H. and Salem, K. "Sagas". *ACM SIGMOD*, 1987. The original saga model.
-- OpenAPI Initiative. *OpenAPI Specification*, version 3.1. With the AsyncAPI and CloudEvents
-  specifications: machine-readable contract formats.
+- OpenAPI Initiative. *OpenAPI Specification 3.2.0*. September 2025. Version 3.1 remains widely
+  supported. With the AsyncAPI and CloudEvents specifications: machine-readable contract formats.
 - Fielding, R., Nottingham, M. and Reschke, J. (eds.). *RFC 9110: HTTP Semantics*. IETF, June 2022.
   With RFC 9457 (*Problem Details for HTTP APIs*), the Microsoft REST API Guidelines and Google API
   Improvement Proposals (aip.dev).

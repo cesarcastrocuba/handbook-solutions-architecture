@@ -7,8 +7,9 @@ digraph G {
  l [label="Legacy system\nremaining capabilities"];
  acl [label="Anti-corruption\nlayer"];
  rc [label="Reconciliation and\nparity comparison", shape=note];
- cl->f; f->n [label=" migrated slice"]; f->l [label=" not yet migrated"];
- n->acl; acl->l [label=" translated calls\n and data"];
+ cl->f; f->n [label=" migrated slice"]; f->l [label="  not yet migrated"];
+ n->acl; acl->l [label="translated calls\nand data", minlen=2];
  rc->n [style=dashed, arrowhead=none]; rc->l [style=dashed, arrowhead=none];
  {rank=same; n; acl; l;}
+ {rank=sink; rc;}
 }

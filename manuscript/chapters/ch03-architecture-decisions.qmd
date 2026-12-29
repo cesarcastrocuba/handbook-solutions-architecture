@@ -68,7 +68,7 @@ Not every choice needs the same record. Decide the record format before writing 
 
 | Term | Meaning | Example |
 | :--- | :--- | :--- |
-| Requirement | An outcome the system must achieve | 99.9% of valid checkout requests acknowledged within 2 s over 28 days |
+| Requirement | An outcome the system must achieve | 99.9% of valid checkout requests acknowledged durably over 28 days |
 | Constraint | An externally imposed limit on the solution space | Workloads must run on the approved cloud platform |
 | Concern | A design problem or uncertainty needing a decision | Can order acceptance avoid depending on immediate payment confirmation? |
 | Alternative | A candidate solution to the concern | Synchronous authorization; asynchronous workflow with pending state |

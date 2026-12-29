@@ -15,7 +15,7 @@ digraph G {
  {rank=same; q4; pl;}
  q1->wf [label="yes"]; q1->q2 [label=" no"];
  q2->dc [label="yes"]; q2->q3 [label=" no"];
- q3->q4 [label=" yes"]; q3->ad [label="no"];
+ q3->q4 [label=" yes"]; q3->ex [label="no"];
  q4->pl [label="yes"]; q4->ex [label=" no"];
- ex->ad [constraint=false];
+ ex->ad [label=" then"];
 }

@@ -5,11 +5,12 @@ digraph G {
   broker [label="Broker up,\npartitions balanced"];
   lag [label="Consumer lag\nwithin threshold"];
   dlq [label="Dead-letter rate\nlow"];
-  broker->lag->dlq;
+  {rank=same; broker; lag; dlq;}
+  broker->lag->dlq [style=invis];
  }
  subgraph cluster_business { label="Business convergence — what the SLO promises"; labeljust="l"; labelloc="b";
   comp [label="Orders completed\nper unit of demand"];
-  dup [label="Duplicate suppression\nproof"];
+  dup [label="Duplicate suppression\ncount (local only)"];
   rec [label="Reconciliation age\nand open discrepancies"];
   comp->rec; dup->rec;
  }

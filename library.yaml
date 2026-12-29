@@ -95,6 +95,7 @@ references:
     - newman-2015-backends-for-frontends
     - nygard-2018-release-it-design
     - openapi-initiative-openapi-specification
+    - openapi-3-2
     - preston-werner-semantic-versioning
     - richardson-2019-microservices-patterns
     - unicode-consortium-unicode-common-locale
@@ -113,10 +114,12 @@ references:
     - dahlquist-2022-principles-finance
     - etsi-en-303-645
     - finops-framework
+    - focus-specification
     - fournier-2024-platform-engineering-technical
     - google-cloud-well-architected
     - rfc-7239
     - iso-22301
+    - iso-iec-21031
     - kubernetes-documentation-multi-tenancy
     - microsoft-architect-multitenant-solutions
     - azure-well-architected-framework
@@ -813,7 +816,7 @@ further_reading:
     - hohpe-2003-enterprise-integration-patterns: Messaging patterns and vocabulary.
     - richardson-2019-microservices-patterns: Transactional outbox, sagas and API composition.
     - garcia-molina-1987-sagas: The original saga model.
-    - openapi-initiative-openapi-specification: 'With the AsyncAPI and CloudEvents specifications: machine-readable
+    - openapi-3-2: 'Version 3.1 remains widely supported. With the AsyncAPI and CloudEvents specifications: machine-readable
         contract formats.'
     - rfc-9110: With RFC 9457 (*Problem Details for HTTP APIs*), the Microsoft REST API Guidelines and
         Google API Improvement Proposals (aip.dev).
