@@ -879,3 +879,5 @@ Assuming TLS and an API gateway are sufficient. They authenticate the connection
 - Section 13.7 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 1, Detection and Response Foundations]({DIR:1}), [Section 4.3, Severity and Classification]({DIR:4.3}), [Section 5.5, Retention, Integrity, Audit Trails and Legal Hold]({DIR:5.5}) and [Chapter 18, Regulatory Notification and Reporting]({DIR:18}).
 - Section 13.8 in the security trilogy: *Security Architecture Handbook*, [Chapter 19, Third-Party and Ecosystem Security]({SEC:19}).
 - Section 13.9 in the security trilogy: *Security Architecture Handbook*, [Chapter 16, Privacy Engineering Architecture]({SEC:16}).
+- Section 13.4 in the data trilogy: *Data Architecture Handbook*, [Section 17.3, Customer-Managed Keys and Hardware Security Modules]({DA:17.3}).
+- Section 13.9 in the data trilogy: *Data Governance Handbook*, [Section 11.2, Choosing a Technique by Purpose]({DG:11.2}); *Data Engineering Handbook*, [Section 16.2, Masking and Tokenization Implemented]({DE:16.2}).
