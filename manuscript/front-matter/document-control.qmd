@@ -5,7 +5,7 @@
 | Title | Solutions Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 6.14.1 |
+| Version | 6.14.2 |
 | Status | Released |
 | Date | December 2026 |
 | Language | English |
@@ -17,6 +17,7 @@
 
 | Version | Date | Summary of changes |
 | :--- | :--- | :--- |
+| 6.14.2 | December 2026 | Shared library refreshed after the review of 2026-12-29: corrected source records (titles, editions, years and citations) and glossary definitions are taken into the references, the further reading and the glossary. |
 | 1.0 | October 2026 | Revised integrated edition: duplicated material consolidated, one consistent reference scenario, chapter structure corrected, diagrams redrawn, appendices added or restructured |
 | 1.1 | October 2026 | Document control, Introduction (purpose, objectives, scope, audience, discipline boundaries), Conclusions, further reading for each chapter and a consolidated reference list |
 | 1.2 | October 2026 | Cloud well-architected frameworks (AWS, Azure, Google Cloud, Oracle); business continuity and disaster recovery planning; Chapter 13 restructured with identity and authentication, single sign-on and OAuth 2.0, privileged access, OWASP and security testing, vulnerability scoring and prioritization, supplier security; Appendices F (security requirements baseline) and G (security testing tools); glossary moved to Appendix K; author, license and maintenance model |

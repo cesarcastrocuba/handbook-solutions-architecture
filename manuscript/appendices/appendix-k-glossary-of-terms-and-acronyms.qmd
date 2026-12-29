@@ -350,7 +350,7 @@ The glossary is **Table K.1**. Terms are grouped by first letter; the last colum
 | Read model | A projection built for one read pattern, separate from the write model. | 11.3.1 |
 | Read-through cache | A cache layer that loads an entry from the store itself on a miss. | 11.3.3 |
 | ReBAC | Relationship-based access control: authorization decided from relationships between principals and resources. | 13.3.1 |
-| Reconciliation | The process that detects and closes divergence between an authority and its copies. | 9.3.6; 10.4.4 |
+| Reconciliation | Comparing counts or totals between a source and a target. | 9.3.6; 10.4.4 |
 | Recoverability | How service and data are restored after a disruptive event. | 1.2.10 |
 | Regulated environment | An environment in which a control must be demonstrable: who approved a change, on what evidence and when. | 15.4.5 |
 | Regulation | An instrument with legal force that creates obligations on organizations meeting its scope conditions, enforced by a regulator or court. | 8.4.1 |

@@ -1,5 +1,5 @@
 {
-  "commit": "6c0b6f8018f26a82b03870501b30748abb1b9211",
+  "commit": "9468ad211aaad7e2451ce6bd080dac7d683b9a6b",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "amazon-aurora": {
@@ -163,6 +163,9 @@
       "url": "https://kafka.apache.org/"
     },
     "apache-kafka-streams": {
+      "aliases": [
+        "Kafka Streams"
+      ],
       "category": "data-processing",
       "licence": "Apache-2.0",
       "name": "Apache Kafka Streams",
@@ -634,7 +637,8 @@
     },
     "google-alloydb": {
       "aliases": [
-        "AlloyDB for PostgreSQL"
+        "AlloyDB for PostgreSQL",
+        "Google AlloyDB"
       ],
       "category": "databases",
       "licence": "proprietary service",
@@ -681,6 +685,10 @@
       "url": "https://cloud.google.com/dataproc"
     },
     "google-cloud-kms": {
+      "aliases": [
+        "Google Cloud Key Management Service",
+        "Google Cloud Key Management"
+      ],
       "category": "key-management",
       "licence": "proprietary service",
       "name": "Cloud KMS",
@@ -833,6 +841,9 @@
       "url": "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/overview"
     },
     "informatica-idmc": {
+      "aliases": [
+        "Informatica"
+      ],
       "category": "integration-platforms",
       "licence": "proprietary service",
       "name": "Informatica Intelligent Data Management Cloud",
@@ -2027,7 +2038,7 @@
       "label": "ISO/IEC/IEEE 42010",
       "title": "Software, Systems and Enterprise — Architecture Description",
       "url": "https://www.iso.org/standard/74393.html",
-      "year": 2010
+      "year": 2022
     },
     "jackson-2019-micro-frontends": {
       "citation": "Jackson, C. “Micro Frontends.” martinfowler.com, 2019.",
@@ -2076,7 +2087,7 @@
       "year": 2024
     },
     "kim-2021-devops-handbook": {
-      "citation": "Kim, G., Humble, J., Debois, P., Willis, J. and Forsgren, N. *The DevOps Handbook*. 2nd edition, IT Revolution, 2021. Recommended acquisition.",
+      "citation": "Kim, G., Humble, J., Debois, P., Willis, J. and Forsgren, N. *The DevOps Handbook*. 2nd edition, IT Revolution, 2021.",
       "kind": "book",
       "title": "The DevOps Handbook",
       "year": 2021
@@ -2877,6 +2888,7 @@
         "security"
       ],
       "book_definitions": {
+        "DG": "Attribute-based access control",
         "SA": "Attribute-based access control: authorization decided from attributes of the principal, resource and context."
       },
       "definition": "Attribute-based access control: authorization decided by policies over attributes of the subject, resource, action and context.",
@@ -2917,6 +2929,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "DG": "Accountability for data means that one named person answers for the decisions about a data set and for their consequences."
+      },
       "definition": "A named person or role answerable for a principle, decision or control.",
       "note": "One named owner per principle, decision or control; a committee is not accountable.",
       "reviewed": "2026-12-29",
@@ -2968,6 +2983,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "Architecture Development Method: the iterative method at the core of the TOGAF Standard, organized as phases from preliminary to architecture change management."
+      },
       "definition": "Architecture Development Method: the TOGAF Standard’s iterative cycle from architecture vision to migration planning and implementation governance.",
       "note": "The TOGAF cycle is adapted, not followed literally; a solution architect usually works inside phases C to G.",
       "reviewed": "2026-12-29",
@@ -3157,6 +3175,9 @@
       "areas": [
         "security"
       ],
+      "book_definitions": {
+        "DG": "Anonymization is the processing of personal data so that people can no longer be identified by any means reasonably likely to be used."
+      },
       "definition": "Processing that aims to make re-identification impossible.",
       "not_confused_with": [
         "pseudonymization"
@@ -3307,6 +3328,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "An Open Group modelling language for enterprise architecture with business, application and technology layers and motivation and implementation extensions."
+      },
       "definition": "A modeling language for relationships among business, application and technology elements.",
       "note": "A modeling language; it does not prescribe a method or a template.",
       "reviewed": "2026-12-29",
@@ -3331,6 +3355,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "An agreement between the architecture function and a delivery team or supplier on the conformance requirements, checkpoints and deviations of an initiative."
+      },
       "definition": "A formal agreement between architecture governing bodies and delivery teams specifying the deliverables, quality attributes, constraints, governance criteria, and conformance targets for an implementation.",
       "not_confused_with": [
         "icd"
@@ -3375,6 +3402,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "The managed store of architecture models, inventories, standards and decisions, with defined ownership and quality."
+      },
       "definition": "The linked record of why a system exists, who owns it, which interfaces it exposes and which evidence supports its important decisions.",
       "example": {
         "source": "book:SA:4.6",
@@ -3420,6 +3450,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "A time-based view of the changes that move the enterprise from baseline to target, with dependencies and confidence."
+      },
       "definition": "A sequenced plan of target-state capabilities, transition states, dependencies, risk retirement and measurable milestones, including explicit retirement criteria for legacy assets.",
       "example": {
         "source": "book:SA:18.3.2",
@@ -3460,6 +3493,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "A high-level description of the target, the outcomes it serves and the case for change, used to secure stakeholder agreement."
+      },
       "definition": "A high-level description of the target architecture, its business value, stakeholder expectations, and initial scope, serving as the agreed baseline before detailed definition begins.",
       "note": "An enterprise input that frames the solution; the solution architecture refines it rather than restating it.",
       "reviewed": "2026-12-29",
@@ -3836,6 +3872,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "What an enterprise is able to do to achieve its purpose, independent of who does it, how or with which systems."
+      },
       "definition": "A stable statement of what the organization must be able to do, expressed independently of the applications, teams or technologies that currently deliver it.",
       "example": {
         "source": "book:SA:1.1.1",
@@ -3929,6 +3968,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "DA": "A pattern in which the application reads the cache first and loads from the database on a miss.",
         "SW": "A caching strategy in which the application reads from the cache and loads from the store on a miss."
       },
       "definition": "A pattern in which the application reads the cache, loads from the store on a miss and fills the cache.",
@@ -3986,6 +4026,9 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "DA": "The statement that, during a network partition, a system must choose between consistency and availability."
+      },
       "definition": "A theorem stating that when a network partition occurs a distributed data store must choose between consistency and availability.",
       "note": "Applies only during a partition; PACELC adds the latency trade-off when the network is healthy.",
       "reviewed": "2026-12-29",
@@ -4048,6 +4091,8 @@
         "data"
       ],
       "book_definitions": {
+        "DA": "Change data capture",
+        "DE": "Change data capture",
         "SW": "Change data capture: reading committed changes from a database's log to publish them elsewhere."
       },
       "definition": "Change data capture: publishing row-level changes from a database as a stream that downstream consumers can follow.",
@@ -4147,6 +4192,7 @@
         "ai"
       ],
       "book_definitions": {
+        "DE": "A check that stops publication when data fails a critical rule.",
         "SA": "A runtime control that stops calls to a failing dependency for a period, so callers fail fast instead of exhausting their own capacity.",
         "SW": "A mechanism that stops calls to a failing dependency for a period and fails fast instead."
       },
@@ -4200,6 +4246,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "EA": "The amount of information and responsibility a team must hold to work effectively, used to size team scope.",
         "SW": "The amount of information a team must hold to deliver and operate its software."
       },
       "definition": "The amount of domain, technology and operational knowledge a team must hold to work effectively.",
@@ -4273,6 +4320,9 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "DA": "A protocol by which a group of nodes agrees on one value despite failures."
+      },
       "definition": "Agreement among distributed nodes on a single order of operations, reached through an agreement protocol.",
       "note": "Protocols such as Raft and Paxos tolerate node failures while keeping a majority available.",
       "reviewed": "2026-12-29",
@@ -4295,6 +4345,9 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "DA": "The promise a system makes about what reads can observe."
+      },
       "definition": "The contract between a data store and its clients describing which values a read may return.",
       "note": "Ranges from linearizable to eventual; the application must handle what the chosen model allows.",
       "reviewed": "2026-12-29",
@@ -4342,6 +4395,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "EA": "The observation that the structure of a system tends to mirror the communication structure of the organization that builds it.",
         "SW": "The observation that systems tend to mirror the communication structures of the organizations that design them."
       },
       "definition": "The observation that a system’s structure tends to mirror the communication structure of the organization that designs it.",
@@ -4393,6 +4447,8 @@
         "data"
       ],
       "book_definitions": {
+        "DA": "Making data unreadable by destroying the key that encrypts it.",
+        "DG": "Crypto-shredding is the deliberate destruction of the keys that protect a data set, so that every copy encrypted with them becomes unreadable.",
         "SA": "Making data unreadable by destroying the encryption key used only for that data, so deletion reaches every copy."
       },
       "definition": "Making data unreadable by destroying the keys that encrypt it, used for deletion in streams and backups.",
@@ -4519,6 +4575,8 @@
       ],
       "book_definitions": {
         "AIS": "An agreement between a source owner and an AI team on content, quality, timing, changes and permitted use.",
+        "DA": "An agreement on schema, meaning and guarantees between a producer and its consumers.",
+        "DE": "An agreement in code on schema, meaning, quality and service levels of a data set.",
         "SA": "The versioned agreement between a data owner and its consumers covering schema, meaning, quality, freshness, permitted use and compatibility."
       },
       "definition": "An agreement between a data producer and its consumers on meaning, quality, freshness and changes.",
@@ -4530,6 +4588,9 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "EA": "A grouping of related data with a single accountable owner, usually aligned with a business domain."
+      },
       "definition": "A data domain groups facts that share business meaning, rules and accountability — for example Customer, Order, Payment, Shipment and Billing.",
       "note": "Groups facts by meaning and accountability, not by database.",
       "reviewed": "2026-12-29",
@@ -4566,6 +4627,9 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "DG": "Data governance is the exercise of authority, control and shared decision-making over the management of data assets."
+      },
       "definition": "The allocation of decision rights and policies for quality, classification, access, contracts and lifecycle.",
       "note": "Allocates decision rights; tooling enforces them but does not replace them.",
       "reviewed": "2026-12-29",
@@ -4577,6 +4641,9 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "DG": "The data lifecycle is the sequence of stages that data passes through, from creation or collection to final disposal."
+      },
       "definition": "The lifecycle of data from collection through use, sharing and archival to deletion.",
       "example": {
         "source": "book:SA:9.2.4",
@@ -4592,6 +4659,9 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "DG": "Data lineage is a record of how data moves from its sources through transformations to its destinations."
+      },
       "definition": "Lineage records how data moves and transforms from source to consumer, including jobs, versions and owners.",
       "note": "Shows how values were derived; history shows what they were.",
       "reviewed": "2026-12-29",
@@ -4667,6 +4737,9 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "DG": "Data quality is the degree to which data is fit for its intended uses in operations, decisions and planning."
+      },
       "definition": "The degree to which data is fit for the decisions and processes that consume it, measured against stated dimensions rather than asserted.",
       "note": "Measured against stated dimensions such as completeness, validity and freshness, with thresholds that stop publication.",
       "reviewed": "2026-12-29",
@@ -4675,18 +4748,19 @@
     },
     "data-reconciliation": {
       "areas": [
-        "architecture"
+        "data"
       ],
-      "definition": "The process that detects and closes divergence between an authority and its copies.",
-      "note": "Compares an authority with its copies and repairs divergence; it catches what retries and idempotency miss.",
-      "reviewed": "2026-12-29",
-      "source": "book:SA:9.3.6; 10.4.4",
+      "definition": "Comparing counts or totals between a source and a target.",
+      "source": "book:DE:5.5.5",
       "term": "Reconciliation"
     },
     "data-residency": {
       "areas": [
         "security"
       ],
+      "book_definitions": {
+        "DG": "Data residency is the physical or geographic location where data is stored and processed."
+      },
       "definition": "The location where data is stored and processed.",
       "note": "Covers backups, telemetry and support access as well as primary storage.",
       "reviewed": "2026-12-29",
@@ -4708,6 +4782,9 @@
       "areas": [
         "security"
       ],
+      "book_definitions": {
+        "DG": "Data subject rights are the rights that privacy laws give people over their personal data."
+      },
       "definition": "The access, correction, deletion, restriction and portability rights that a privacy regime grants to individuals.",
       "note": "Designed into data flows; finding every copy is the hard part.",
       "reviewed": "2026-12-29",
@@ -4842,6 +4919,9 @@
         "architecture",
         "cloud-infrastructure"
       ],
+      "book_definitions": {
+        "DA": "Restoring service after the loss of a site, region or system."
+      },
       "definition": "The capability to restore service and data after a loss that exceeds the fault domains of normal operation.",
       "note": "Proven by timed restore and failover exercises; an untested plan is an assumption.",
       "reviewed": "2026-12-29",
@@ -4896,6 +4976,7 @@
       ],
       "book_definitions": {
         "AIE": "A research programme on software delivery at Google Cloud",
+        "DG": "Digital Operational Resilience Act",
         "DIR": "EU Regulation 2022/2554 on digital operational resilience for financial entities; not applicable to the reference retailer.",
         "SA": "Digital Operational Resilience Act (EU Regulation 2022/2554): ICT risk and resilience obligations for financial entities."
       },
@@ -5000,6 +5081,8 @@
         "ai"
       ],
       "book_definitions": {
+        "DA": "A vector of numbers that represents the meaning of a text, image or record.",
+        "DE": "A vector that represents the meaning of text or another object.",
         "SA": "The vector representation of content that makes semantic search possible."
       },
       "definition": "A vector that represents the meaning of a text, so that similar texts lie close together.",
@@ -5038,6 +5121,7 @@
       ],
       "book_definitions": {
         "AIS": "The amount of failure or wrong results that a service level permits within a period.",
+        "DA": "The amount of failure that a service level objective allows in a period.",
         "SA": "The unreliability a service-level objective permits over its window, whether that objective is availability, latency or quality.",
         "SW": "The amount of unreliability that a service-level objective allows over its window, used to balance change against stability."
       },
@@ -5378,6 +5462,8 @@
         "cloud-infrastructure"
       ],
       "book_definitions": {
+        "DA": "The practice of managing cloud cost together by engineering, finance and business.",
+        "EA": "A practice that brings financial accountability to variable cloud spend through collaboration between engineering, finance and business.",
         "SA": "The practice that links cloud consumption to accountable teams and business value through cost allocation, optimization and forecasting."
       },
       "definition": "The practice of making technology cost visible, assigning it and steering it together with those who cause it.",
@@ -5544,6 +5630,7 @@
       ],
       "book_definitions": {
         "AIS": "A check on inputs, outputs or actions that limits the consequences of errors of a model.",
+        "EA": "A mandatory rule expressed as an automated check or constraint that keeps teams within agreed limits without a manual review.",
         "SA": "The repeatable, usually automated, control that makes the standard observable in everyday delivery.",
         "SEC": "A preventive or detective control built into a platform, such as an organization policy in a landing zone.",
         "SSD": "A control that keeps teams within safe limits while letting them move fast, often automated."
@@ -5707,6 +5794,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "DA": "The property that repeating an operation has the same effect as doing it once.",
         "SA": "The property that repeating an operation has the same business effect as performing it once."
       },
       "definition": "The property that carrying out an operation several times has the same effect as carrying it out once.",
@@ -5900,6 +5988,9 @@
       "areas": [
         "security"
       ],
+      "book_definitions": {
+        "DG": "International transfers are movements of personal data to countries outside the legal area where it was collected."
+      },
       "definition": "An international transfer moves data or access across a jurisdiction.",
       "note": "Includes remote access from another country, not only copying data there.",
       "reviewed": "2026-12-29",
@@ -5954,6 +6045,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "The international standard for architecture description: stakeholders, concerns, viewpoints, views and correspondences."
+      },
       "definition": "What an architecture description should contain: identified stakeholders and their concerns, viewpoints that frame those concerns, views that apply the viewpoints, and correspondences that keep views consistent.",
       "note": "Defines what a description contains, not how it is laid out; arc42 supplies the outline.",
       "reviewed": "2026-12-29",
@@ -5964,6 +6058,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "A framework of service management practices organized around a service value system."
+      },
       "definition": "A framework of IT and digital service-management practices, including change enablement.",
       "note": "Its change enablement practice allows standard, normal and emergency changes.",
       "reviewed": "2026-12-29",
@@ -6023,6 +6120,7 @@
         "security"
       ],
       "book_definitions": {
+        "EA": "A pre-configured cloud environment with identity, network, logging, security and tagging controls into which workloads are deployed.",
         "SA": "The governed foundation for workloads: account or subscription hierarchy, identity, network, policy, logging, budgets and deployment baselines, established before workloads proliferate.",
         "SEC": "The pre-configured cloud foundation of accounts, networks, identity, logging and guardrails into which workloads are deployed."
       },
@@ -6204,6 +6302,10 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "DG": "Master data management",
+        "EA": "Master data management: the disciplines and tools that keep shared business entities, such as product, customer and location, consistent across systems."
+      },
       "definition": "Master data management: governance of shared reference entities and identity resolution across systems.",
       "note": "Resolves identity across systems; it does not make the hub authoritative for every attribute.",
       "reviewed": "2026-12-29",
@@ -6524,6 +6626,7 @@
         "security"
       ],
       "book_definitions": {
+        "DG": "Directive (EU) 2022/2555 on network and information security",
         "SA": "Directive (EU) 2022/2555: the EU directive on a high common level of cybersecurity across the Union."
       },
       "definition": "EU Directive 2022/2555 on a high common level of cybersecurity, including incident notification for essential and important entities.",
@@ -6541,6 +6644,7 @@
         "governance-compliance"
       ],
       "book_definitions": {
+        "DG": "National Institute of Standards and Technology",
         "SA": "National Institute of Standards and Technology: the US body whose frameworks and special publications the book cites."
       },
       "definition": "National Institute of Standards and Technology, United States",
@@ -6660,6 +6764,10 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "DA": "A specification for table metadata over files, with snapshots and schema evolution.",
+        "DE": "A specification that turns files in object storage into tables with commits."
+      },
       "definition": "A file-based table format, such as Apache Iceberg, Delta Lake or Apache Hudi, that adds transactions and schema evolution to data in object storage.",
       "note": "Gives warehouse behavior on object storage; engines must agree on the format version.",
       "reviewed": "2026-12-29",
@@ -6743,6 +6851,9 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "DA": "Dividing a table or data set into parts by a key."
+      },
       "definition": "The splitting of data across nodes to spread volume and load.",
       "note": "The partition key decides hot spots and which queries stay local.",
       "reviewed": "2026-12-29",
@@ -6767,6 +6878,9 @@
       "areas": [
         "security"
       ],
+      "book_definitions": {
+        "DG": "Payment Card Industry Data Security Standard"
+      },
       "definition": "Payment Card Industry Data Security Standard: the standard for organizations that store, process or transmit cardholder data.",
       "note": "Version 4.0.1 is current; tokenization and segmentation reduce the scope it applies to.",
       "reviewed": "2026-12-29",
@@ -6834,6 +6948,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "The management of an internal platform with a product owner, a roadmap, service levels and internal customers."
+      },
       "definition": "Running a platform with identified users, a value proposition, a needs-based roadmap and measures of adoption and benefit.",
       "example": {
         "source": "book:SA:17.2.1",
@@ -6870,6 +6987,7 @@
         "security"
       ],
       "book_definitions": {
+        "EA": "The expression of policies and standards as machine-readable rules that are evaluated automatically in pipelines and platforms.",
         "SA": "Organizational rules expressed as versioned, tested code that the platform evaluates automatically.",
         "SEC": "Policies expressed in a machine-readable language, versioned, tested and enforced automatically.",
         "SSD": "Expressing rules as code that engines evaluate automatically, with tests and versioning."
@@ -6946,6 +7064,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "A durable, enterprise-wide rule with a rationale and implications that guides decisions."
+      },
       "definition": "A durable preference for making decisions that applies across many cases without prescribing a single implementation.",
       "example": {
         "source": "book:SA:2.1",
@@ -7100,6 +7221,7 @@
         "data"
       ],
       "book_definitions": {
+        "DG": "Pseudonymization is the processing of personal data so that it can no longer be attributed to a person without additional information kept separately.",
         "SA": "The replacement of identifiers with tokens so records can be linked without exposing identity."
       },
       "definition": "Replacing identifiers with pseudonyms so that data cannot be attributed to a person without separately held information.",
@@ -7294,6 +7416,9 @@
       "areas": [
         "security"
       ],
+      "book_definitions": {
+        "DG": "Remediation is the set of actions taken on hot spots to reduce risk."
+      },
       "definition": "The action that removes or reduces a vulnerability.",
       "note": "Has an objective by priority; when it cannot be done, a time-bound exception with a compensating control replaces it.",
       "reviewed": "2026-12-29",
@@ -7325,6 +7450,9 @@
         "architecture",
         "data"
       ],
+      "book_definitions": {
+        "DA": "Keeping copies of data on several nodes or sites."
+      },
       "definition": "The keeping of copies of data on several nodes for availability, locality and read scale.",
       "note": "Synchronous replication protects data at the cost of latency; asynchronous replication can lose recent writes.",
       "reviewed": "2026-12-29",
@@ -7474,6 +7602,11 @@
         "architecture",
         "cloud-infrastructure"
       ],
+      "book_definitions": {
+        "DA": "Recovery point objective",
+        "DE": "Recovery point objective",
+        "DG": "Recovery point objective"
+      },
       "definition": "Recovery point objective: the maximum acceptable data loss, expressed as time.",
       "example": {
         "source": "book:SA:12.4.2",
@@ -7492,6 +7625,11 @@
         "architecture",
         "cloud-infrastructure"
       ],
+      "book_definitions": {
+        "DA": "Recovery time objective",
+        "DE": "Recovery time objective",
+        "DG": "Recovery time objective"
+      },
       "definition": "Recovery time objective: the maximum acceptable time to restore service.",
       "example": {
         "source": "book:SA:12.4.2",
@@ -7550,6 +7688,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "Scaled Agile Framework: a framework for scaling agile delivery and portfolio management."
+      },
       "definition": "Scaled Agile Framework: defines roles and practices for agile delivery across many teams.",
       "note": "Organizes delivery across many teams; it is not an architecture method.",
       "reviewed": "2026-12-29",
@@ -7561,6 +7702,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "DA": "A sequence of local transactions with compensating steps instead of one distributed transaction.",
         "SW": "A sequence of local transactions with compensating actions that implements a business transaction across boundaries."
       },
       "definition": "A saga coordinates a business workflow across independently committed local transactions, using compensating actions instead of distributed transactions.",
@@ -7655,6 +7797,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "DA": "Changing a schema while existing data and consumers keep working."
+      },
       "definition": "Changing a database schema so each release stays compatible with the version before and after it.",
       "note": "Each release stays compatible with the one before and after, so rollback remains possible.",
       "reviewed": "2026-12-29",
@@ -7962,6 +8107,10 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "DA": "Service level indicator",
+        "DE": "Service level indicator"
+      },
       "definition": "Service level indicator: the ratio of good events to valid events that measures user-visible behavior.",
       "note": "States numerator, denominator, exclusions and data source.",
       "reviewed": "2026-12-29",
@@ -7972,6 +8121,10 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "DA": "Service level objective",
+        "DE": "Service level objective"
+      },
       "definition": "Service level objective: the target for a service level indicator over a stated window.",
       "example": {
         "source": "book:SA:14.2.1",
@@ -8079,6 +8232,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "A mandatory specification that implements a policy or principle, such as a technology, format or practice to be used."
+      },
       "definition": "Required or preferred technical behavior; a standard becomes binding through contract, regulation or organizational policy.",
       "note": "Binding only through contract, regulation or policy; otherwise it is guidance.",
       "reviewed": "2026-12-29",
@@ -8140,6 +8296,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "EA": "Replacing a system incrementally by routing functions to new components until the old system can be switched off.",
         "SW": "Replacing a system incrementally by routing functionality to a new implementation piece by piece."
       },
       "definition": "The Strangler Fig pattern places a routing façade in front of the legacy system and moves capabilities to a new implementation one slice at a time while both coexist, with an anti-corruption layer translating between the legacy model and the new domain model.",
@@ -8152,6 +8309,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "A team aligned to a flow of work from a business domain or value stream, with end-to-end responsibility."
+      },
       "definition": "A team that owns the end-to-end flow of change for a product, journey or capability.",
       "example": {
         "source": "book:SA:4.10.2",
@@ -8245,6 +8405,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "Total cost of ownership: all costs of acquiring, running, changing and retiring a capability or application over its life."
+      },
       "definition": "Total cost of ownership: the multi-year cost of a capability, including operation, support and exit.",
       "note": "Includes exit and parallel running; a comparison without them favors lock-in.",
       "reviewed": "2026-12-29",
@@ -8266,6 +8429,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "EA": "The future cost created by choices that speed delivery now but make later change harder.",
         "SW": "The future cost of change caused by design or code choices that were expedient at the time."
       },
       "definition": "The future cost or constraint created by a design choice.",
@@ -8418,6 +8582,10 @@
       "areas": [
         "security"
       ],
+      "book_definitions": {
+        "DA": "Transport Layer Security",
+        "DG": "Transport Layer Security"
+      },
       "definition": "Transport Layer Security: the protocol that encrypts and authenticates network connections.",
       "note": "Version 1.2 as a minimum and 1.3 preferred; where it terminates is a design decision.",
       "reviewed": "2026-12-29",
@@ -8429,6 +8597,7 @@
         "architecture"
       ],
       "book_definitions": {
+        "EA": "The Open Group's enterprise architecture framework, comprising the ADM, content and capability guidance.",
         "SA": "The Open Group Architecture Framework: an enterprise architecture standard with concepts, governance guidance and the ADM."
       },
       "definition": "The Open Group Architecture Framework",
@@ -8786,6 +8955,7 @@
         "cloud-infrastructure"
       ],
       "book_definitions": {
+        "DE": "An identity given to a running job instead of a stored secret.",
         "SA": "The identity of a service, job or agent, authenticated without a human.",
         "SEC": "An identity issued by a platform to a running workload, used instead of static secrets.",
         "SSD": "An identity bound to a running workload, used to call APIs and cloud services without stored keys."
@@ -8848,6 +9018,9 @@
       "areas": [
         "architecture"
       ],
+      "book_definitions": {
+        "EA": "An ontology that classifies enterprise descriptions by perspective and interrogative."
+      },
       "definition": "An ontology for classifying enterprise architecture descriptions by perspective and question.",
       "note": "A classification scheme for descriptions, not a method for producing them.",
       "reviewed": "2026-12-29",
@@ -8858,6 +9031,9 @@
       "areas": [
         "security"
       ],
+      "book_definitions": {
+        "EA": "A security model that grants no implicit trust based on network location and verifies every access request."
+      },
       "definition": "An access model that verifies every request explicitly and grants the least privilege needed, without trusting network location.",
       "note": "Verifies every request with identity and context; network location grants nothing.",
       "reviewed": "2026-12-29",

@@ -323,7 +323,7 @@ Sources are grouped by topic. Books are cited with their latest edition known at
 - Jia, Y. and Harman, M. "An Analysis and Survey of the Development of Mutation Testing". *IEEE
   Transactions on Software Engineering*, 2011.
 - Kim, G., Humble, J., Debois, P., Willis, J. and Forsgren, N. *The DevOps Handbook*. 2nd edition,
-  IT Revolution, 2021. Recommended acquisition.
+  IT Revolution, 2021.
 - Luo, Q. et al. "An Empirical Analysis of Flaky Tests". *FSE*, 2014.
 - Majors, C., Fong-Jones, L. and Miranda, G. *Observability Engineering*. O'Reilly, 2022.
 - Meszaros, G. *xUnit Test Patterns: Refactoring Test Code*. Addison-Wesley, 2007.
