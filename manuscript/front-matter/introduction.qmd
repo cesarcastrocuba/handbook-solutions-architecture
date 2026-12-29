@@ -33,7 +33,7 @@ Three architecture disciplines overlap but differ in scope, time horizon and aud
 | Time horizon | Years | Months to a few years | Releases and iterations |
 | Typical concerns | Capability maps, application portfolio, target state, transition roadmaps, investment governance | Cross-domain integration, quality attributes, trade-offs, decisions, risk and delivery feasibility | Module structure, design patterns, code quality, testability, refactoring |
 | Typical artifacts | Capability models, roadmaps, standards, principles | Requirements, HLD, ADRs, ICDs, review records | Component designs, LLD, code-level conventions |
-| Coverage here | Interfaces only: principles, standards, capability context, TOGAF and ArchiMate (Chapter 8; context in Chapters 2 and 4) | Full coverage | Interfaces only: decomposition, internal structure and engineering practice where they affect architecture (Chapters 7, 11 and 15) |
+| Coverage here | Interfaces only: principles, standards, capability context, TOGAF and [ArchiMate]{source=archimate-3-2} (Chapter 8; context in Chapters 2 and 4) | Full coverage | Interfaces only: decomposition, internal structure and engineering practice where they affect architecture (Chapters 7, 11 and 15) |
 
 : Architecture Discipline Comparison
 
@@ -71,7 +71,7 @@ Hands-on readers are assumed to have practical software delivery experience and 
 - **Technical domains (Chapters 9–13):** data, integration, application, infrastructure and cloud, and security.
 - **Operation and verification (Chapters 14–16):** observability and reliability, deployment and operations, and testing and quality verification.
 - **Platform, evolution and AI (Chapters 17–19):** the internal platform that consolidates those capabilities for many teams, evolution and economics, and AI and machine learning.
-- **Conclusions** summarize the cross-cutting principles, show how the chapters fit together, map them to the stages of an engagement, suggest where to start and name the recurring failure modes. **Appendices** provide worked cases, artifact schemas, the enterprise, product and engineering artifacts that surround a solution, an assurance checklist, a consistency matrix, a security requirements baseline, a security reference (protocols, OWASP and ASVS, testing techniques, vulnerability scoring and tools), a pattern catalog, catalogs of the anti-patterns and decisions discussed in the chapters, and the glossary. **References** list the sources cited and recommended for further reading.
+- **Conclusions** summarize the cross-cutting principles, show how the chapters fit together, map them to the stages of an engagement, suggest where to start and name the recurring failure modes. **Appendices** provide worked cases, artifact schemas, the enterprise, product and engineering artifacts that surround a solution, an assurance checklist, a consistency matrix, a security requirements baseline, a security reference (protocols, OWASP and [ASVS]{source=owasp-2025-application-security-verification}, testing techniques, vulnerability scoring and tools), a pattern catalog, catalogs of the anti-patterns and decisions discussed in the chapters, and the glossary. **References** list the sources cited and recommended for further reading.
 
 Each concept is explained in one primary location and referenced elsewhere. Each chapter ends with an architecture review checklist, a chapter review and suggested further
 reading. The chapter review lists the key takeaways and asks three to five review questions; each
@@ -115,7 +115,7 @@ Rows are ordered by the handbook’s reading sequence: by the earliest chapter o
 | Design edge or IoT solutions | 12.6 |
 | Run a cloud well-architected review | 12.7 |
 | Define a security test strategy | 13.5; Appendix G |
-| Set application security requirements | 13.5.2 (OWASP ASVS) |
+| Set application security requirements | 13.5.2 (OWASP [ASVS]{source=owasp-2025-application-security-verification}) |
 | Assess a supplier or answer a customer security questionnaire | 13.8; Appendix F |
 | Set reliability, observability and SLO objectives | 14.2.1 |
 | Set latency budgets or find a performance constraint | 14.4.3; 16.3.1 |

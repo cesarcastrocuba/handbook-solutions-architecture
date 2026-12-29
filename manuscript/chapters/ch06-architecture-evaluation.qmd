@@ -317,12 +317,26 @@ How evaluation continues after a review trades effort against how quickly a brok
    conditions came with the choice of asynchronous authorization (Section 6.4)?
 
 ## 6.6 Further Reading
-- Kazman, Klein and Clements (2000), *ATAM: Method for Architecture Evaluation* (CMU/SEI-2000-TR-004).
-- Clements, Kazman and Klein (2002), *Evaluating Software Architectures: Methods and Case Studies*.
-- Barbacci et al. (2003), *Quality Attribute Workshops (QAWs), Third Edition* (CMU/SEI-2003-TR-016); Cervantes and Kazman (2016), *Designing Software Architectures: A Practical Approach* — ADD 3.0.
-- Kazman, Bass, Abowd and Webb (1994), “SAAM: A Method for Analyzing the Properties of Software Architectures,” *Proceedings of ICSE 16*.
-- Clements (2000), *Active Reviews for Intermediate Designs* (CMU/SEI-2000-TN-009).
-- Knodel and Naab (2016), *Pragmatic Evaluation of Software Architectures*.
-- Ford, Parsons, Kua and Sadalage (2022), *Building Evolutionary Architectures*, 2nd ed. — fitness functions.
-- Bass, Clements and Kazman (2021), *Software Architecture in Practice*, 4th ed.
-- Ciceri et al. (2022), *Software Architecture Metrics* — measures and fitness functions that keep an evaluation current.
+<!-- library:further-reading ch06 -->
+- Kazman, R., Klein, M. and Clements, P. *ATAM: Method for Architecture Evaluation*. Technical
+  Report CMU/SEI-2000-TR-004, Software Engineering Institute, Carnegie Mellon University, 2000.
+- Clements, P., Kazman, R. and Klein, M. *Evaluating Software Architectures: Methods and Case
+  Studies*. Addison-Wesley, 2002.
+- Barbacci, M. et al. *Quality Attribute Workshops (QAWs), Third Edition*. Technical Report
+  CMU/SEI-2003-TR-016, Software Engineering Institute, Carnegie Mellon University, 2003. With
+  Cervantes and Kazman (2016), *Designing Software Architectures: A Practical Approach*: ADD 3.0.
+- Kazman, R., Bass, L., Abowd, G. and Webb, M. “SAAM: A Method for Analyzing the Properties of
+  Software Architectures.” *Proceedings of the 16th International Conference on Software Engineering
+  (ICSE)*, 1994, pp. 81–90.
+- Clements, P. *Active Reviews for Intermediate Designs*. Technical Note CMU/SEI-2000-TN-009,
+  Software Engineering Institute, Carnegie Mellon University, 2000.
+- Knodel, J. and Naab, M. *Pragmatic Evaluation of Software Architectures*. Springer, 2016.
+- Ford, N., Parsons, R., Kua, P. and Sadalage, P. *Building Evolutionary Architectures*. O'Reilly
+  Media, 2nd edition, 2022. Fitness functions.
+- Bass, L., Clements, P. and Kazman, R. *Software Architecture in Practice*, 4th ed. Addison-Wesley,
+  2021.
+- Ciceri, C., Farley, D., Ford, N., Harmel-Law, A., Keeling, M., Lilienthal, C., Rosa, J., von
+  Zitzewitz, A., Weiss, R. and Woods, E. *Software Architecture Metrics*. O’Reilly, 2022. Measures
+  and fitness functions that keep an evaluation current.
+
+<!-- /library -->

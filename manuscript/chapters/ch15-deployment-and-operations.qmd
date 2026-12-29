@@ -362,7 +362,7 @@ Figure 15.6 routes each change type to the lightest authority that still control
 - **Change windows and freeze periods** — limits on when changes may be made, with documented exceptions.
 - **Evidence retention** — change records kept for audit.
 
-Relevant references include ISO/IEC 27001:2022 (control 8.32, change management), ISO/IEC 20000-1:2018, COBIT 2019 (BAI06, managed IT changes) and PCI DSS v4.0.1 (requirement 6.5). For financial entities in the European Union, the ICT change-management requirements of the Digital Operational Resilience Act (DORA) also apply. Enterprise customers also commonly require suppliers to operate a formal change control process (Appendix F).
+Relevant references include [ISO/IEC 27001:2022]{source=iso-iec-27001} (control 8.32, change management), [ISO/IEC 20000-1:2018]{source=iso-iec-20000-1}, COBIT 2019 (BAI06, managed IT changes) and [PCI DSS]{source=pci-dss-4-0-1} v4.0.1 (requirement 6.5). For financial entities in the European Union, the ICT change-management requirements of the [Digital Operational Resilience Act]{source=eu-regulation-2022-2554} (DORA) also apply. Enterprise customers also commonly require suppliers to operate a formal change control process (Appendix F).
 
 **Why it is needed.** A control that exists but cannot be evidenced fails an audit, and a freeze period without an exception path pushes changes into an unrecorded channel. Evidence is a documented change process with change types and authorities, change records generated from the pipeline, and metrics for change failure rate, lead time and share of emergency changes.
 
@@ -484,15 +484,31 @@ Assuming every release can be rolled back. Once a migration drops a column, rewr
    fix-forward once the old column is dropped (Section 15.6)?
 
 ## 15.8 Further Reading
-- Humble and Farley (2010), *Continuous Delivery* — deployment pipelines and release strategies.
-- Forsgren, Humble and Kim (2018), *Accelerate* — delivery performance research.
-- Kim et al. (2021), *The DevOps Handbook* — flow, feedback and learning practices.
-- Ambler and Sadalage (2006), *Refactoring Databases* — expand-and-contract schema evolution.
-- Hodgson (2017), “Feature Toggles” — categories and lifecycle of feature flags.
-- Hammant, *Trunk Based Development* (trunkbaseddevelopment.com); Driessen (2010), “A successful Git branching model”.
-- PeopleCert, *ITIL* (ITIL 4 and Version 5) — change enablement practice.
-- DORA (2025), *State of AI-assisted Software Development* — delivery performance and the effect of AI assistance on it.
-- Section 15.1 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 15, Securing the CI/CD System]({SSD:15}) and [Chapter 19, Secure Release, Deployment and Runtime Feedback]({SSD:19}).
-- Section 15.2 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 18, Container and Kubernetes Delivery Security]({SSD:18}).
-- Section 15.5 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 6, Detection Engineering]({DIR:6}).
-- Section 15.6 in the data trilogy: *Data Engineering Handbook*, [Section 3.4, Schema Migrations]({DE:3.4}).
+<!-- library:further-reading ch15 -->
+- Humble, J. and Farley, D. *Continuous Delivery*. Addison-Wesley, 2010. Deployment pipelines and
+  release strategies.
+- Forsgren, N., Humble, J. and Kim, G. *Accelerate: The Science of Lean Software and DevOps*. IT
+  Revolution, 2018. Delivery performance research.
+- Kim, G., Humble, J., Debois, P., Willis, J. and Forsgren, N. *The DevOps Handbook*. 2nd edition,
+  IT Revolution, 2021. Recommended acquisition. Flow, feedback and learning practices.
+- Ambler, S. and Sadalage, P. *Refactoring Databases: Evolutionary Database Design*. Addison-Wesley,
+  2006. Expand-and-contract schema evolution.
+- Hodgson, P. “Feature Toggles (aka Feature Flags).” martinfowler.com, 2017. Categories and
+  lifecycle of feature flags.
+- Hammant, P. *Trunk Based Development*. trunkbaseddevelopment.com. With Driessen (2010), "A
+  successful Git branching model".
+- PeopleCert. *ITIL 4* and *ITIL (Version 5)*. peoplecert.org. Change enablement practice.
+- DORA. *State of AI-assisted Software Development*. Google Cloud, 2025. Delivery performance and
+  the effect of AI assistance on it.
+
+<!-- /library -->
+
+- Section 15.1 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 15, Securing
+  the CI/CD System]({SSD:15}) and [Chapter 19, Secure Release, Deployment and Runtime
+  Feedback]({SSD:19}).
+- Section 15.2 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 18, Container
+  and Kubernetes Delivery Security]({SSD:18}).
+- Section 15.5 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 6,
+  Detection Engineering]({DIR:6}).
+- Section 15.6 in the data trilogy: *Data Engineering Handbook*, [Section 3.4, Schema
+  Migrations]({DE:3.4}).

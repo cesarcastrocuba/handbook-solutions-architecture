@@ -181,7 +181,7 @@ A solution description stays useful when the detail beneath it is kept by the te
 
 **Purpose.** A predictable outline lets a reader find the deployment view or the open risks without reading everything, and lets a reviewer notice what is missing. It also separates what the description owns from what it only references, so each fact has one authoritative home.
 
-**What it includes.** Standards and templates contribute different things and combine rather than compete (Table 5.5). ISO/IEC/IEEE 42010 (8.2.2) supplies the vocabulary and the conformance rules: stakeholders and their concerns, viewpoints that define how a kind of view is built, the views themselves, correspondences between elements of different views, and the rationale for decisions. A template supplies the outline: arc42 (5.3.2) is the most widely used open template, and Views and Beyond adds guidance on documenting each view and the information that spans views. A viewpoint catalog, such as the viewpoints and perspectives of Rozanski and Woods, tells the author which views a kind of system usually needs. C4 and 4+1 (5.1.2, 5.1.3) are view sets that fill a template's view sections; they are not outlines. Use the chosen template as a checklist, keep the sections that carry risk for this solution, and mark the others as not applicable with a reason instead of deleting them silently. Keep one description per solution, with a short overview page on top, and derive audience-specific material from it (5.3.4) rather than writing one document per audience.
+**What it includes.** Standards and templates contribute different things and combine rather than compete (Table 5.5). [ISO/IEC/IEEE 42010]{source=iso-iec-ieee-42010} (8.2.2) supplies the vocabulary and the conformance rules: stakeholders and their concerns, viewpoints that define how a kind of view is built, the views themselves, correspondences between elements of different views, and the rationale for decisions. A template supplies the outline: arc42 (5.3.2) is the most widely used open template, and Views and Beyond adds guidance on documenting each view and the information that spans views. A viewpoint catalog, such as the viewpoints and perspectives of Rozanski and Woods, tells the author which views a kind of system usually needs. C4 and 4+1 (5.1.2, 5.1.3) are view sets that fill a template's view sections; they are not outlines. Use the chosen template as a checklist, keep the sections that carry risk for this solution, and mark the others as not applicable with a reason instead of deleting them silently. Keep one description per solution, with a short overview page on top, and derive audience-specific material from it (5.3.4) rather than writing one document per audience.
 
 | Standard or template | What it contributes | Use it when |
 | :--- | :--- | :--- |
@@ -238,9 +238,9 @@ The drift check in Figure 5.6 compares names and relationships in the views with
 
 | Kind | Examples | Note |
 | :--- | :--- | :--- |
-| Diagram languages | D2, Graphviz, Mermaid, PlantUML (with C4-PlantUML) | Quick to edit; element names repeated in each diagram |
-| Model-based, as code | LikeC4, Structurizr DSL | One model, many views; supports the C4 model |
-| Documentation sites from text | Antora, Docusaurus, MkDocs, Quarto | Publication with versions and checks |
+| Diagram languages | [D2]{product=d2-lang}, [Graphviz]{product=graphviz}, [Mermaid]{product=mermaid}, [PlantUML]{product=plantuml} (with C4-PlantUML) | Quick to edit; element names repeated in each diagram |
+| Model-based, as code | [LikeC4]{product=likec4}, [Structurizr DSL]{product=structurizr} | One model, many views; supports the C4 model |
+| Documentation sites from text | [Antora]{product=antora}, [Docusaurus]{product=docusaurus}, [MkDocs]{product=mkdocs}, [Quarto]{product=quarto} | Publication with versions and checks |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -256,8 +256,8 @@ check above. Two sources are possible, and they answer different questions.
 
 | Kind | Examples | Note |
 | :--- | :--- | :--- |
-| From infrastructure code | Bicep Visualizer (in the Bicep extension), `terraform graph`, TerraVision | Shows what the code intends to deploy; runs locally or in the pipeline without access to the cloud |
-| From the live cloud account | Cloudcraft (in Datadog), Lucid Cloud Accelerator | Shows what is actually deployed; needs credentials with read access to the accounts |
+| From infrastructure code | [Bicep Visualizer]{product=bicep-visualizer} (in the Bicep extension), `terraform graph`, [TerraVision]{product=terravision} | Shows what the code intends to deploy; runs locally or in the pipeline without access to the cloud |
+| From the live cloud account | [Cloudcraft]{product=cloudcraft} (in Datadog), [Lucid Cloud Accelerator]{product=lucid-cloud-accelerator} | Shows what is actually deployed; needs credentials with read access to the accounts |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -387,9 +387,15 @@ For the reference checkout, the architecture description contains a context diag
    the service catalog, and how did the last two incidents change the views (Section 5.4)?
 
 ## 5.6 Further Reading
-- Clements et al. (2010), *Documenting Software Architectures: Views and Beyond*.
-- ISO/IEC/IEEE 42010:2022, *Software, systems and enterprise — Architecture description*.
-- Brown, *The C4 Model* (c4model.com) and Starke and Hruschka, *arc42* (arc42.org).
-- Kruchten (1995), “The 4+1 View Model of Architecture,” *IEEE Software* 12(6).
-- Rozanski and Woods (2011), *Software Systems Architecture*, 2nd ed. — viewpoints and perspectives.
-- Gentle (2017), *Docs Like Code*.
+<!-- library:further-reading ch05 -->
+- Clements, P. et al. *Documenting Software Architectures: Views and Beyond*, 2nd ed.
+  Addison-Wesley, 2010.
+- ISO/IEC/IEEE 42010:2022. *Software, Systems and Enterprise — Architecture Description*.
+- Brown, S. *The C4 Model for Visualising Software Architecture*. c4model.com. With Starke and
+  Hruschka, *arc42* (arc42.org).
+- Kruchten, P. “The 4+1 View Model of Architecture.” *IEEE Software* 12(6), 1995, pp. 42–50.
+- Rozanski, N. and Woods, E. *Software Systems Architecture*, 2nd ed. Addison-Wesley, 2011.
+  Viewpoints and perspectives.
+- Gentle, A. *Docs Like Code*. Just Write Click, 2017.
+
+<!-- /library -->

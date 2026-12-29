@@ -57,11 +57,11 @@ machine as a fifth model between container and virtual machine:
 
 | Model | Examples | Note |
 | :--- | :--- | :--- |
-| Virtual machine | Amazon EC2, Azure Virtual Machines, Google Compute Engine; Hyper-V, KVM, Proxmox VE, VMware vSphere on premises | Full operating system per workload |
-| Container runtime and build | containerd, CRI-O, Docker, Podman | Runs images; orchestration in 12.3.2 |
-| Micro-virtual machine | Cloud Hypervisor, Firecracker, Kata Containers | Own kernel per workload, start in under a second; used under many functions and sandboxes |
-| Managed application platform | AWS App Runner, Azure App Service and Container Apps, Google Cloud Run, Heroku | Code or image in, scaling handled |
-| Function | AWS Lambda, Azure Functions, Cloudflare Workers, Google Cloud Run functions | Event-driven, short work |
+| Virtual machine | [Amazon EC2]{product=amazon-ec2}, [Azure Virtual Machines]{product=azure-virtual-machines}, [Google Compute Engine]{product=google-compute-engine}; [Hyper-V]{product=hyper-v}, [KVM]{product=kvm}, [Proxmox VE]{product=proxmox-ve}, [VMware vSphere]{product=vmware-vsphere} on premises | Full operating system per workload |
+| Container runtime and build | [containerd]{product=containerd}, [CRI-O]{product=cri-o}, [Docker]{product=docker}, [Podman]{product=podman} | Runs images; orchestration in 12.3.2 |
+| Micro-virtual machine | [Cloud Hypervisor]{product=cloud-hypervisor}, [Firecracker]{product=firecracker}, [Kata Containers]{product=kata-containers} | Own kernel per workload, start in under a second; used under many functions and sandboxes |
+| Managed application platform | [AWS App Runner]{product=aws-app-runner}, [Azure App Service]{product=azure-app-service} and [Container Apps]{product=azure-container-apps}, [Google Cloud Run]{product=google-cloud-run}, [Heroku]{product=heroku} | Code or image in, scaling handled |
+| Function | [AWS Lambda]{product=aws-lambda}, [Azure Functions]{product=azure-functions}, [Cloudflare Workers]{product=cloudflare-workers}, [Google Cloud Run functions]{product=google-cloud-run-functions} | Event-driven, short work |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -289,11 +289,11 @@ Figure 12.4 applies the selection criteria of Section 12.1.2 in order, stopping 
 
 | Kind | Examples | Fits |
 | :--- | :--- | :--- |
-| Kubernetes, managed | Amazon EKS, Azure Kubernetes Service, Google Kubernetes Engine, Oracle Kubernetes Engine | Most container platforms; the provider runs the control plane |
-| Kubernetes distributions | k3s, Red Hat OpenShift, SUSE Rancher Kubernetes Engine, VMware Tanzu | On premises, edge or one platform across clouds |
-| Orchestrators other than Kubernetes | Amazon ECS, Docker Swarm, HashiCorp Nomad | Simpler operation for fewer, uniform workloads; Nomad also schedules non-container jobs |
-| Serverless containers | AWS Fargate, Azure Container Apps, Google Cloud Run | No cluster to operate; limited control of scheduling and networking |
-| Fleet and cluster management | Amazon EKS Anywhere, Argo CD, Azure Arc, Flux, Google Kubernetes Engine fleet management, Rancher, Red Hat Advanced Cluster Management | Many clusters with one configuration, policy and upgrade process |
+| Kubernetes, managed | [Amazon EKS]{product=amazon-eks}, [Azure Kubernetes Service]{product=azure-kubernetes-service}, [Google Kubernetes Engine]{product=google-kubernetes-engine}, [Oracle Kubernetes Engine]{product=oracle-kubernetes-engine} | Most container platforms; the provider runs the control plane |
+| Kubernetes distributions | [k3s]{product=k3s}, [Red Hat OpenShift]{product=red-hat-openshift}, [SUSE Rancher Kubernetes Engine]{product=rke2}, [VMware Tanzu]{product=vmware-tanzu-platform} | On premises, edge or one platform across clouds |
+| Orchestrators other than Kubernetes | [Amazon ECS]{product=amazon-ecs}, [Docker Swarm]{product=docker-swarm}, [HashiCorp Nomad]{product=hashicorp-nomad} | Simpler operation for fewer, uniform workloads; Nomad also schedules non-container jobs |
+| Serverless containers | [AWS Fargate]{product=aws-fargate}, [Azure Container Apps]{product=azure-container-apps}, [Google Cloud Run]{product=google-cloud-run} | No cluster to operate; limited control of scheduling and networking |
+| Fleet and cluster management | [Amazon EKS Anywhere]{product=amazon-eks-anywhere}, [Argo CD]{product=argo-cd}, [Azure Arc]{product=azure-arc}, [Flux]{product=flux}, [Google Kubernetes Engine fleet management]{product=gke-fleet-management}, [Rancher]{product=rancher}, [Red Hat Advanced Cluster Management]{product=red-hat-acm} | Many clusters with one configuration, policy and upgrade process |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -321,7 +321,7 @@ policy and coordinated upgrades.
 
 ### 12.3.4 GitOps and Runtime Configuration
 
-**Definition.** GitOps manages a runtime from desired state held in version control, where software agents pull that state and continuously reconcile the running system toward it. The OpenGitOps principles describe this state as declarative, versioned and immutable, pulled automatically and continuously reconciled.
+**Definition.** GitOps manages a runtime from desired state held in version control, where software agents pull that state and continuously reconcile the running system toward it. The [OpenGitOps]{source=opengitops-principles} principles describe this state as declarative, versioned and immutable, pulled automatically and continuously reconciled.
 
 **Purpose.** It makes the repository the reviewable record of what should be running, and it turns unauthorized changes into detectable drift.
 
@@ -417,7 +417,7 @@ The ranges are indicative only; measured exercise results are the evidence. Back
 
 : Business continuity and disaster recovery compared
 
-The **business impact analysis** identifies critical processes, the impact of their interruption over time and the **maximum tolerable period of disruption (MTPD)**. RTO must be shorter than the MTPD, and RPO follows from the data loss the business can absorb. ISO 22301 is the common reference standard for business continuity management.
+The **business impact analysis** identifies critical processes, the impact of their interruption over time and the **maximum tolerable period of disruption (MTPD)**. RTO must be shorter than the MTPD, and RPO follows from the data loss the business can absorb. [ISO 22301]{source=iso-22301} is the common reference standard for business continuity management.
 
 The architect’s contribution is to make technology recovery match the BIA: recovery tiers per capability, dependency-aware restore order, recovery of identity, keys and secrets, and supplier recovery commitments. Both plans are reviewed and tested at the interval set by contract, regulation or risk assessment, and after major changes. An annual cycle is the common contractual default, and the service agreement should state the documented RTO and RPO (see Appendix F).
 
@@ -471,10 +471,10 @@ that generate it:
 
 | Kind | Examples | Note |
 | :--- | :--- | :--- |
-| Declarative, for many providers | OpenTofu, Terraform | One language and many providers; Terraform under the Business Source License, OpenTofu its open-source fork under the Linux Foundation |
-| Declarative, for one cloud | AWS CloudFormation, Bicep (Azure) | Native to the cloud; no separate state to protect |
-| General programming languages | AWS CDK, Pulumi | Loops, types and tests of an ordinary language; generate or drive the declarative layer |
-| Generators from diagrams or with AI | AWS Infrastructure Composer, Bicep MCP server, Lucid diagram to code, Pulumi Neo, Terraform MCP server, TerraVision | Code drawn on a canvas, written by an agent with the provider's schemas, or proposed as a pull request |
+| Declarative, for many providers | [OpenTofu]{product=opentofu}, [Terraform]{product=terraform} | One language and many providers; Terraform under the Business Source License, OpenTofu its open-source fork under the Linux Foundation |
+| Declarative, for one cloud | [AWS CloudFormation]{product=aws-cloudformation}, [Bicep]{product=bicep} (Azure) | Native to the cloud; no separate state to protect |
+| General programming languages | [AWS CDK]{product=aws-cdk}, [Pulumi]{product=pulumi} | Loops, types and tests of an ordinary language; generate or drive the declarative layer |
+| Generators from diagrams or with AI | [AWS Infrastructure Composer]{product=aws-infrastructure-composer}, [Bicep MCP server]{product=bicep-mcp-server}, [Lucid diagram to code]{product=lucid-cloud-accelerator}, [Pulumi Neo]{product=pulumi-neo}, [Terraform MCP server]{product=terraform-mcp-server}, [TerraVision]{product=terravision} | Code drawn on a canvas, written by an agent with the provider's schemas, or proposed as a pull request |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -559,7 +559,7 @@ Figure 12.7 shows the flow between tiers, including the update path back to devi
 
 **Purpose.** Devices reconnect, buffer, send late data and appear in very large numbers. Designing ingestion for this behavior prevents a fleet event from becoming a platform outage.
 
-**What it includes.** Lightweight publish-subscribe protocols such as MQTT (OASIS, 2019) suit constrained devices; define a topic hierarchy that encodes tenant, site and device, so that authorization can be applied per topic. Choose delivery guarantees per message class, and make consumers idempotent because at-least-once delivery produces duplicates (10.3.2). Use store-and-forward at the device or gateway with a defined buffer size and an eviction rule. Timestamp at the source, tolerate clock drift, and process by event time so that late data is placed correctly (9.4.6). Spread reconnection with randomized backoff, since a regional network recovery otherwise reconnects the fleet at once. Keep a stored representation of each device's reported and desired state, so that commands and configuration reach devices that were offline. Give commands an expiry and a safety check, because a command delivered late can be dangerous. Convert legacy industrial protocols at the gateway, and keep them off the wide-area network.
+**What it includes.** Lightweight publish-subscribe protocols such as [MQTT]{source=mqtt-5-0} (OASIS, 2019) suit constrained devices; define a topic hierarchy that encodes tenant, site and device, so that authorization can be applied per topic. Choose delivery guarantees per message class, and make consumers idempotent because at-least-once delivery produces duplicates (10.3.2). Use store-and-forward at the device or gateway with a defined buffer size and an eviction rule. Timestamp at the source, tolerate clock drift, and process by event time so that late data is placed correctly (9.4.6). Spread reconnection with randomized backoff, since a regional network recovery otherwise reconnects the fleet at once. Keep a stored representation of each device's reported and desired state, so that commands and configuration reach devices that were offline. Give commands an expiry and a safety check, because a command delivered late can be dangerous. Convert legacy industrial protocols at the gateway, and keep them off the wide-area network.
 
 **Why it is needed.** Laboratory tests with a few connected devices reveal little about what happens when thousands reconnect, or when a day of buffered data arrives out of order. The evidence is a fleet-scale reconnection test, a late-data test showing correct results, a measured buffer duration and a command-expiry test.
 
@@ -569,7 +569,7 @@ Figure 12.7 shows the flow between tiers, including the update path back to devi
 
 **Purpose.** Devices are numerous, long-lived and physically exposed, so a shared secret or an update process that cannot be recovered puts the whole fleet at risk.
 
-**What it includes.** Give each device a unique identity, preferably protected in hardware, and revoke it individually (13.2.5). Automate provisioning, and bind each device to its tenant and site at enrollment. Do not ship universal default passwords. Sign software, verify the signature on the device and use an update mechanism that keeps a known-good image and falls back after a failed boot. Roll updates out in rings with health-based stops, and allow for devices that stay offline for months. Segment device networks and allow only the required outbound paths. State the support period and what happens when it ends, then plan decommissioning to revoke credentials and erase local data. ETSI EN 303 645 sets out baseline provisions for consumer devices and NIST IR 8259 Rev. 1 describes foundational activities for manufacturers; check which obligations apply to the product and market (13.1.2). Include firmware and third-party components in the software bill of materials (13.5.6).
+**What it includes.** Give each device a unique identity, preferably protected in hardware, and revoke it individually (13.2.5). Automate provisioning, and bind each device to its tenant and site at enrollment. Do not ship universal default passwords. Sign software, verify the signature on the device and use an update mechanism that keeps a known-good image and falls back after a failed boot. Roll updates out in rings with health-based stops, and allow for devices that stay offline for months. Segment device networks and allow only the required outbound paths. State the support period and what happens when it ends, then plan decommissioning to revoke credentials and erase local data. [ETSI EN 303 645]{source=etsi-en-303-645} sets out baseline provisions for consumer devices and [NIST IR 8259 Rev. 1]{source=nist-ir-8259r1} describes foundational activities for manufacturers; check which obligations apply to the product and market (13.1.2). Include firmware and third-party components in the software bill of materials (13.5.6).
 
 **Why it is needed.** A single extracted key or a defective update can affect the entire fleet, and devices in remote locations are expensive to recover by hand. The evidence is a per-device identity register, an individual revocation test, a failed-update recovery test on real hardware, a stated support period and a decommissioning record.
 
@@ -603,9 +603,9 @@ A well-architected framework is a provider's structured set of design principles
 
 | Provider | Framework | Pillars |
 | :--- | :--- | :--- |
-| Amazon Web Services | AWS Well-Architected Framework | Operational excellence; Security; Reliability; Performance efficiency; Cost optimization; Sustainability |
-| Microsoft | Azure Well-Architected Framework | Reliability; Security; Cost optimization; Operational excellence; Performance efficiency |
-| Google Cloud | Google Cloud Well-Architected Framework | Operational excellence; Security, privacy and compliance; Reliability; Cost optimization; Performance optimization; Sustainability |
+| Amazon Web Services | [AWS Well-Architected Framework]{source=aws-well-architected-framework} | Operational excellence; Security; Reliability; Performance efficiency; Cost optimization; Sustainability |
+| Microsoft | [Azure Well-Architected Framework]{source=azure-well-architected-framework} | Reliability; Security; Cost optimization; Operational excellence; Performance efficiency |
+| Google Cloud | [Google Cloud Well-Architected Framework]{source=google-cloud-well-architected} | Operational excellence; Security, privacy and compliance; Reliability; Cost optimization; Performance optimization; Sustainability |
 | Oracle | Well-Architected Framework for Oracle Cloud Infrastructure | Security and compliance; Reliability and resilience; Performance and cost optimization; Operational efficiency; Distributed cloud |
 
 : Pillars by provider
@@ -672,13 +672,13 @@ and the provider's documentation decides.
 
 | Building block | Amazon Web Services | Google Cloud | Microsoft Azure | Open source |
 | :--- | :--- | :--- | :--- | :--- |
-| Message queue | Amazon SQS | Pub/Sub | Azure Service Bus queues | RabbitMQ |
-| Event streaming | Amazon Kinesis, Amazon MSK | Managed Service for Apache Kafka, Pub/Sub | Azure Event Hubs | Apache Kafka |
-| Object storage | Amazon S3 | Cloud Storage | Azure Blob Storage | Ceph, MinIO |
-| Relational database, managed | Amazon Aurora, Amazon RDS | AlloyDB, Cloud SQL | Azure Database for PostgreSQL and MySQL, Azure SQL Database | MySQL, PostgreSQL |
-| Key management | AWS KMS | Cloud KMS | Azure Key Vault | HashiCorp Vault, OpenBao |
-| Content delivery and edge protection | Amazon CloudFront, AWS WAF | Cloud Armor, Cloud CDN | Azure Front Door | ModSecurity, Varnish |
-| Workload identity | IAM roles | Service accounts, Workload Identity Federation | Managed identities | SPIFFE and SPIRE |
+| Message queue | [Amazon SQS]{product=amazon-sqs} | [Pub/Sub]{product=google-pub-sub} | [Azure Service Bus queues]{product=azure-service-bus} | [RabbitMQ]{product=rabbitmq} |
+| Event streaming | [Amazon Kinesis]{product=amazon-kinesis}, [Amazon MSK]{product=amazon-msk} | [Managed Service for Apache Kafka]{product=google-managed-kafka}, [Pub/Sub]{product=google-pub-sub} | [Azure Event Hubs]{product=azure-event-hubs} | [Apache Kafka]{product=apache-kafka} |
+| Object storage | [Amazon S3]{product=amazon-s3} | [Cloud Storage]{product=google-cloud-storage} | [Azure Blob Storage]{product=azure-blob-storage} | [Ceph]{product=ceph}, [MinIO]{product=minio} |
+| Relational database, managed | [Amazon Aurora]{product=amazon-aurora}, [Amazon RDS]{product=amazon-rds} | [AlloyDB]{product=google-alloydb}, [Cloud SQL]{product=google-cloud-sql} | [Azure Database for PostgreSQL]{product=azure-database-for-postgresql} and [Azure Database for MySQL]{product=azure-database-for-mysql}, [Azure SQL Database]{product=azure-sql-database} | [MySQL]{product=mysql}, [PostgreSQL]{product=postgresql} |
+| Key management | [AWS KMS]{product=aws-kms} | [Cloud KMS]{product=google-cloud-kms} | [Azure Key Vault]{product=azure-key-vault} | [HashiCorp Vault]{product=hashicorp-vault}, [OpenBao]{product=openbao} |
+| Content delivery and edge protection | [Amazon CloudFront]{product=amazon-cloudfront}, [AWS WAF]{product=aws-waf} | [Cloud Armor]{product=google-cloud-armor}, [Cloud CDN]{product=google-cloud-cdn} | [Azure Front Door]{product=azure-front-door} | [ModSecurity]{product=modsecurity}, [Varnish]{product=varnish} |
+| Workload identity | IAM roles | Service accounts, [Workload Identity Federation]{product=gcp-workload-identity-federation} | Managed identities | SPIFFE and [SPIRE]{product=spire} |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -772,20 +772,45 @@ Infrastructure is defined as code, replication lag is monitored against the RPO,
    active-active for a 30-minute RTO and a five-minute RPO (Section 12.8)?
 
 ## 12.10 Further Reading
-- Amazon Web Services, *Disaster Recovery of Workloads on AWS* — backup and restore, pilot light, warm standby and multi-site strategies.
-- Morris (2025), *Infrastructure as Code*, 3rd ed. — practices for defining and evolving infrastructure.
-- Storment and Fuller (2023), *Cloud FinOps* — cost allocation, optimization and unit economics.
-- AWS, Microsoft, Google Cloud and Oracle well-architected framework documentation — pillars, review questions, lenses and perspectives.
-- ISO 22301:2019 — business continuity management systems.
-- IETF RFC 7239 (2014), *Forwarded HTTP Extension* — conveying client information through proxies.
-- Amazon Web Services, *Reducing the Scope of Impact with Cell-Based Architecture* — cell design, routing and deployment, labeled as an example.
-- OpenGitOps, *OpenGitOps Principles* — the principles of pull-based, reconciled delivery.
-- OASIS (2019), *MQTT Version 5.0* — publish-subscribe messaging for constrained devices.
-- ETSI EN 303 645 and NIST IR 8259 Rev. 1 (2026) — baseline security for IoT devices and foundational activities for their manufacturers.
-- Section 12.1 in the security trilogy: *Security Architecture Handbook*, [Chapter 12, Cloud Security Architecture]({SEC:12}).
-- Section 12.2 in the security trilogy: *Security Architecture Handbook*, [Chapter 11, Network Security Architecture]({SEC:11}).
-- Section 12.3 in the security trilogy: *Security Architecture Handbook*, [Chapter 13, Platform and Workload Security]({SEC:13}).
-- Section 12.4 in the security trilogy: *Security Architecture Handbook*, [Chapter 21, Cyber Resilience Architecture]({SEC:21}); *Detection and Incident Response Handbook*, [Chapter 12, Triage, Investigation and Case Management]({DIR:12}) and [Chapter 15, Containment, Eradication and Recovery]({DIR:15}).
-- Section 12.5 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 16, Infrastructure as Code Security]({SSD:16}).
-- Section 12.6 in the security trilogy: *Security Architecture Handbook*, [Chapter 18, Operational Technology, Stores and IoT]({SEC:18}).
-- Section 12.4 in the data trilogy: *Data Architecture Handbook*, [Section 18.5, Disaster Recovery Patterns]({DA:18.5}); *Data Governance Handbook*, [Section 17.1, Recovery Objectives per Data Set]({DG:17.1}).
+<!-- library:further-reading ch12 -->
+- Amazon Web Services. *Disaster Recovery of Workloads on AWS: Recovery in the Cloud* (whitepaper).
+  Backup and restore, pilot light, warm standby and multi-site strategies.
+- Kief Morris. *Infrastructure as Code: Designing and Delivering Dynamic Systems for the Cloud Age*,
+  3rd edition. O'Reilly Media, 2025. Practices for defining and evolving infrastructure.
+- Storment, J.R. and Fuller, M. *Cloud FinOps*. O'Reilly Media, 2nd edition, 2023. Cost allocation,
+  optimization and unit economics.
+- Amazon Web Services. *AWS Well-Architected Framework*. Consulted December 2026. With the
+  Microsoft, Google Cloud and Oracle well-architected frameworks: pillars, review questions, lenses
+  and perspectives.
+- ISO 22301:2019. *Security and Resilience — Business Continuity Management Systems — Requirements*.
+  Business continuity management systems.
+- IETF. RFC 7239, *Forwarded HTTP Extension*, 2014. Conveying client information through proxies.
+- Amazon Web Services. *Reducing the Scope of Impact with Cell-Based Architecture*. AWS
+  Well-Architected whitepaper, 2023. Cell design, routing and deployment, labeled as an example.
+- OpenGitOps (CNCF GitOps Working Group). *GitOps Principles*, version 1.0.0. 2021. The principles
+  of pull-based, reconciled delivery.
+- OASIS. *MQTT Version 5.0*. OASIS Standard, 2019. Publish-subscribe messaging for constrained
+  devices.
+- European Telecommunications Standards Institute. *ETSI EN 303 645: Cyber Security for Consumer
+  Internet of Things — Baseline Requirements*. ETSI, current version. With NIST IR 8259 Rev. 1
+  (2026): baseline security for IoT devices and foundational activities for their manufacturers.
+
+<!-- /library -->
+
+- Section 12.1 in the security trilogy: *Security Architecture Handbook*, [Chapter 12, Cloud
+  Security Architecture]({SEC:12}).
+- Section 12.2 in the security trilogy: *Security Architecture Handbook*, [Chapter 11, Network
+  Security Architecture]({SEC:11}).
+- Section 12.3 in the security trilogy: *Security Architecture Handbook*, [Chapter 13, Platform and
+  Workload Security]({SEC:13}).
+- Section 12.4 in the security trilogy: *Security Architecture Handbook*, [Chapter 21, Cyber
+  Resilience Architecture]({SEC:21}); *Detection and Incident Response Handbook*, [Chapter 12,
+  Triage, Investigation and Case Management]({DIR:12}) and [Chapter 15, Containment, Eradication and
+  Recovery]({DIR:15}).
+- Section 12.5 in the security trilogy: *Secure Software Delivery Handbook*, [Chapter 16,
+  Infrastructure as Code Security]({SSD:16}).
+- Section 12.6 in the security trilogy: *Security Architecture Handbook*, [Chapter 18, Operational
+  Technology, Stores and IoT]({SEC:18}).
+- Section 12.4 in the data trilogy: *Data Architecture Handbook*, [Section 18.5, Disaster Recovery
+  Patterns]({DA:18.5}); *Data Governance Handbook*, [Section 17.1, Recovery Objectives per Data
+  Set]({DG:17.1}).

@@ -150,7 +150,7 @@ This section covers what the architecture is evaluated against and what the syst
 
 ### 7.2.2 Solution Architecture Description (SAD)
 
-**Definition.** A Solution Architecture Description (SAD) is the maintained description of one system, its boundaries, stakeholders, concerns, views and significant decisions. ISO/IEC/IEEE 42010:2022 supplies the architecture-description concepts; arc42 supplies a practical structure, and the C4 model supplies views at appropriate levels of detail. Using those references does not by itself establish conformance to the standard.
+**Definition.** A Solution Architecture Description (SAD) is the maintained description of one system, its boundaries, stakeholders, concerns, views and significant decisions. [ISO/IEC/IEEE 42010:2022]{source=iso-iec-ieee-42010} supplies the architecture-description concepts; arc42 supplies a practical structure, and the C4 model supplies views at appropriate levels of detail. Using those references does not by itself establish conformance to the standard.
 
 **Purpose.** The SAD gives reviewers and delivery teams a current account of the system they must change or operate. It informs impact analysis, onboarding, evaluation and the next design decision without requiring a reader to reconstruct the current system from a succession of project documents.
 
@@ -264,7 +264,7 @@ Table 7.8 gives the matching fiche for the ADR, which records the decision that 
 
 **Purpose.** The evaluation makes selection reviewable before procurement or implementation commits the solution to a supplier. It distinguishes mandatory disqualifiers from weighted preferences and shows which uncertainty must be tested before the recommendation can be accepted.
 
-**What it includes.** A shortlist and reasons for exclusion, mandatory constraints, a weighted decision matrix, quality criteria derived from the ISO/IEC 25010:2023 product quality model, proof-of-concept results and a recommendation with consequences (Table 7.9). Give every criterion an operational definition, weight, scoring scale, evidence source and confidence. Reject a mandatory failure before scoring; do not let attractive features compensate for a residency or correctness violation. Agree weights before seeing the totals, test whether plausible changes reverse the ranking, and record unknown results as unknown rather than assigning a favorable score. A proof of concept records the product version, configuration, representative workload, failure conditions, result and limitations. Section 3.3 explains comparison and false precision; 18.2.6 covers vendor evaluation, and Appendix B.8 supplies the matrix template.
+**What it includes.** A shortlist and reasons for exclusion, mandatory constraints, a weighted decision matrix, quality criteria derived from the [ISO/IEC 25010:2023]{source=iso-iec-25010} product quality model, proof-of-concept results and a recommendation with consequences (Table 7.9). Give every criterion an operational definition, weight, scoring scale, evidence source and confidence. Reject a mandatory failure before scoring; do not let attractive features compensate for a residency or correctness violation. Agree weights before seeing the totals, test whether plausible changes reverse the ranking, and record unknown results as unknown rather than assigning a favorable score. A proof of concept records the product version, configuration, representative workload, failure conditions, result and limitations. Section 3.3 explains comparison and false precision; 18.2.6 covers vendor evaluation, and Appendix B.8 supplies the matrix template.
 
 | Field | Content |
 | :--- | :--- |
@@ -289,7 +289,7 @@ Table 7.8 gives the matching fiche for the ADR, which records the decision that 
 
 **Purpose.** TCO makes the financial consequences of an architecture choice visible to the person who funds it. It informs build-versus-buy, managed-service, capacity and migration decisions, including costs that move between teams rather than disappear.
 
-**What it includes.** Implementation and integration, migration and parallel operation, infrastructure consumption, licenses and support, staffing and on-call work, security and assurance, recovery capacity, training, decommissioning and exit (Table 7.10). The FinOps Foundation's FinOps Framework is an example operating model for that cost accountability, not a mandatory category list. Use the same horizon, workload, service objectives and cost boundary for all alternatives; separate one-time, recurring and contingent costs. Use ISO 4217 currency codes, such as USD, and record the price date, exchange rate, tax and inflation assumptions.
+**What it includes.** Implementation and integration, migration and parallel operation, infrastructure consumption, licenses and support, staffing and on-call work, security and assurance, recovery capacity, training, decommissioning and exit (Table 7.10). The FinOps Foundation's [FinOps Framework]{source=finops-framework} is an example operating model for that cost accountability, not a mandatory category list. Use the same horizon, workload, service objectives and cost boundary for all alternatives; separate one-time, recurring and contingent costs. Use [ISO 4217]{source=iso-4217} currency codes, such as USD, and record the price date, exchange rate, tax and inflation assumptions.
 
 Record net present value (NPV) from the option's net cash flows, including the initial outlay, with a finance-approved discount rate and explicit timing; OpenStax, *Principles of Finance*, 16.2 explains the method. State the return on investment (ROI) formula, its horizon and its benefit baseline, and never count the same saving twice. Model low, expected and high demand, contractual commitments and the cost of exit: data export, replacement integration and retraining. Sections 18.2.2 and 18.2.5 explain unit economics and cost-benefit comparison.
 
@@ -332,7 +332,7 @@ These artifacts describe the boundaries where independent teams, systems and tru
 
 ### 7.4.1 ICD and API/Event Specifications
 
-**Definition.** The Interface Control Document (ICD) is the authoritative agreement on an interface between two parties. The API or event specification is its machine-readable expression in OpenAPI, AsyncAPI, JSON Schema, Avro or Protocol Buffers; the integration semantics are defined in 10.2.3.
+**Definition.** The Interface Control Document (ICD) is the authoritative agreement on an interface between two parties. The API or event specification is its machine-readable expression in [OpenAPI]{source=openapi-initiative-openapi-specification}, [AsyncAPI]{source=asyncapi-spec}, JSON Schema, Avro or Protocol Buffers; the integration semantics are defined in 10.2.3.
 
 **Purpose.** The ICD informs the commercial and operational relationship between teams or organizations: who owns what, what the other party may rely on, how failures and changes are handled. The machine-readable specification informs tooling — code generation, validation and contract tests — and gives CI something to enforce. Together they let two teams ship independently without a shared integration environment.
 
@@ -419,7 +419,7 @@ Table 7.12 gives the fiche for the machine-readable specification that expresses
 **Example.** An integration with an external payment provider produces a threat model before implementation. It identifies callback spoofing, replay of an authorization and credential leakage across the boundary; each maps to mutual authentication, idempotency keys and secret rotation, and each has a test in the security suite.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
-Maintaining the ICD as prose while the OpenAPI file evolves independently. The schema changes, the agreement does not, and the two teams discover the divergence during an incident rather than in CI. Link the artifacts explicitly, make the machine-readable specification the source for generated code, and fail the build when the contract tests and the ICD disagree.
+Maintaining the ICD as prose while the [OpenAPI]{source=openapi-initiative-openapi-specification} file evolves independently. The schema changes, the agreement does not, and the two teams discover the divergence during an incident rather than in CI. Link the artifacts explicitly, make the machine-readable specification the source for generated code, and fail the build when the contract tests and the ICD disagree.
 :::
 
 ::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
@@ -494,7 +494,7 @@ Google's “The Evolving SRE Engagement Model” describes a Production Readines
 
 ### 7.5.3 Continuity and Recovery Plan
 
-**Definition.** A Continuity and Recovery Plan records how essential business capabilities continue at an agreed minimum level or are restored after disruption, together with evidence that the chosen recovery strategy works. ISO 22301:2019 provides the business continuity management-system reference; a solution plan alone does not demonstrate conformity with that management-system standard.
+**Definition.** A Continuity and Recovery Plan records how essential business capabilities continue at an agreed minimum level or are restored after disruption, together with evidence that the chosen recovery strategy works. [ISO 22301:2019]{source=iso-22301} provides the business continuity management-system reference; a solution plan alone does not demonstrate conformity with that management-system standard.
 
 **Purpose.** The plan connects business impact to recoverable architecture. It informs recovery investment, dependency order and the decision to operate in a degraded mode, rather than assuming that a backup or a regional replica protects every capability equally.
 
@@ -601,7 +601,7 @@ How should artifact status and location be managed?
 
 *In practice:* This example shows that the same capability needs a full artifact chain at creation and almost none for a later low-risk change.
 
-A new payment capability starts from the PRD, which states outcomes, actors and acceptance conditions, and from the quality scenarios that make them measurable. The HLD defines boundaries and deployment topology, and an ADR records why confirmation is asynchronous; a technology evaluation and a TCO compare the two messaging options behind that decision. An ICD agrees the provider contract, error behavior, authentication and versioning, with OpenAPI as its machine-readable part. Before the first cohort is routed, the migration plan defines the transition states and a production readiness review records the evidence and who accepted it. After deployment the SAD shows the new adapter and its failure path. The LLD of the payment-attempt state machine, the contract tests, the fault-injection report and the runbook are linked engineering artifacts (Appendix C.2).
+A new payment capability starts from the PRD, which states outcomes, actors and acceptance conditions, and from the quality scenarios that make them measurable. The HLD defines boundaries and deployment topology, and an ADR records why confirmation is asynchronous; a technology evaluation and a TCO compare the two messaging options behind that decision. An ICD agrees the provider contract, error behavior, authentication and versioning, with [OpenAPI]{source=openapi-initiative-openapi-specification} as its machine-readable part. Before the first cohort is routed, the migration plan defines the transition states and a production readiness review records the evidence and who accepted it. After deployment the SAD shows the new adapter and its failure path. The LLD of the payment-attempt state machine, the contract tests, the fault-injection report and the runbook are linked engineering artifacts (Appendix C.2).
 
 A later change that only adds a field to an internal report needs none of the new design documents — only a contract update and tests — and the SAD does not change.
 
@@ -652,7 +652,13 @@ A later change that only adds a field to an internal report needs none of the ne
    chain while a later report change needed almost none (Section 7.7)?
 
 ## 7.9 Further Reading
-- ISO/IEC/IEEE 29148:2018 — requirements engineering processes and information items.
-- ISO/IEC/IEEE 42010:2022 — architecture description concepts behind the SAD.
-- Clements et al. (2010), *Documenting Software Architectures: Views and Beyond* — documentation packages and views.
-- Nygard (2011), “Documenting Architecture Decisions”.
+<!-- library:further-reading ch07 -->
+- ISO/IEC/IEEE 29148:2018. *Systems and software engineering — Life cycle processes — Requirements
+  engineering*. Requirements engineering processes and information items.
+- ISO/IEC/IEEE 42010:2022. *Software, Systems and Enterprise — Architecture Description*.
+  Architecture description concepts behind the SAD.
+- Clements, P. et al. *Documenting Software Architectures: Views and Beyond*, 2nd ed.
+  Addison-Wesley, 2010. Documentation packages and views.
+- Nygard, M. "Documenting Architecture Decisions". Cognitect blog, 2011.
+
+<!-- /library -->

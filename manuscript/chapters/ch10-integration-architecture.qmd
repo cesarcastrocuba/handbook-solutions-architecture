@@ -135,7 +135,7 @@ Replay rebuilds projections only if handlers are deterministic and side effects 
 
 **Purpose.** The aim is the simplest mechanism that meets the required freshness and direction of traffic, because long-lived connections change how a service is scaled, secured and released.
 
-**What it includes.** Short polling is simple and stateless, and it suits updates measured in tens of seconds. Long polling reduces empty responses at the cost of held requests. Server-sent events stream one-way updates over HTTP, with reconnection and a last-event identifier defined by the HTML standard, which suits notifications and progress reporting. WebSocket (RFC 6455) provides a two-way channel over one connection and suits collaboration and interactive sessions. Mobile push reaches clients that are not connected, without a delivery guarantee. A connection tier holds connection state and receives updates through a publish-subscribe backbone, so that any node can deliver to any client. Authenticate at connection, re-check authorization when the token expires, validate the origin and limit connections and messages per user. Use heartbeats to detect dead peers, drain connections gracefully during releases and reconnect with randomized backoff. Number the messages so a client can resume, or have it re-read current state on reconnection. Treat the channel as a notification and keep the API as the source of truth (11.6.4).
+**What it includes.** Short polling is simple and stateless, and it suits updates measured in tens of seconds. Long polling reduces empty responses at the cost of held requests. Server-sent events stream one-way updates over HTTP, with reconnection and a last-event identifier defined by the HTML standard, which suits notifications and progress reporting. WebSocket ([RFC 6455]{source=rfc-6455}) provides a two-way channel over one connection and suits collaboration and interactive sessions. Mobile push reaches clients that are not connected, without a delivery guarantee. A connection tier holds connection state and receives updates through a publish-subscribe backbone, so that any node can deliver to any client. Authenticate at connection, re-check authorization when the token expires, validate the origin and limit connections and messages per user. Use heartbeats to detect dead peers, drain connections gracefully during releases and reconnect with randomized backoff. Number the messages so a client can resume, or have it re-read current state on reconnection. Treat the channel as a notification and keep the API as the source of truth (11.6.4).
 
 **Why it is needed.** Long-lived connections fail at release time and on network changes, and a fleet that reconnects at once can overwhelm the service behind it. A connection authorized once can outlive the user's rights. The evidence is a capacity test at target connection counts, a reconnection-storm test, a test of token expiry on an open connection and a measured resume path.
 
@@ -167,12 +167,12 @@ At solution level, a contract is an agreement between systems and teams. The ent
 
 **Purpose.** The contract lets a consumer build, mock and test before the producer implements, and lets both parties see a breaking change before it ships. It is also the artifact a reviewer reads instead of the code.
 
-**What it includes.** OpenAPI describes HTTP operations, schemas, status codes and security schemes. It does not define ownership, idempotency semantics, deadlines, state transitions or reconciliation of ambiguous outcomes. For `POST /payments/authorizations`, the contract should also state the idempotency key scope, the possible pending response, retry behavior and stable error codes that separate transport failure from business rejection. Table 10.2 shows which artifact carries which decision; Figure 10.2 shows how they stack.
+**What it includes.** [OpenAPI]{source=openapi-initiative-openapi-specification} describes HTTP operations, schemas, status codes and security schemes. It does not define ownership, idempotency semantics, deadlines, state transitions or reconciliation of ambiguous outcomes. For `POST /payments/authorizations`, the contract should also state the idempotency key scope, the possible pending response, retry behavior and stable error codes that separate transport failure from business rejection. Table 10.2 shows which artifact carries which decision; Figure 10.2 shows how they stack.
 
 | Artifact | Decides | Does not decide |
 | :--- | :--- | :--- |
 | Interface Control Document | Owners, guarantees, deadlines, retry responsibility, deprecation, reconciliation | Field-level structure |
-| OpenAPI or AsyncAPI specification | Operations, payload structure, status codes, security schemes | Meaning of a value, idempotency scope |
+| OpenAPI or [AsyncAPI]{source=asyncapi-spec} specification | Operations, payload structure, status codes, security schemes | Meaning of a value, idempotency scope |
 | Semantic definition | Units, time basis, state transitions, nullability, permitted use | Wire format |
 | Compatibility policy | What counts as breaking and how long versions are supported | Consumer adoption |
 | Contract and consumer tests | Whether the above still hold after a change | Requirements the tests do not encode |
@@ -189,9 +189,9 @@ Generate contract tests from the specification and include negative paths.
 
 ### 10.2.2 AsyncAPI, Event Schemas and CloudEvents
 
-**Definition.** AsyncAPI and CloudEvents are the machine-readable description and the interoperable envelope for asynchronous interfaces.
+**Definition.** [AsyncAPI]{source=asyncapi-spec} and [CloudEvents]{source=cloudevents-cloudevents-specification} are the machine-readable description and the interoperable envelope for asynchronous interfaces.
 
-**Purpose.** They give events the same reviewability that OpenAPI gives HTTP operations, so that channels, payloads and metadata can be validated and evolved deliberately.
+**Purpose.** They give events the same reviewability that [OpenAPI]{source=openapi-initiative-openapi-specification} gives HTTP operations, so that channels, payloads and metadata can be validated and evolved deliberately.
 
 **What it includes.** AsyncAPI describes message channels, operations, payloads and bindings; CloudEvents standardizes interoperable event metadata. Neither defines what an event means. A schema can remain structurally compatible while the meaning of an amount or status changes, so semantic changes need human review and representative consumer tests against historical events.
 
@@ -207,7 +207,7 @@ For OrderAccepted the envelope carries `event_id`, `aggregate_id`, `occurred_at`
 
 **Purpose.** The ICD is where the questions a schema cannot answer are settled and signed: who owns what, what is guaranteed, who retries, who reconciles and how the interface is retired. It is the artifact that survives staff changes.
 
-**What it includes.** Its essential clauses: producer and consumer owners; endpoint or topic; payload meaning and identifiers; authentication and authorization; ordering and delivery guarantees; timeout budget; retry responsibility and duplicate behavior; version and deprecation policy; retention; support, escalation and reconciliation. It references the OpenAPI or AsyncAPI specification rather than copying it, to avoid conflicting versions. Both owners approve it, and contract, fault-injection and recovery tests validate it. Appendix A.4 contains example clauses.
+**What it includes.** Its essential clauses: producer and consumer owners; endpoint or topic; payload meaning and identifiers; authentication and authorization; ordering and delivery guarantees; timeout budget; retry responsibility and duplicate behavior; version and deprecation policy; retention; support, escalation and reconciliation. It references the [OpenAPI]{source=openapi-initiative-openapi-specification} or [AsyncAPI]{source=asyncapi-spec} specification rather than copying it, to avoid conflicting versions. Both owners approve it, and contract, fault-injection and recovery tests validate it. Appendix A.4 contains example clauses.
 
 **Why it is needed.** Without an ICD, the questions that matter at 3 a.m. — who retries, who reconciles, who is called — are answered by whoever is awake. The evidence is a signed ICD per interface, with both owners named, referencing a versioned specification and the tests that validate it.
 
@@ -247,7 +247,7 @@ For OrderAccepted the envelope carries `event_id`, `aggregate_id`, `occurred_at`
 
 **Purpose.** Good design makes the interface predictable: the same verb means the same thing everywhere, retries are safe where they should be, and a slow operation does not hold a connection hostage.
 
-**What it includes.** Model resources around domain concepts (`/orders/{orderId}`), not database tables or internal procedures. Use HTTP methods with their defined semantics (RFC 9110): GET retrieves without side effects; PUT replaces and DELETE removes, and both are idempotent; POST creates or triggers processing and is not idempotent by default; PATCH applies a partial update.
+**What it includes.** Model resources around domain concepts (`/orders/{orderId}`), not database tables or internal procedures. Use HTTP methods with their defined semantics ([RFC 9110]{source=rfc-9110}): GET retrieves without side effects; PUT replaces and DELETE removes, and both are idempotent; POST creates or triggers processing and is not idempotent by default; PATCH applies a partial update.
 
 - **Idempotency for POST.** Accept a client-supplied idempotency key on operations that create effects, such as placing an order or initiating a payment, and return the original result when the same key is repeated (10.3.2).
 - **Optimistic concurrency.** Return an entity tag (`ETag`) and require `If-Match` on updates, so that a client cannot overwrite a change it has not seen; respond `412 Precondition Failed` on conflict.
@@ -262,7 +262,7 @@ For OrderAccepted the envelope carries `event_id`, `aggregate_id`, `occurred_at`
 
 **Purpose.** Consistent conventions let client code be written once, make incidents diagnosable from a single error payload and keep large collections from becoming a performance and correctness problem.
 
-**What it includes.** Return errors in a consistent, machine-readable format. RFC 9457 (*Problem Details for HTTP APIs*) defines a standard JSON structure with a type, title, status, detail and instance; add a stable application error code and the correlation identifier, and never include stack traces or sensitive data.
+**What it includes.** Return errors in a consistent, machine-readable format. [RFC 9457]{source=rfc-9457} (*Problem Details for HTTP APIs*) defines a standard JSON structure with a type, title, status, detail and instance; add a stable application error code and the correlation identifier, and never include stack traces or sensitive data.
 
 Paginate every collection. **Cursor-based** pagination (an opaque token pointing to the next page) is stable under concurrent inserts and efficient on large datasets; **offset-based** pagination is simpler but skips or repeats items when data changes and becomes slow at deep offsets. Define maximum page sizes, consistent filter and sort parameters, and whether responses can return a subset of fields.
 
@@ -276,13 +276,13 @@ Paginate every collection. **Cursor-based** pagination (an opaque token pointing
 
 **What it includes.**
 
-- **API-first design.** Write and review the specification (OpenAPI or AsyncAPI) before implementation, so that consumers can review and mock it early.
+- **API-first design.** Write and review the specification ([OpenAPI]{source=openapi-initiative-openapi-specification} or [AsyncAPI]{source=asyncapi-spec}) before implementation, so that consumers can review and mock it early.
 - **Style guide and linting.** Adopt a published style guide — the Microsoft REST API Guidelines and Google’s API Improvement Proposals (AIP) are widely used references — and enforce it with automated linting in CI.
 - **Catalog and portal.** Register every API with owner, consumers, documentation, classification and lifecycle status.
 - **Gateway.** Centralize authentication, rate limiting, quotas and request logging at the API gateway, while authorization stays in the owning service (13.5.6). Section 12.2.3 distinguishes the gateway from load balancers and reverse proxies.
 - **Versioning.** Prefer evolving one version compatibly (10.2.4). When a breaking change is unavoidable, introduce a new major version — commonly in the path (`/v2/`), alternatively in a header or media type — and run both during a migration window.
-- **Deprecation.** Announce deprecation in documentation and in responses, using the `Deprecation` (RFC 9745) and `Sunset` (RFC 8594) headers, monitor remaining usage per consumer, and retire the version only when usage has stopped or the agreed date has passed.
-- **Agents as consumers.** When AI agents call APIs as tools, directly or through a tool protocol such as the Model Context Protocol (19.8.2), register each agent as a consumer with its own identity, scopes and quotas, publish tool descriptions generated from the same specification, and keep authorization in the owning service, because the model's request is not an authorization decision.
+- **Deprecation.** Announce deprecation in documentation and in responses, using the `Deprecation` ([RFC 9745]{source=rfc-9745}) and `Sunset` ([RFC 8594]{source=rfc-8594}) headers, monitor remaining usage per consumer, and retire the version only when usage has stopped or the agreed date has passed.
+- **Agents as consumers.** When AI agents call APIs as tools, directly or through a tool protocol such as the [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} (19.8.2), register each agent as a consumer with its own identity, scopes and quotas, publish tool descriptions generated from the same specification, and keep authorization in the owning service, because the model's request is not an authorization decision.
 
 **Why it is needed.** Without a catalog and usage metrics, retirement is a guess and shadow consumers keep a version alive forever; without linting, every team invents its own error format. The evidence is reviewed specifications, linting results, catalog entries with owners, contract tests, and usage metrics for deprecated versions.
 
@@ -530,10 +530,10 @@ Figure 10.6 places the same two systems in each topology, so the difference that
 
 | Kind | Examples | Fits |
 | :--- | :--- | :--- |
-| Integration platform as a service | Boomi, Informatica Intelligent Data Management Cloud, MuleSoft Anypoint Platform, SAP Integration Suite, Workato | Many SaaS and packaged applications with maintained connectors |
-| Cloud provider integration services | AWS Step Functions and EventBridge, Azure Logic Apps, Google Cloud Application Integration | Integration inside one cloud |
-| Low-code automation | Microsoft Power Automate, n8n, Zapier | Departmental automation by a wider group of authors |
-| Open-source integration frameworks | Apache Camel, Spring Integration | Integration as code, run by the team |
+| Integration platform as a service | [Boomi]{product=boomi}, [Informatica Intelligent Data Management Cloud]{product=informatica-idmc}, [MuleSoft Anypoint Platform]{product=mulesoft-anypoint-platform}, [SAP Integration Suite]{product=sap-integration-suite}, [Workato]{product=workato} | Many SaaS and packaged applications with maintained connectors |
+| Cloud provider integration services | [AWS Step Functions]{product=aws-step-functions} and [EventBridge]{product=amazon-eventbridge}, [Azure Logic Apps]{product=azure-logic-apps}, [Google Cloud Application Integration]{product=google-cloud-application-integration} | Integration inside one cloud |
+| Low-code automation | [Microsoft Power Automate]{product=microsoft-power-automate}, [n8n]{product=n8n}, [Zapier]{product=zapier} | Departmental automation by a wider group of authors |
+| Open-source integration frameworks | [Apache Camel]{product=apache-camel}, [Spring Integration]{product=spring-integration} | Integration as code, run by the team |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -569,7 +569,7 @@ evaluation criteria above apply to all of them; the kind decides who builds and 
 | Supported API or vendor adapter | The system or its vendor exposes a maintained interface | Capacity and licensing of the legacy runtime |
 | Message queue bridge | The system already exchanges messages | Ordering and poison messages; encoding conversion |
 | File or batch exchange (10.1.7) | Bulk, scheduled and auditable exchange is acceptable | Latency; partial files; reconciliation |
-| B2B messaging (EDI over AS2 or a network provider) | Trading partners require ANSI X12 or UN/EDIFACT | Transport receipt mistaken for business acceptance |
+| B2B messaging (EDI over [AS2]{source=rfc-4130} or a network provider) | Trading partners require ANSI X12 or UN/EDIFACT | Transport receipt mistaken for business acceptance |
 | Change data capture (9.3.9) | Consumers need a read-only stream of changes | Row changes lack business meaning; coupling to the schema |
 | Direct database read | No other read path exists and the schema is stable | Undeclared schema contract; load on the source |
 | Screen automation (RPA) | The user interface is the only available interface | Breaks on any screen change; credentials and auditability |
@@ -586,7 +586,7 @@ Never write directly to a legacy database unless its owner approves it and the a
 
 **Purpose.** A platform decision outlives the project that makes it, so the record must show why the option fits these interfaces and how they would move if the platform stopped fitting. Starting with the organization's approved platforms avoids an unnecessary new runtime, and an evidenced exception remains available when the standard does not meet a requirement (4.3, 4.5).
 
-**What it includes.** Figure 10.7 gives the selection path and Table 10.9 the questions that distinguish candidates. Record the decision in an ADR per interface class. Keep portable assets outside the platform where possible: OpenAPI or AsyncAPI contracts (10.2), mapping specifications and golden test messages. These make an exit a re-implementation against known behavior instead of an archaeology exercise (18.2.4). Migrate off a platform one interface at a time with a routing façade, a parallel run and reconciliation of both paths (18.1.2), and retire each flow explicitly so the old runtime actually shrinks.
+**What it includes.** Figure 10.7 gives the selection path and Table 10.9 the questions that distinguish candidates. Record the decision in an ADR per interface class. Keep portable assets outside the platform where possible: [OpenAPI]{source=openapi-initiative-openapi-specification} or [AsyncAPI]{source=asyncapi-spec} contracts (10.2), mapping specifications and golden test messages. These make an exit a re-implementation against known behavior instead of an archaeology exercise (18.2.4). Migrate off a platform one interface at a time with a routing façade, a parallel run and reconciliation of both paths (18.1.2), and retire each flow explicitly so the old runtime actually shrinks.
 
 ![Figure 10.7 — Choosing where an interface is mediated](../../assets/diagrams/rendered/ch06-mediation-selection.png){#fig-10-7 width="100%" fig-alt="Decision flow for mediation. A multi-step process with waits or compensation uses a workflow orchestrator whose steps call the owners. If both sides are owned and modern, a direct contract with simple transport. If a maintained connector exists within platform limits, an approved bus or iPaaS does mapping only; otherwise a dedicated adapter with an anti-corruption layer, recorded as an exception with an ADR."}
 
@@ -698,15 +698,30 @@ Close the review only with evidence: a signed ICD, versioned schemas, an ADR for
    what mitigates each case (Section 10.7)?
 
 ## 10.9 Further Reading
-- Hohpe and Woolf (2003), *Enterprise Integration Patterns* — messaging patterns and vocabulary.
-- Richardson (2018), *Microservices Patterns* — transactional outbox, sagas and API composition.
-- Garcia-Molina and Salem (1987), “Sagas” — the original saga model.
-- OpenAPI, AsyncAPI and CloudEvents specifications — machine-readable contract formats.
-- RFC 9110 (*HTTP Semantics*), RFC 9457 (*Problem Details for HTTP APIs*); Microsoft REST API Guidelines; Google API Improvement Proposals (aip.dev).
-- Chappell (2004), *Enterprise Service Bus* — the bus as an integration architecture.
-- Lewis and Fowler (2014), “Microservices” — smart endpoints and the case against logic in middleware.
-- RFC 4130 (AS2) — secure exchange of business documents over HTTP.
-- IETF RFC 6455 (2011), *The WebSocket Protocol*; WHATWG, *HTML Living Standard*, “Server-sent events” — real-time channels to clients.
-- Fowler (2017), “What do you mean by ‘Event-Driven’?” — event notification, event-carried state transfer and related patterns.
-- Zimmermann, Stocker, Lübke, Zdun and Pautasso (2023), *Patterns for API Design* — patterns for message-based API contracts and their evolution.
-- Bellemare (2020), *Building Event-Driven Microservices* — event streams as the integration backbone between services.
+<!-- library:further-reading ch10 -->
+- Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003. Messaging
+  patterns and vocabulary.
+- Richardson, C. *Microservices Patterns*. Manning, 2019. Transactional outbox, sagas and API
+  composition.
+- Garcia-Molina, H. and Salem, K. “Sagas.” Proceedings of ACM SIGMOD, 1987. The original saga model.
+- OpenAPI Initiative. *OpenAPI Specification*, version 3.1. With the AsyncAPI and CloudEvents
+  specifications: machine-readable contract formats.
+- Fielding, R., Nottingham, M. and Reschke, J. (eds.). *RFC 9110: HTTP Semantics*. IETF, June 2022.
+  With RFC 9457 (*Problem Details for HTTP APIs*), the Microsoft REST API Guidelines and Google API
+  Improvement Proposals (aip.dev).
+- Chappell, D. A. *Enterprise Service Bus*. O’Reilly, 2004. The bus as an integration architecture.
+- Lewis, J. and Fowler, M. “Microservices.” martinfowler.com, 2014. Smart endpoints and the case
+  against logic in middleware.
+- IETF. RFC 4130, *MIME-Based Secure Peer-to-Peer Business Data Interchange Using HTTP,
+  Applicability Statement 2 (AS2)*, 2005. Secure exchange of business documents over HTTP.
+- IETF. RFC 6455, *The WebSocket Protocol*, 2011. With WHATWG, *HTML Living Standard*, "Server-sent
+  events": real-time channels to clients.
+- Fowler, M. “What do you mean by ‘Event-Driven’?” martinfowler.com, 2017. Event notification,
+  event-carried state transfer and related patterns.
+- Zimmermann, O., Stocker, M., Lübke, D., Zdun, U. and Pautasso, C. *Patterns for API Design:
+  Simplifying Integration with Loosely Coupled Message Exchanges*. Addison-Wesley, 2023. Patterns
+  for message-based API contracts and their evolution.
+- Bellemare, A. *Building Event-Driven Microservices*. O’Reilly, 2020. Event streams as the
+  integration backbone between services.
+
+<!-- /library -->

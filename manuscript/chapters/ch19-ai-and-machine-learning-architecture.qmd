@@ -372,7 +372,7 @@ AI governance in a solution applies the enterprise's AI policy, risk classificat
 
 : AI threats, control points and evidence
 
-Public catalogues keep the model current. The OWASP Top 10 for LLM Applications, in its 2026 edition, lists the application risks from prompt injection and sensitive information disclosure to excessive agency and improper output handling. The OWASP Top 10 for Agentic Applications (2026) adds the risks of agents, such as goal hijack, tool misuse, identity and privilege abuse and memory and context poisoning. MITRE ATLAS records attack techniques observed against AI systems. Where an organization adopts a security baseline for AI, ETSI EN 304 223 sets requirements for AI models and systems across design, development, deployment, maintenance and end of life, and the threat model shows which control meets each requirement.
+Public catalogues keep the model current. The [OWASP Top 10 for LLM Applications]{source=ogsp-2026-owasp-top-10}, in its 2026 edition, lists the application risks from prompt injection and sensitive information disclosure to excessive agency and improper output handling. The [OWASP Top 10 for Agentic Applications]{source=ogsp-2025-owasp-top-10} (2026) adds the risks of agents, such as goal hijack, tool misuse, identity and privilege abuse and memory and context poisoning. [MITRE ATLAS]{source=mitre-atlas-adversarial-threat} records attack techniques observed against AI systems. Where an organization adopts a security baseline for AI, [ETSI EN 304 223]{source=etsi-en-304-223} sets requirements for AI models and systems across design, development, deployment, maintenance and end of life, and the threat model shows which control meets each requirement.
 
 **Why it is needed.** A threat model that covers only the model endpoint misses the paths that actually carry risk: a document, a web page or a tool response can carry instructions, and an agent can act on them. The evidence is a model whose threats map to controls and tests, and a residual-risk statement with an owner.
 
@@ -414,7 +414,7 @@ Public catalogues keep the model current. The OWASP Top 10 for LLM Applications,
 
 **What it includes.** Model source and license, version, artifacts and evaluation evidence; verified artifacts; an ML bill of materials for critical components; pinned versions; and monitoring of provider notices. Dataset provenance is part of the chain, because a model can be licensed acceptably while its training data is not.
 
-For teams that train, fine-tune or adapt models, NIST SP 800-218A, the SSDF community profile for generative AI and dual-use foundation models, adds practices for training data, model weights and evaluation to the secure development practices of Chapter 13 (13.5.1).
+For teams that train, fine-tune or adapt models, [NIST SP 800-218A]{source=nist-2024-secure-software-development}, the [SSDF]{source=nist-2022-secure-software-development} community profile for generative AI and dual-use foundation models, adds practices for training data, model weights and evaluation to the secure development practices of Chapter 13 (13.5.1).
 
 **Why it is needed.** A model update without a manifest changes behavior without a deployment, and a license restriction discovered after launch can force a redesign. The evidence is a release manifest that names every component and version, and a supply-chain record that an auditor can follow.
 
@@ -424,7 +424,7 @@ For teams that train, fine-tune or adapt models, NIST SP 800-218A, the SSDF comm
 
 **Purpose.** It informs the design of approval thresholds, reviewer context and escalation, and it satisfies obligations that require a human in the loop. It also informs the evidence an auditor will ask for: who decided, with what information, and on what basis.
 
-**What it includes.** A decision-rights matrix, approval thresholds, reviewer context and workload, contestability and escalation, and audit evidence of human decisions. ISO/IEC 42001:2023, the NIST AI Risk Management Framework and the EU AI Act can organize the work but are not interchangeable; applicability is a legal and compliance decision. ISO/IEC 42005:2025 guides the AI system impact assessment that records who is affected and how. The AI Act has already changed. Regulation (EU) 2026/1744 (Digital Omnibus on AI) moved the main high-risk obligations to 2 December 2027 for the areas listed in Annex III and to 2 August 2028 for AI in regulated products, so record the version assessed and the date of the assessment. Chapter 8, 8.4 provides the regulatory matrix; Chapter 4, 4.1.1–4.4 provides decision rights and evidence.
+**What it includes.** A decision-rights matrix, approval thresholds, reviewer context and workload, contestability and escalation, and audit evidence of human decisions. [ISO/IEC 42001:2023]{source=iso-iec-42001}, the NIST AI Risk Management Framework and the [EU AI Act]{source=eu-regulation-2024-1689} can organize the work but are not interchangeable; applicability is a legal and compliance decision. [ISO/IEC 42005:2025]{source=iso-iec-42005} guides the AI system impact assessment that records who is affected and how. The AI Act has already changed. Regulation (EU) 2026/1744 (Digital Omnibus on AI) moved the main high-risk obligations to 2 December 2027 for the areas listed in Annex III and to 2 August 2028 for AI in regulated products, so record the version assessed and the date of the assessment. Chapter 8, 8.4 provides the regulatory matrix; Chapter 4, 4.1.1–4.4 provides decision rights and evidence.
 
 **Why it is needed.** A review queue without context becomes rubber-stamping, and an automated decision with no contestability path leaves the affected person without recourse. The evidence is a decision-rights record, a sample of reviewed decisions with their rationale, and an escalation path that has been exercised.
 
@@ -616,7 +616,7 @@ An agentic system lets a model choose and sequence actions toward a goal, usuall
 
 ### 19.8.2 Tool Contracts and the Model Context Protocol
 
-**Definition.** A tool contract is the specification of an action available to an agent, including its input schema, effects, authorization and failure behavior. The Model Context Protocol (MCP) is an open protocol through which host applications connect to servers exposing tools, resources and prompts.
+**Definition.** A tool contract is the specification of an action available to an agent, including its input schema, effects, authorization and failure behavior. The [Model Context Protocol]{source=agentic-ai-foundation-2026-model-context-protocol} (MCP) is an open protocol through which host applications connect to servers exposing tools, resources and prompts.
 
 **Purpose.** Tools are where a model's output becomes a real effect. A precise contract makes the action testable and allows a control outside the model to decide whether it may run.
 
@@ -654,7 +654,7 @@ Figure 19.8 shows the control points around the agent loop; each is enforced out
 
 **Purpose.** An agent's result depends on a sequence of decisions, so checking only the final answer misses unsafe or wasteful paths. Limits keep an unbounded loop from becoming an unbounded bill.
 
-**What it includes.** Build a task suite with realistic goals and record task success, correct tool selection and arguments, policy violations, steps and cost per task. Assess the trajectory as well as the outcome, because an agent can reach a correct answer through a forbidden action. Run deterministic tests with simulated tools, then end-to-end tests in a sandbox with synthetic data. Repeat each task, since runs vary, and report a distribution. Include adversarial cases such as goal hijacking and tool misuse, using the OWASP Top 10 for Agentic Applications as a checklist. Gate releases of the model, prompt or tool set on regression (19.6.1, 19.6.3). In production, enforce limits on steps, wall-clock time, tool calls, tokens and spend per run, plus budgets per user and tenant (19.7). Define behavior at a limit: stop, preserve state and report. Record every step for replay and incident analysis, redacting sensitive data (19.6.4).
+**What it includes.** Build a task suite with realistic goals and record task success, correct tool selection and arguments, policy violations, steps and cost per task. Assess the trajectory as well as the outcome, because an agent can reach a correct answer through a forbidden action. Run deterministic tests with simulated tools, then end-to-end tests in a sandbox with synthetic data. Repeat each task, since runs vary, and report a distribution. Include adversarial cases such as goal hijacking and tool misuse, using the [OWASP Top 10 for Agentic Applications]{source=ogsp-2025-owasp-top-10} as a checklist. Gate releases of the model, prompt or tool set on regression (19.6.1, 19.6.3). In production, enforce limits on steps, wall-clock time, tool calls, tokens and spend per run, plus budgets per user and tenant (19.7). Define behavior at a limit: stop, preserve state and report. Record every step for replay and incident analysis, redacting sensitive data (19.6.4).
 
 **Why it is needed.** Agents can fail silently through wasteful or unsafe paths that still end in a plausible answer, and a loop can consume a monthly budget in hours. The evidence is a versioned task suite with trend results, trajectory checks in the release gate, an enforced limit test and a cost report per successful task.
 
@@ -686,7 +686,7 @@ An enterprise wants employees to ask questions across policies, procedures and p
 4. **Retrieval architecture.** Chunk documents with headings and metadata; embed and index; combine vector and keyword retrieval; apply ACL filters; rerank; assemble citations. Figure 19.3 shows the path. Test stale documents, exact identifiers and cross-tenant queries.
 5. **Model selection.** Compare managed, self-hosted and hybrid fallback options against quality, latency, cost, residency and operations. Start managed only if terms and residency are acceptable; record the decision as an ADR (Chapter 3, 3.4) and preserve a fallback and exit path.
 6. **Evaluation strategy.** Build a golden set with expected sources, acceptable answers, refusals and adversarial prompts. Use offline gates before release and sampled online review after. Chapters 6 and 16 describe evaluation and testing.
-7. **Security controls.** Treat retrieved content as untrusted, separate instructions from data, validate tool calls, redact secrets and personal data, and check citations and output. Use read-only retrieval tools; no arbitrary actions. Test injection, exfiltration and cost exhaustion; MITRE ATLAS and the OWASP Top 10 for LLM Applications (2026 edition) are threat references.
+7. **Security controls.** Treat retrieved content as untrusted, separate instructions from data, validate tool calls, redact secrets and personal data, and check citations and output. Use read-only retrieval tools; no arbitrary actions. Test injection, exfiltration and cost exhaustion; [MITRE ATLAS]{source=mitre-atlas-adversarial-threat} and the [OWASP Top 10 for LLM Applications]{source=ogsp-2026-owasp-top-10} (2026 edition) are threat references.
 8. **Operational design.** Define SLOs for availability, latency, groundedness and cost; trace retrieval, model and tools; monitor freshness, refusal, escalation and quality. Version model, prompt, index and evaluation set together, and fall back to a smaller model, cache, retrieval-only response or human queue. Chapter 14, 14.2 and Chapter 15, 15.1–15.2 provide the practices.
 9. **Costs and trade-offs.** Estimate cost per resolved question across retrieval, generation, evaluation and review. Compare caching, batching, model sizing and hosting options. State what would change the decision — residency, quality or demand. Chapter 18, 18.2 and 18.2.2 provide the method.
 10. **Expected artifacts.** Requirements and quality scenarios; ADR; data-flow and trust-boundary view; index design; evaluation report; model card; privacy impact assessment if triggered (Chapter 13, 13.9.2); runbook; cost model; checklist. Chapter 7, 7.1.2 and 7.4.1 describe the artifacts.
@@ -762,29 +762,70 @@ An enterprise wants employees to ask questions across policies, procedures and p
    filter on the output not enough (Section 19.9)?
 
 ## 19.11 Further Reading
-- OWASP GenAI Security Project (2026), *OWASP Top 10 for LLM Applications*, 2026 edition — application security risks for LLM systems.
-- NIST (2023), *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1.
-- NIST (2024), *Artificial Intelligence Risk Management Framework: Generative AI Profile*, NIST AI 600-1.
-- ISO/IEC 42001:2023 — artificial intelligence management systems.
-- ISO/IEC 42005:2025 — AI system impact assessment.
-- Regulation (EU) 2024/1689 (Artificial Intelligence Act), as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI) — applicability and obligations depend on role and risk class.
-- ETSI EN 304 223 V2.1.1 (2025), *Securing Artificial Intelligence (SAI); Baseline Cyber Security Requirements for AI Models and Systems*.
-- NIST (2024), *Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile*, NIST SP 800-218A.
-- Huyen (2022), *Designing Machine Learning Systems* — data, deployment, monitoring and operations.
-- Lewis et al. (2020), “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,” *NeurIPS 2020*; arXiv:2005.11401.
-- MITRE ATLAS — adversarial threat landscape and techniques for AI systems.
-- OWASP GenAI Security Project (2025), *OWASP Top 10 for Agentic Applications for 2026* — risks specific to agents.
-- *Model Context Protocol Specification*, modelcontextprotocol.io — hosts, clients and servers exposing tools, resources and prompts.
-- Huyen (2025), *AI Engineering* — building, evaluating and operating applications on foundation models.
-- Section 19.5 in the security trilogy: *Security Architecture Handbook*, [Chapter 20, Security Architecture for AI Systems]({SEC:20}); *Detection and Incident Response Handbook*, [Chapter 21, Detection and Response in the Age of AI]({DIR:21}).
-- Section 19.6 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 20, Exercises and Adversary Emulation]({DIR:20}).
-- Section 19.8 in the security trilogy: *Security Architecture Handbook*, [Chapter 20, Security Architecture for AI Systems]({SEC:20}).
-- Section 19.1 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 1.1, What an AI System Is Made Of]({AIS:1.1}) and [Section 1.3, Quality Attributes of AI Systems]({AIS:1.3}).
-- Section 19.2 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 3.1, A Catalogue of AI Solution Patterns]({AIS:3.1}) and [Section 3.4, Composing Patterns]({AIS:3.4}) and [Section 10.1, Workflows and Agents]({AIS:10.1}).
-- Section 19.3 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 5.2, Pipelines for Training, Retrieval and Evaluation]({AIS:5.2}) and [Section 6.3, Hybrid Search and Reranking]({AIS:6.3}); *Enterprise AI Governance Handbook*, [Section 17.3, Enterprise Knowledge as an Asset]({AIG:17.3}).
-- Section 19.4 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 4.2, Selection Criteria and Trade-offs]({AIS:4.2}) and [Section 4.4, Hosted, Self-Hosted and Edge Models]({AIS:4.4}); *Enterprise AI Governance Handbook*, [Section 18.1, Sourcing Options for Models]({AIG:18.1}).
-- Section 19.5 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 16.1, Threats to AI Systems]({AIS:16.1}) and [Section 22.4, Requirements for High-Risk Systems]({AIS:22.4}); *Enterprise AI Governance Handbook*, [Section 13.3, AI System Impact Assessment]({AIG:13.3}).
-- Section 19.6 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 14.1, What to Evaluate and When]({AIS:14.1}) and [Section 19.3, Drift and Silent Degradation]({AIS:19.3}) and [Section 21.3, Online Evaluation and Feedback]({AIS:21.3}).
-- Section 19.7 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 18.2, Unit Economics per Task]({AIS:18.2}) and [Section 18.3, Design Levers for Cost]({AIS:18.3}); *Enterprise AI Governance Handbook*, [Section 4.2, Total Cost of an AI Use Case]({AIG:4.2}).
-- Section 19.8 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 10.4, Autonomy Levels and Bounded Authority]({AIS:10.4}) and [Section 11.2, Orchestration Topologies]({AIS:11.2}); *Enterprise AI Governance Handbook*, [Section 19.3, Mandates, Limits and Approvals]({AIG:19.3}).
-- Section 19.3 in the data trilogy: *Data Architecture Handbook*, [Section 20.3, Embedding Pipelines]({DA:20.3}) and [Section 21.1, Indexers over Object and File Storage]({DA:21.1}).
+<!-- library:further-reading ch19 -->
+- OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications 2026*. 2026. Application security
+  risks for LLM systems.
+- National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework
+  (AI RMF 1.0)*. NIST AI 100-1, 2023.
+- National Institute of Standards and Technology. *Artificial Intelligence Risk Management
+  Framework: Generative Artificial Intelligence Profile*. NIST AI 600-1, 2024.
+- ISO/IEC 42001:2023. *Information Technology — Artificial Intelligence — Management System*.
+  Artificial intelligence management systems.
+- ISO/IEC 42005:2025. *Information Technology — Artificial Intelligence — AI System Impact
+  Assessment*. AI system impact assessment.
+- Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial
+  Intelligence Act), as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI). Applicability
+  and obligations depend on role and risk class.
+- ETSI EN 304 223 V2.1.1. *Securing Artificial Intelligence (SAI); Baseline Cyber Security
+  Requirements for AI Models and Systems*. 2025.
+- National Institute of Standards and Technology. *Secure Software Development Practices for
+  Generative AI and Dual-Use Foundation Models: An SSDF Community Profile*, SP 800-218A. 2024.
+- Huyen, C. *Designing Machine Learning Systems*. O'Reilly Media, 2022. Data, deployment, monitoring
+  and operations.
+- Lewis, P. et al. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks". *Advances in
+  Neural Information Processing Systems 33*, 2020.
+- MITRE. *ATLAS: Adversarial Threat Landscape for Artificial-Intelligence Systems*. Adversarial
+  threat landscape and techniques for AI systems.
+- OWASP GenAI Security Project. *OWASP Top 10 for Agentic Applications for 2026*. 2025. Risks
+  specific to agents.
+- Agentic AI Foundation. *Model Context Protocol Specification*, version 2026-07-28. Hosts, clients
+  and servers exposing tools, resources and prompts.
+- Huyen, C. *AI Engineering: Building Applications with Foundation Models*. O'Reilly Media, 2025.
+  Building, evaluating and operating applications on foundation models.
+
+<!-- /library -->
+
+- Section 19.5 in the security trilogy: *Security Architecture Handbook*, [Chapter 20, Security
+  Architecture for AI Systems]({SEC:20}); *Detection and Incident Response Handbook*, [Chapter 21,
+  Detection and Response in the Age of AI]({DIR:21}).
+- Section 19.6 in the security trilogy: *Detection and Incident Response Handbook*, [Chapter 20,
+  Exercises and Adversary Emulation]({DIR:20}).
+- Section 19.8 in the security trilogy: *Security Architecture Handbook*, [Chapter 20, Security
+  Architecture for AI Systems]({SEC:20}).
+- Section 19.1 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 1.1, What an AI
+  System Is Made Of]({AIS:1.1}) and [Section 1.3, Quality Attributes of AI Systems]({AIS:1.3}).
+- Section 19.2 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 3.1, A Catalogue of
+  AI Solution Patterns]({AIS:3.1}) and [Section 3.4, Composing Patterns]({AIS:3.4}) and [Section
+  10.1, Workflows and Agents]({AIS:10.1}).
+- Section 19.3 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 5.2, Pipelines for
+  Training, Retrieval and Evaluation]({AIS:5.2}) and [Section 6.3, Hybrid Search and
+  Reranking]({AIS:6.3}); *Enterprise AI Governance Handbook*, [Section 17.3, Enterprise Knowledge as
+  an Asset]({AIG:17.3}).
+- Section 19.4 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 4.2, Selection
+  Criteria and Trade-offs]({AIS:4.2}) and [Section 4.4, Hosted, Self-Hosted and Edge
+  Models]({AIS:4.4}); *Enterprise AI Governance Handbook*, [Section 18.1, Sourcing Options for
+  Models]({AIG:18.1}).
+- Section 19.5 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 16.1, Threats to AI
+  Systems]({AIS:16.1}) and [Section 22.4, Requirements for High-Risk Systems]({AIS:22.4});
+  *Enterprise AI Governance Handbook*, [Section 13.3, AI System Impact Assessment]({AIG:13.3}).
+- Section 19.6 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 14.1, What to
+  Evaluate and When]({AIS:14.1}) and [Section 19.3, Drift and Silent Degradation]({AIS:19.3}) and
+  [Section 21.3, Online Evaluation and Feedback]({AIS:21.3}).
+- Section 19.7 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 18.2, Unit Economics
+  per Task]({AIS:18.2}) and [Section 18.3, Design Levers for Cost]({AIS:18.3}); *Enterprise AI
+  Governance Handbook*, [Section 4.2, Total Cost of an AI Use Case]({AIG:4.2}).
+- Section 19.8 in the AI trilogy: *AI Systems Architecture Handbook*, [Section 10.4, Autonomy Levels
+  and Bounded Authority]({AIS:10.4}) and [Section 11.2, Orchestration Topologies]({AIS:11.2});
+  *Enterprise AI Governance Handbook*, [Section 19.3, Mandates, Limits and Approvals]({AIG:19.3}).
+- Section 19.3 in the data trilogy: *Data Architecture Handbook*, [Section 20.3, Embedding
+  Pipelines]({DA:20.3}) and [Section 21.1, Indexers over Object and File Storage]({DA:21.1}).

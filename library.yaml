@@ -1,0 +1,935 @@
+hub: https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library
+book: SA
+references:
+  groups:
+    architecture-practice-decisions-and-evaluation:
+    - bass-2021-software-architecture-practice
+    - clements-2010-documenting-software-architectures
+    - clements-2002-evaluating-software-architectures
+    - clements-2000-active-reviews-intermediate
+    - conway-1968-how-do-committees
+    - ford-2022-building-evolutionary-architectures
+    - ford-2021-software-architecture-hard
+    - forsgren-2021-space-developer-productivity
+    - gentle-2017-docs-like-code
+    - hohpe-2020-software-architect-elevator
+    - barbacci-2003-quality-attribute-workshops
+    - cervantes-2016-designing-software-architectures
+    - kazman-2002-making-architecture-design
+    - kazman-1994-saam
+    - kazman-2000-atam
+    - keeling-2017-design-it-programmer
+    - knodel-2016-pragmatic-evaluation-software
+    - kruchten-1995-4-1-view-model
+    - madr-contributors-markdown-architectural-decision
+    - nygard-2011-documenting-architecture-decisions
+    - richards-2025-fundamentals-software-architecture
+    - rozanski-2011-software-systems-architecture
+    - skelton-2019-team-topologies
+    - ciceri-2022-software-architecture-metrics
+    - harmel-law-2024-facilitating-software-architecture
+    - skelton-2025-team-topologies-organizing
+    standards-frameworks-and-notations:
+    - acord-acord-standards
+    - bian-banking-industry-architecture
+    - brown-c4-model-visualising
+    - business-architecture-guild-business-architecture-body
+    - hl7-fhir
+    - iec-62264
+    - iso-iec-25010
+    - iso-iec-9075
+    - iso-iec-ieee-29119-1
+    - iso-iec-ieee-29148-2018-2018-systems-software-engineering
+    - iso-iec-ieee-42010
+    - scaled-agile-safe-scaled-agile
+    - starke-arc42-architecture-documentation
+    - archimate-3-2
+    - the-open-group-2022-togaf-standard-10th
+    - tm-forum-open-digital-architecture
+    - w3c-2023-web-content-accessibility
+    - zachman-zachman-framework-enterprise
+    domain-design-data-and-consistency:
+    - abadi-2012-consistency-tradeoffs
+    - berenson-1995-critique-ansi-sql
+    - brandolini-introducing-eventstorming
+    - dama-international-2017-dama-dmbok-data
+    - dehghani-2022-data-mesh-delivering
+    - evans-2003-domain-driven-design
+    - fowler-2005-event-sourcing
+    - gilbert-2002-brewers-conjecture
+    - helland-2007-life-beyond-distributed
+    - kleppmann-2026-designing-data-intensive
+    - lamport-1978-time-clocks
+    - ongaro-2014-raft
+    - vernon-2013-implementing-domain-driven
+    - young-2010-cqrs-documents
+    - akidau-2018-streaming-systems
+    - petrov-2019-database-internals
+    - vernon-2016-domain-driven-design
+    integration-and-application-architecture:
+    - asyncapi-spec
+    - chappell-2004-enterprise-service-bus
+    - cloudevents-cloudevents-specification
+    - cockburn-2005-hexagonal-architecture
+    - fielding-2000-architectural-styles-design
+    - fowler-2011-cqrs
+    - fowler-2017-event-driven
+    - garcia-molina-1987-sagas
+    - google-api-improvement-proposals
+    - hohpe-2003-enterprise-integration-patterns
+    - iana-time-zone-database
+    - rfc-4130
+    - rfc-5646
+    - rfc-6455
+    - rfc-8594
+    - rfc-9745
+    - rfc-9110
+    - rfc-9457
+    - rfc-9111
+    - iso-4217
+    - jackson-2019-micro-frontends
+    - lewis-2014-microservices
+    - martin-2017-clean-architecture
+    - microsoft-microsoft-rest-api
+    - newman-2021-building-microservices
+    - newman-2015-backends-for-frontends
+    - nygard-2018-release-it-design
+    - openapi-initiative-openapi-specification
+    - preston-werner-semantic-versioning
+    - richardson-2019-microservices-patterns
+    - unicode-consortium-unicode-common-locale
+    - whatwg-html-living-standard
+    - bellemare-2020-building-event-driven
+    - khononov-2024-balancing-coupling-software
+    - zimmermann-2023-patterns-api-design
+    cloud-infrastructure-and-economics:
+    - aws-well-architected-framework
+    - amazon-web-services-disaster-recovery-workloads
+    - amazon-web-services-2023-reducing-scope-impact
+    - amazon-web-services-saas-lens-aws
+    - amazon-web-services-saas-tenant-isolation
+    - ctad-2023-cncf-platforms-white
+    - ctad-2023-platform-engineering-maturity
+    - dahlquist-2022-principles-finance
+    - etsi-en-303-645
+    - finops-framework
+    - fournier-2024-platform-engineering-technical
+    - google-cloud-well-architected
+    - rfc-7239
+    - iso-22301
+    - kubernetes-documentation-multi-tenancy
+    - microsoft-architect-multitenant-solutions
+    - azure-well-architected-framework
+    - microsoft-noisy-neighbor-antipattern
+    - morris-infrastructure-as-code
+    - nist-ir-8259r1
+    - mqtt-5-0
+    - opengitops-principles
+    - oracle-well-architected-framework
+    - storment-2023-cloud-finops
+    - ray-2024-policy-as-code
+    security-standards-and-control-frameworks:
+    - aicpa-2022-trust-services-criteria
+    - cis-benchmarks
+    - cloud-security-alliance-cloud-controls-matrix
+    - iso-iec-27001
+    - iso-iec-27002
+    - nist-sp-800-207
+    - nist-sp-800-53r5
+    - nist-sp-800-88r2
+    - nist-csf-2
+    - pci-dss-4-0-1
+    - iia-2020-iia-s-three
+    security-identity-and-authentication:
+    - ietf-2012-rfc-6749-oauth
+    - rfc-7636
+    - rfc-8628
+    - scim-2-0
+    - rfc-8252
+    - rfc-8705
+    - rfc-9449
+    - rfc-9700
+    - nist-sp-800-63-4
+    - saml-2-0
+    - openid-connect-core
+    - webauthn-ctap
+    - richer-2017-oauth-2-action
+    - siriwardena-2023-openid-connect-action
+    security-secure-development-testing-and-vulnerabilities:
+    - cisa-kev
+    - cvss-4-0
+    - first-epss
+    - rfc-9116
+    - nist-2022-secure-software-development
+    - slsa-spec
+    - owasp-top-10-2025
+    - owasp-api-security-top-10-2023
+    - owasp-2025-application-security-verification
+    - owasp-wstg-4-2
+    - owasp-samm-2
+    - owasp-cheat-sheet-series
+    - shostack-2014-threat-modeling-designing
+    - sei-cert-coding-standards
+    privacy-regulation-and-compliance:
+    - eu-regulation-2016-679
+    - eu-directive-2002-58
+    - eu-directive-2022-2555
+    - eu-regulation-2022-2554
+    - eu-regulation-2024-1689
+    - eu-directive-2019-882
+    - etsi-2026-en-301-549
+    - iso-iec-42001
+    - iso-iec-42005
+    - linddun
+    reliability-observability-and-delivery:
+    - ambler-2006-refactoring-databases-evolutionary
+    - beyer-2018-site-reliability-workbook
+    - beyer-2016-site-reliability-engineering
+    - crispin-2008-agile-testing
+    - cruz-2016-evolving-sre-engagement
+    - dean-2013-tail-scale
+    - driessen-2010-git-branching-model
+    - forsgren-2018-accelerate-science-lean
+    - dora-2024-accelerate-state-devops
+    - gregg-2020-systems-performance-enterprise
+    - hammant-trunk-based-development
+    - hodgson-2017-feature-toggles
+    - humble-2010-continuous-delivery
+    - jia-2011-analysis-survey-development
+    - kim-2021-devops-handbook
+    - luo-2014-empirical-analysis-flaky
+    - majors-2022-observability-engineering
+    - meszaros-2007-xunit-test-patterns
+    - opentelemetry-project
+    - pact-foundation-pact-documentation
+    - rosenthal-2020-chaos-engineering-system
+    - vocke-2018-practical-test-pyramid
+    - w3c-2021-trace-context
+    - blank-edelman-2024-becoming-sre
+    - dora-2025-state-ai-assisted
+    service-management-and-change-control:
+    - isaca-2018-cobit-2019-framework
+    - iso-iec-20000-1
+    - peoplecert-itil-4
+    evolution-and-modernization:
+    - amazon-web-services-aws-prescriptive-guidance
+    - cunningham-1992-wycash-portfolio-management
+    - fowler-2024-strangler-fig-application
+    - fowler-2009-technical-debt-quadrant
+    - newman-2019-monolith-microservices
+    - tune-2024-architecture-modernization-socio
+    ai-and-machine-learning:
+    - etsi-en-304-223
+    - huyen-2022-designing-machine-learning
+    - lewis-2020-retrieval-augmented-generation
+    - mitre-atlas-adversarial-threat
+    - agentic-ai-foundation-2026-model-context-protocol
+    - nist-2023-artificial-intelligence-risk
+    - nist-2024-artificial-intelligence-risk
+    - nist-2024-secure-software-development
+    - ogsp-2026-owasp-top-10
+    - ogsp-2025-owasp-top-10
+    - huyen-2025-ai-engineering-building
+    documentation-for-the-market-examples:
+    - market-cloud-providers-sa
+    - market-apache-projects-sa
+    - market-cncf-projects-sa
+    - delta-lake-project-delta-lake-documentation
+    - market-open-source-sa
+    - market-infrastructure-code-sa
+    - market-vendors-sa
+glossary:
+  groups:
+    terms:
+      columns:
+      - Term
+      - Meaning
+      - Defined in
+      terms:
+        4-1-view-model: 5.1.3
+        abac: 13.3.1
+        access-controlled-retrieval: 19.3.5
+        accessibility: 1.2.11
+        accountability: '2.14'
+        acl: 12.2.2
+        activity-diagram: 5.2.3
+        add: 3.3.4
+        adm: 8.2.1
+        adr-acronym: '3.4'
+        adr-lifecycle: 3.4.1
+        agentic-system: 19.8.1
+        ai: 19.1.1
+        ai-architecture: 19.1.1; 19.1.3
+        ai-data-lifecycle: 19.3.7
+        ai-data-protection: 19.4.4
+        ai-economics: '19.7'
+        ai-observability: 19.6.4
+        ai-quality-attribute: 19.1.4
+        ai-solution: 19.1.2
+        ai-solution-architecture-pattern: '19.2'
+        ai-threat-model: 19.5.1
+        aicpa: 13.8.2
+        anonymization: 13.9.4
+        aoc: 13.8.2
+        api-acronym: 10.2.1
+        api-contract: 10.2.1
+        api-conventions: 10.2.7
+        api-gateway: 12.2.3
+        api-lifecycle: 10.2.8
+        api-specification: 7.4.1
+        api-style: 10.2.5
+        application-portfolio: C.1.6
+        application-security: 11.5.1
+        approval-model: 15.4.3; 15.4.4
+        arc42: 5.3.2; 8.2.3
+        archimate: 8.3.2
+        architectural-significance: '3.1'
+        architecture-contract: C.1.5
+        architecture-description: 5.3.1
+        architecture-evaluation: 6.1.1
+        architecture-repository: '4.6'
+        architecture-review: '4.4'
+        architecture-review-record: 7.5.4
+        architecture-roadmap: 18.3.2
+        architecture-test: 16.3.5
+        architecture-view: 5.1.1
+        architecture-vision: C.1.1
+        arid: 6.2.2
+        artifact-catalog: 7.1.2
+        artifact-chain: 7.1.1
+        artifact-lifecycle: '7.6'
+        as2: 10.6.5
+        asr: '3.1'
+        assurance-evidence: 13.8.2
+        asvs-acronym: 13.5.2
+        asyncapi: 10.2.2
+        asynchronous-messaging: 10.1.4
+        atam: 6.2.1; 8.3.1
+        audit-readiness: '4.9'
+        audit-trail: 13.7.2
+        auditability: 1.2.13; 2.14
+        authenticated-dynamic-testing: 13.5.4
+        authentication: 13.2.2
+        authorization: 13.3.1
+        availability: 1.2.1
+        batch-integration: 10.1.7
+        bcp: 12.4.3
+        bdd: 16.2.2
+        bff: 11.6.2
+        bia: 12.4.3
+        bpmn: 5.2.3
+        branching-strategy: 15.1.3
+        brd: C.2.1
+        bridge-model: 11.7.1
+        build-buy-or-managed-service: 18.2.3
+        burn-rate: 14.2.2
+        business-capability: 1.1.1
+        business-case: C.2.1
+        business-continuity-planning: 12.4.3
+        business-observability: 14.5.1
+        business-rule: 1.1.3
+        c4: 5.1.2; 5.3.2; 8.2.4
+        cab: 15.4.3
+        cache: 11.3.3
+        cache-eviction: 11.3.4
+        cache-hit-ratio: 11.3.4
+        cache-stampede: 11.3.3
+        cache-aside: 11.3.3
+        canonical-model: 9.3.2
+        cap-theorem: 9.4.2
+        capability-contract: 17.5.2
+        capacity-planning: 14.4.2
+        cbam: 18.2.5
+        cd: 15.1.1
+        cdc: 9.3.9
+        cell-based-architecture: 12.4.1
+        chaos-engineering: 14.4.1
+        chargeback: 17.10.1
+        chunking: 19.3.2
+        ci-acronym: 15.1.1
+        ciam: 13.2.1
+        circuit-breaker: 10.4.1
+        cis: 13.5.7
+        clean-architecture: 11.2.1
+        cloudevents: 10.2.2
+        cognitive-load: 4.10.3
+        command: 10.1.5
+        compatibility: 10.2.4
+        competing-consumers: 10.1.4
+        concurrency-control: 10.4.2
+        configuration: 15.2.1
+        consensus: 9.4.6
+        consistency: 9.3.6
+        consistency-model: 9.4.3
+        container-orchestrator: 12.3.2
+        control-plane: 11.7.4
+        conway-s-law: 4.10.1
+        cost-per-outcome: 19.4.3
+        cpu: 14.4.2
+        cqrs: 11.3.1
+        crypto-shredding: 9.2.5
+        cryptography: 13.4.2
+        csa: 13.1.2
+        csf: 13.1.2
+        csrf: G.7
+        current-state-baseline: 1.5.1
+        cvss: 13.6.1
+        dast: 13.5.3
+        data-artifact: 7.4.2
+        data-auditing: 9.3.9
+        data-contract: 9.3.3
+        data-domain: 9.2.1
+        data-flow: 9.2.3
+        data-governance: 9.3.8
+        data-lifecycle: 9.2.4
+        data-lineage: 9.3.5
+        data-migration: 18.1.3
+        data-ownership: '2.5'
+        data-platform: 9.2.6
+        data-principle: '9.1'
+        data-quality: 9.3.4
+        data-residency: 13.9.5
+        data-store: 9.2.2
+        data-flow-diagram: 5.2.1
+        data-subject-rights: 13.9.3
+        ddd: 8.3.3
+        dead-letter-queue: 10.4.4
+        decision-rights: '4.2'
+        deep-learning: 19.1.1
+        deletion: 9.2.5
+        delivery-semantics: 10.3.2
+        deployment-stamp: 11.7.1
+        developer-experience: 4.10.3
+        developer-portal: 17.4.1
+        diagrams-as-code: 5.3.3
+        disaster-recovery: 12.4.2
+        docs-as-code: 5.3.3
+        documentation-debt: 5.3.5
+        domain-model: 11.2.2
+        dora-acronym: 8.4.1
+        dpia-acronym: 13.9.2
+        drift: 19.6.5
+        drp: 12.4.3
+        ecab: 15.4.3
+        edge-computing: 12.6.1
+        edi: 10.6.5
+        efficiency: 18.3.1
+        embedding: 19.3.2
+        epss: 13.6.2
+        error-budget: 1.3.2; 14.2.2
+        esb: 10.6.2
+        escape-hatch: 17.5.1
+        escaped-defect: 16.4.2
+        eu: 8.4.1
+        evaluation-data: 19.3.6
+        evaluation-weight: 6.1.3
+        event: 10.1.5
+        event-notification: 10.1.5
+        event-sourcing: 11.3.5
+        event-storming: 8.3.3
+        event-streaming: 10.1.6
+        event-carried-state-transfer: 10.1.5
+        event-driven-architecture: 11.1.3
+        evolution: 11.5.2
+        evolvability: '2.12'
+        exception: '4.5'
+        expand-migrate-contract: 15.2.2
+        failure-testing: 16.3.1
+        fallacies-of-distributed-computing: 9.4.1
+        fallback: 19.6.6
+        false-precision: 3.3.3
+        fault-domain: 12.4.1
+        fault-tolerance: 1.2.4
+        feature-flag: 15.2.3
+        federation: 13.2.3
+        finops: 18.2.2
+        fitness-function: 4.7; 6.3.1
+        flaky-test: 16.2.3
+        framework: '8.1'
+        framework-review: 12.7.3
+        gdpr-acronym: 13.9.5
+        generative-ai: 19.1.1
+        gitops: 12.3.4
+        golden-path: 17.4.3
+        governance-taxonomy: 4.1.1
+        graceful-degradation: 11.4.2
+        grpc: 10.2.5
+        guardrail: '4.3'
+        hardening-baseline: 13.5.7
+        hexagonal-architecture: 11.2.1
+        high-availability: 12.4.1
+        hld: 7.3.1
+        http: 10.2.5
+        hub-and-spoke-integration: 10.6.1
+        human-oversight: 19.5.6
+        iac: 12.5.1
+        iast: 13.5.3
+        icd: 10.2.3; 7.4.1
+        ict: 8.4.1
+        idempotency: 10.3.2
+        identity: 13.2.1
+        idp: 13.2.3
+        iec: 8.4.2
+        ieee: 8.2.2
+        incident-communication: 14.3.3
+        incident-management: 15.3.2
+        incident-response: 13.7.1
+        incident-severity: 14.3.2
+        industry-reference-model: 8.2.6
+        ingestion: 19.3.1
+        instrumentation-standard: 14.1.2
+        integration-by-contract: '2.6'
+        integration-security: '10.5'
+        integration-style: 10.1.2
+        internal-platform: 17.1.1
+        international-transfer: 13.9.5
+        internationalization: 11.6.6
+        iot: '12.6'
+        ipaas: 10.6.3
+        iso: 8.4.2
+        iso-iec-ieee-42010: 8.2.2
+        itil: 15.4.2
+        json-acronym: 10.2.7
+        kev: 13.6.2
+        key-management: 13.4.5
+        knowledge-authority: 19.3.4
+        landing-zone: 12.1.1
+        latency: 19.4.2
+        latency-budget: 1.3.2
+        legacy-connectivity: 10.6.5
+        lfu: 11.3.4
+        lld: C.2.3
+        llmops: 19.6.7
+        load-balancer: 12.2.3
+        load-shedding: 14.4.2
+        localization: 11.6.6
+        log: 14.1.1
+        long-running-workflow: 11.3.2
+        low-code-automation: 10.6.3
+        lru: 11.3.4
+        maintainability: 1.2.8; 2.12
+        model-context-protocol-mcp: 19.8.2
+        mdm: 9.3.7
+        media-handling: 13.4.6
+        mediation-topology: 10.6.1
+        message-oriented-middleware: 10.6.2
+        metric: 14.1.1
+        mfa: 13.2.2
+        micro-frontend: 11.6.3
+        micro-virtual-machine: 12.1.2
+        microservice: 11.1.2
+        ml-acronym: 19.1.1
+        mlops-acronym: 19.6.7
+        model-capability: 19.4.1
+        model-portability: 19.4.5
+        model-provenance: 19.5.5
+        model-selection-criteria: 19.4.6
+        modular-monolith: 11.1.2
+        modularity: '2.4'
+        mqtt: 12.6.2
+        mtls: 13.2.5
+        mtpd: 12.4.3
+        multi-level-cache: 11.3.4
+        multi-tenancy: '11.7'
+        mutation-testing: 16.4.1
+        network-architecture: 12.1.3
+        nis2: 8.4.1
+        nist-acronym: 13.1.2
+        noisy-neighbor: 11.7.3
+        non-risk: 6.1.1
+        notification-obligation: 13.7.3
+        oauth-2-0: 13.2.4
+        observability: 1.2.9; 2.11
+        offline-evaluation: 19.6.1
+        oidc: 13.2.3
+        on-call: 14.3.1
+        online-evaluation: 19.6.2
+        open-table-format: 9.2.6
+        operational-artifact: C.2.5
+        operational-readiness: 15.3.1
+        operational-security: '15.5'
+        ordering: 9.4.6; 10.4.2
+        owasp-acronym: 13.5.1
+        pacelc: 9.4.2
+        partitioning: 9.4.5
+        patch-management: 13.6.4
+        pci-dss: 13.8.2; 8.4.2
+        penetration-test: 13.5.5
+        performance: 1.2.5; 2.10
+        performance-testing: 16.3.1
+        physical-security: 13.4.6
+        data-pipeline: 9.2.6
+        pkce: 13.2.4
+        platform-as-a-product: 17.2.1
+        platform-engineering: 17.1.1
+        platform-responsibility-model: 17.3.1
+        policy-as-code: 17.7.1
+        polling: 10.1.8
+        pool-model: 11.7.1
+        portability: 18.2.4
+        postmortem: 14.5.2
+        prd: C.2.2
+        principle: '2.1'
+        principle-conflict: '2.15'
+        privacy: 1.2.12; 13.9.6; 13.9; 19.5.4
+        privacy-by-default: 13.9.1
+        privacy-by-design: '2.8'
+        privacy-evidence: 13.9.6
+        privacy-risk-assessment: 13.9.2
+        privileged-access: 13.3.2
+        problem-management: 15.3.2
+        progressive-delivery: 15.1.2
+        prompt-and-content-controls: 19.5.3
+        proof-of-concept: 18.2.6
+        content-provenance: 19.3.4
+        prr: 7.5.2
+        pseudonymization: 13.9.4
+        qa: 15.1.4
+        qaw: 1.3.1
+        quality-gate: 16.2.2
+        rbac: 13.3.1
+        read-model: 11.3.1
+        read-through-cache: 11.3.3
+        rebac: 13.3.1
+        data-reconciliation: 9.3.6; 10.4.4
+        recoverability: 1.2.10
+        regulated-environment: 15.4.5
+        regulation: 8.4.1
+        regulatory-constraint: 1.4.3
+        release-manifest: 19.6.3
+        reliability: 1.2.2; 2.9
+        reliability-engineering: 14.4.1
+        remediation: 13.6.3
+        remote-access: 13.4.4
+        rendering-strategy: 11.6.1
+        replication: 9.4.5
+        resilience: 1.2.3; 2.9
+        rest: 10.2.5
+        retrieval: 19.3.3
+        reuse: '2.13'
+        reverse-proxy: 12.2.3
+        rfc: 7.3.2
+        rfp: 18.2.6
+        risk-theme: 6.2.1
+        risk-based-prioritization: 13.6.2
+        routing-and-segmentation: 12.2.2
+        rpa: 10.6.5
+        rpo: 12.4.2
+        rto: 12.4.2
+        saam: 6.2.2
+        saas: 12.1.4
+        sad: 7.2.2
+        safe: 8.2.5
+        saga: 10.4.3
+        saml: 13.2.3
+        sast: 13.5.3
+        sbom: 13.5.6
+        sca: 13.5.3
+        scalability: 1.2.6; 2.10
+        scenario-based-testing: 16.1.4
+        schema-evolution: 15.2.2
+        scim: 13.2.1
+        sdk: 11.2.1
+        sdlc: 13.5.1
+        security: 1.2.7
+        security-artifact: 7.4.3
+        security-by-design: '2.7'
+        security-monitoring: 13.7.1
+        security-program-governance: 4.1.2
+        security-requirement: 13.1.2
+        security-testing: 13.5.3
+        sei: 8.3.1
+        semver: 11.5.3
+        sensitivity-point: 6.1.1
+        sequence-diagram: 5.2.1
+        serverless: 11.1.3
+        server-sent-events: 10.1.9
+        service-catalog: 17.4.2
+        service-discovery: 12.3.3
+        service-mesh: 12.3.3
+        shared-responsibility-model: 12.1.4
+        showback: 17.10.1
+        signal: 14.1.1
+        silo-model: 11.7.1
+        simplicity: '2.3'
+        single-page-application: 11.6.1
+        sla: 14.2.1
+        sli: 14.2.1
+        slo: 14.2.1
+        statement-of-applicability: '4.9'
+        soc-2: 13.8.2
+        sod: 15.4.5
+        span: 14.1.1
+        spike: 6.3.2
+        sre: 14.2.1; 14.3.1
+        srs: '7.2'
+        sso: 13.2.3
+        ssrf: G.7
+        standard: 4.3; 8.4.2
+        standardization: '2.13'
+        state-machine: 11.2.2
+        static-stability: 17.8.1
+        strangler-fig: 18.1.2
+        stream-aligned-team: 4.10.2
+        supply-chain-security: 13.5.6
+        sustainability: 2.3; 18.3.1
+        swimlane-diagram: 5.2.3
+        synchronous-call: 10.1.3
+        system-of-record: 9.3.1
+        tail-latency: 14.4.3
+        tco: 7.3.4
+        tdd: C.2.3
+        technical-debt: 18.2.1
+        tenant-context: 11.7.2
+        tenant-segregation: 13.4.3
+        test-artifact: C.2.4
+        test-data: 16.2.1
+        test-environment: 16.2.1
+        test-evidence: 16.4.3
+        test-level: 16.1.2
+        test-portfolio: 16.1.3
+        test-strategy: 16.1.1
+        thinnest-viable-platform: 17.1.2
+        threat-modeling: 13.1.1; 19.5.1
+        three-lines-model: '4.9'
+        throughput: 19.4.2
+        tls: 13.4.2
+        togaf-acronym: 8.2.1
+        tool-permission: 19.5.2
+        trace: 14.1.1
+        traceability: '3.5'
+        traceability-matrix: 1.5.2
+        trade-off: 3.3.2
+        trade-off-point: 6.1.1
+        traffic-entry: 12.2.1
+        transaction-isolation: 9.4.4
+        transactional-outbox: 10.3.1
+        uat: 15.1.4
+        unit-economics: 18.2.2
+        usability: 1.2.11
+        use-case: 1.1.2
+        utility-tree: 6.1.2
+        vector-search: 19.3.3
+        vendor-lock-in: 18.2.4
+        vex: 13.6.3
+        vpn: 13.4.4
+        vulnerability-disclosure: 13.6.3
+        w3c: 14.1.2
+        waf: 12.2.2
+        walking-skeleton: 6.3.2
+        wcag-acronym: 1.2.11
+        webhook: 10.1.8
+        websocket: 10.1.9
+        well-architected-framework: 8.3.4
+        well-architected-pillar: 12.7.1; 12.7.2
+        workflow-orchestrator: 10.6.4
+        workforce-security-lifecycle: 13.2.6
+        workload-identity: 13.2.5
+        worm: 13.7.2
+        write-around-cache: 11.3.3
+        write-behind-cache: 11.3.3
+        write-through-cache: 11.3.3
+        xss: G.7
+        zachman-framework: 8.2.5
+        zero-trust: 13.4.1
+      caption: Glossary of terms and acronyms
+further_reading:
+  groups:
+    ch01:
+    - bass-2021-software-architecture-practice: Quality attribute scenarios and architecturally significant
+        requirements.
+    - iso-iec-25010: Product quality model and quality characteristics.
+    - iso-iec-ieee-29148-2018-2018-systems-software-engineering: Requirements engineering processes and
+        requirement quality.
+    - barbacci-2003-quality-attribute-workshops: Scenario elicitation and prioritization.
+    - w3c-2023-web-content-accessibility: Measurable accessibility criteria.
+    ch02:
+    - the-open-group-2022-togaf-standard-10th: Structure of architecture principles (statement, rationale,
+        implications).
+    - hohpe-2020-software-architect-elevator: Principles, decisions and organizational context.
+    - richards-2025-fundamentals-software-architecture: Architecture characteristics and trade-offs.
+    ch03:
+    - nygard-2011-documenting-architecture-decisions: The original lightweight ADR format.
+    - ford-2021-software-architecture-hard: Trade-off analysis in distributed systems.
+    - keeling-2017-design-it-programmer: Decision-making activities and design studios.
+    - cervantes-2016-designing-software-architectures: Attribute-Driven Design 3.0, iterative attribute-driven
+        decomposition.
+    - harmel-law-2024-facilitating-software-architecture: The advice process and decentralized decision-making
+        with ADRs.
+    ch04:
+    - ford-2022-building-evolutionary-architectures: Fitness functions and automated governance.
+    - the-open-group-2022-togaf-standard-10th: Architecture governance and compliance reviews.
+    - hohpe-2020-software-architect-elevator: Governance as an enabler of delivery.
+    - conway-1968-how-do-committees: System structure and communication structure.
+    - skelton-2019-team-topologies: Team types, interaction modes and cognitive load.
+    - forsgren-2021-space-developer-productivity: Dimensions of developer productivity.
+    - iia-2020-iia-s-three
+    - ray-2024-policy-as-code: Guardrails and compliance checks written, tested and versioned as code.
+    ch05:
+    - clements-2010-documenting-software-architectures
+    - iso-iec-ieee-42010
+    - brown-c4-model-visualising: With Starke and Hruschka, *arc42* (arc42.org).
+    - kruchten-1995-4-1-view-model
+    - rozanski-2011-software-systems-architecture: Viewpoints and perspectives.
+    - gentle-2017-docs-like-code
+    ch06:
+    - kazman-2000-atam
+    - clements-2002-evaluating-software-architectures
+    - barbacci-2003-quality-attribute-workshops: 'With Cervantes and Kazman (2016), *Designing Software
+        Architectures: A Practical Approach*: ADD 3.0.'
+    - kazman-1994-saam
+    - clements-2000-active-reviews-intermediate
+    - knodel-2016-pragmatic-evaluation-software
+    - ford-2022-building-evolutionary-architectures: Fitness functions.
+    - bass-2021-software-architecture-practice
+    - ciceri-2022-software-architecture-metrics: Measures and fitness functions that keep an evaluation
+        current.
+    ch07:
+    - iso-iec-ieee-29148-2018-2018-systems-software-engineering: Requirements engineering processes and
+        information items.
+    - iso-iec-ieee-42010: Architecture description concepts behind the SAD.
+    - clements-2010-documenting-software-architectures: Documentation packages and views.
+    - nygard-2011-documenting-architecture-decisions
+    ch08:
+    - the-open-group-2022-togaf-standard-10th: With *ArchiMate 3.2 Specification*.
+    - iso-iec-ieee-42010: Architecture description.
+    - kazman-2000-atam: Scenario-based architecture evaluation.
+    - brandolini-introducing-eventstorming: With Evans (2003), *Domain-Driven Design*.
+    - zachman-zachman-framework-enterprise: With Scaled Agile, Inc., *SAFe* (scaledagileframework.com).
+    - barbacci-2003-quality-attribute-workshops: 'With Cervantes and Kazman (2016), *Designing Software
+        Architectures*: ADD 3.0.'
+    ch09:
+    - kleppmann-2026-designing-data-intensive: Replication, partitioning, consistency and stream processing.
+    - dama-international-2017-dama-dmbok-data: Data governance, quality, metadata and master data.
+    - helland-2007-life-beyond-distributed: Entities, idempotence and consistency without distributed
+        transactions.
+    - dehghani-2022-data-mesh-delivering: Domain-owned data products.
+    - abadi-2012-consistency-tradeoffs: PACELC; with Berenson et al. (1995), "A Critique of ANSI SQL Isolation
+        Levels".
+    - ongaro-2014-raft: Raft.
+    - petrov-2019-database-internals: Storage engines, replication and consensus inside distributed databases.
+    - akidau-2018-streaming-systems: Event time, windows and correctness in stream processing.
+    ch10:
+    - hohpe-2003-enterprise-integration-patterns: Messaging patterns and vocabulary.
+    - richardson-2019-microservices-patterns: Transactional outbox, sagas and API composition.
+    - garcia-molina-1987-sagas: The original saga model.
+    - openapi-initiative-openapi-specification: 'With the AsyncAPI and CloudEvents specifications: machine-readable
+        contract formats.'
+    - rfc-9110: With RFC 9457 (*Problem Details for HTTP APIs*), the Microsoft REST API Guidelines and
+        Google API Improvement Proposals (aip.dev).
+    - chappell-2004-enterprise-service-bus: The bus as an integration architecture.
+    - lewis-2014-microservices: Smart endpoints and the case against logic in middleware.
+    - rfc-4130: Secure exchange of business documents over HTTP.
+    - rfc-6455: 'With WHATWG, *HTML Living Standard*, "Server-sent events": real-time channels to clients.'
+    - fowler-2017-event-driven: Event notification, event-carried state transfer and related patterns.
+    - zimmermann-2023-patterns-api-design: Patterns for message-based API contracts and their evolution.
+    - bellemare-2020-building-event-driven: Event streams as the integration backbone between services.
+    ch11:
+    - newman-2021-building-microservices: Service boundaries, communication and deployment independence.
+    - cockburn-2005-hexagonal-architecture: 'With Martin (2017), *Clean Architecture*: dependency direction
+        and ports.'
+    - evans-2003-domain-driven-design: 'With Vernon (2013), *Implementing Domain-Driven Design*: bounded
+        contexts and aggregates.'
+    - nygard-2018-release-it-design: 'Stability patterns: timeouts, circuit breakers, bulkheads.'
+    - newman-2015-backends-for-frontends: Client-specific composition.
+    - jackson-2019-micro-frontends: Composition approaches and their costs.
+    - rfc-9111: Cache directives and freshness for HTTP.
+    - fowler-2005-event-sourcing: 'With Young (2010), *CQRS Documents*: storing state as a sequence of
+        events.'
+    - rfc-5646: 'With Unicode Consortium, *Common Locale Data Repository*: locale identification and data.'
+    - microsoft-architect-multitenant-solutions: 'With Amazon Web Services, *SaaS Tenant Isolation Strategies*
+        and the *SaaS Lens*: provider guidance on tenancy models, labeled as examples.'
+    - khononov-2024-balancing-coupling-software: Strength, distance and volatility of coupling between
+        components.
+    - vernon-2016-domain-driven-design: A short introduction to bounded contexts and aggregates.
+    ch12:
+    - amazon-web-services-disaster-recovery-workloads: Backup and restore, pilot light, warm standby and
+        multi-site strategies.
+    - morris-infrastructure-as-code: Practices for defining and evolving infrastructure.
+    - storment-2023-cloud-finops: Cost allocation, optimization and unit economics.
+    - aws-well-architected-framework: 'With the Microsoft, Google Cloud and Oracle well-architected frameworks:
+        pillars, review questions, lenses and perspectives.'
+    - iso-22301: Business continuity management systems.
+    - rfc-7239: Conveying client information through proxies.
+    - amazon-web-services-2023-reducing-scope-impact: Cell design, routing and deployment, labeled as
+        an example.
+    - opengitops-principles: The principles of pull-based, reconciled delivery.
+    - mqtt-5-0: Publish-subscribe messaging for constrained devices.
+    - etsi-en-303-645: 'With NIST IR 8259 Rev. 1 (2026): baseline security for IoT devices and foundational
+        activities for their manufacturers.'
+    ch13:
+    - shostack-2014-threat-modeling-designing: STRIDE and threat-modeling practice.
+    - nist-sp-800-63-4: With IETF RFC 9700, *OAuth 2.0 Security Best Current Practice*.
+    - owasp-top-10-2025: With *API Security Top 10 (2023)*, *ASVS 5.0* and *Web Security Testing Guide*.
+    - cvss-4-0: With *EPSS*; CISA, *Known Exploited Vulnerabilities Catalog*.
+    - nist-2022-secure-software-development: With OpenSSF, *SLSA*.
+    - nist-sp-800-207
+    - richer-2017-oauth-2-action: 'With Siriwardena (2023), *OpenID Connect in Action*: delegated authorization
+        and federated identity in practice.'
+    ch14:
+    - beyer-2016-site-reliability-engineering: 'With Beyer et al. (2018), *The Site Reliability Workbook*:
+        SLIs, SLOs, error budgets, burn-rate alerting and incident management.'
+    - majors-2022-observability-engineering
+    - w3c-2021-trace-context: 'With the OpenTelemetry project: interoperable telemetry.'
+    - rosenthal-2020-chaos-engineering-system
+    - gregg-2020-systems-performance-enterprise: Performance methodology and analysis.
+    - dean-2013-tail-scale: Tail latency in large fan-out systems.
+    - blank-edelman-2024-becoming-sre: Adopting site reliability engineering as an individual and as an
+        organization.
+    ch15:
+    - humble-2010-continuous-delivery: Deployment pipelines and release strategies.
+    - forsgren-2018-accelerate-science-lean: Delivery performance research.
+    - kim-2021-devops-handbook: Flow, feedback and learning practices.
+    - ambler-2006-refactoring-databases-evolutionary: Expand-and-contract schema evolution.
+    - hodgson-2017-feature-toggles: Categories and lifecycle of feature flags.
+    - hammant-trunk-based-development: With Driessen (2010), "A successful Git branching model".
+    - peoplecert-itil-4: Change enablement practice.
+    - dora-2025-state-ai-assisted: Delivery performance and the effect of AI assistance on it.
+    ch16:
+    - crispin-2008-agile-testing
+    - vocke-2018-practical-test-pyramid
+    - humble-2010-continuous-delivery
+    - meszaros-2007-xunit-test-patterns
+    - jia-2011-analysis-survey-development
+    - luo-2014-empirical-analysis-flaky
+    - iso-iec-ieee-29119-1
+    - rosenthal-2020-chaos-engineering-system
+    - owasp-wstg-4-2: With W3C, *Web Content Accessibility Guidelines (WCAG) 2.2*.
+    - pact-foundation-pact-documentation: Consumer-driven contract testing.
+    ch17:
+    - skelton-2019-team-topologies: Platform teams, the thinnest viable platform and interaction modes.
+    - fournier-2024-platform-engineering-technical: Building and running platforms as products, from the
+        leader's point of view.
+    - ctad-2023-cncf-platforms-white: Platform capabilities, attributes and the case for platform engineering.
+    - ctad-2023-platform-engineering-maturity: A model for assessing platform investment, adoption, interfaces,
+        operations and measurement.
+    - dora-2024-accelerate-state-devops: Software delivery performance measures and research findings
+        on platform engineering.
+    - forsgren-2018-accelerate-science-lean: The research basis of the delivery performance measures.
+    - kubernetes-documentation-multi-tenancy: Isolation options for teams and workloads sharing a cluster,
+        as an example of a runtime platform.
+    ch18:
+    - fowler-2024-strangler-fig-application: 'With Newman (2019), *Monolith to Microservices*: incremental
+        migration.'
+    - cunningham-1992-wycash-portfolio-management: Origin of the technical debt metaphor.
+    - storment-2023-cloud-finops: Unit economics and cost accountability.
+    - fowler-2009-technical-debt-quadrant
+    - kazman-2002-making-architecture-design: CBAM.
+    - tune-2024-architecture-modernization-socio: Aligning modernization with strategy, domains and teams.
+    ch19:
+    - ogsp-2026-owasp-top-10: Application security risks for LLM systems.
+    - nist-2023-artificial-intelligence-risk
+    - nist-2024-artificial-intelligence-risk
+    - iso-iec-42001: Artificial intelligence management systems.
+    - iso-iec-42005: AI system impact assessment.
+    - eu-regulation-2024-1689: Applicability and obligations depend on role and risk class.
+    - etsi-en-304-223
+    - nist-2024-secure-software-development
+    - huyen-2022-designing-machine-learning: Data, deployment, monitoring and operations.
+    - lewis-2020-retrieval-augmented-generation
+    - mitre-atlas-adversarial-threat: Adversarial threat landscape and techniques for AI systems.
+    - ogsp-2025-owasp-top-10: Risks specific to agents.
+    - agentic-ai-foundation-2026-model-context-protocol: Hosts, clients and servers exposing tools, resources
+        and prompts.
+    - huyen-2025-ai-engineering-building: Building, evaluating and operating applications on foundation
+        models.

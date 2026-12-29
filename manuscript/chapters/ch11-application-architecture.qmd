@@ -417,9 +417,9 @@ How a change reaches a shared main branch — trunk-based development, GitHub fl
 
 | Kind | Examples | Note |
 | :--- | :--- | :--- |
-| Distributed version control | Git, Mercurial | Git is the default; every clone holds the full history |
-| Centralized version control | Apache Subversion, Perforce Helix Core | Large binary assets, file locking, existing estates |
-| Repository hosting and collaboration | Azure Repos (Azure DevOps), Bitbucket, Gitea and Forgejo (open source), GitHub, GitLab | Pull requests, code owners, branch protection, pipelines |
+| Distributed version control | [Git]{product=git}, [Mercurial]{product=mercurial} | Git is the default; every clone holds the full history |
+| Centralized version control | [Apache Subversion]{product=apache-subversion}, [Perforce Helix Core]{product=perforce-helix-core} | Large binary assets, file locking, existing estates |
+| Repository hosting and collaboration | [Azure Repos]{product=azure-repos} (Azure DevOps), [Bitbucket]{product=bitbucket}, [Gitea]{product=gitea} and [Forgejo]{product=forgejo} (open source), [GitHub]{product=github}, [GitLab]{product=gitlab} | Pull requests, code owners, branch protection, pipelines |
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -515,7 +515,7 @@ Figure 11.6 shows how the experience-owned components sit in front of the domain
 
 **Purpose.** These three concerns share a root: the team does not control the runtime. Designing for that keeps a compromised page, an old installed version or a slow device from becoming a server-side incident.
 
-**What it includes.** Treat all client code as readable and modifiable: embed no secrets, and authorize every request on the server (13.3). In browsers, reduce token exposure to script; a BFF that holds tokens server-side and issues a hardened session cookie is the stronger option where cross-site scripting is a concern, supported by a content security policy. Native applications use the authorization code flow with PKCE through the system browser (RFC 8252; Appendix G.2). Version skew is permanent: a browser tab can outlive a deployment, and mobile releases pass store review and may remain installed for years. Keep APIs compatible across a declared support window (10.2.4), publish a minimum supported version, and hold a remote control to disable a faulty feature (15.2.3). Set a performance budget in user-centered terms, measure it with real-user monitoring by device tier (Chapter 14) and verify accessibility against the agreed baseline (1.2.11).
+**What it includes.** Treat all client code as readable and modifiable: embed no secrets, and authorize every request on the server (13.3). In browsers, reduce token exposure to script; a BFF that holds tokens server-side and issues a hardened session cookie is the stronger option where cross-site scripting is a concern, supported by a content security policy. Native applications use the authorization code flow with [PKCE]{source=rfc-7636} through the system browser ([RFC 8252]{source=rfc-8252}; Appendix G.2). Version skew is permanent: a browser tab can outlive a deployment, and mobile releases pass store review and may remain installed for years. Keep APIs compatible across a declared support window (10.2.4), publish a minimum supported version, and hold a remote control to disable a faulty feature (15.2.3). Set a performance budget in user-centered terms, measure it with real-user monitoring by device tier (Chapter 14) and verify accessibility against the agreed baseline (1.2.11).
 
 **Why it is needed.** A token readable by injected script gives an attacker the session, and an API change that ignores installed versions breaks users the team cannot immediately update. The evidence is a client threat model, a tested content security policy, a compatibility matrix of supported versions, an enforced payload budget and field performance by device tier.
 
@@ -525,7 +525,7 @@ Figure 11.6 shows how the experience-owned components sit in front of the domain
 
 **Purpose.** Retrofitting these concerns touches the data model, every interface and the release process. Deciding early costs little and leaves later markets a matter of configuration and translation.
 
-**What it includes.** Externalize all user-visible text, identify locales with BCP 47 language tags (RFC 5646), and define a fallback chain. Use a maintained locale data source such as the Unicode CLDR for plurals, dates, numbers and sorting; string concatenation fails on word order and plural rules. Allow for text expansion and for right-to-left layout. Use UTF-8 throughout, and decide normalization, collation and search per language. Store instants in UTC. For future civil events such as appointments, store the local time and the IANA time zone name, because the offset for a future date can change. Store money as an amount with its ISO 4217 currency code and use decimal types, because minor units differ by currency. Do not assume name or address structures. APIs should return stable error codes and data rather than display strings, and let the client format for its locale. Plan translation as a pipeline with owners, context for translators and a release path independent of code. Regional legal text and data rules are requirements in their own right (13.9.5).
+**What it includes.** Externalize all user-visible text, identify locales with BCP 47 language tags ([RFC 5646]{source=rfc-5646}), and define a fallback chain. Use a maintained locale data source such as the Unicode CLDR for plurals, dates, numbers and sorting; string concatenation fails on word order and plural rules. Allow for text expansion and for right-to-left layout. Use UTF-8 throughout, and decide normalization, collation and search per language. Store instants in UTC. For future civil events such as appointments, store the local time and the IANA time zone name, because the offset for a future date can change. Store money as an amount with its [ISO 4217]{source=iso-4217} currency code and use decimal types, because minor units differ by currency. Do not assume name or address structures. APIs should return stable error codes and data rather than display strings, and let the client format for its locale. Plan translation as a pipeline with owners, context for translators and a release path independent of code. Regional legal text and data rules are requirements in their own right (13.9.5).
 
 **Why it is needed.** Defects in this area reach users as wrong prices, appointments an hour off and truncated screens, and they are hard to detect in single-locale testing. The evidence is a list of supported locales, a pseudo-localization test across the interface, time-zone tests that span a daylight-saving change and currency tests with differing minor units.
 
@@ -691,15 +691,30 @@ Domain tests run without infrastructure; adapter tests run against real dependen
    provider client adapter keep the boundary meaningful (Section 11.8)?
 
 ## 11.10 Further Reading
-- Newman (2021), *Building Microservices* — service boundaries, communication and deployment independence.
-- Cockburn (2005), “Hexagonal Architecture” and Martin (2017), *Clean Architecture* — dependency direction and ports.
-- Evans (2003), *Domain-Driven Design* and Vernon (2013), *Implementing Domain-Driven Design* — bounded contexts and aggregates.
-- Nygard (2018), *Release It\!* — stability patterns: timeouts, circuit breakers, bulkheads.
-- Newman (2015), “Backends For Frontends” — client-specific composition.
-- Jackson (2019), “Micro Frontends” — composition approaches and their costs.
-- IETF RFC 9111 (2022), *HTTP Caching* — cache directives and freshness for HTTP.
-- Fowler (2005), “Event Sourcing” and Young (2010), *CQRS Documents* — storing state as a sequence of events.
-- IETF RFC 5646 (2009), *Tags for Identifying Languages*; Unicode Consortium, *Common Locale Data Repository* — locale identification and data.
-- Microsoft, *Architect multitenant solutions on Azure*; Amazon Web Services, *SaaS Tenant Isolation Strategies* and the *SaaS Lens* — provider guidance on tenancy models, labeled as examples.
-- Khononov (2024), *Balancing Coupling in Software Design* — strength, distance and volatility of coupling between components.
-- Vernon (2016), *Domain-Driven Design Distilled* — a short introduction to bounded contexts and aggregates.
+<!-- library:further-reading ch11 -->
+- Newman, S. *Building Microservices*, 2nd ed. O'Reilly Media, 2021. Service boundaries,
+  communication and deployment independence.
+- Cockburn, A. "Hexagonal Architecture". 2005. With Martin (2017), *Clean Architecture*: dependency
+  direction and ports.
+- Evans, E. *Domain-Driven Design: Tackling Complexity in the Heart of Software*. Addison-Wesley,
+  2003. With Vernon (2013), *Implementing Domain-Driven Design*: bounded contexts and aggregates.
+- Nygard, M. T. *Release It! Design and Deploy Production-Ready Software*. Pragmatic Bookshelf, 2nd
+  edition, 2018. Stability patterns: timeouts, circuit breakers, bulkheads.
+- Newman, S. “Pattern: Backends For Frontends.” samnewman.io, 2015. Client-specific composition.
+- Jackson, C. “Micro Frontends.” martinfowler.com, 2019. Composition approaches and their costs.
+- Fielding, R., Nottingham, M. and Reschke, J. (eds.). *RFC 9111: HTTP Caching*. IETF, June 2022.
+  Cache directives and freshness for HTTP.
+- Fowler, M. “Event Sourcing.” martinfowler.com, 2005. With Young (2010), *CQRS Documents*: storing
+  state as a sequence of events.
+- IETF. RFC 5646 (BCP 47), *Tags for Identifying Languages*, 2009. With Unicode Consortium, *Common
+  Locale Data Repository*: locale identification and data.
+- Microsoft. *Architect multitenant solutions on Azure*.
+  learn.microsoft.com/azure/architecture/guide/multitenant/overview. With Amazon Web Services, *SaaS
+  Tenant Isolation Strategies* and the *SaaS Lens*: provider guidance on tenancy models, labeled as
+  examples.
+- Khononov, V. *Balancing Coupling in Software Design*. Addison-Wesley, 2024. Strength, distance and
+  volatility of coupling between components.
+- Vernon, V. *Domain-Driven Design Distilled*. Addison-Wesley, 2016. A short introduction to bounded
+  contexts and aggregates.
+
+<!-- /library -->

@@ -182,11 +182,11 @@ reasoning, the decision table and the worked example. Try each question before r
 
 1. As much as the scale requires: a lightweight set (quality scenarios, C4, ADRs, tests) for a single
    solution or a few teams; arc42 and a review method on top for several teams, external interfaces
-   or regulated evidence. An enterprise framework (TOGAF ADM, ArchiMate) adds shared capability and
+   or regulated evidence. An enterprise framework (TOGAF ADM, [ArchiMate]{source=archimate-3-2}) adds shared capability and
    transition planning across many dependent programs, at a modeling and tooling cost that pays back
    only at enterprise scale (Section 8.1).
 2. The ADM frames business drivers, target capabilities, transition architectures and governance
-   checkpoints at enterprise level; ISO/IEC/IEEE 42010 says what a description must contain
+   checkpoints at enterprise level; [ISO/IEC/IEEE 42010]{source=iso-iec-ieee-42010} says what a description must contain
    (stakeholders, concerns, viewpoints, views, correspondences); arc42 supplies the outline of the
    solution's description; and C4 supplies its diagram levels. They compose rather than compete
    (Section 8.2).
@@ -325,7 +325,7 @@ reasoning, the decision table and the worked example. Try each question before r
 5. Credential theft, replay, cross-tenant access, schema abuse and denial of service. The controls
    (scoped machine credentials, tenant-ownership authorization at the resource, request identifiers
    against replay, rate limits, secret rotation and audit records) were verified through SAST and
-   SCA, ASVS L2 requirements mapped to tests, authenticated DAST with one account per partner role
+   SCA, [ASVS]{source=owasp-2025-application-security-verification} L2 requirements mapped to tests, authenticated DAST with one account per partner role
    and a penetration test before go-live; a compromised credential was rehearsed in a tabletop
    exercise (Section 13.10).
 
