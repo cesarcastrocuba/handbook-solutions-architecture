@@ -401,8 +401,8 @@ recommendations. Their documentation is updated continuously and is cited withou
 - Delta Lake project. *Delta Lake documentation*.
 - Open-source projects, from their repositories: C4-PlantUML, Ceph, Cloud Hypervisor, D2, Docker,
   Firecracker, Forgejo, Git, Gitea, Graphviz, Grafana Loki, Mimir and Tempo, k3s, Kata Containers,
-  Kratix, LikeC4, Mercurial, Mermaid, MinIO, MkDocs, n8n, OpenBao, OpenSearch, PlantUML, Podman,
-  Proxmox VE, Quarto, RabbitMQ, Structurizr, Varnish.
+  Kratix, LikeC4, Mercurial, Mermaid, MkDocs, n8n, OpenBao, OpenSearch, PlantUML, Podman, Proxmox
+  VE, Quarto, RabbitMQ, Structurizr, Varnish.
 - Infrastructure diagrams and infrastructure as code, from their documentation: AWS CDK, AWS
   CloudFormation, AWS Infrastructure Composer, Bicep and its Visualizer and MCP server (Microsoft),
   Cloudcraft (Datadog), Lucid Cloud Accelerator and diagram to code, OpenTofu, Pulumi and Pulumi
