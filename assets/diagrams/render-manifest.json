@@ -211,14 +211,14 @@
       "styled_source_sha256": "6e4ba30b6d930cef636d5b916bb0fe668bcd0347b96c59ec44bb3b1ebdd4a670"
     },
     "ch06-integration-health": {
-      "png_sha256": "bd13e841bce9f8bbd8909ec0bde10a97c3c0f55dd8c6abda1673d37fcff86536",
-      "source_sha256": "59f90d70c446924fa82f46a75123984beaa0f178a67c118f5ef693e1a473c648",
-      "styled_source_sha256": "6128aa93eaee7b07afe34683b0d76ee3f2f9409cc97a44864936e35fcbfa79c5"
+      "png_sha256": "75d863dc90b627b36f2cebaa45bb55cacc1665d26aff74dc1f0139593342e277",
+      "source_sha256": "54c68fa7932f1deeb4df46b118e073df671b53ca7627838281fcfd35e2576568",
+      "styled_source_sha256": "b1b8858647c0ac7c96673070984fcb058588415ee26613e38f87b7dfbedc7b0c"
     },
     "ch06-mediation-selection": {
-      "png_sha256": "f864ee7086763a504a4be794b6bcfec1fd9b5413f6835bbf492e38e84cd6f046",
-      "source_sha256": "07c7b7ddaf6ab44f94afeae23392d19058e1f506340430a18f09a6407bbf8465",
-      "styled_source_sha256": "a711507797c726a2908a8f4da2688a850519b537a7fbd7a33f55d3166c58f81d"
+      "png_sha256": "f77280b787f1a7f6b6fbd685198d076fb30f042c553b4938dc30414528540f0e",
+      "source_sha256": "1b6d6664a8fb7a45971c4c7483d43fe5db224467c13a903a71bc45674b48e116",
+      "styled_source_sha256": "edd41bdc9e0e0ef78047a70ec01226538c33f519c19e6a3aa2be63cad36b6725"
     },
     "ch06-mediation-topologies": {
       "png_sha256": "3580bf3899c7bfc6e734bfee2cc92267374044bc761ff5aa79f8df2914b88fe9",
