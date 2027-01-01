@@ -1,5 +1,5 @@
 {
-  "commit": "86595866efa461afa6483c74ff791fc136822a4f",
+  "commit": "ce6f74277d4543e4849ea9064edcfb830cf1f301",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "amazon-aurora": {
@@ -486,6 +486,7 @@
       "category": "diagrams-as-code",
       "licence": "proprietary service",
       "name": "Cloudcraft",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.cloudcraft.co/"
     },
@@ -858,6 +859,7 @@
       "category": "application-platforms",
       "licence": "proprietary service",
       "name": "Heroku",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.heroku.com/"
     },
@@ -882,6 +884,7 @@
       "category": "integration-platforms",
       "licence": "proprietary service",
       "name": "Informatica Intelligent Data Management Cloud",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.informatica.com/platform.html"
     },
@@ -944,6 +947,7 @@
       "category": "diagrams-as-code",
       "licence": "proprietary service",
       "name": "Lucid Cloud Accelerator",
+      "reviewed": "2026-12-31",
       "status": "active",
       "url": "https://lucid.co/"
     },
@@ -1060,9 +1064,14 @@
       "url": "https://www.oracle.com/cloud/cloud-native/kubernetes-engine/"
     },
     "perforce-helix-core": {
+      "aliases": [
+        "Perforce Helix Core",
+        "Helix Core"
+      ],
       "category": "version-control",
       "licence": "proprietary",
-      "name": "Perforce Helix Core",
+      "name": "Perforce P4",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.perforce.com/products/helix-core"
     },

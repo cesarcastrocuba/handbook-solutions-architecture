@@ -416,7 +416,7 @@ How a change reaches a shared main branch — trunk-based development, GitHub fl
 | Kind | Examples | Note |
 | :--- | :--- | :--- |
 | Distributed version control | [Git]{product=git}, [Mercurial]{product=mercurial} | Git is the default; every clone holds the full history |
-| Centralized version control | [Apache Subversion]{product=apache-subversion}, [Perforce Helix Core]{product=perforce-helix-core} | Large binary assets, file locking, existing estates |
+| Centralized version control | [Apache Subversion]{product=apache-subversion}, [Perforce P4]{product=perforce-helix-core} (formerly Helix Core) | Large binary assets, file locking, existing estates |
 | Repository hosting and collaboration | [Azure Repos]{product=azure-repos} (Azure DevOps), [Bitbucket]{product=bitbucket}, [Gitea]{product=gitea} and [Forgejo]{product=forgejo} (open source), [GitHub]{product=github}, [GitLab]{product=gitlab} | Pull requests, code owners, branch protection, pipelines |
 
 : Market examples of version control and repository hosting (December 2026)
