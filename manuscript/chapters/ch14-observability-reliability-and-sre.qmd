@@ -64,7 +64,7 @@ Audit records (13.7.2) are not telemetry: they are evidence of who did what, mus
 - redaction of sensitive fields before ingestion, and a cardinality budget for label values;
 - one transport path. OpenTelemetry is the common vendor-neutral standard for instrumentation and transport, which keeps the choice of analysis back end reversible: services emit once and a collector exports to whichever stores the organization operates.
 
-**Market examples (as of December 2026).** OpenTelemetry is the vendor-neutral standard; the back ends
+OpenTelemetry is the vendor-neutral standard; the back ends
 that store and query its signals differ:
 
 | Kind | Examples | Note |
@@ -73,6 +73,8 @@ that store and query its signals differ:
 | Open-source back ends | [Grafana Loki]{product=grafana-loki}, [Mimir]{product=grafana-mimir} and [Tempo]{product=grafana-tempo}; [Jaeger]{product=jaeger}; [Prometheus]{product=prometheus}; [OpenSearch]{product=opensearch} | Run and scale them yourself |
 | Observability services | [Datadog]{product=datadog}, [Dynatrace]{product=dynatrace}, [Elastic Observability]{product=elastic-observability}, [Grafana Cloud]{product=grafana-cloud}, [Honeycomb]{product=honeycomb}, [New Relic]{product=new-relic}, [Splunk Observability Cloud]{product=splunk-observability-cloud} | Managed storage, query and alerting |
 | Cloud provider services | [Amazon CloudWatch]{product=amazon-cloudwatch}, [Azure Monitor]{product=azure-monitor}, [Google Cloud Observability]{product=google-cloud-observability} | Close to that cloud's resources |
+
+: Market examples of telemetry standards and back ends (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 

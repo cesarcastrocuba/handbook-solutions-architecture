@@ -655,15 +655,14 @@ Figure 17.11 shows a typical split. The organization builds the golden-path temp
 
 ![Figure 17.11 — A typical sourcing split across platform planes](../../assets/diagrams/rendered/platform-sourcing.png){#fig-17-11 width="100%" fig-alt="Three sourcing columns. Built in-house, for what only the organization can supply: golden-path templates, the policy set, and portal and orchestration integration. Composed from open source: the developer portal and catalog and the policy engine. Bought or used as provider services: the pipeline service, managed runtime and databases, and identity and secrets."}
 
-**Market examples (as of December 2026).** Platforms and portals that an internal platform can be
-composed from:
-
 | Kind | Examples | What it provides |
 | :--- | :--- | :--- |
 | Developer portal and catalog | [Backstage]{product=backstage} (open source), [Cortex]{product=cortex-idp}, [Port]{product=port-idp}, [Roadie]{product=roadie}, [Spotify Portal for Backstage]{product=spotify-portal-for-backstage} | Service catalog, templates, documentation and scorecards |
 | Commercial container platform | [Red Hat OpenShift]{product=red-hat-openshift}, [SUSE Rancher Prime]{product=suse-rancher-prime}, [VMware Tanzu Platform]{product=vmware-tanzu-platform} | Runtime, security defaults, upgrades and support as one product |
 | Application platform on Kubernetes | [Cloud Foundry Korifi]{product=cloud-foundry-korifi}, [Crossplane]{product=crossplane}, [Kratix]{product=kratix}, [KubeVela]{product=kubevela} | Higher-level abstractions and self-service resources |
 | Provider services | Managed Kubernetes, pipelines, registries and secrets of each cloud | Runtime and building blocks without operating them |
+
+: Market examples of platforms and developer portals (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 

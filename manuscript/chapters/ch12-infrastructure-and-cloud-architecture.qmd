@@ -52,7 +52,7 @@ Workload placement for a solution follows the enterprise cloud strategy: which p
 
 : Execution models and their trade-offs
 
-**Market examples (as of December 2026).** Products for each execution model, with the micro-virtual
+Products for each execution model, with the micro-virtual
 machine as a fifth model between container and virtual machine:
 
 | Model | Examples | Note |
@@ -62,6 +62,8 @@ machine as a fifth model between container and virtual machine:
 | Micro-virtual machine | [Cloud Hypervisor]{product=cloud-hypervisor}, [Firecracker]{product=firecracker}, [Kata Containers]{product=kata-containers} | Own kernel per workload, start in under a second; used under many functions and sandboxes |
 | Managed application platform | [AWS App Runner]{product=aws-app-runner}, [Azure App Service]{product=azure-app-service} and [Container Apps]{product=azure-container-apps}, [Google Cloud Run]{product=google-cloud-run}, [Heroku]{product=heroku} | Code or image in, scaling handled |
 | Function | [AWS Lambda]{product=aws-lambda}, [Azure Functions]{product=azure-functions}, [Cloudflare Workers]{product=cloudflare-workers}, [Google Cloud Run functions]{product=google-cloud-run-functions} | Event-driven, short work |
+
+: Market examples of products for each execution model (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -285,8 +287,6 @@ Figure 12.4 applies the selection criteria of Section 12.1.2 in order, stopping 
 
 **What it includes.** Each workload declares resource requests and limits, readiness and liveness checks with different meanings, a graceful shutdown that drains work, and a disruption budget that keeps enough replicas during maintenance. Spread replicas across fault domains (12.4.1). Autoscale on a signal that reflects load, and account for the time required to add nodes. Separate workloads with namespaces, quotas, network policies and workload identities, and restrict privileged containers through admission control (13.5.7). Pin images by digest from a trusted registry. Prefer provider-managed data stores for state; running a database on the cluster makes the team responsible for storage, failover and backup. Decide the number of clusters on blast radius, compliance and upgrade risk: a single large cluster is simpler and concentrates failure, while many clusters isolate failure and multiply fleet operations. Plan the upgrade cycle, because orchestrator versions go out of support on a fixed schedule, and test workloads and add-ons against each new version.
 
-**Market examples (as of December 2026).** Orchestrators and the tools that manage fleets of clusters:
-
 | Kind | Examples | Fits |
 | :--- | :--- | :--- |
 | Kubernetes, managed | [Amazon EKS]{product=amazon-eks}, [Azure Kubernetes Service]{product=azure-kubernetes-service}, [Google Kubernetes Engine]{product=google-kubernetes-engine}, [Oracle Kubernetes Engine]{product=oracle-kubernetes-engine} | Most container platforms; the provider runs the control plane |
@@ -294,6 +294,8 @@ Figure 12.4 applies the selection criteria of Section 12.1.2 in order, stopping 
 | Orchestrators other than Kubernetes | [Amazon ECS]{product=amazon-ecs}, [Docker Swarm]{product=docker-swarm}, [HashiCorp Nomad]{product=hashicorp-nomad} | Simpler operation for fewer, uniform workloads; Nomad also schedules non-container jobs |
 | Serverless containers | [AWS Fargate]{product=aws-fargate}, [Azure Container Apps]{product=azure-container-apps}, [Google Cloud Run]{product=google-cloud-run} | No cluster to operate; limited control of scheduling and networking |
 | Fleet and cluster management | [Amazon EKS Anywhere]{product=amazon-eks-anywhere}, [Argo CD]{product=argo-cd}, [Azure Arc]{product=azure-arc}, [Flux]{product=flux}, [Google Kubernetes Engine fleet management]{product=gke-fleet-management}, [Rancher]{product=rancher}, [Red Hat Advanced Cluster Management]{product=red-hat-acm} | Many clusters with one configuration, policy and upgrade process |
+
+: Market examples of container orchestrators and fleet managers (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -466,7 +468,7 @@ A solution's cloud costs are allocated, reported and optimized within an enterpr
 
 Figure 12.6 follows an infrastructure change from definition through apply to drift detection, where the controls in the table are exercised.
 
-**Market examples (as of December 2026).** Languages and tools for infrastructure as code, and tools
+Languages and tools for infrastructure as code, and tools
 that generate it:
 
 | Kind | Examples | Note |
@@ -475,6 +477,8 @@ that generate it:
 | Declarative, for one cloud | [AWS CloudFormation]{product=aws-cloudformation}, [Bicep]{product=bicep} (Azure) | Native to the cloud; no separate state to protect |
 | General programming languages | [AWS CDK]{product=aws-cdk}, [Pulumi]{product=pulumi} | Loops, types and tests of an ordinary language; generate or drive the declarative layer |
 | Generators from diagrams or with AI | [AWS Infrastructure Composer]{product=aws-infrastructure-composer}, [Bicep MCP server]{product=bicep-mcp-server}, [Lucid diagram to code]{product=lucid-cloud-accelerator}, [Pulumi Neo]{product=pulumi-neo}, [Terraform MCP server]{product=terraform-mcp-server}, [TerraVision]{product=terravision} | Code drawn on a canvas, written by an agent with the provider's schemas, or proposed as a pull request |
+
+: Market examples of infrastructure as code tools (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -668,8 +672,6 @@ provider chosen, and it shows where the offers genuinely differ.
 Equivalent does not mean identical: limits, consistency, pricing and regional availability differ,
 and the provider's documentation decides.
 
-**Market examples (as of December 2026).**
-
 | Building block | Amazon Web Services | Google Cloud | Microsoft Azure | Open source |
 | :--- | :--- | :--- | :--- | :--- |
 | Message queue | [Amazon SQS]{product=amazon-sqs} | [Pub/Sub]{product=google-pub-sub} | [Azure Service Bus queues]{product=azure-service-bus} | [RabbitMQ]{product=rabbitmq} |
@@ -679,6 +681,8 @@ and the provider's documentation decides.
 | Key management | [AWS KMS]{product=aws-kms} | [Cloud KMS]{product=google-cloud-kms} | [Azure Key Vault]{product=azure-key-vault} | [HashiCorp Vault]{product=hashicorp-vault}, [OpenBao]{product=openbao} |
 | Content delivery and edge protection | [Amazon CloudFront]{product=amazon-cloudfront}, [AWS WAF]{product=aws-waf} | [Cloud Armor]{product=google-cloud-armor}, [Cloud CDN]{product=google-cloud-cdn} | [Azure Front Door]{product=azure-front-door} | [ModSecurity]{product=modsecurity}, [Varnish]{product=varnish} |
 | Workload identity | IAM roles | Service accounts, [Workload Identity Federation]{product=gcp-workload-identity-federation} | Managed identities | SPIFFE and [SPIRE]{product=spire} |
+
+: Market examples of equivalent services across providers (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 

@@ -413,13 +413,13 @@ Figure 11.5 compares what the same cross-cutting change costs in each topology, 
 
 How a change reaches a shared main branch — trunk-based development, GitHub flow, GitFlow or release branches — is a separate decision, owned by 15.1.3. The repository model only determines how many repositories and review cycles a change has to cross; the branching strategy determines how often code integrates and how a release is cut.
 
-**Market examples (as of December 2026).** Version control systems and repository hosting:
-
 | Kind | Examples | Note |
 | :--- | :--- | :--- |
 | Distributed version control | [Git]{product=git}, [Mercurial]{product=mercurial} | Git is the default; every clone holds the full history |
 | Centralized version control | [Apache Subversion]{product=apache-subversion}, [Perforce Helix Core]{product=perforce-helix-core} | Large binary assets, file locking, existing estates |
 | Repository hosting and collaboration | [Azure Repos]{product=azure-repos} (Azure DevOps), [Bitbucket]{product=bitbucket}, [Gitea]{product=gitea} and [Forgejo]{product=forgejo} (open source), [GitHub]{product=github}, [GitLab]{product=gitlab} | Pull requests, code owners, branch protection, pipelines |
+
+: Market examples of version control and repository hosting (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 

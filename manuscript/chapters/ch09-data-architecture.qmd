@@ -179,8 +179,6 @@ Deleting the primary row is not deletion: replicas, derived views, search indexe
 
 Pipelines move and transform data through ingestion, validation, transformation, orchestration and publication. Specify batch or streaming behavior, idempotency, replay and backfill, schema evolution, late or duplicate records, and the freshness each consumer needs. Publish data products with an owner and contract rather than letting every consumer copy raw tables. Reuse the data-flow, quality and lineage practices in 9.2.3 and 9.3; the transport mechanics belong to Chapter 10, and platform cost is part of the economics in Chapter 18.
 
-**Market examples (as of December 2026).** Processing engines and table formats:
-
 | Kind | Examples | Fits |
 | :--- | :--- | :--- |
 | Distributed batch processing | [Apache Hadoop]{product=apache-hadoop} (HDFS and MapReduce), [Apache Spark]{product=apache-spark} | Large transformations over files; Hadoop mostly in existing estates |
@@ -188,6 +186,8 @@ Pipelines move and transform data through ingestion, validation, transformation,
 | Portable pipeline model | [Apache Beam]{product=apache-beam} | One pipeline definition run on several engines |
 | Open table formats | [Apache Hudi]{product=apache-hudi}, [Apache Iceberg]{product=apache-iceberg}, [Delta Lake]{product=delta-lake} | Warehouse behaviour (transactions, schema evolution, time travel) on files in object storage |
 | Managed services | [Amazon EMR]{product=amazon-emr}, [AWS Glue]{product=aws-glue}, [Azure Databricks]{product=azure-databricks}, [Databricks]{product=databricks}, [Google Cloud Dataproc]{product=google-cloud-dataproc} and [Dataflow]{product=google-cloud-dataflow}, [Microsoft Fabric]{product=microsoft-fabric}, [Snowflake]{product=snowflake} | The same engines or formats without running clusters |
+
+: Market examples of processing engines and table formats (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
