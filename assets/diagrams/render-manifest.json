@@ -26,9 +26,9 @@
       "styled_source_sha256": "c35e266772b5d848364d9e03fa56eed2438323008976892b2c87ff720375908d"
     },
     "ch01-scenario-budget": {
-      "png_sha256": "1ee696c4b0ae757de42d97c21d95d531f16d7968e62f2a49f4826ce0f8bc8ed4",
-      "source_sha256": "b1c524864ef3f2401b1be4ee60e5819a4fbd81e44e250421f3d029c335cb44be",
-      "styled_source_sha256": "94c437b0d7880a8d8ca93e35f2cf9ea3b198a8cd9e576646961a9a17634153ec"
+      "png_sha256": "9948bb50b890630a2881b2cdc4ab41412d23c1808626c76f1081d575dafc24d0",
+      "source_sha256": "310d1d44655a5014ceec76ab7857bc76e8254283bac5a2aa8e2718e522a60e4f",
+      "styled_source_sha256": "745847fa72633ed4c50e378319d6c16e684d26329459baf9f86b39392d63fe72"
     },
     "ch01-traceability": {
       "png_sha256": "a582b8cd4f49e3018ab1ec52171434bbc6092127d8848ad22ee6f96b3220eb45",
@@ -171,9 +171,9 @@
       "styled_source_sha256": "a42ae5fa23e5f331e5fad646ff243b4f8d256e6300a765d4fd3d29ce07ee8e79"
     },
     "ch04-team-interactions": {
-      "png_sha256": "4f1f3bb39373836d9475b4fbd74cd9a65b9e118f8cbb8995812840a3cb1bfd27",
-      "source_sha256": "2f09425abe162e5357c110d8f27299edf270aafb6ba9e79e16cc014307189a95",
-      "styled_source_sha256": "ab7a3892fce15689f4dd707c28c7cd6ece037579eca7301938d33864c3b7c27e"
+      "png_sha256": "4bc44e70c6e36174ec07ac04ecc2355020f41df32513a5f8e52a2cef0f08031c",
+      "source_sha256": "7a02889fcb25c4b5fdb5e9f3ff652ce94c137da73f6f753858e25d0bbba0656c",
+      "styled_source_sha256": "65e9eaed1be451f24b3aed1dc1e6bfaa79b1219ade30dc4cb37b830ece7d29d7"
     },
     "ch04-three-lines": {
       "png_sha256": "39fb4b56368b4fce3c753ff9565a7c8e0dc27084c03e6d6e8fa1b2a079e5ddaf",
@@ -181,9 +181,9 @@
       "styled_source_sha256": "4404778aa42320bb2638276385fe7721f76ddcc1ec54b18f2622a55f54b7377d"
     },
     "ch04-traceability": {
-      "png_sha256": "e1d5cd78dfbac800bcbc88f2af6c9d819e7661447c0a0dde59e7861814783c2a",
-      "source_sha256": "c46ebc90eee39c235720c59ea36fe27fabcd31901f5e5e3acf1cdea13b1e11a6",
-      "styled_source_sha256": "e99a85fa0b445b6a0ff1097f462710a09ff0a810b10ddd1706039a83fee7a7c9"
+      "png_sha256": "01e4e56fbabaeca698329d6b2beb01ff4e58a1b48976312ec2d16d3b7c9ab484",
+      "source_sha256": "2c2d53ba18837f6c6d9502f5243e2a3e44f05f6d54ef8d4945c277ceed711c8f",
+      "styled_source_sha256": "c0fb1a6dd14da0a65be72e47cfc37c1000cbe13a7357d892fa6fab17ac92edb5"
     },
     "ch05-authority-and-copies": {
       "png_sha256": "c1e4b7fd8ea20202a9f07cae2e8ccba7567f516f057cc580134997b6f815f983",

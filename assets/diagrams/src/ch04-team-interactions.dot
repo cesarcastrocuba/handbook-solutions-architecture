@@ -9,7 +9,7 @@ digraph G {
  {rank=same; s1; s2;}
  e->s1 [label=" facilitating"];
  c->s2 [label=" X-as-a-service"];
- s1->s2 [label="published\ncontract", dir=both];
+ s1->s2 [label=" X-as-a-service:\n published contract", dir=both];
  p->s1 [label=" X-as-a-service", dir=back];
  p->s2 [label=" X-as-a-service", dir=back];
 }

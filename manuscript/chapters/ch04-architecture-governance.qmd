@@ -257,7 +257,7 @@ Choose the response when a control cannot be met.
 
 **What it includes.** Requirements, ADRs, views, contracts, controls, tests and runbooks linked by stable identifiers, stored near the systems they describe and assigned an update owner. Figure 4.6 traces one requirement to its evidence.
 
-![Figure 4.6 — Tracing one requirement to its evidence](../../assets/diagrams/rendered/ch04-traceability.png){#fig-4-6 width="100%" fig-alt="A chain from requirement REQ-114 to decision ADR-021, view and contract ICD-3 and API-7, guardrail GR-5, and test evidence EV-2026-04. Evidence that contradicts the decision reopens it."}
+![Figure 4.6 — Tracing one requirement to its evidence](../../assets/diagrams/rendered/ch04-traceability.png){#fig-4-6 width="100%" fig-alt="A chain from the payment idempotency requirement REQ-114 to the key strategy decision ADR-021, API contract API-7 that defines the idempotency key, the uniqueness constraint GR-5 in the data model, and test evidence EV-2026-04 that a replayed request creates no second payment. Evidence that contradicts the decision reopens it."}
 
 The table gives the minimum metadata for each object; anything that cannot fill it is not yet a repository entry.
 

@@ -280,7 +280,7 @@ Resilience is designed at solution level, as timeout budgets and degraded modes 
 
 : Communication options between components
 
-Figure 11.4 shows one deadline divided across the call chain, so a slow hop consumes the remaining budget instead of extending it.
+Figure 11.4 shows one deadline divided across the call chain, so a slow hop consumes the remaining budget instead of extending it: when the client allows 800 ms, Service A receives about 700 ms after its own network hop, Service B about 550 ms, and the provider call gets a 400 ms budget that leaves room for one answer to travel back.
 
 ![Figure 11.4 — One deadline shared across a call chain](../../assets/diagrams/rendered/ch07-call-chain.png){#fig-11-4 width="100%" fig-alt="A call chain with one shared deadline: the client allows 800 ms, Service A has 700 ms left, Service B 550 ms, and the provider call a 400 ms budget. Retry budgets with jitter, circuit breakers, bulkheads and queue limits are shared, not set per hop. A note explains that five dependencies at 99.9 % each give the chain at most about 99.5 %."}
 
