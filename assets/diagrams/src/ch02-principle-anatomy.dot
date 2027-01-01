@@ -1,13 +1,12 @@
-digraph G { 
-
- rankdir=LR;
- p [class="focal", label="Principle one durable\ndecision preference"];
- s [label="Statement what is\npreferred, in one sentence"];
- r [label="Rationale business or\ntechnical reason"];
- i [label="Implications what teams do\ndifferently, and the cost"];
- g [label="Guardrails measurable\nchecks of adherence"];
- e [label="Exception conditions who\nmay approve, until when"];
- o [label="Owner who revises or\nretires it"];
+digraph G {
+ rankdir=LR; nodesep=0.12; ranksep=0.35;
+ p [class="focal titled", label="Principle\none durable\ndecision preference"];
+ s [class="titled", label="Statement\nevidence: published text\nwith its applicability range"];
+ r [class="titled", label="Rationale\nevidence: link to the outcome,\nrisk or cost it protects"];
+ i [class="titled", label="Implications\nevidence: review questions;\ncost accepted in a business case"];
+ g [class="titled", label="Guardrails\nevidence: automated check,\ndashboard or review result"];
+ e [class="titled", label="Exception conditions\nevidence: register entry\nwith approver and expiry"];
+ o [class="titled", label="Owner\nevidence: named role in\nthe principle register"];
  p->s; p->r; p->i; p->g; p->e; p->o;
  {rank=same; s; r; i; g; e; o;}
  n [label="A missing element turns\nthe principle into a\nslogan: ignored, or\nescalated case by case", shape=note, style="filled"];

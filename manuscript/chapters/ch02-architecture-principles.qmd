@@ -38,7 +38,7 @@ A principle is a durable decision preference with a rationale, observable conseq
 
 Figure 2.1 turns that anatomy into a sequence of artifacts: each element produces a distinct piece of evidence, so the table can be checked against a trail rather than a promise.
 
-![Figure 2.1 — Anatomy of a principle and the evidence each element leaves](../../assets/diagrams/rendered/ch02-principle-anatomy.png){#fig-2-1 width="100%" fig-alt="A principle in the centre with six elements around it: statement, rationale, implications, guardrails, exception conditions and owner. A note warns that a missing element turns the principle into a slogan that is ignored or escalated case by case."}
+![Figure 2.1 — Anatomy of a principle and the evidence each element leaves](../../assets/diagrams/rendered/ch02-principle-anatomy.png){#fig-2-1 width="100%" fig-alt="A principle in the centre with six elements around it: statement, rationale, implications, guardrails, exception conditions and owner, each with the evidence that shows it exists, such as published text, an automated check or an exception register entry. A note warns that a missing element turns the principle into a slogan that is ignored or escalated case by case."}
 
 **Example.** Each principle in the reference checkout names an owner and at least one guardrail. The principle “every money-moving operation is idempotent” points to a contract review question and a duplicate-delivery test, so a reviewer can see adherence without asking the team.
 
