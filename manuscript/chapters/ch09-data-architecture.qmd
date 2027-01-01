@@ -4,10 +4,7 @@ Data architecture begins with semantic ownership: which domain is authoritative 
 
 Consistency requirements are expressed per business invariant. Preventing two captures for one payment may require an idempotency record and a uniqueness constraint; a dashboard may tolerate minutes of delay. A distributed transaction should not be assumed merely because several services take part in a workflow.
 
-The data trilogy develops the subject of this chapter in three books. The *Data Governance Handbook*
-covers policy, privacy and the data lifecycle from {DG:1.1}. The *Data Architecture Handbook* covers
-stores, platforms and resilience from {DA:1.1}. The *Data Engineering Handbook* covers pipelines,
-data products and their operation from {DE:1.1}.
+The data trilogy develops the subject of this chapter in three books. The *Data Governance Handbook* covers policy, privacy and the data lifecycle from {DG:1.1}. The *Data Architecture Handbook* covers stores, platforms and resilience from {DA:1.1}. The *Data Engineering Handbook* covers pipelines, data products and their operation from {DE:1.1}.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - Defining data ownership, contracts and consistency for a solution or domain.

@@ -72,8 +72,7 @@ central daemon and without root by default, and containerd and CRI-O are the run
 orchestrators. A container shares the host kernel with its neighbours. A micro-virtual machine gives
 each workload its own small kernel while keeping container-like start times, which is why function
 platforms and sandboxes for untrusted code, including code written by AI agents, use them. Docker's
-own sandboxes for coding agents follow the same idea. The *Security Architecture Handbook* compares
-the levels of isolation in {SEC:13.3.5}. Choose a micro-virtual machine where the code is not fully
+own sandboxes for coding agents follow the same idea. The *Security Architecture Handbook* compares the levels of isolation in {SEC:13.3.5}. Choose a micro-virtual machine where the code is not fully
 trusted or tenants must be separated; ordinary containers are enough for the organization's own
 reviewed services.
 

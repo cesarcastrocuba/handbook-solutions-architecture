@@ -4,10 +4,7 @@ AI architecture is the design of a socio-technical system that uses models to pr
 
 Behavior is probabilistic, data- and context-dependent, and can change when a model, prompt, index or provider changes. Evaluation, versioning, authorization and fallback are design concerns, not testing afterthoughts.
 
-The AI trilogy develops the subject of this chapter in three books. The *Enterprise AI Governance
-Handbook* covers the enterprise level from {AIG:1.1}. The *AI Systems Architecture Handbook* covers
-the design of one AI system from {AIS:1.1}. The *AI Software Engineering Handbook* covers the
-software and the work with coding agents from {AIE:1.1}.
+The AI trilogy develops the subject of this chapter in three books. The *Enterprise AI Governance Handbook* covers the enterprise level from {AIG:1.1}. The *AI Systems Architecture Handbook* covers the design of one AI system from {AIS:1.1}. The *AI Software Engineering Handbook* covers the software and the work with coding agents from {AIE:1.1}.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - Introducing a model, generative AI capability, retrieval system, agent or human-in-the-loop workflow.
