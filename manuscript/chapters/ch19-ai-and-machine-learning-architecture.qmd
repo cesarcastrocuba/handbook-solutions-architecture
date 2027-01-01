@@ -251,7 +251,7 @@ How should the knowledge index be scoped?
 
 ## 19.4 Model and Platform Selection
 
-Model and platform selection is the choice of which model, hosted where, with which adaptation and fallback, based on evidence from the actual workload rather than on public benchmarks or vendor preference.
+Model and platform selection is the choice of which model, hosted where, with which adaptation and fallback, based on evidence from the actual workload rather than on public benchmarks or vendor preference. Figure 19.4 shows model selection as an evidence-based decision.
 
 ![Figure 19.4 — Model selection as an evidence-based decision](../../assets/diagrams/rendered/ch16-model-selection.png){#fig-19-4 width="100%" fig-alt="A representative evaluation set with acceptance thresholds is fixed before comparing models. Weighted criteria — quality, latency, cost, privacy, operations, portability and exit — compare four options: managed API, self-hosted, hybrid routing, and fine-tuned or adapted model. The choice is recorded in an ADR with evidence, uncertainty, fallback and reassessment triggers, and a provider, price or workload change reopens the comparison."}
 
@@ -347,7 +347,7 @@ Which selection criterion should dominate?
 
 ## 19.5 AI Security, Privacy and Governance
 
-AI security extends conventional security with threats that arrive through content and actions: instructions hidden in retrieved documents, tools invoked on the user’s behalf, and models that change without a deployment.
+AI security extends conventional security with threats that arrive through content and actions: instructions hidden in retrieved documents, tools invoked on the user’s behalf, and models that change without a deployment. Figure 19.5 shows the trust path, with untrusted content and control points.
 
 ![Figure 19.5 — Trust path, untrusted content and control points](../../assets/diagrams/rendered/ch16-security.png){#fig-19-5 width="100%" fig-alt="A trust path from user or workload identity through the application, the orchestrator that separates instructions from data, retrieval with query-time ACL, tenant and purpose filters, the model endpoint, and tools that act with least privilege, approval, audit and a kill switch. Untrusted content — documents, pages and tool responses — enters along the path and may carry instructions or request actions."}
 
@@ -446,7 +446,7 @@ Where should authorization be enforced?
 
 ## 19.6 Reliability, Evaluation and Operations
 
-Reliability for AI is the ability to keep producing acceptable outcomes as models, data, prompts and providers change; it is measured by evaluation and monitoring, not by uptime alone.
+Reliability for AI is the ability to keep producing acceptable outcomes as models, data, prompts and providers change; it is measured by evaluation and monitoring, not by uptime alone. Figure 19.6 shows the evaluation and release loop with a versioned manifest.
 
 ![Figure 19.6 — Evaluation and release loop with a versioned manifest](../../assets/diagrams/rendered/ch16-evaluation.png){#fig-19-6 width="100%" fig-alt="A golden set with expected sources, acceptable answers and hard negatives drives offline evaluation by critical slice with thresholds and confidence intervals. If every critical slice is at least as good, a release ships with a manifest of model, prompt, index, tools, evaluation set and configuration. Online evaluation watches canaries, sampled reviews, groundedness, safety and cost; when behaviour or data change, the team rolls back, re-indexes, retrains or adds review, setting a new baseline."}
 
@@ -551,7 +551,7 @@ How strict should the release gate be?
 
 ## 19.7 AI Economics and Trade-offs
 
-**Definition.** AI economics is the analysis of what a successful AI outcome costs and which design levers change that cost without degrading quality beyond its acceptance threshold.
+**Definition.** AI economics is the analysis of what a successful AI outcome costs and which design levers change that cost without degrading quality beyond its acceptance threshold. Figure 19.7 shows the cost per successful outcome and the main levers.
 
 ![Figure 19.7 — Cost per successful outcome and the main levers](../../assets/diagrams/rendered/ch16-economics.png){#fig-19-7 width="100%" fig-alt="Four cost sources — retrieval and re-indexing, inference tokens, evaluation and observability, and human review — add up to the cost per successful outcome, per journey or tenant. Three levers lower it, each with a trade-off: caching, which must respect authorization and invalidation; routing and model sizing, which add evaluation and complexity; and batching and distillation, which trade latency and risk drift."}
 

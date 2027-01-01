@@ -17,7 +17,7 @@ Document for decisions, not for completeness. A small set of owned views with co
 
 ### 5.1.1 Views and Stakeholders
 
-**Definition.** An architecture view is a representation of the system that answers one set of stakeholder concerns; the view set is the smallest collection of views that covers the concerns of the decisions at hand.
+**Definition.** An architecture view is a representation of the system that answers one set of stakeholder concerns; the view set is the smallest collection of views that covers the concerns of the decisions at hand. Figure 5.1 shows the stakeholder concerns mapped to the views that answer them.
 
 ![Figure 5.1 — Stakeholder concerns mapped to the views that answer them](../../assets/diagrams/rendered/ch12-view-concern-map.png){#fig-5-1 width="100%" fig-alt="Six stakeholder groups mapped to the view that answers each concern: product to system context, engineering structure to container, engineering runtime to sequence with failure paths, operations to deployment, security and privacy to the data ownership and trust-boundary map, and the architecture board to the ADR set and quality scenarios. Every view states its audience, owner, scope, revision trigger and location."}
 

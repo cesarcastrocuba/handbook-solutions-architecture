@@ -156,7 +156,7 @@ Which description framework should a solution use?
 
 ## 8.3 Modeling, Design and Evaluation Methods
 
-Methods answer different questions: elicitation, design, decision, evaluation, economic comparison and assurance. Naming the purpose first is what prevents using an evaluation method to design or a documentation template to decide.
+Methods answer different questions: elicitation, design, decision, evaluation, economic comparison and assurance. Naming the purpose first is what prevents using an evaluation method to design or a documentation template to decide. Figure 8.3 shows the methods in sequence, with evaluation feeding design.
 
 ![Figure 8.3 — Methods in sequence, with evaluation feeding design](../../assets/diagrams/rendered/ch15-methods.png){#fig-8-3 width="100%" fig-alt="Methods in sequence: prioritized quality scenarios from a QAW feed design decisions using ADD, DDD and Event Storming, which are recorded in ADRs and evaluated with ATAM, whose iteration returns to design. An economic comparison with CBAM and multi-year TCO follows, and assurance through review records and fitness functions closes the chain."}
 

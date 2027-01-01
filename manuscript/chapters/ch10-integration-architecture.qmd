@@ -314,7 +314,7 @@ Reliable delivery between systems relies on each system publishing and consuming
 
 **Purpose.** It removes the dual-write problem: a database update and a broker publish cannot both be guaranteed by a single commit, so the outbox records the intent to publish inside the transaction and lets a relay publish it afterwards.
 
-**What it includes.** Updating a database and publishing to a broker are two separate writes; a crash between them leaves the systems inconsistent (the dual-write problem). The transactional outbox writes the business change and an outbox row in one local transaction; a relay — by polling or change data capture — publishes the row and records progress.
+**What it includes.** Updating a database and publishing to a broker are two separate writes; a crash between them leaves the systems inconsistent (the dual-write problem). The transactional outbox writes the business change and an outbox row in one local transaction; a relay — by polling or change data capture — publishes the row and records progress. Figure 10.3 shows the transactional outbox with an idempotent consumer.
 
 ![Figure 10.3 — Transactional outbox with idempotent consumer](../../assets/diagrams/rendered/outbox.png){#fig-10-3 width="100%" fig-alt="In the order service, one local transaction writes the order as ACCEPTED and an outbox row. A relay, polling or CDC, reads unpublished rows, sends them to an at-least-once broker and marks them published. The consumer, also in one local transaction, records the event id in an inbox table with a unique key and applies the business effect only once."}
 
@@ -413,7 +413,7 @@ A compensation is a new business action, not a rollback: releasing an inventory 
 
 **Purpose.** Together they close the gap between "the message was delivered" and "the business outcome happened". The dead-letter queue preserves the evidence; reconciliation decides what is true.
 
-**What it includes.** A dead-letter queue isolates repeatedly failing messages for investigation; it is not a terminal business state. Capture the original message, failure reason, attempt history and correlation ID; separate transient failures from permanent schema or business errors; define who may replay and ensure replay goes through deduplication. Reconciliation independently compares orders, the payment ledger and provider records to detect missing or ambiguous outcomes. Track the age of the oldest unresolved item.
+**What it includes.** A dead-letter queue isolates repeatedly failing messages for investigation; it is not a terminal business state. Capture the original message, failure reason, attempt history and correlation ID; separate transient failures from permanent schema or business errors; define who may replay and ensure replay goes through deduplication. Reconciliation independently compares orders, the payment ledger and provider records to detect missing or ambiguous outcomes. Track the age of the oldest unresolved item. Figure 10.4 shows how an unknown payment outcome is resolved.
 
 ![Figure 10.4 — Resolving an unknown payment outcome](../../assets/diagrams/rendered/ch06-unknown-outcome.png){#fig-10-4 width="100%" fig-alt="A payment command is deduplicated and recorded, then the provider is called with an idempotency key. A received outcome is published as authorized or declined. On timeout, UNKNOWN is persisted with no new attempt; a status query within the retry window resolves it, and if it stays unknown, reconciliation with the provider ledger supplies the true outcome."}
 
