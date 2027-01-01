@@ -1,5 +1,5 @@
 {
-  "commit": "c559c6c0650e3314fd97f66ce1edd0bf01c5715b",
+  "commit": "ade54f2e9d189bb76b250c4d96b32360edc3534a",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "amazon-aurora": {
@@ -1362,6 +1362,7 @@
       "citation": "Amazon Web Services. *AWS Well-Architected Framework*. Consulted December 2026.",
       "kind": "framework",
       "label": "AWS Well-Architected Framework",
+      "reviewed": "2026-12-26",
       "title": "AWS Well-Architected Framework",
       "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
       "year": 2026
@@ -1370,6 +1371,7 @@
       "citation": "Microsoft. *Azure Well-Architected Framework*. Microsoft Learn, consulted December 2026.",
       "kind": "framework",
       "label": "Azure Well-Architected Framework",
+      "reviewed": "2027-01-01",
       "title": "Azure Well-Architected Framework",
       "url": "https://learn.microsoft.com/azure/well-architected/",
       "year": 2026
@@ -1644,6 +1646,7 @@
       "citation": "European Union. *Directive 2002/58/EC — Privacy and electronic communications (ePrivacy Directive)*, as amended.",
       "kind": "law",
       "label": "Directive 2002/58/EC",
+      "reviewed": "2026-10-18",
       "title": "Directive 2002/58/EC — Privacy and electronic communications (ePrivacy Directive)",
       "year": 2002
     },
@@ -1654,6 +1657,7 @@
       "citation": "Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act).",
       "kind": "law",
       "label": "Directive (EU) 2019/882",
+      "reviewed": "2026-10-13",
       "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
       "year": 2019
     },
@@ -1722,6 +1726,7 @@
       "citation": "FinOps Foundation. *FinOps Framework*. Consulted December 2026.",
       "kind": "framework",
       "label": "FinOps Framework",
+      "reviewed": "2027-01-01",
       "title": "FinOps Framework",
       "url": "https://www.finops.org/framework/",
       "year": 2026
@@ -1736,6 +1741,7 @@
       "citation": "FinOps Foundation. *FinOps Open Cost and Usage Specification (FOCUS)*. Consulted December 2026.",
       "kind": "standard",
       "label": "FOCUS",
+      "reviewed": "2027-01-01",
       "title": "FinOps Open Cost and Usage Specification (FOCUS)",
       "url": "https://focus.finops.org/",
       "year": 2026
@@ -1917,6 +1923,7 @@
       "citation": "IETF. *RFC 6749: The OAuth 2.0 Authorization Framework*. 2012.",
       "kind": "standard",
       "label": "RFC 6749",
+      "reviewed": "2026-12-30",
       "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
       "year": 2012
     },
@@ -1949,6 +1956,7 @@
       "citation": "ISO. ISO 4217, *Codes for the representation of currencies*.",
       "kind": "standard",
       "label": "ISO 4217",
+      "reviewed": "2026-12-31",
       "title": "Codes for the representation of currencies"
     },
     "iso-iec-20000-1": {
@@ -1958,6 +1966,7 @@
       "citation": "ISO/IEC 20000-1:2018. *Information Technology — Service Management — Part 1: Service Management System Requirements*.",
       "kind": "standard",
       "label": "ISO/IEC 20000-1:2018",
+      "reviewed": "2027-01-01",
       "title": "Information Technology — Service Management — Part 1: Service Management System Requirements",
       "url": "https://www.iso.org/standard/70636.html",
       "year": 2018
@@ -1969,6 +1978,7 @@
       "citation": "ISO/IEC 21031:2024. *Information Technology — Software Carbon Intensity (SCI) Specification*.",
       "kind": "standard",
       "label": "ISO/IEC 21031:2024",
+      "reviewed": "2027-01-01",
       "title": "Information Technology — Software Carbon Intensity (SCI) Specification",
       "url": "https://www.iso.org/standard/86612.html",
       "year": 2024
@@ -1980,6 +1990,7 @@
       "citation": "ISO/IEC 25010:2023. *Systems and Software Engineering — Systems and Software Quality Requirements and Evaluation (SQuaRE) — Product Quality Model*.",
       "kind": "standard",
       "label": "ISO/IEC 25010:2023",
+      "reviewed": "2027-01-01",
       "title": "Systems and Software Engineering — Systems and Software Quality Requirements and Evaluation (SQuaRE) — Product Quality Model",
       "url": "https://www.iso.org/standard/78176.html",
       "year": 2023
@@ -2050,6 +2061,7 @@
       "citation": "ISO/IEC/IEEE 29119-1:2022. *Software and systems engineering — Software testing — Part 1: General concepts*.",
       "kind": "standard",
       "label": "ISO/IEC/IEEE 29119-1",
+      "reviewed": "2026-12-31",
       "title": "Software and systems engineering — Software testing — Part 1: General concepts",
       "year": 2022
     },
@@ -2060,6 +2072,7 @@
       "citation": "ISO/IEC/IEEE 29148:2018. *Systems and software engineering — Life cycle processes — Requirements engineering*.",
       "kind": "standard",
       "label": "ISO/IEC/IEEE 29148:2018",
+      "reviewed": "2026-12-31",
       "title": "Systems and software engineering — Life cycle processes — Requirements engineering",
       "year": 2018
     },
@@ -2070,6 +2083,7 @@
       "citation": "ISO/IEC/IEEE 42010:2022. *Software, Systems and Enterprise — Architecture Description*.",
       "kind": "standard",
       "label": "ISO/IEC/IEEE 42010",
+      "reviewed": "2027-01-01",
       "title": "Software, Systems and Enterprise — Architecture Description",
       "url": "https://www.iso.org/standard/74393.html",
       "year": 2022
@@ -2461,6 +2475,7 @@
       "citation": "OpenGitOps (CNCF GitOps Working Group). *GitOps Principles*, version 1.0.0. 2021.",
       "kind": "framework",
       "label": "OpenGitOps",
+      "reviewed": "2027-01-01",
       "title": "GitOps Principles",
       "url": "https://opengitops.dev/",
       "year": 2021
@@ -2591,6 +2606,7 @@
       "citation": "IETF. RFC 4130, *MIME-Based Secure Peer-to-Peer Business Data Interchange Using HTTP, Applicability Statement 2 (AS2)*, 2005.",
       "kind": "standard",
       "label": "RFC 4130",
+      "reviewed": "2026-12-29",
       "title": "MIME-Based Secure Peer-to-Peer Business Data Interchange Using HTTP, Applicability Statement 2 (AS2)",
       "year": 2005
     },
@@ -2601,6 +2617,7 @@
       "citation": "IETF. RFC 5646 (BCP 47), *Tags for Identifying Languages*, 2009.",
       "kind": "standard",
       "label": "RFC 5646",
+      "reviewed": "2026-12-29",
       "title": "Tags for Identifying Languages",
       "year": 2009
     },
@@ -2608,6 +2625,7 @@
       "citation": "IETF. RFC 6455, *The WebSocket Protocol*, 2011.",
       "kind": "standard",
       "label": "RFC 6455",
+      "reviewed": "2026-12-28",
       "title": "The WebSocket Protocol",
       "year": 2011
     },
@@ -2615,6 +2633,7 @@
       "citation": "IETF. RFC 7239, *Forwarded HTTP Extension*, 2014.",
       "kind": "standard",
       "label": "RFC 7239",
+      "reviewed": "2026-12-19",
       "title": "Forwarded HTTP Extension",
       "year": 2014
     },
@@ -2625,6 +2644,7 @@
       "citation": "IETF. RFC 7636, *Proof Key for Code Exchange by OAuth Public Clients (PKCE)*, 2015.",
       "kind": "standard",
       "label": "RFC 7636",
+      "reviewed": "2027-01-01",
       "title": "Proof Key for Code Exchange by OAuth Public Clients (PKCE)",
       "year": 2015
     },
@@ -2632,6 +2652,7 @@
       "citation": "IETF. RFC 8252, *OAuth 2.0 for Native Apps*, 2017.",
       "kind": "standard",
       "label": "RFC 8252",
+      "reviewed": "2026-12-29",
       "title": "OAuth 2.0 for Native Apps",
       "year": 2017
     },
@@ -2639,6 +2660,7 @@
       "citation": "IETF. RFC 8594, *The Sunset HTTP Header Field*, 2019.",
       "kind": "standard",
       "label": "RFC 8594",
+      "reviewed": "2026-12-28",
       "title": "The Sunset HTTP Header Field",
       "year": 2019
     },
@@ -2646,6 +2668,7 @@
       "citation": "IETF. RFC 8628, *OAuth 2.0 Device Authorization Grant*, 2019.",
       "kind": "standard",
       "label": "RFC 8628",
+      "reviewed": "2026-12-29",
       "title": "OAuth 2.0 Device Authorization Grant",
       "year": 2019
     },
@@ -2661,6 +2684,7 @@
       "citation": "Fielding, R., Nottingham, M. and Reschke, J. (eds.). *RFC 9110: HTTP Semantics*. IETF, June 2022.",
       "kind": "standard",
       "label": "RFC 9110",
+      "reviewed": "2026-12-31",
       "title": "RFC 9110: HTTP Semantics",
       "url": "https://www.rfc-editor.org/rfc/rfc9110",
       "year": 2022
@@ -2669,6 +2693,7 @@
       "citation": "Fielding, R., Nottingham, M. and Reschke, J. (eds.). *RFC 9111: HTTP Caching*. IETF, June 2022.",
       "kind": "standard",
       "label": "RFC 9111",
+      "reviewed": "2027-01-01",
       "title": "RFC 9111: HTTP Caching",
       "url": "https://www.rfc-editor.org/rfc/rfc9111",
       "year": 2022
@@ -2680,6 +2705,7 @@
       "citation": "Foudil, E. and Shafranovich, Y. *A File Format to Aid in Security Vulnerability Disclosure*. RFC 9116, IETF, 2022.",
       "kind": "standard",
       "label": "RFC 9116",
+      "reviewed": "2027-01-01",
       "title": "A File Format to Aid in Security Vulnerability Disclosure",
       "year": 2022
     },
@@ -2698,6 +2724,7 @@
       "citation": "IETF. RFC 9457, *Problem Details for HTTP APIs*, 2023.",
       "kind": "standard",
       "label": "RFC 9457",
+      "reviewed": "2027-01-01",
       "title": "Problem Details for HTTP APIs",
       "year": 2023
     },
@@ -2713,6 +2740,7 @@
       "citation": "IETF. RFC 9745, *The Deprecation HTTP Response Header Field*, 2025.",
       "kind": "standard",
       "label": "RFC 9745",
+      "reviewed": "2026-12-28",
       "title": "The Deprecation HTTP Response Header Field",
       "year": 2025
     },
@@ -2812,6 +2840,7 @@
       "citation": "OpenSSF. *Supply-chain Levels for Software Artifacts (SLSA) Specification*, version 1.2. 2025.",
       "kind": "framework",
       "label": "SLSA",
+      "reviewed": "2027-01-01",
       "title": "Supply-chain Levels for Software Artifacts (SLSA) Specification",
       "url": "https://slsa.dev/spec/v1.2/",
       "year": 2025
@@ -2887,6 +2916,7 @@
       "citation": "W3C. *Web Content Accessibility Guidelines (WCAG) 2.2*. 2023.",
       "kind": "guideline",
       "label": "WCAG 2.2",
+      "reviewed": "2027-01-01",
       "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
       "url": "https://www.w3.org/TR/WCAG22/",
       "year": 2023
@@ -3061,6 +3091,7 @@
       },
       "definition": "Architecture decision record",
       "full_name": "Architecture decision record",
+      "reviewed": "2027-01-01",
       "term": "ADR"
     },
     "adr-lifecycle": {
@@ -3266,6 +3297,7 @@
       },
       "definition": "Application programming interface",
       "full_name": "Application programming interface",
+      "reviewed": "2027-01-01",
       "term": "API"
     },
     "api-contract": {
@@ -3657,6 +3689,7 @@
       },
       "definition": "Application Security Verification Standard",
       "full_name": "Application Security Verification Standard",
+      "reviewed": "2027-01-01",
       "term": "ASVS"
     },
     "asyncapi": {
@@ -4224,6 +4257,7 @@
       },
       "definition": "Continuous integration",
       "full_name": "Continuous integration",
+      "reviewed": "2027-01-01",
       "term": "CI"
     },
     "ciam": {
@@ -4446,6 +4480,7 @@
         "SA": "The services that manage tenants, such as onboarding, configuration, tier changes and offboarding, as distinct from those serving tenant workloads."
       },
       "definition": "The management functions of a platform that create, change and monitor resources, as distinct from the resources that run workloads.",
+      "reviewed": "2027-01-01",
       "source": "book:ECS:7.4.3",
       "term": "Control plane"
     },
@@ -4584,6 +4619,7 @@
         "ssvc"
       ],
       "note": "Rates technical severity, not risk in the organization's context.",
+      "reviewed": "2027-01-01",
       "source": "book:SSD:20.2.1",
       "term": "CVSS"
     },
@@ -4640,6 +4676,7 @@
         "SA": "The versioned agreement between a data owner and its consumers covering schema, meaning, quality, freshness, permitted use and compatibility."
       },
       "definition": "An agreement between a data producer and its consumers on meaning, quality, freshness and changes.",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:17.2.2",
       "term": "Data contract"
     },
@@ -4879,6 +4916,7 @@
         "SA": "The allocation of who may decide a class of architecture question, who must be consulted and who is accountable for the outcome."
       },
       "definition": "The written split of who proposes, decides and is consulted for each kind of decision.",
+      "reviewed": "2027-01-01",
       "source": "book:ECS:15.5.5",
       "term": "Decision rights"
     },
@@ -4971,6 +5009,7 @@
         "SA": "Generating diagrams from text or from a model instead of drawing them by hand."
       },
       "definition": "Diagrams described in text files that tools render, kept in version control.",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:22.2.1",
       "term": "Diagrams as code"
     },
@@ -5041,6 +5080,7 @@
         "SA": "Digital Operational Resilience Act (EU Regulation 2022/2554): ICT risk and resilience obligations for financial entities."
       },
       "definition": "DevOps Research and Assessment; also the Digital Operational Resilience Act of the European Union",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:3.1.5",
       "term": "DORA"
     },
@@ -5074,6 +5114,7 @@
         "freshness",
         "context-degradation"
       ],
+      "reviewed": "2027-01-01",
       "source": "book:AIG:13.1.4",
       "term": "Drift"
     },
@@ -5172,6 +5213,7 @@
         "kev"
       ],
       "note": "A probability of exploitation in the next 30 days, not a severity.",
+      "reviewed": "2027-01-01",
       "source": "book:SSD:20.2.2",
       "term": "EPSS"
     },
@@ -5190,6 +5232,7 @@
       "not_confused_with": [
         "service-level"
       ],
+      "reviewed": "2027-01-01",
       "source": "book:CNA:15.5.5",
       "term": "Error budget"
     },
@@ -5503,6 +5546,7 @@
       },
       "definition": "A run-time switch that enables or disables functionality for all or selected users.",
       "note": "Also a security control, since a flag can switch off a vulnerable feature in minutes.",
+      "reviewed": "2027-01-01",
       "source": "book:SSD:19.2.4",
       "term": "Feature flag"
     },
@@ -5529,6 +5573,7 @@
         "SA": "The practice that links cloud consumption to accountable teams and business value through cost allocation, optimization and forecasting."
       },
       "definition": "The practice of making technology cost visible, assigning it and steering it together with those who cause it.",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:4.5",
       "term": "FinOps"
     },
@@ -5601,6 +5646,7 @@
       },
       "definition": "General Data Protection Regulation",
       "full_name": "General Data Protection Regulation",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:11.3",
       "term": "GDPR"
     },
@@ -5636,6 +5682,7 @@
         "SSD": "A deployment model in which an in-cluster agent applies the desired state from a version-controlled repository."
       },
       "definition": "An operating model in which systems are declared in Git and software agents continuously reconcile them to match.",
+      "reviewed": "2027-01-01",
       "source": "book:INE:9.1.1",
       "term": "GitOps"
     },
@@ -5648,6 +5695,7 @@
         "SSD": "See paved road."
       },
       "definition": "A supported, complete route from idea to operation in which the standards are already fulfilled.",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:20.3.1",
       "term": "Golden path"
     },
@@ -5793,6 +5841,7 @@
         "SA": "The allocation of decision authority: which decisions may be automated, which need review, who is accountable and how a person can contest an outcome."
       },
       "definition": "Supervision by a person who can recognize an error and act, under five conditions.",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:14.4",
       "term": "Human oversight"
     },
@@ -6138,6 +6187,7 @@
       },
       "definition": "JavaScript Object Notation",
       "full_name": "JavaScript Object Notation",
+      "reviewed": "2027-01-01",
       "term": "JSON"
     },
     "kev": {
@@ -6152,6 +6202,7 @@
         "epss"
       ],
       "note": "Evidence that exploitation has happened, which outweighs any score.",
+      "reviewed": "2027-01-01",
       "source": "book:SSD:20.2.2",
       "term": "KEV"
     },
@@ -6215,6 +6266,7 @@
       "not_confused_with": [
         "tail-latency"
       ],
+      "reviewed": "2027-01-01",
       "source": "book:CNA:2.3.2",
       "term": "Latency budget"
     },
@@ -6274,6 +6326,7 @@
         "SA": "A component that distributes traffic among healthy instances, at the connection or the request level."
       },
       "definition": "A component that receives traffic on one address and distributes it across several backend instances.",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:12.1.1",
       "term": "Load balancer"
     },
@@ -6485,6 +6538,7 @@
       },
       "definition": "Machine learning",
       "full_name": "Machine learning",
+      "reviewed": "2027-01-01",
       "term": "ML"
     },
     "mlops-acronym": {
@@ -6496,6 +6550,7 @@
       },
       "definition": "Machine learning operations",
       "full_name": "Machine learning operations",
+      "reviewed": "2027-01-01",
       "term": "MLOps"
     },
     "model-capability": {
@@ -6519,6 +6574,7 @@
         "SA": "Model Context Protocol: an open protocol connecting AI host applications to servers that expose tools, resources and prompts."
       },
       "definition": "An open protocol that connects AI applications with tools and data sources.",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:19.4.2",
       "term": "Model Context Protocol (MCP)"
     },
@@ -6712,6 +6768,7 @@
       },
       "definition": "National Institute of Standards and Technology, United States",
       "full_name": "National Institute of Standards and Technology",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:13.2.1",
       "term": "NIST"
     },
@@ -6892,6 +6949,7 @@
       },
       "definition": "Open Worldwide Application Security Project",
       "full_name": "Open Worldwide Application Security Project",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:19.4.5",
       "term": "OWASP"
     },
@@ -7097,6 +7155,7 @@
         "SA": "The degree to which a solution can move between providers or platforms without redesign."
       },
       "definition": "The ability to move a use to another model with reasonable effort and known quality.",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:16.4.2",
       "term": "Portability"
     },
@@ -7242,6 +7301,7 @@
         "SW": "Releasing a change gradually to growing audiences, with automated checks and rollback."
       },
       "definition": "Releasing a change to a small share of users or capacity first and widening it as checks pass.",
+      "reviewed": "2027-01-01",
       "source": "book:INE:9.3.4",
       "term": "Progressive delivery"
     },
@@ -8633,6 +8693,7 @@
         "SA": "A model that separates control owners in delivery, oversight functions and independent internal audit."
       },
       "definition": "The distinction between managing risk, supporting and challenging it, and assuring independently.",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:9.3.1",
       "term": "Three lines model"
     },
@@ -8671,6 +8732,7 @@
       },
       "definition": "The Open Group Architecture Framework",
       "full_name": "The Open Group Architecture Framework",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:15.1.1",
       "term": "TOGAF"
     },
@@ -8953,6 +9015,7 @@
       },
       "definition": "Web Content Accessibility Guidelines",
       "full_name": "Web Content Accessibility Guidelines",
+      "reviewed": "2027-01-01",
       "term": "WCAG"
     },
     "webhook": {
@@ -8984,6 +9047,7 @@
         "SA": "Cloud providers publish well-architected frameworks that structure workload reviews around pillars such as security, reliability, performance, cost, operations and sustainability."
       },
       "definition": "A provider's structured guide of design principles, questions and practices for building good cloud solutions, organized in pillars.",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:4.2.1",
       "term": "Well-architected framework"
     },
