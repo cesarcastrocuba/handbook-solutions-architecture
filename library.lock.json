@@ -1,5 +1,5 @@
 {
-  "commit": "00090a766bb0231f934056df4324eeeb1c9dde28",
+  "commit": "ab7f23822aa7c31a468f4a3bca86b235f97f5118",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "amazon-aurora": {
@@ -452,6 +452,7 @@
       "category": "integration-platforms",
       "licence": "commercial service",
       "name": "Boomi",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://boomi.com/"
     },
@@ -504,6 +505,7 @@
       "category": "developer-portals",
       "licence": "proprietary service",
       "name": "Cortex",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.cortex.io/"
     },
@@ -542,6 +544,7 @@
       "category": "observability",
       "licence": "proprietary service",
       "name": "Datadog",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.datadoghq.com/"
     },
@@ -581,6 +584,7 @@
       "category": "observability",
       "licence": "proprietary service",
       "name": "Dynatrace",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.dynatrace.com/"
     },
@@ -863,6 +867,7 @@
       "category": "observability",
       "licence": "proprietary service",
       "name": "Honeycomb",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.honeycomb.io/"
     },
@@ -895,6 +900,7 @@
       "category": "lightweight-kubernetes-for-the-edge",
       "licence": "Apache-2.0",
       "name": "K3s",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://k3s.io/"
     },
@@ -910,6 +916,7 @@
       "category": "application-platforms",
       "licence": "Apache-2.0",
       "name": "Kratix",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.kratix.io/"
     },
@@ -995,6 +1002,7 @@
       "category": "integration-platforms",
       "licence": "commercial",
       "name": "MuleSoft Anypoint Platform",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.mulesoft.com/platform/enterprise-integration"
     },
@@ -1017,6 +1025,7 @@
       "category": "observability",
       "licence": "proprietary service",
       "name": "New Relic",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://newrelic.com/"
     },
@@ -1090,6 +1099,7 @@
       "category": "developer-portals",
       "licence": "proprietary service",
       "name": "Port",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.port.io/"
     },
@@ -1152,6 +1162,7 @@
       "category": "kubernetes-fleet",
       "licence": "Apache-2.0; commercial support",
       "name": "Rancher",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.rancher.com/"
     },
@@ -1159,6 +1170,7 @@
       "category": "kubernetes-fleet",
       "licence": "proprietary",
       "name": "Red Hat Advanced Cluster Management",
+      "reviewed": "2026-12-24",
       "status": "active",
       "url": "https://www.redhat.com/en/technologies/management/advanced-cluster-management"
     },
@@ -1166,6 +1178,7 @@
       "category": "kubernetes-distribution",
       "licence": "commercial subscription",
       "name": "Red Hat OpenShift",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.redhat.com/technologies/cloud-computing/openshift"
     },
@@ -1176,6 +1189,7 @@
       "category": "kubernetes-distribution",
       "licence": "Apache-2.0",
       "name": "RKE2",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://docs.rke2.io/"
     },
@@ -1183,6 +1197,7 @@
       "category": "developer-portals",
       "licence": "proprietary service",
       "name": "Roadie",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://roadie.io/"
     },
@@ -1190,6 +1205,7 @@
       "category": "integration-platforms",
       "licence": "proprietary service",
       "name": "SAP Integration Suite",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.sap.com/products/technology-platform/integration-suite.html"
     },
@@ -1245,6 +1261,7 @@
       "category": "container-platforms",
       "licence": "proprietary",
       "name": "SUSE Rancher Prime",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.suse.com/products/rancher/"
     },
@@ -1302,6 +1319,7 @@
       "category": "integration-platforms",
       "licence": "commercial service",
       "name": "Workato",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.workato.com/"
     },
@@ -1309,6 +1327,7 @@
       "category": "visual-flow-platforms",
       "licence": "commercial service",
       "name": "Zapier",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://zapier.com/"
     }
