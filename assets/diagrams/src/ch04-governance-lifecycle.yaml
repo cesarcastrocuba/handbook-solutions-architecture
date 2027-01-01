@@ -1,0 +1,12 @@
+type: steps
+title: Governance decision lifecycle
+alt: Seven stages of a governance decision, concern raised, options evaluated, authority established, decision recorded, controls implemented, evidence collected and outcomes monitored, followed by a reassessment trigger that sends an accepted decision back when scale, regulation, vendor capability or incident history change.
+items:
+  - {label: Concern raised}
+  - {label: Options evaluated}
+  - {label: Authority established}
+  - {label: Decision recorded, highlight: true}
+  - {label: Controls implemented}
+  - {label: Evidence collected}
+  - {label: Outcomes monitored}
+  - {label: Reassessment trigger, text: "changed scale, regulation, vendor or incident history; back to the decision"}

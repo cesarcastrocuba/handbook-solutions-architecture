@@ -1,6 +1,6 @@
 digraph G { 
  
-  rankdir=LR;
+  rankdir=TB;
  cand [label="Candidate statement\nfrom stakeholder,\nlaw or platform"];
  q1 [label="Imposed and\nmandatory?", shape=diamond, style="filled"];
  q2 [label="Confirmed?", shape=diamond, style="filled"];
