@@ -786,8 +786,8 @@ Infrastructure is defined as code, replication lag is monitored against the RPO,
 - Amazon Web Services. *AWS Well-Architected Framework*. Consulted December 2026. With the
   Microsoft, Google Cloud and Oracle well-architected frameworks: pillars, review questions, lenses
   and perspectives.
-- ISO 22301:2019. *Security and Resilience — Business Continuity Management Systems — Requirements*.
-  Business continuity management systems.
+- ISO 22301:2019. *Security and Resilience — Business Continuity Management Systems — Requirements*,
+  with Amendment 1:2024 (climate action changes). Business continuity management systems.
 - IETF. RFC 7239, *Forwarded HTTP Extension*, 2014. Conveying client information through proxies.
 - Amazon Web Services. *Reducing the Scope of Impact with Cell-Based Architecture*. AWS
   Well-Architected whitepaper, 2023. Cell design, routing and deployment, labeled as an example.

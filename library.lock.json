@@ -1,5 +1,5 @@
 {
-  "commit": "9468ad211aaad7e2451ce6bd080dac7d683b9a6b",
+  "commit": "c559c6c0650e3314fd97f66ce1edd0bf01c5715b",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "amazon-aurora": {
@@ -266,6 +266,7 @@
       "category": "web-application-firewalls",
       "licence": "proprietary service",
       "name": "AWS WAF",
+      "reviewed": "2026-12-03",
       "status": "active",
       "url": "https://aws.amazon.com/waf/"
     },
@@ -461,6 +462,7 @@
       "category": "microvm",
       "licence": "Apache-2.0 or BSD-3-Clause",
       "name": "Cloud Hypervisor",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.cloudhypervisor.org/"
     },
@@ -482,6 +484,7 @@
       "category": "container-runtimes",
       "licence": "Apache-2.0",
       "name": "containerd",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://containerd.io/"
     },
@@ -538,6 +541,7 @@
       "category": "container-runtime",
       "licence": "Apache-2.0 (Moby engine); Docker Desktop under its own terms",
       "name": "Docker",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.docker.com/"
     },
@@ -573,6 +577,7 @@
       "category": "microvm",
       "licence": "Apache-2.0",
       "name": "Firecracker",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://firecracker-microvm.github.io/"
     },
@@ -660,6 +665,7 @@
       "category": "web-application-firewalls",
       "licence": "proprietary service",
       "name": "Google Cloud Armor",
+      "reviewed": "2026-10-17",
       "status": "active",
       "url": "https://cloud.google.com/security/products/armor"
     },
@@ -816,6 +822,7 @@
       "category": "secrets",
       "licence": "BUSL-1.1; enterprise editions are commercial",
       "name": "HashiCorp Vault",
+      "reviewed": "2026-12-23",
       "status": "active",
       "url": "https://developer.hashicorp.com/vault"
     },
@@ -868,6 +875,7 @@
       "category": "sandboxed-runtime",
       "licence": "Apache-2.0",
       "name": "Kata Containers",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://katacontainers.io/"
     },
@@ -955,6 +963,7 @@
       "category": "web-application-firewalls",
       "licence": "Apache-2.0",
       "name": "ModSecurity",
+      "reviewed": "2026-10-29",
       "status": "active",
       "url": "https://github.com/owasp-modsecurity/ModSecurity"
     },
@@ -990,6 +999,7 @@
       "category": "secrets",
       "licence": "MPL-2.0",
       "name": "OpenBao",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://openbao.org/"
     },
@@ -1039,6 +1049,7 @@
       "category": "container-runtime",
       "licence": "Apache-2.0",
       "name": "Podman",
+      "reviewed": "2026-10-27",
       "status": "active",
       "url": "https://github.com/containers/podman"
     },
@@ -1451,6 +1462,7 @@
       "citation": "Center for Internet Security. *CIS Benchmarks*. Consulted December 2026.",
       "kind": "guideline",
       "label": "CIS Benchmarks",
+      "reviewed": "2026-12-31",
       "title": "CIS Benchmarks",
       "url": "https://www.cisecurity.org/cis-benchmarks",
       "year": 2026
@@ -1490,6 +1502,7 @@
       ],
       "citation": "Cloud Security Alliance. *Cloud Controls Matrix (CCM)* and *Consensus Assessments Initiative Questionnaire (CAIQ)*.",
       "kind": "web",
+      "reviewed": "2026-12-31",
       "title": "Cloud Controls Matrix (CCM)"
     },
     "cloudevents-cloudevents-specification": {
@@ -1560,6 +1573,7 @@
     "dama-international-2017-dama-dmbok-data": {
       "citation": "DAMA International. *DAMA-DMBOK: Data Management Body of Knowledge*. Technics Publications, 2nd edition, 2017.",
       "kind": "web",
+      "reviewed": "2027-01-01",
       "title": "DAMA-DMBOK: Data Management Body of Knowledge",
       "year": 2017
     },
@@ -1611,12 +1625,14 @@
       "citation": "European Telecommunications Standards Institute. *ETSI EN 303 645: Cyber Security for Consumer Internet of Things — Baseline Requirements*. ETSI, current version.",
       "kind": "standard",
       "label": "ETSI EN 303 645",
+      "reviewed": "2027-01-01",
       "title": "ETSI EN 303 645: Cyber Security for Consumer Internet of Things — Baseline Requirements"
     },
     "etsi-en-304-223": {
       "citation": "ETSI EN 304 223 V2.1.1. *Securing Artificial Intelligence (SAI); Baseline Cyber Security Requirements for AI Models and Systems*. 2025.",
       "kind": "standard",
       "label": "ETSI EN 304 223",
+      "reviewed": "2027-01-01",
       "title": "Securing Artificial Intelligence (SAI); Baseline Cyber Security Requirements for AI Models and Systems",
       "url": "https://www.etsi.org/deliver/etsi_en/304200_304299/304223/02.01.01_60/en_304223v020101p.pdf",
       "year": 2025
@@ -1649,6 +1665,7 @@
       "citation": "Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union (NIS2).",
       "kind": "law",
       "label": "Directive (EU) 2022/2555",
+      "reviewed": "2026-12-31",
       "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
       "year": 2022
     },
@@ -1659,6 +1676,7 @@
       "citation": "Regulation (EU) 2016/679 (General Data Protection Regulation). 2016.",
       "kind": "law",
       "label": "Regulation (EU) 2016/679",
+      "reviewed": "2026-12-31",
       "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
       "year": 2016
     },
@@ -1670,6 +1688,7 @@
       "citation": "Regulation (EU) 2022/2554 on digital operational resilience for the financial sector (DORA).",
       "kind": "law",
       "label": "Regulation (EU) 2022/2554",
+      "reviewed": "2026-10-19",
       "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
       "year": 2022
     },
@@ -1682,6 +1701,7 @@
       "citation": "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).",
       "kind": "law",
       "label": "AI Act",
+      "reviewed": "2027-01-01",
       "status": "current",
       "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
       "year": 2026
@@ -1747,6 +1767,7 @@
     "fournier-2024-platform-engineering-technical": {
       "citation": "Fournier, C. and Nowland, I. *Platform Engineering: A Guide for Technical, Product, and People Leaders*. O'Reilly Media, 2024.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Platform Engineering: A Guide for Technical, Product, and People Leaders",
       "year": 2024
     },
@@ -1852,6 +1873,7 @@
     "hohpe-2020-software-architect-elevator": {
       "citation": "Hohpe, G. *The Software Architect Elevator*. O'Reilly Media, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "The Software Architect Elevator",
       "year": 2020
     },
@@ -1870,6 +1892,7 @@
     "huyen-2025-ai-engineering-building": {
       "citation": "Huyen, C. *AI Engineering: Building Applications with Foundation Models*. O'Reilly Media, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "AI Engineering: Building Applications with Foundation Models",
       "year": 2025
     },
@@ -1913,10 +1936,11 @@
       "aliases": [
         "ISO 22301"
       ],
-      "citation": "ISO 22301:2019. *Security and Resilience — Business Continuity Management Systems — Requirements*.",
+      "citation": "ISO 22301:2019. *Security and Resilience — Business Continuity Management Systems — Requirements*, with Amendment 1:2024 (climate action changes).",
       "edition": "2019",
       "kind": "standard",
       "label": "ISO 22301:2019",
+      "reviewed": "2027-01-01",
       "title": "Security and Resilience — Business Continuity Management Systems — Requirements",
       "url": "https://www.iso.org/standard/22301",
       "year": 2019
@@ -1928,6 +1952,9 @@
       "title": "Codes for the representation of currencies"
     },
     "iso-iec-20000-1": {
+      "aliases": [
+        "ISO/IEC 20000-1"
+      ],
       "citation": "ISO/IEC 20000-1:2018. *Information Technology — Service Management — Part 1: Service Management System Requirements*.",
       "kind": "standard",
       "label": "ISO/IEC 20000-1:2018",
@@ -1965,15 +1992,20 @@
       "edition": "2022",
       "kind": "standard",
       "label": "ISO/IEC 27001:2022",
+      "reviewed": "2027-01-01",
       "title": "Information Security, Cybersecurity and Privacy Protection — Information Security Management Systems — Requirements",
       "url": "https://www.iso.org/standard/27001",
       "year": 2022
     },
     "iso-iec-27002": {
+      "aliases": [
+        "ISO/IEC 27002"
+      ],
       "citation": "ISO/IEC 27002:2022. *Information Security, Cybersecurity and Privacy Protection — Information Security Controls*.",
       "edition": "2022",
       "kind": "standard",
       "label": "ISO/IEC 27002:2022",
+      "reviewed": "2027-01-01",
       "title": "Information Security, Cybersecurity and Privacy Protection — Information Security Controls",
       "url": "https://www.iso.org/standard/75652.html",
       "year": 2022
@@ -1986,6 +2018,7 @@
       "edition": "2023",
       "kind": "standard",
       "label": "ISO/IEC 42001:2023",
+      "reviewed": "2026-12-31",
       "title": "Information Technology — Artificial Intelligence — Management System",
       "url": "https://www.iso.org/standard/42001",
       "year": 2023
@@ -1998,6 +2031,7 @@
       "edition": "2025",
       "kind": "standard",
       "label": "ISO/IEC 42005:2025",
+      "reviewed": "2026-12-31",
       "title": "Information Technology — Artificial Intelligence — AI System Impact Assessment",
       "url": "https://www.iso.org/standard/42005",
       "year": 2025
@@ -2219,6 +2253,7 @@
       "citation": "Kief Morris. *Infrastructure as Code: Designing and Delivering Dynamic Systems for the Cloud Age*, 3rd edition. O'Reilly Media, 2025.",
       "kind": "book",
       "label": "Kief Morris",
+      "reviewed": "2027-01-01",
       "title": "Infrastructure as Code: Designing and Delivering Dynamic Systems for the Cloud Age",
       "url": "https://www.thoughtworks.com/insights/books/infrastructure-as-code-3rd-ed",
       "year": 2025
@@ -2270,6 +2305,7 @@
       "citation": "National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*. NIST AI 100-1, 2023.",
       "kind": "framework",
       "label": "NIST AI RMF",
+      "reviewed": "2026-12-31",
       "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
       "url": "https://www.nist.gov/itl/ai-risk-management-framework",
       "year": 2023
@@ -2281,6 +2317,7 @@
       "citation": "National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile*. NIST AI 600-1, 2024.",
       "kind": "framework",
       "label": "NIST AI 600-1",
+      "reviewed": "2027-01-01",
       "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
       "year": 2024
     },
@@ -2303,6 +2340,7 @@
       "citation": "National Institute of Standards and Technology. *The NIST Cybersecurity Framework (CSF) 2.0*. NIST CSWP 29, 2024.",
       "kind": "framework",
       "label": "NIST Cybersecurity Framework 2.0",
+      "reviewed": "2026-12-31",
       "title": "The NIST Cybersecurity Framework (CSF) 2.0",
       "year": 2024
     },
@@ -2320,6 +2358,7 @@
       "citation": "Rose, S., Borchert, O., Mitchell, S. and Connelly, S. *Zero Trust Architecture*. NIST Special Publication 800-207. National Institute of Standards and Technology, 2020.",
       "kind": "standard",
       "label": "NIST SP 800-207",
+      "reviewed": "2027-01-01",
       "title": "Zero Trust Architecture",
       "url": "https://doi.org/10.6028/NIST.SP.800-207",
       "year": 2020
@@ -2332,6 +2371,7 @@
       "citation": "Joint Task Force. *Security and Privacy Controls for Information Systems and Organizations*. NIST Special Publication 800-53 Revision 5, 2020.",
       "kind": "guideline",
       "label": "NIST SP 800-53",
+      "reviewed": "2026-12-31",
       "title": "Security and Privacy Controls for Information Systems and Organizations",
       "year": 2020
     },
@@ -2344,6 +2384,7 @@
       "citation": "National Institute of Standards and Technology. *Digital Identity Guidelines*. NIST Special Publication 800-63-4, 2025.",
       "kind": "guideline",
       "label": "NIST SP 800-63-4",
+      "reviewed": "2026-12-31",
       "title": "Digital Identity Guidelines",
       "year": 2025
     },
@@ -2354,6 +2395,7 @@
       "citation": "National Institute of Standards and Technology. *Guidelines for Media Sanitization*. NIST Special Publication 800-88 Revision 2, 2025.",
       "kind": "guideline",
       "label": "NIST SP 800-88",
+      "reviewed": "2026-12-31",
       "title": "Guidelines for Media Sanitization",
       "year": 2025
     },
@@ -2376,6 +2418,7 @@
       "citation": "OWASP GenAI Security Project. *OWASP Top 10 for Agentic Applications for 2026*. 2025.",
       "kind": "guideline",
       "label": "OWASP Top 10 for Agentic Applications",
+      "reviewed": "2027-01-01",
       "title": "OWASP Top 10 for Agentic Applications for 2026",
       "year": 2025
     },
@@ -2386,6 +2429,7 @@
       "citation": "OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications 2026*. 2026.",
       "kind": "guideline",
       "label": "OWASP Top 10 for LLM Applications",
+      "reviewed": "2027-01-01",
       "title": "OWASP Top 10 for LLM Applications 2026",
       "year": 2026
     },
@@ -2426,9 +2470,10 @@
         "OpenID Connect",
         "OIDC"
       ],
-      "citation": "OpenID Foundation. *OpenID Connect Core 1.0*.",
+      "citation": "Sakimura, N., Bradley, J., Jones, M., de Medeiros, B. and Mortimore, C. *OpenID Connect Core 1.0 incorporating errata set 2*. OpenID Foundation, Final, 15 December 2023.",
       "kind": "standard",
       "label": "OpenID Connect Core 1.0",
+      "reviewed": "2027-01-01",
       "title": "OpenID Connect Core 1.0"
     },
     "opentelemetry-project": {
@@ -2447,6 +2492,7 @@
       "citation": "OWASP. *Application Security Verification Standard*, version 5.0. 2025.",
       "kind": "standard",
       "label": "Application Security Verification Standard",
+      "reviewed": "2027-01-01",
       "title": "Application Security Verification Standard",
       "year": 2025
     },
@@ -2457,6 +2503,7 @@
       "citation": "OWASP Foundation. *OWASP API Security Top 10 2023*. OWASP, 2023.",
       "kind": "guideline",
       "label": "OWASP API Security Top 10",
+      "reviewed": "2027-01-01",
       "title": "OWASP API Security Top 10 2023",
       "year": 2023
     },
@@ -2482,6 +2529,7 @@
       "citation": "OWASP Foundation. *OWASP Top 10:2025*. OWASP, 2025.",
       "kind": "guideline",
       "label": "OWASP Top 10:2025",
+      "reviewed": "2027-01-01",
       "title": "OWASP Top 10:2025",
       "year": 2025
     },
@@ -2508,6 +2556,7 @@
       "citation": "PCI Security Standards Council. *Payment Card Industry Data Security Standard: Requirements and Testing Procedures, Version 4.0.1*. PCI SSC, 2024.",
       "kind": "standard",
       "label": "PCI DSS",
+      "reviewed": "2027-01-01",
       "title": "Payment Card Industry Data Security Standard: Requirements and Testing Procedures, Version 4.0.1",
       "year": 2024
     },
@@ -2531,6 +2580,7 @@
     "ray-2024-policy-as-code": {
       "citation": "Ray, J. *Policy as Code: Improving Cloud Native Security*. O'Reilly, 2024.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Policy as Code: Improving Cloud Native Security",
       "year": 2024
     },
@@ -2603,6 +2653,7 @@
       "citation": "Campbell, B., Bradley, J., Sakimura, N. and Lodderstedt, T. *OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens*. IETF RFC 8705, 2020.",
       "kind": "standard",
       "label": "RFC 8705",
+      "reviewed": "2027-01-01",
       "title": "OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens",
       "year": 2020
     },
@@ -2639,6 +2690,7 @@
       "citation": "Fett, D., Campbell, B., Bradley, J., Lodderstedt, T., Jones, M. and Waite, D. *OAuth 2.0 Demonstrating Proof of Possession (DPoP)*. IETF RFC 9449, 2023.",
       "kind": "standard",
       "label": "RFC 9449",
+      "reviewed": "2026-12-30",
       "title": "OAuth 2.0 Demonstrating Proof of Possession (DPoP)",
       "year": 2023
     },
@@ -2653,6 +2705,7 @@
       "citation": "Lodderstedt, T., Bradley, J., Labunets, A. and Fett, D. *Best Current Practice for OAuth 2.0 Security*. IETF RFC 9700, 2025.",
       "kind": "standard",
       "label": "RFC 9700",
+      "reviewed": "2027-01-01",
       "title": "Best Current Practice for OAuth 2.0 Security",
       "year": 2025
     },
@@ -2678,6 +2731,8 @@
     "richer-2017-oauth-2-action": {
       "citation": "Richer, J. and Sanso, A. *OAuth 2 in Action*. Manning, 2017.",
       "kind": "book",
+      "review_every": 3,
+      "reviewed": "2027-01-01",
       "title": "OAuth 2 in Action",
       "year": 2017
     },
@@ -2728,12 +2783,15 @@
     "shostack-2014-threat-modeling-designing": {
       "citation": "Shostack, A. *Threat Modeling: Designing for Security*. Wiley, 2014.",
       "kind": "book",
+      "review_every": 2,
+      "reviewed": "2027-01-01",
       "title": "Threat Modeling: Designing for Security",
       "year": 2014
     },
     "siriwardena-2023-openid-connect-action": {
       "citation": "Siriwardena, P. *OpenID Connect in Action*. Manning, 2023.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "OpenID Connect in Action",
       "year": 2023
     },
@@ -2746,6 +2804,7 @@
     "skelton-2025-team-topologies-organizing": {
       "citation": "Skelton, M. and Pais, M. *Team Topologies: Organizing Business and Technology Teams for Fast Flow*, 2nd ed. IT Revolution, 2025.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "Team Topologies: Organizing Business and Technology Teams for Fast Flow",
       "year": 2025
     },
@@ -4453,6 +4512,7 @@
       },
       "definition": "Making data unreadable by destroying the keys that encrypt it, used for deletion in streams and backups.",
       "note": "Deletes by destroying keys, which reaches copies in streams and backups that cannot be edited.",
+      "reviewed": "2027-01-01",
       "source": "book:SEC:16.4.2",
       "term": "Crypto-shredding"
     },
@@ -4995,6 +5055,7 @@
       },
       "definition": "Data protection impact assessment",
       "full_name": "Data protection impact assessment",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:13.4.1",
       "term": "DPIA"
     },
@@ -5454,6 +5515,7 @@
         "SEC": "Trust between identity providers and applications so that users authenticate once and present assertions or tokens elsewhere."
       },
       "definition": "Signing in to a service with the enterprise identity, without separate user accounts in that service.",
+      "reviewed": "2027-01-01",
       "source": "book:ECS:16.3.1",
       "term": "Federation"
     },
@@ -6125,6 +6187,7 @@
         "SEC": "The pre-configured cloud foundation of accounts, networks, identity, logging and guardrails into which workloads are deployed."
       },
       "definition": "A pre-configured cloud environment with the structure, identity, network, logging, security and policies that workloads need.",
+      "reviewed": "2027-01-01",
       "source": "book:ECS:16.1.1",
       "term": "Landing zone"
     },
@@ -6993,6 +7056,7 @@
         "SSD": "Expressing rules as code that engines evaluate automatically, with tests and versioning."
       },
       "definition": "Guardrails written as versioned code, tested and deployed through pipelines.",
+      "reviewed": "2027-01-01",
       "source": "book:ECS:16.4.4",
       "term": "Policy as code"
     },
@@ -7230,6 +7294,7 @@
         "differential-privacy"
       ],
       "note": "Pseudonymized data is still personal data under the GDPR.",
+      "reviewed": "2027-01-01",
       "source": "book:SEC:14.4.3",
       "term": "Pseudonymization"
     },
@@ -7756,7 +7821,8 @@
       },
       "definition": "Software bill of materials: an inventory of the components in a software product.",
       "note": "Requested from suppliers so that a new vulnerability can be traced to the products that contain it.",
-      "source": "book:SEC:19.1.5",
+      "reviewed": "2027-01-01",
+      "source": "book:SEC:18.4.1",
       "term": "SBOM"
     },
     "sca": {
@@ -8014,6 +8080,7 @@
         "SEC": "An infrastructure layer that handles service-to-service traffic, typically with mutual TLS and authorization."
       },
       "definition": "An infrastructure layer that handles service-to-service communication: identity, encryption, routing, retries and telemetry.",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:14.2.1",
       "term": "Service mesh"
     },
@@ -8027,6 +8094,7 @@
         "SEC": "The division of security responsibilities between a cloud or SaaS provider and its customer."
       },
       "definition": "The division of tasks between a cloud provider and its customer for each service, from facilities and platform to data, identity and configuration.",
+      "reviewed": "2027-01-01",
       "source": "book:CNA:3.3.1",
       "term": "Shared responsibility model"
     },
@@ -8278,6 +8346,7 @@
         "SEC": "The ISO/IEC 27001 document that lists the Annex A controls, whether they apply and why."
       },
       "definition": "The document that lists the chosen controls of a management system and justifies each inclusion and exclusion.",
+      "reviewed": "2027-01-01",
       "source": "book:AIG:10.3.2",
       "term": "Statement of applicability"
     },
@@ -8961,6 +9030,7 @@
         "SSD": "An identity bound to a running workload, used to call APIs and cloud services without stored keys."
       },
       "definition": "An identity given to an application or automation so that it can authenticate to services without stored secrets.",
+      "reviewed": "2027-01-01",
       "source": "book:ECS:16.3.4",
       "term": "Workload identity"
     },
