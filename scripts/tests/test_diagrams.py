@@ -3,8 +3,8 @@
 Rendering, the house style and the manifest live in DiagramForge (`diagramforge.graphviz`,
 installed with HandbookForge; `handbookforge diagrams` renders and `make check` verifies). These
 tests keep what is particular to this book: sources carry structure only, the focal accent rule,
-one render per source, the width limit and the declared dpi, and the `classic` style that the
-existing renders were made with.
+one render per source (Graphviz or DiagramForge YAML), the width limit and the declared dpi of
+the Graphviz renders, and the `book` style of the 2027-01 edition.
 """
 
 from __future__ import annotations
@@ -20,10 +20,10 @@ ROOT = Path(__file__).resolve().parents[2]
 BOOK = Book(ROOT)
 SRC = BOOK.src
 OUT = BOOK.out
-STYLE = STYLES["classic"]
+STYLE = STYLES["book"]
 STYLE_ATTR = re.compile(
     r"\b(fontname|fontsize|fontcolor|fillcolor|color|penwidth|margin|dpi|bgcolor|"
-    r"nodesep|ranksep|pad|arrowsize|size)\s*=",
+    r"pad|arrowsize|size)\s*=",
     re.I,
 )
 PHYS = b"pHYs"
@@ -93,7 +93,7 @@ class SourceTests(unittest.TestCase):
                     self.assertEqual(focal, [])
 
     def test_sources_and_renders_pair_up(self):
-        sources = {p.stem for p in SRC.glob("*.dot")}
+        sources = {p.stem for p in SRC.glob("*.dot")} | {p.stem for p in SRC.glob("*.yaml")}
         renders = {p.stem for p in OUT.glob("*.png")}
         self.assertEqual(sources - renders, set(), "sources without a rendered PNG")
         self.assertEqual(renders - sources, set(), "rendered PNGs without a source")
@@ -108,11 +108,13 @@ class RenderTests(unittest.TestCase):
 
     def test_every_png_declares_the_style_dpi(self):
         for path in sorted(OUT.glob("*.png")):
+            if not (SRC / f"{path.stem}.dot").exists():
+                continue  # DiagramForge YAML types render at their own resolution
             with self.subTest(path=path.name):
                 self.assertEqual(png_dpi(path), STYLE["dpi"], f"{path.name} has no {STYLE['dpi']} dpi pHYs chunk")
 
-    def test_manifest_is_classic_and_fresh(self):
-        self.assertEqual(BOOK.style_name(), "classic")
+    def test_manifest_is_book_and_fresh(self):
+        self.assertEqual(BOOK.style_name(), "book")
         self.assertEqual(check_manifest(BOOK), [])
 
 

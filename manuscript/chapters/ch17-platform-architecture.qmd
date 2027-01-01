@@ -655,6 +655,8 @@ Figure 17.11 shows a typical split. The organization builds the golden-path temp
 
 ![Figure 17.11 — A typical sourcing split across platform planes](../../assets/diagrams/rendered/platform-sourcing.png){#fig-17-11 width="100%" fig-alt="Three sourcing columns. Built in-house, for what only the organization can supply: golden-path templates, the policy set, and portal and orchestration integration. Composed from open source: the developer portal and catalog and the policy engine. Bought or used as provider services: the pipeline service, managed runtime and databases, and identity and secrets."}
 
+The market examples below show products for each kind of platform component; they illustrate the sourcing split, not a recommendation.
+
 | Kind | Examples | What it provides |
 | :--- | :--- | :--- |
 | Developer portal and catalog | [Backstage]{product=backstage} (open source), [Cortex]{product=cortex-idp}, [Port]{product=port-idp}, [Roadie]{product=roadie}, [Spotify Portal for Backstage]{product=spotify-portal-for-backstage} | Service catalog, templates, documentation and scorecards |
