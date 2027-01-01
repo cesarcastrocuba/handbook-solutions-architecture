@@ -1,0 +1,9 @@
+type: bands
+title: From interface agreement to evidence
+alt: Five layers of an integration contract, from the interface control document through the machine-readable specification, semantic definitions and compatibility rules to evidence from contract tests. In the checkout, adding an optional delivery_window field is additive; renaming order_id is breaking under the ICD and needs a new major version.
+items:
+  - {label: Interface control document, text: "owners, guarantees, deadlines, retries, versions, reconciliation"}
+  - {label: Machine-readable specification, text: "OpenAPI or AsyncAPI: operations, schemas, status codes, security"}
+  - {label: Semantic definition, text: "meaning, units, time basis, state transitions, idempotency scope"}
+  - {label: Compatibility and versioning, text: "checkout: new optional delivery_window is additive; renaming order_id is breaking", highlight: true}
+  - {label: Evidence, text: "contract tests, historical messages, fault injection"}

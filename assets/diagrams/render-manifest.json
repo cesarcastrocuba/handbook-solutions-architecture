@@ -16,9 +16,9 @@
       "styled_source_sha256": "9db7cc21857756ec9e2c35ed954ed8c2e3abd083a1b77c68cfd7ef34e346b227"
     },
     "ch01-functional-requirements": {
-      "png_sha256": "28a8c756c94159caf1f758bd126e57d7196a118bc9008c83b8e034ab49dfedf7",
-      "source_sha256": "82d622ad24c43f4de08d974e778ae6ca67d7333618d3984fba8053a3f5f1d400",
-      "styled_source_sha256": "7b07470bf55411fa484fa2cf613008528193cfba9f2a1c1eefa86295cd1bef7d"
+      "png_sha256": "de738ce30d7fe7379acf470a1c6f77e542ac79b70da47b7ac259dc0904026a15",
+      "source_sha256": "91552bc5788a9e17e447e1663ce9b228a8e9f5fc52d8bc7dc5fb82576f13f8cb",
+      "styled_source_sha256": "00d171adc567a9c164c2ceb5c13a9cf0288edb512d205137d78a639b11d28b43"
     },
     "ch01-quality-attributes": {
       "png_sha256": "f92d7881bbb813b827cefc1764ba8f574181bb60eff7881fa9a2f18fcf4c30be",
@@ -91,9 +91,9 @@
       "styled_source_sha256": "1dddd4052f90645292f4c35ba75633e096d5226be0d777771285a89fa7409c61"
     },
     "ch02-privacy-lifecycle": {
-      "png_sha256": "8da2eb9ddb6f4d3cbfccdc83edef8fdc853337d715a81516950fbe4c7af50dd5",
-      "source_sha256": "93297831e2765d73f390741452ad2d7b9a85418bddb22ed62eeeec53f56cc420",
-      "styled_source_sha256": "caa46aa71e027c282344268008ef06f0fc8c508586a48c7ce188eaafd25fde5f"
+      "png_sha256": "14c42d412acface30cb92b6be01912048dfab1eab90e8258bf2861ffa2bc4bea",
+      "source_sha256": "581e4389d8a2b64328258110314e3cfc600c10592d2e476cad9f77b6fe1a2e86",
+      "styled_source_sha256": "e89fc334c4653b6847128e0c92316bc190ca59e2de48e4b02d20671363fd8fb0"
     },
     "ch02-provider-replacement": {
       "png_sha256": "4d1ed175065fca8aa20318d3337ce0745ef355a8c51e9f6d426cb3048ba1a809",
@@ -206,9 +206,9 @@
       "styled_source_sha256": "8771093cc488c86169c8cf10bd3894037a51f544fa164acc73ed6aabb43336d8"
     },
     "ch06-contract-stack": {
-      "png_sha256": "732b01de491b668dcc2c83d9751ac9d201d8b966fc7b524245e8c4b47c32664a",
-      "source_sha256": "4530a8d3ca33cb9cd5d9167fdc7835269c5254279f3b4eba71b83ace10f64de7",
-      "styled_source_sha256": "c29410f5b5d5694aaa1c4823ad2edea881933ccd13f59be498d55f00725b83a1"
+      "png_sha256": "3f741f1824657e5857b04b347f63f81bff36b89a75373b6d4b8bdf31d5d942cd",
+      "source_sha256": "3aa1519640029b614f3b205d40dc1153d2f9d2654623e8d1540f8242ae949e4d",
+      "styled_source_sha256": "6e4ba30b6d930cef636d5b916bb0fe668bcd0347b96c59ec44bb3b1ebdd4a670"
     },
     "ch06-integration-health": {
       "png_sha256": "bd13e841bce9f8bbd8909ec0bde10a97c3c0f55dd8c6abda1673d37fcff86536",
