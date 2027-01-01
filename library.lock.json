@@ -1,5 +1,5 @@
 {
-  "commit": "ce6f74277d4543e4849ea9064edcfb830cf1f301",
+  "commit": "00090a766bb0231f934056df4324eeeb1c9dde28",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "amazon-aurora": {
@@ -48,6 +48,7 @@
       "category": "kubernetes-fleet",
       "licence": "proprietary",
       "name": "Amazon EKS Anywhere",
+      "reviewed": "2026-11-15",
       "status": "active",
       "url": "https://aws.amazon.com/eks/eks-anywhere/"
     },
@@ -211,6 +212,7 @@
       "category": "application-platforms",
       "licence": "proprietary service",
       "name": "AWS App Runner",
+      "reviewed": "2026-12-01",
       "status": "active",
       "url": "https://aws.amazon.com/apprunner/"
     },
@@ -242,13 +244,6 @@
       "name": "AWS Glue",
       "status": "active",
       "url": "https://aws.amazon.com/glue/"
-    },
-    "aws-infrastructure-composer": {
-      "category": "infrastructure-code",
-      "licence": "proprietary service",
-      "name": "AWS Infrastructure Composer",
-      "status": "active",
-      "url": "https://aws.amazon.com/infrastructure-composer/"
     },
     "aws-kms": {
       "aliases": [
@@ -570,6 +565,7 @@
       "category": "container-orchestration",
       "licence": "Apache-2.0",
       "name": "Docker Swarm",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://docs.docker.com/engine/swarm/"
     },
@@ -2261,7 +2257,7 @@
       "kind": "documentation"
     },
     "market-infrastructure-code-sa": {
-      "citation": "Infrastructure diagrams and infrastructure as code, from their documentation: AWS CDK, AWS CloudFormation, AWS Infrastructure Composer, Bicep and its Visualizer and MCP server (Microsoft), Cloudcraft (Datadog), Lucid Cloud Accelerator and diagram to code, OpenTofu, Pulumi and Pulumi Neo, Terraform and the Terraform MCP server (HashiCorp), TerraVision.",
+      "citation": "Infrastructure diagrams and infrastructure as code, from their documentation: AWS CDK, AWS CloudFormation, Bicep and its Visualizer and MCP server (Microsoft), Cloudcraft (Datadog), Lucid Cloud Accelerator and diagram to code, OpenTofu, Pulumi and Pulumi Neo, Terraform and the Terraform MCP server (HashiCorp), TerraVision.",
       "kind": "documentation"
     },
     "market-open-source-sa": {

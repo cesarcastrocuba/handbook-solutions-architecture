@@ -60,7 +60,7 @@ machine as a fifth model between container and virtual machine:
 | Virtual machine | [Amazon EC2]{product=amazon-ec2}, [Azure Virtual Machines]{product=azure-virtual-machines}, [Google Compute Engine]{product=google-compute-engine}; [Hyper-V]{product=hyper-v}, [KVM]{product=kvm}, [Proxmox VE]{product=proxmox-ve}, [VMware vSphere]{product=vmware-vsphere} on premises | Full operating system per workload |
 | Container runtime and build | [containerd]{product=containerd}, [CRI-O]{product=cri-o}, [Docker]{product=docker}, [Podman]{product=podman} | Runs images; orchestration in 12.3.2 |
 | Micro-virtual machine | [Cloud Hypervisor]{product=cloud-hypervisor}, [Firecracker]{product=firecracker}, [Kata Containers]{product=kata-containers} | Own kernel per workload, start in under a second; used under many functions and sandboxes |
-| Managed application platform | [AWS App Runner]{product=aws-app-runner}, [Azure App Service]{product=azure-app-service} and [Container Apps]{product=azure-container-apps}, [Google Cloud Run]{product=google-cloud-run}, [Heroku]{product=heroku} | Code or image in, scaling handled |
+| Managed application platform | [AWS App Runner]{product=aws-app-runner} (closed to new customers since April 2026), [Azure App Service]{product=azure-app-service} and [Container Apps]{product=azure-container-apps}, [Google Cloud Run]{product=google-cloud-run}, [Heroku]{product=heroku} | Code or image in, scaling handled |
 | Function | [AWS Lambda]{product=aws-lambda}, [Azure Functions]{product=azure-functions}, [Cloudflare Workers]{product=cloudflare-workers}, [Google Cloud Run functions]{product=google-cloud-run-functions} | Event-driven, short work |
 
 : Market examples of products for each execution model (December 2026)
@@ -476,7 +476,7 @@ that generate it:
 | Declarative, for many providers | [OpenTofu]{product=opentofu}, [Terraform]{product=terraform} | One language and many providers; Terraform under the Business Source License, OpenTofu its open-source fork under the Linux Foundation |
 | Declarative, for one cloud | [AWS CloudFormation]{product=aws-cloudformation}, [Bicep]{product=bicep} (Azure) | Native to the cloud; no separate state to protect |
 | General programming languages | [AWS CDK]{product=aws-cdk}, [Pulumi]{product=pulumi} | Loops, types and tests of an ordinary language; generate or drive the declarative layer |
-| Generators from diagrams or with AI | [AWS Infrastructure Composer]{product=aws-infrastructure-composer}, [Bicep MCP server]{product=bicep-mcp-server}, [Lucid diagram to code]{product=lucid-cloud-accelerator}, [Pulumi Neo]{product=pulumi-neo}, [Terraform MCP server]{product=terraform-mcp-server}, [TerraVision]{product=terravision} | Code drawn on a canvas, written by an agent with the provider's schemas, or proposed as a pull request |
+| Generators from diagrams or with AI | [Bicep MCP server]{product=bicep-mcp-server}, [Lucid diagram to code]{product=lucid-cloud-accelerator}, [Pulumi Neo]{product=pulumi-neo}, [Terraform MCP server]{product=terraform-mcp-server}, [TerraVision]{product=terravision} | Code drawn on a canvas, written by an agent with the provider's schemas, or proposed as a pull request |
 
 : Market examples of infrastructure as code tools (December 2026)
 
