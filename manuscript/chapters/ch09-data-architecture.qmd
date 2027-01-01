@@ -395,7 +395,7 @@ Distributed data trade-offs at solution level become transaction boundaries and 
 
 **Purpose.** Naming the fallacies gives each one a design obligation, so that a review can ask for the timeout, the latency budget, the payload limit or the encryption decision instead of hoping the team remembered it. They are the cheapest checklist available before a design leaves the whiteboard.
 
-**What it includes.** Each fallacy corresponds to a design obligation, summarized in Table 9.9: timeouts and retries, latency budgets, payload limits, encryption and authentication, service discovery, operational ownership, cost models and interoperable formats. Apply them per hop, not per system: a chain of five services inherits every fallacy five times.
+**What it includes.** Each fallacy corresponds to a design obligation, summarized in Table 9.10: timeouts and retries, latency budgets, payload limits, encryption and authentication, service discovery, operational ownership, cost models and interoperable formats. Apply them per hop, not per system: a chain of five services inherits every fallacy five times.
 
 | Fallacy | Design obligation | Evidence |
 | :--- | :--- | :--- |
@@ -430,7 +430,7 @@ Distributed data trade-offs at solution level become transaction boundaries and 
 
 **Purpose.** The model tells application code what it must handle — stale reads, reordering, missing writes — and therefore which user-visible behavior is possible. Choosing it explicitly prevents both unnecessary coordination and silent correctness bugs.
 
-**What it includes.** The common models and their typical uses are summarized in Table 9.10. Weaker models give better availability and latency but push complexity to the application, which must tolerate stale or reordered data. State the model each consumer can rely on, together with the expected staleness.
+**What it includes.** The common models and their typical uses are summarized in Table 9.11. Weaker models give better availability and latency but push complexity to the application, which must tolerate stale or reordered data. State the model each consumer can rely on, together with the expected staleness.
 
 | Model | Guarantee | Typical use |
 | :--- | :--- | :--- |
@@ -450,7 +450,7 @@ Distributed data trade-offs at solution level become transaction boundaries and 
 
 **Purpose.** Isolation is where correctness is decided for the invariants that live in one store. Choosing it explicitly — and testing it under concurrency — is what separates a constraint from a hope.
 
-**What it includes.** The levels and the anomalies they permit are summarized in Table 9.11. Defaults differ by product — PostgreSQL, Oracle and SQL Server default to read committed; MySQL InnoDB defaults to repeatable read — and the same name can mean different guarantees, so verify the behavior of the actual database.
+**What it includes.** The levels and the anomalies they permit are summarized in Table 9.12. Defaults differ by product — PostgreSQL, Oracle and SQL Server default to read committed; MySQL InnoDB defaults to repeatable read — and the same name can mean different guarantees, so verify the behavior of the actual database.
 
 | Isolation level | Prevents | Still allows |
 | :--- | :--- | :--- |
@@ -472,7 +472,7 @@ Distributed data trade-offs at solution level become transaction boundaries and 
 
 **Purpose.** These two mechanisms decide what a failure costs and how the system grows. Replication sets the achievable recovery point; partitioning sets the ceiling on single-node transactions and the shape of every future query.
 
-**What it includes.** Replication modes and their consequences are summarized in Table 9.12. Synchronous replication avoids data loss on failover at the cost of write latency; asynchronous replication is faster but loses the unreplicated tail, which defines the achievable RPO (1.2.10).
+**What it includes.** Replication modes and their consequences are summarized in Table 9.13. Synchronous replication avoids data loss on failover at the cost of write latency; asynchronous replication is faster but loses the unreplicated tail, which defines the achievable RPO (1.2.10).
 
 | Mode | How writes are handled | Main consequence |
 | :--- | :--- | :--- |

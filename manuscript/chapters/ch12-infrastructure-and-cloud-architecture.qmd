@@ -211,7 +211,7 @@ The zoning is only half the design; the other half is the decisions it encodes. 
 
 **Purpose.** The names overlap and one product often fills several roles. Deciding by responsibility places each control once and avoids stacked layers that repeat the same work.
 
-**What it includes.** Table 12.5 compares the components. A layer 4 balancer distributes TCP connections or UDP flows, according to the transports it supports, without interpreting application messages; an HTTP-aware layer 7 balancer can route by host or path, and so also acts as a reverse proxy. A reverse proxy terminates client connections and can route, compress, cache and hide the servers behind it. An API gateway adds consumer identity, quotas, plans, versions and transformations. Business decisions and object-level authorization stay in the services (13.5.6). An ingress controller, in Kubernetes or a platform with an equivalent ingress API, turns declared routes into configuration for the proxy, load balancer or API gateway that forwards the traffic. A service mesh governs east-west traffic (12.3.3), and a BFF is application code for one client (11.6.2). Keep a layer only if it has a distinct responsibility, since each hop adds latency, a failure domain and configuration. Timeouts should shorten at each inner hop, and only one layer should retry (11.4.2). State where TLS terminates and whether traffic is re-encrypted (13.4.2). Accept client-address headers such as `Forwarded` only from known proxies. Confirm that each hop supports long-lived connections where needed (10.1.9).
+**What it includes.** Table 12.6 compares the components. A layer 4 balancer distributes TCP connections or UDP flows, according to the transports it supports, without interpreting application messages; an HTTP-aware layer 7 balancer can route by host or path, and so also acts as a reverse proxy. A reverse proxy terminates client connections and can route, compress, cache and hide the servers behind it. An API gateway adds consumer identity, quotas, plans, versions and transformations. Business decisions and object-level authorization stay in the services (13.5.6). An ingress controller, in Kubernetes or a platform with an equivalent ingress API, turns declared routes into configuration for the proxy, load balancer or API gateway that forwards the traffic. A service mesh governs east-west traffic (12.3.3), and a BFF is application code for one client (11.6.2). Keep a layer only if it has a distinct responsibility, since each hop adds latency, a failure domain and configuration. Timeouts should shorten at each inner hop, and only one layer should retry (11.4.2). State where TLS terminates and whether traffic is re-encrypted (13.4.2). Accept client-address headers such as `Forwarded` only from known proxies. Confirm that each hop supports long-lived connections where needed (10.1.9).
 
 | Role | Main responsibility | Typical controls | Should not own | Choose when |
 | :--- | :--- | :--- | :--- | :--- |
@@ -260,7 +260,7 @@ The solution chooses the runtime platform. Each system then packages itself to r
 
 **Purpose.** Section 12.1.2 compares the execution models. Once a candidate is chosen, its limits and its isolation boundary decide whether the workload really fits, and they are what most often invalidates a choice late in delivery.
 
-**What it includes.** Figure 12.4 gives a selection path based on the criteria of Section 12.1.2, and Table 12.6 lists the limits to validate before committing. Treat each limit as a design input and find out whether it is fixed or can be raised. Standardize on a small number of models so that security baselines, observability and deployment paths stay shared. Workflows that need durable waits belong in an orchestrator and not in a long-running function (10.6.4). Containers on a shared kernel isolate less than virtual machines do, so add sandboxed runtimes or dedicated nodes where workloads are mutually untrusted, as in multi-tenant code execution (11.7).
+**What it includes.** Figure 12.4 gives a selection path based on the criteria of Section 12.1.2, and Table 12.7 lists the limits to validate before committing. Treat each limit as a design input and find out whether it is fixed or can be raised. Standardize on a small number of models so that security baselines, observability and deployment paths stay shared. Workflows that need durable waits belong in an orchestrator and not in a long-running function (10.6.4). Containers on a shared kernel isolate less than virtual machines do, so add sandboxed runtimes or dedicated nodes where workloads are mutually untrusted, as in multi-tenant code execution (11.7).
 
 | Limit | Typical failure | How to validate |
 | :--- | :--- | :--- |
@@ -359,7 +359,7 @@ Recovery objectives for a solution should derive from the importance of the busi
 
 **Purpose.** Availability design is about fault domains, not instance counts. Identifying which failures the architecture survives — and which it does not — is what makes an availability claim testable.
 
-**What it includes.** Availability zones and regions are fault domains; redundancy is effective only when every dependency and the failover path are also redundant. Build a fault-domain matrix covering compute, databases, queues, identity, DNS, secrets and third-party services (Table 12.7). A multi-zone front end does not remove a single-zone database or a shared control-plane dependency.
+**What it includes.** Availability zones and regions are fault domains; redundancy is effective only when every dependency and the failover path are also redundant. Build a fault-domain matrix covering compute, databases, queues, identity, DNS, secrets and third-party services (Table 12.9). A multi-zone front end does not remove a single-zone database or a shared control-plane dependency.
 
 | Layer | Failure domain it survives | Remaining single point of failure | Evidence |
 | :--- | :--- | :--- | :--- |
@@ -382,7 +382,7 @@ Cell-based architecture carries fault isolation into the workload itself. Each c
 
 **Purpose.** Recovery design converts business tolerance into a topology: how much data may be lost, how long the business can wait and what it costs to shorten either. It also protects against the failure that redundancy cannot: corruption and deletion.
 
-**What it includes.** Backup, replication and failover serve different needs. Replication reduces RPO but also replicates corruption and accidental deletion; only isolated, ideally immutable, backups protect against those. Define recovery tiers per business capability, with restore order, key recovery and external dependencies. Table 12.8 compares the strategies and Figure 12.5 shows the trade-off between recovery time and cost.
+**What it includes.** Backup, replication and failover serve different needs. Replication reduces RPO but also replicates corruption and accidental deletion; only isolated, ideally immutable, backups protect against those. Define recovery tiers per business capability, with restore order, key recovery and external dependencies. Table 12.10 compares the strategies and Figure 12.5 shows the trade-off between recovery time and cost.
 
 | Strategy | Typical RTO / RPO | Cost and complexity | Notes |
 | :--- | :--- | :--- | :--- |
@@ -407,7 +407,7 @@ The ranges are indicative only; measured exercise results are the evidence. Back
 
 **Purpose.** The two plans answer different questions and have different owners, and separating them prevents the common failure of a technology recovery plan that restores systems the business cannot operate without its people and suppliers.
 
-**What it includes.** Disaster recovery is one part of business continuity (Table 12.9).
+**What it includes.** Disaster recovery is one part of business continuity (Table 12.11).
 
 |  | Business Continuity Plan (BCP) | Disaster Recovery Plan (DRP) |
 | :--- | :--- | :--- |
@@ -453,7 +453,7 @@ A solution's cloud costs are allocated, reported and optimized within an enterpr
 
 **Purpose.** IaC makes an environment reproducible, reviewable and revertible. It turns infrastructure change into a reviewed change with a diff, which is the only practical way to keep several environments consistent.
 
-**What it includes.** Use reusable modules, plan/apply separation, protected state, policy-as-code gates, drift detection, secret separation and environment promotion (Table 12.10, Figure 12.6). Manual changes after deployment cause drift and unreproducible environments.
+**What it includes.** Use reusable modules, plan/apply separation, protected state, policy-as-code gates, drift detection, secret separation and environment promotion (Table 12.12, Figure 12.6). Manual changes after deployment cause drift and unreproducible environments.
 
 | Control | What it prevents | Evidence |
 | :--- | :--- | :--- |
@@ -500,7 +500,7 @@ the reviewed code, not the drawing, is what gets deployed.
 
 **Purpose.** Cost is a quality attribute with the same shape as latency: it is decided by architecture, measured per unit of business value and degraded by unowned variation. Designing it makes trade-offs explicit instead of arriving as a monthly surprise.
 
-**What it includes.** Cost architecture covers consumption models, reservations, storage tiers, data transfer, licensing and operational labor (Table 12.11). Tag resources for allocation, set budgets and track unit economics such as cost per processed order (see 18.2). Low unit prices can conceal high egress or operational cost, and reservations save money only if utilization stays high.
+**What it includes.** Cost architecture covers consumption models, reservations, storage tiers, data transfer, licensing and operational labor (Table 12.14). Tag resources for allocation, set budgets and track unit economics such as cost per processed order (see 18.2). Low unit prices can conceal high egress or operational cost, and reservations save money only if utilization stays high.
 
 | Driver | Why it grows | Lever |
 | :--- | :--- | :--- |
@@ -540,7 +540,7 @@ Some workloads must run close to where data is produced because of latency, band
 
 **Purpose.** Placement responds to constraints a central design cannot meet, and it should be justified by those constraints because every additional location increases the operational surface.
 
-**What it includes.** Table 12.12 compares the tiers. Identify the driving constraint for each function: control-loop latency, the cost of moving raw data, continued operation during disconnection, or a requirement to keep data on site (13.9.5). Split responsibilities so that the edge handles local decisions and buffering, and the central platform handles fleet management, cross-site analysis and model training. State what the site can do while disconnected, how long it can stay disconnected, and how conflicting changes are reconciled when connectivity returns (11.6.4). Design for constrained and heterogeneous hardware, unattended sites and physical access by others. Treat each location as a fault domain (12.4.1). Deploy to sites with staged rollouts, and manage software and models from a central control plane with a declared state, as in 12.3.4.
+**What it includes.** Table 12.15 compares the tiers. Identify the driving constraint for each function: control-loop latency, the cost of moving raw data, continued operation during disconnection, or a requirement to keep data on site (13.9.5). Split responsibilities so that the edge handles local decisions and buffering, and the central platform handles fleet management, cross-site analysis and model training. State what the site can do while disconnected, how long it can stay disconnected, and how conflicting changes are reconciled when connectivity returns (11.6.4). Design for constrained and heterogeneous hardware, unattended sites and physical access by others. Treat each location as a fault domain (12.4.1). Deploy to sites with staged rollouts, and manage software and models from a central control plane with a declared state, as in 12.3.4.
 
 | Tier | Typical processing | Choose when | Limits |
 | :--- | :--- | :--- | :--- |
@@ -603,7 +603,7 @@ A well-architected framework is a provider's structured set of design principles
 
 **Purpose.** Knowing the pillars prevents two errors: treating one provider's grouping as universal, and running several overlapping reviews of the same workload.
 
-**What it includes.** Table 12.13 summarizes the frameworks and their pillars.
+**What it includes.** Table 12.16 summarizes the frameworks and their pillars.
 
 | Provider | Framework | Pillars |
 | :--- | :--- | :--- |
@@ -626,7 +626,7 @@ Each framework is extended for specific workloads or industries: AWS publishes *
 
 **Purpose.** It lets a team answer a framework question by pointing at a design decision and its evidence, instead of producing a narrative that satisfies the questionnaire.
 
-**What it includes.** Table 12.14 maps each pillar theme to the owning sections.
+**What it includes.** Table 12.17 maps each pillar theme to the owning sections.
 
 | Pillar theme | Where it is covered in this handbook |
 | :--- | :--- |

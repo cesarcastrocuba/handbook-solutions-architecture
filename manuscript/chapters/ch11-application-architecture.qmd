@@ -461,7 +461,7 @@ The solutions architect decides which client channels a solution supports and ho
 
 **Purpose.** The strategy sets first-content time, search visibility, offline behavior, infrastructure cost and how quickly a defect can be withdrawn. Choosing it per experience prevents one decision from being applied to a marketing page, an authenticated dashboard and a field application that have little in common.
 
-**What it includes.** Table 11.12 compares the main approaches. Decide against named scenarios: first-content time on the slowest supported device and network, whether content must be indexable, whether the user keeps working offline and how fast a release must reach every user. Web approaches can be mixed per route, so a public catalog can be pre-rendered while checkout runs as an interactive application.
+**What it includes.** Table 11.13 compares the main approaches. Decide against named scenarios: first-content time on the slowest supported device and network, whether content must be indexable, whether the user keeps working offline and how fast a release must reach every user. Web approaches can be mixed per route, so a public catalog can be pre-rendered while checkout runs as an interactive application.
 
 | Approach | Fits when | Main cost |
 | :--- | :--- | :--- |
@@ -555,7 +555,7 @@ Multi-tenancy serves several customer organizations from one solution while keep
 
 **Purpose.** The model is the largest single determinant of isolation strength, unit cost, operational effort and onboarding speed, and it is expensive to change after tenant data exists. Making it explicit per layer avoids an all-or-nothing debate.
 
-**What it includes.** Table 11.13 compares the models. Decide per layer, because compute, storage, messaging and encryption keys can differ: a solution can pool stateless compute and give regulated tenants separate databases. Commercial tiers can map to models, as long as the tier is a designed path and not a one-off deployment. Deployment stamps (12.4.1), independent copies of the whole stack that each host a group of tenants, limit the blast radius of a pool and provide a unit of regional placement and scale.
+**What it includes.** Table 11.14 compares the models. Decide per layer, because compute, storage, messaging and encryption keys can differ: a solution can pool stateless compute and give regulated tenants separate databases. Commercial tiers can map to models, as long as the tier is a designed path and not a one-off deployment. Deployment stamps (12.4.1), independent copies of the whole stack that each host a group of tenants, limit the blast radius of a pool and provide a unit of regional placement and scale.
 
 | Model | Isolation | Cost and operations | Fits when |
 | :--- | :--- | :--- | :--- |
