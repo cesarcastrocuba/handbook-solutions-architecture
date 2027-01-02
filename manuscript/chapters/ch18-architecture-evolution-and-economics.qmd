@@ -116,7 +116,7 @@ How should a legacy capability be modernized?
 
 ## 18.2 Architecture Economics and Sourcing
 
-Economic reasoning turns architecture options into comparable propositions: what the organization pays over the life of the solution, what risk it carries, what it can reverse, and what each unit of delivered value costs. Other chapters apply the same reasoning to their own cost drivers: infrastructure cost and capacity (12.5.2), platform economics and chargeback (17.10) and the cost of AI capabilities (19.7).
+Economic reasoning turns architecture options into comparable propositions: what the organization pays over the life of the solution, what risk it carries, what it can reverse, and what each unit of delivered value costs. Other chapters apply the same reasoning to their own cost drivers: infrastructure cost and capacity (12.5.2), platform economics and chargeback (17.10) and the cost of AI capabilities (19.7). Figure 18.2 summarizes the sourcing economics: options, total cost, exit and unit cost.
 
 ![Figure 18.2 — Sourcing economics: options, total cost, exit and unit cost](../../assets/diagrams/rendered/ch13-economics.png){#fig-18-2 width="100%" fig-alt="A capability with a sourcing decision has three options — build, buy or SaaS, and managed service — each with one-time, recurring, risk and exit costs. They are compared by multi-year TCO and benefit per cost and recorded in an ADR with assumptions and a review trigger, an exit plan with a protected portability boundary, and unit cost at normalized demand. Operating evidence can change the ranking."}
 

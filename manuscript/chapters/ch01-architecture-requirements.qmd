@@ -21,7 +21,7 @@ Architecture quality is bounded by the quality of its requirements. A requiremen
 
 Functional requirements describe the business behavior and information flows the solution must support. Capture capabilities, interactions, business rules, data processing and integration obligations separately, so that each can be traced to an accountable owner and an observable acceptance test.
 
-Separating them is not bookkeeping. A capability survives a replatforming, a use case survives a channel change, a rule survives both, and an integration contract usually outlives the systems that first implemented it. Each category also has its own review question, its own change rate and its own evidence; Figure 1.1 shows how the categories connect into a single acceptance chain.
+Separating them is not bookkeeping. A capability survives a replatforming, a use case survives a channel change, a rule survives both, and an integration contract usually outlives the systems that first implemented it. Each category also has its own review question, its own change rate and its own evidence; Figure 1.1 traces one use case, placing an order, through the five categories, each statement with its own owner and acceptance test.
 
 ![Figure 1.1 — Functional requirement categories and their acceptance evidence](../../assets/diagrams/rendered/ch01-functional-requirements.png){#fig-1-1 width="100%" fig-alt="A chain of five requirement categories: business capability, use case, business rule, data processing and integration contract. Each step leads to the next, and the chain ends in an acceptance test per requirement with an owner."}
 
@@ -102,7 +102,7 @@ Batch and streaming are execution models with different latency and recovery cha
 **Example.** In the reference checkout, “place an order” is one use case traced across all five categories. The capability is *order capture*, and the main path ends with a durable order in state ACCEPTED. The invariant is that one idempotency key creates at most one order. The data flow originates at the Checkout API, replaces card data with a token and lands in the order store with `orderId` as the lineage key. The payment integration states a 900 ms timeout and sends `payment_attempt_id` as the provider idempotency key. On timeout the outcome is UNKNOWN: query status before any new attempt (10.4.4). Each of the five statements has an owner and a test, and none of them describes a screen.
 
 ::: {.callout-warning appearance="simple" icon=false title="Common Pitfall"}
-Writing functional requirements as interface descriptions — “the system shall display an order summary page.” This hides the business rule, the data obligation and the failure path behind a screen layout, so invariants end up enforced in the presentation layer and integration behavior is discovered during construction. Avoid it by restating each requirement in the language of its category: which capability, which use case path, which invariant, which dataset, which contract — and accept it only when it names an owner and a test.
+Writing functional requirements as interface descriptions — “the system shall display an order summary page”. This hides the business rule, the data obligation and the failure path behind a screen layout, so invariants end up enforced in the presentation layer and integration behavior is discovered during construction. Avoid it by restating each requirement in the language of its category: which capability, which use case path, which invariant, which dataset, which contract — and accept it only when it names an owner and a test.
 :::
 
 ::: {.callout-important appearance="simple" icon=false title="Decision & Trade-off"}
@@ -297,9 +297,9 @@ How to resolve competing quality attributes before design commits to one.
 
 A **quality attribute scenario** makes a requirement testable by specifying six parts: source of stimulus, stimulus, environment, affected artifact, response and response measure. The scenario is the unit of review, because it can be traced to a test and to a decision; Figure 1.3 shows how one goal becomes an evidence-backed design choice.
 
-![Figure 1.3 — From business goal to quality scenario, budget and evidence](../../assets/diagrams/rendered/ch01-scenario-budget.png){#fig-1-3 width="100%" fig-alt="A business goal of always-on checkout becomes a quality scenario. Its latency is split into budgets for the edge and identity (200 ms), the checkout API and order store (450 ms) and the payment adapter (900 ms timeout). The budgets lead to a decision to acknowledge the order as ACCEPTED and confirm payment asynchronously, verified by evidence of p99 1.4 s at 500 requests per second with no acknowledged order lost."}
+![Figure 1.3 — From business goal to quality scenario, budget and evidence](../../assets/diagrams/rendered/ch01-scenario-budget.png){#fig-1-3 width="100%" fig-alt="A business goal of always-on checkout becomes a quality scenario. Its latency is split into budgets for the edge and identity (200 ms), the checkout API and order store (450 ms) and the payment adapter (900 ms timeout). The budgets lead to a decision to acknowledge the order as ACCEPTED and confirm payment asynchronously, verified by evidence of p99 acknowledgment within 2 seconds at 500 submissions per second with no acknowledged order lost."}
 
-The table applies the six parts to the reference checkout; the numbers are illustrative and belong to the acceptance test rather than to the diagram.
+The table applies the six parts to the reference checkout. The numbers are illustrative; Figure 1.3 carries them from the goal to the latency budget and the evidence.
 
 | Part | Value |
 | :--- | :--- |
@@ -366,7 +366,7 @@ A quality goal is often stated as an adjective. Decide how to treat it before it
 
 Constraints restrict the set of feasible designs regardless of preference. For each constraint record its source, authority, validity period, design impact and the role able to approve an exception. Distinguish mandatory obligations from assumptions, which must be confirmed, and from preferences, which can be challenged. Figure 1.4 shows the classification that separates them.
 
-![Figure 1.4 — Classifying a statement as a constraint, an assumption or a preference](../../assets/diagrams/rendered/ch01-constraints.png){#fig-1-4 width="100%" fig-alt="Decision tree for a candidate statement. If it is imposed from outside and mandatory, it goes to the constraint register; if it is not yet confirmed, to the assumption log; if it can be challenged, it is a preference. A constraint that blocks the better design follows an exception route with an approver, expiry and residual risk."}
+![Figure 1.4 — Classifying a statement as a constraint, an assumption or a preference](../../assets/diagrams/rendered/ch01-constraints.png){#fig-1-4 width="100%" fig-alt="Decision tree for a candidate statement. If it is imposed from outside and mandatory, it goes to the constraint register; if it states a fact not yet verified, to the assumption log; otherwise it is a preference that can be challenged. A constraint that blocks the better design follows an exception route with an approver, expiry and residual risk."}
 
 The table lists the fields that make a constraint reviewable; a statement that cannot fill them is not yet a constraint.
 

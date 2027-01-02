@@ -655,8 +655,7 @@ Figure 17.11 shows a typical split. The organization builds the golden-path temp
 
 ![Figure 17.11 — A typical sourcing split across platform planes](../../assets/diagrams/rendered/platform-sourcing.png){#fig-17-11 width="100%" fig-alt="Three sourcing columns. Built in-house, for what only the organization can supply: golden-path templates, the policy set, and portal and orchestration integration. Composed from open source: the developer portal and catalog and the policy engine. Bought or used as provider services: the pipeline service, managed runtime and databases, and identity and secrets."}
 
-**Market examples (as of December 2026).** Platforms and portals that an internal platform can be
-composed from:
+The market examples below show products for each kind of platform component; they illustrate the sourcing split, not a recommendation.
 
 | Kind | Examples | What it provides |
 | :--- | :--- | :--- |
@@ -664,6 +663,8 @@ composed from:
 | Commercial container platform | [Red Hat OpenShift]{product=red-hat-openshift}, [SUSE Rancher Prime]{product=suse-rancher-prime}, [VMware Tanzu Platform]{product=vmware-tanzu-platform} | Runtime, security defaults, upgrades and support as one product |
 | Application platform on Kubernetes | [Cloud Foundry Korifi]{product=cloud-foundry-korifi}, [Crossplane]{product=crossplane}, [Kratix]{product=kratix}, [KubeVela]{product=kubevela} | Higher-level abstractions and self-service resources |
 | Provider services | Managed Kubernetes, pipelines, registries and secrets of each cloud | Runtime and building blocks without operating them |
+
+: Market examples of platforms and developer portals (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -709,7 +710,7 @@ How should a platform capability be sourced?
 
 **Purpose.** Naming the anti-patterns lets a review recognize them early, from their symptoms, before the platform has absorbed years of investment in the wrong direction.
 
-**What it includes.** Table 17.13 lists the anti-patterns that recur most often, with the symptom by which a review can recognize each and the section that describes the remedy. Several are described as Common Pitfalls in this chapter; the table gathers them, with others, in one place for a platform review. Appendix I lists every pitfall of the handbook by chapter.
+**What it includes.** Table 17.14 lists the anti-patterns that recur most often, with the symptom by which a review can recognize each and the section that describes the remedy. Several are described as Common Pitfalls in this chapter; the table gathers them, with others, in one place for a platform review. Appendix I lists every pitfall of the handbook by chapter.
 
 | Anti-pattern | Symptom | Remedy |
 | :--- | :--- | :--- |

@@ -314,7 +314,7 @@ Reliable delivery between systems relies on each system publishing and consuming
 
 **Purpose.** It removes the dual-write problem: a database update and a broker publish cannot both be guaranteed by a single commit, so the outbox records the intent to publish inside the transaction and lets a relay publish it afterwards.
 
-**What it includes.** Updating a database and publishing to a broker are two separate writes; a crash between them leaves the systems inconsistent (the dual-write problem). The transactional outbox writes the business change and an outbox row in one local transaction; a relay — by polling or change data capture — publishes the row and records progress.
+**What it includes.** Updating a database and publishing to a broker are two separate writes; a crash between them leaves the systems inconsistent (the dual-write problem). The transactional outbox writes the business change and an outbox row in one local transaction; a relay — by polling or change data capture — publishes the row and records progress. Figure 10.3 shows the transactional outbox with an idempotent consumer.
 
 ![Figure 10.3 — Transactional outbox with idempotent consumer](../../assets/diagrams/rendered/outbox.png){#fig-10-3 width="100%" fig-alt="In the order service, one local transaction writes the order as ACCEPTED and an outbox row. A relay, polling or CDC, reads unpublished rows, sends them to an at-least-once broker and marks them published. The consumer, also in one local transaction, records the event id in an inbox table with a unique key and applies the business effect only once."}
 
@@ -413,7 +413,7 @@ A compensation is a new business action, not a rollback: releasing an inventory 
 
 **Purpose.** Together they close the gap between "the message was delivered" and "the business outcome happened". The dead-letter queue preserves the evidence; reconciliation decides what is true.
 
-**What it includes.** A dead-letter queue isolates repeatedly failing messages for investigation; it is not a terminal business state. Capture the original message, failure reason, attempt history and correlation ID; separate transient failures from permanent schema or business errors; define who may replay and ensure replay goes through deduplication. Reconciliation independently compares orders, the payment ledger and provider records to detect missing or ambiguous outcomes. Track the age of the oldest unresolved item.
+**What it includes.** A dead-letter queue isolates repeatedly failing messages for investigation; it is not a terminal business state. Capture the original message, failure reason, attempt history and correlation ID; separate transient failures from permanent schema or business errors; define who may replay and ensure replay goes through deduplication. Reconciliation independently compares orders, the payment ledger and provider records to detect missing or ambiguous outcomes. Track the age of the oldest unresolved item. Figure 10.4 shows how an unknown payment outcome is resolved.
 
 ![Figure 10.4 — Resolving an unknown payment outcome](../../assets/diagrams/rendered/ch06-unknown-outcome.png){#fig-10-4 width="100%" fig-alt="A payment command is deduplicated and recorded, then the provider is called with an idempotency key. A received outcome is published as authorized or declined. On timeout, UNKNOWN is persisted with no new attempt; a status query within the retry window resolves it, and if it stays unknown, reconciliation with the provider ledger supplies the true outcome."}
 
@@ -526,14 +526,14 @@ Figure 10.6 places the same two systems in each topology, so the difference that
 
 **What it includes.** Evaluate a connector by the operations it covers, its bulk and rate-limit behavior, how it reports partial failure and who maintains it when the far-end API changes. Do not assume delivery semantics; establish the platform's defaults for retry, ordering and duplicates and design idempotency accordingly (10.3.2). Decide where the runtime executes, because a hybrid agent inside the network is also a privileged component at a trust boundary. Establish where payloads are processed and retained, including run history and error logs, since these can create an unplanned copy or transfer of personal data (13.9.5). Require a software lifecycle: flows stored in a reviewable form, separate environments, automated tests and controlled promotion (15.1.4). Model licensing at peak against its actual metric, such as connections, messages, flows or environments (18.2.3). Where non-specialists build flows, bound what they may touch: approved connectors, no restricted data without review, a named owner and a retirement date. Boomi and MuleSoft Anypoint Platform are examples of products in this space.
 
-**Market examples (as of December 2026).** Integration platforms by kind:
-
 | Kind | Examples | Fits |
 | :--- | :--- | :--- |
 | Integration platform as a service | [Boomi]{product=boomi}, [Informatica Intelligent Data Management Cloud]{product=informatica-idmc}, [MuleSoft Anypoint Platform]{product=mulesoft-anypoint-platform}, [SAP Integration Suite]{product=sap-integration-suite}, [Workato]{product=workato} | Many SaaS and packaged applications with maintained connectors |
 | Cloud provider integration services | [AWS Step Functions]{product=aws-step-functions} and [EventBridge]{product=amazon-eventbridge}, [Azure Logic Apps]{product=azure-logic-apps}, [Google Cloud Application Integration]{product=google-cloud-application-integration} | Integration inside one cloud |
 | Low-code automation | [Microsoft Power Automate]{product=microsoft-power-automate}, [n8n]{product=n8n}, [Zapier]{product=zapier} | Departmental automation by a wider group of authors |
 | Open-source integration frameworks | [Apache Camel]{product=apache-camel}, [Spring Integration]{product=spring-integration} | Integration as code, run by the team |
+
+: Market examples of integration platforms (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -562,7 +562,7 @@ evaluation criteria above apply to all of them; the kind decides who builds and 
 
 **Purpose.** The objective is to obtain the data or behavior without importing the legacy system's model, batch calendar or failure behavior into everything that touches it. The technique also sets how much of the legacy system's internals the solution becomes coupled to, which shapes every later modernization step (18.1).
 
-**What it includes.** Table 10.8 lists the candidate techniques. First eliminate any that cannot meet the interface's direction, latency, volume and semantics, the capacity of the legacy runtime and any partner contract; then compare the remainder on coupling, supportability and cost. A supported API may be the wrong path for a large nightly extract, and a supported batch interface is not wrong merely because an API exists. Direct database access and screen automation remain fallbacks, used only when no supported path meets the requirements. Place an anti-corruption layer between the legacy model and the new one, so that translation has one owner (18.1.2). Plan for constraints these systems commonly impose: batch windows and cut-off times, and limited transaction capacity that can carry a real cost per call. Character encodings and numeric formats may need explicit conversion, and some interfaces are undocumented or have behavior that only the code records.
+**What it includes.** Table 10.9 lists the candidate techniques. First eliminate any that cannot meet the interface's direction, latency, volume and semantics, the capacity of the legacy runtime and any partner contract; then compare the remainder on coupling, supportability and cost. A supported API may be the wrong path for a large nightly extract, and a supported batch interface is not wrong merely because an API exists. Direct database access and screen automation remain fallbacks, used only when no supported path meets the requirements. Place an anti-corruption layer between the legacy model and the new one, so that translation has one owner (18.1.2). Plan for constraints these systems commonly impose: batch windows and cut-off times, and limited transaction capacity that can carry a real cost per call. Character encodings and numeric formats may need explicit conversion, and some interfaces are undocumented or have behavior that only the code records.
 
 | Technique | Use when | Main risk |
 | :--- | :--- | :--- |
@@ -586,11 +586,11 @@ Never write directly to a legacy database unless its owner approves it and the a
 
 **Purpose.** A platform decision outlives the project that makes it, so the record must show why the option fits these interfaces and how they would move if the platform stopped fitting. Starting with the organization's approved platforms avoids an unnecessary new runtime, and an evidenced exception remains available when the standard does not meet a requirement (4.3, 4.5).
 
-**What it includes.** Figure 10.7 gives the selection path and Table 10.9 the questions that distinguish candidates. Record the decision in an ADR per interface class. Keep portable assets outside the platform where possible: [OpenAPI]{source=openapi-initiative-openapi-specification} or [AsyncAPI]{source=asyncapi-spec} contracts (10.2), mapping specifications and golden test messages. These make an exit a re-implementation against known behavior instead of an archaeology exercise (18.2.4). Migrate off a platform one interface at a time with a routing façade, a parallel run and reconciliation of both paths (18.1.2), and retire each flow explicitly so the old runtime actually shrinks.
+**What it includes.** Figure 10.7 gives the selection path and Table 10.10 the questions that distinguish candidates. Record the decision in an ADR per interface class. Keep portable assets outside the platform where possible: [OpenAPI]{source=openapi-initiative-openapi-specification} or [AsyncAPI]{source=asyncapi-spec} contracts (10.2), mapping specifications and golden test messages. These make an exit a re-implementation against known behavior instead of an archaeology exercise (18.2.4). Migrate off a platform one interface at a time with a routing façade, a parallel run and reconciliation of both paths (18.1.2), and retire each flow explicitly so the old runtime actually shrinks.
 
 ![Figure 10.7 — Choosing where an interface is mediated](../../assets/diagrams/rendered/ch06-mediation-selection.png){#fig-10-7 width="100%" fig-alt="Decision flow for mediation. A multi-step process with waits or compensation uses a workflow orchestrator whose steps call the owners. If both sides are owned and modern, a direct contract with simple transport. If a maintained connector exists within platform limits, an approved bus or iPaaS does mapping only. Otherwise the case is recorded as an exception with an ADR, and then a dedicated adapter with an anti-corruption layer is built."}
 
-Table 10.9 turns the path into assessment questions; each answer should be supported by a test, a measurement or a contract term.
+Table 10.10 turns the path into assessment questions; each answer should be supported by a test, a measurement or a contract term.
 
 | Criterion | Question to answer | Evidence |
 | :--- | :--- | :--- |

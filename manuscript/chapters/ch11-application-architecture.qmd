@@ -280,7 +280,7 @@ Resilience is designed at solution level, as timeout budgets and degraded modes 
 
 : Communication options between components
 
-Figure 11.4 shows one deadline divided across the call chain, so a slow hop consumes the remaining budget instead of extending it.
+Figure 11.4 shows one deadline divided across the call chain, so a slow hop consumes the remaining budget instead of extending it: when the client allows 800 ms, Service A receives about 700 ms after its own network hop, Service B about 550 ms, and the provider call gets a 400 ms budget that leaves room for one answer to travel back.
 
 ![Figure 11.4 — One deadline shared across a call chain](../../assets/diagrams/rendered/ch07-call-chain.png){#fig-11-4 width="100%" fig-alt="A call chain with one shared deadline: the client allows 800 ms, Service A has 700 ms left, Service B 550 ms, and the provider call a 400 ms budget. Retry budgets with jitter, circuit breakers, bulkheads and queue limits are shared, not set per hop. A note explains that five dependencies at 99.9 % each give the chain at most about 99.5 %."}
 
@@ -413,13 +413,13 @@ Figure 11.5 compares what the same cross-cutting change costs in each topology, 
 
 How a change reaches a shared main branch — trunk-based development, GitHub flow, GitFlow or release branches — is a separate decision, owned by 15.1.3. The repository model only determines how many repositories and review cycles a change has to cross; the branching strategy determines how often code integrates and how a release is cut.
 
-**Market examples (as of December 2026).** Version control systems and repository hosting:
-
 | Kind | Examples | Note |
 | :--- | :--- | :--- |
 | Distributed version control | [Git]{product=git}, [Mercurial]{product=mercurial} | Git is the default; every clone holds the full history |
-| Centralized version control | [Apache Subversion]{product=apache-subversion}, [Perforce Helix Core]{product=perforce-helix-core} | Large binary assets, file locking, existing estates |
+| Centralized version control | [Apache Subversion]{product=apache-subversion}, [Perforce P4]{product=perforce-helix-core} (formerly Helix Core) | Large binary assets, file locking, existing estates |
 | Repository hosting and collaboration | [Azure Repos]{product=azure-repos} (Azure DevOps), [Bitbucket]{product=bitbucket}, [Gitea]{product=gitea} and [Forgejo]{product=forgejo} (open source), [GitHub]{product=github}, [GitLab]{product=gitlab} | Pull requests, code owners, branch protection, pipelines |
+
+: Market examples of version control and repository hosting (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -461,7 +461,7 @@ The solutions architect decides which client channels a solution supports and ho
 
 **Purpose.** The strategy sets first-content time, search visibility, offline behavior, infrastructure cost and how quickly a defect can be withdrawn. Choosing it per experience prevents one decision from being applied to a marketing page, an authenticated dashboard and a field application that have little in common.
 
-**What it includes.** Table 11.12 compares the main approaches. Decide against named scenarios: first-content time on the slowest supported device and network, whether content must be indexable, whether the user keeps working offline and how fast a release must reach every user. Web approaches can be mixed per route, so a public catalog can be pre-rendered while checkout runs as an interactive application.
+**What it includes.** Table 11.13 compares the main approaches. Decide against named scenarios: first-content time on the slowest supported device and network, whether content must be indexable, whether the user keeps working offline and how fast a release must reach every user. Web approaches can be mixed per route, so a public catalog can be pre-rendered while checkout runs as an interactive application.
 
 | Approach | Fits when | Main cost |
 | :--- | :--- | :--- |
@@ -555,7 +555,7 @@ Multi-tenancy serves several customer organizations from one solution while keep
 
 **Purpose.** The model is the largest single determinant of isolation strength, unit cost, operational effort and onboarding speed, and it is expensive to change after tenant data exists. Making it explicit per layer avoids an all-or-nothing debate.
 
-**What it includes.** Table 11.13 compares the models. Decide per layer, because compute, storage, messaging and encryption keys can differ: a solution can pool stateless compute and give regulated tenants separate databases. Commercial tiers can map to models, as long as the tier is a designed path and not a one-off deployment. Deployment stamps (12.4.1), independent copies of the whole stack that each host a group of tenants, limit the blast radius of a pool and provide a unit of regional placement and scale.
+**What it includes.** Table 11.14 compares the models. Decide per layer, because compute, storage, messaging and encryption keys can differ: a solution can pool stateless compute and give regulated tenants separate databases. Commercial tiers can map to models, as long as the tier is a designed path and not a one-off deployment. Deployment stamps (12.4.1), independent copies of the whole stack that each host a group of tenants, limit the blast radius of a pool and provide a unit of regional placement and scale.
 
 | Model | Isolation | Cost and operations | Fits when |
 | :--- | :--- | :--- | :--- |

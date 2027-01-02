@@ -4,10 +4,7 @@ Data architecture begins with semantic ownership: which domain is authoritative 
 
 Consistency requirements are expressed per business invariant. Preventing two captures for one payment may require an idempotency record and a uniqueness constraint; a dashboard may tolerate minutes of delay. A distributed transaction should not be assumed merely because several services take part in a workflow.
 
-The data trilogy develops the subject of this chapter in three books. The *Data Governance Handbook*
-covers policy, privacy and the data lifecycle from {DG:1.1}. The *Data Architecture Handbook* covers
-stores, platforms and resilience from {DA:1.1}. The *Data Engineering Handbook* covers pipelines,
-data products and their operation from {DE:1.1}.
+The data trilogy develops the subject of this chapter in three books. The *Data Governance Handbook* covers policy, privacy and the data lifecycle from {DG:1.1}. The *Data Architecture Handbook* covers stores, platforms and resilience from {DA:1.1}. The *Data Engineering Handbook* covers pipelines, data products and their operation from {DE:1.1}.
 
 ::: {.callout-note appearance="simple" icon=false title="When to Use This Chapter"}
 - Defining data ownership, contracts and consistency for a solution or domain.
@@ -179,8 +176,6 @@ Deleting the primary row is not deletion: replicas, derived views, search indexe
 
 Pipelines move and transform data through ingestion, validation, transformation, orchestration and publication. Specify batch or streaming behavior, idempotency, replay and backfill, schema evolution, late or duplicate records, and the freshness each consumer needs. Publish data products with an owner and contract rather than letting every consumer copy raw tables. Reuse the data-flow, quality and lineage practices in 9.2.3 and 9.3; the transport mechanics belong to Chapter 10, and platform cost is part of the economics in Chapter 18.
 
-**Market examples (as of December 2026).** Processing engines and table formats:
-
 | Kind | Examples | Fits |
 | :--- | :--- | :--- |
 | Distributed batch processing | [Apache Hadoop]{product=apache-hadoop} (HDFS and MapReduce), [Apache Spark]{product=apache-spark} | Large transformations over files; Hadoop mostly in existing estates |
@@ -188,6 +183,8 @@ Pipelines move and transform data through ingestion, validation, transformation,
 | Portable pipeline model | [Apache Beam]{product=apache-beam} | One pipeline definition run on several engines |
 | Open table formats | [Apache Hudi]{product=apache-hudi}, [Apache Iceberg]{product=apache-iceberg}, [Delta Lake]{product=delta-lake} | Warehouse behaviour (transactions, schema evolution, time travel) on files in object storage |
 | Managed services | [Amazon EMR]{product=amazon-emr}, [AWS Glue]{product=aws-glue}, [Azure Databricks]{product=azure-databricks}, [Databricks]{product=databricks}, [Google Cloud Dataproc]{product=google-cloud-dataproc} and [Dataflow]{product=google-cloud-dataflow}, [Microsoft Fabric]{product=microsoft-fabric}, [Snowflake]{product=snowflake} | The same engines or formats without running clusters |
+
+: Market examples of processing engines and table formats (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -395,7 +392,7 @@ Distributed data trade-offs at solution level become transaction boundaries and 
 
 **Purpose.** Naming the fallacies gives each one a design obligation, so that a review can ask for the timeout, the latency budget, the payload limit or the encryption decision instead of hoping the team remembered it. They are the cheapest checklist available before a design leaves the whiteboard.
 
-**What it includes.** Each fallacy corresponds to a design obligation, summarized in Table 9.9: timeouts and retries, latency budgets, payload limits, encryption and authentication, service discovery, operational ownership, cost models and interoperable formats. Apply them per hop, not per system: a chain of five services inherits every fallacy five times.
+**What it includes.** Each fallacy corresponds to a design obligation, summarized in Table 9.10: timeouts and retries, latency budgets, payload limits, encryption and authentication, service discovery, operational ownership, cost models and interoperable formats. Apply them per hop, not per system: a chain of five services inherits every fallacy five times.
 
 | Fallacy | Design obligation | Evidence |
 | :--- | :--- | :--- |
@@ -430,7 +427,7 @@ Distributed data trade-offs at solution level become transaction boundaries and 
 
 **Purpose.** The model tells application code what it must handle — stale reads, reordering, missing writes — and therefore which user-visible behavior is possible. Choosing it explicitly prevents both unnecessary coordination and silent correctness bugs.
 
-**What it includes.** The common models and their typical uses are summarized in Table 9.10. Weaker models give better availability and latency but push complexity to the application, which must tolerate stale or reordered data. State the model each consumer can rely on, together with the expected staleness.
+**What it includes.** The common models and their typical uses are summarized in Table 9.11. Weaker models give better availability and latency but push complexity to the application, which must tolerate stale or reordered data. State the model each consumer can rely on, together with the expected staleness.
 
 | Model | Guarantee | Typical use |
 | :--- | :--- | :--- |
@@ -450,7 +447,7 @@ Distributed data trade-offs at solution level become transaction boundaries and 
 
 **Purpose.** Isolation is where correctness is decided for the invariants that live in one store. Choosing it explicitly — and testing it under concurrency — is what separates a constraint from a hope.
 
-**What it includes.** The levels and the anomalies they permit are summarized in Table 9.11. Defaults differ by product — PostgreSQL, Oracle and SQL Server default to read committed; MySQL InnoDB defaults to repeatable read — and the same name can mean different guarantees, so verify the behavior of the actual database.
+**What it includes.** The levels and the anomalies they permit are summarized in Table 9.12. Defaults differ by product — PostgreSQL, Oracle and SQL Server default to read committed; MySQL InnoDB defaults to repeatable read — and the same name can mean different guarantees, so verify the behavior of the actual database.
 
 | Isolation level | Prevents | Still allows |
 | :--- | :--- | :--- |
@@ -472,7 +469,7 @@ Distributed data trade-offs at solution level become transaction boundaries and 
 
 **Purpose.** These two mechanisms decide what a failure costs and how the system grows. Replication sets the achievable recovery point; partitioning sets the ceiling on single-node transactions and the shape of every future query.
 
-**What it includes.** Replication modes and their consequences are summarized in Table 9.12. Synchronous replication avoids data loss on failover at the cost of write latency; asynchronous replication is faster but loses the unreplicated tail, which defines the achievable RPO (1.2.10).
+**What it includes.** Replication modes and their consequences are summarized in Table 9.13. Synchronous replication avoids data loss on failover at the cost of write latency; asynchronous replication is faster but loses the unreplicated tail, which defines the achievable RPO (1.2.10).
 
 | Mode | How writes are handled | Main consequence |
 | :--- | :--- | :--- |

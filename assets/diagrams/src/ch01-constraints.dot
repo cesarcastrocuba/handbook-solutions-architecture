@@ -1,9 +1,9 @@
 digraph G { 
  
-  rankdir=LR;
+  rankdir=TB;
  cand [label="Candidate statement\nfrom stakeholder,\nlaw or platform"];
  q1 [label="Imposed and\nmandatory?", shape=diamond, style="filled"];
- q2 [label="Confirmed?", shape=diamond, style="filled"];
+ q2 [label="A fact not\nyet verified?", shape=diamond, style="filled"];
  mand [label="Constraint\nlaw, contract,\nplatform mandate"];
  asm [label="Assumption\nnot yet confirmed"];
  pref [label="Preference\nchallengeable"];
@@ -14,7 +14,7 @@ digraph G {
  {rank=same; reg; asm; pref}
  cand->q1;
  q1->mand [label="yes"]; q1->q2 [label="no"];
- q2->asm [label="no"]; q2->pref [label="yes"];
+ q2->asm [label="yes"]; q2->pref [label="no"];
  mand->reg [label="record"]; asm->log [label="record"];
  reg->exc [label="blocks the\nbetter design", style=dashed, minlen=2];
 }

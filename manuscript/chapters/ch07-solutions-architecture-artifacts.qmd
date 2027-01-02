@@ -191,7 +191,7 @@ How should requirements artifacts be maintained?
 
 ## 7.3 Design, Decision and Evaluation Artifacts
 
-Design artifacts describe the intended structure; decision artifacts explain why it is that structure; evaluation artifacts show that the options behind a decision were compared on a common basis. Separating them keeps the description current while preserving the reasoning that a later change must respect or deliberately overturn.
+Design artifacts describe the intended structure; decision artifacts explain why it is that structure; evaluation artifacts show that the options behind a decision were compared on a common basis. Separating them keeps the description current while preserving the reasoning that a later change must respect or deliberately overturn. Figure 7.2 traces the path from proposal to decision and design.
 
 ![Figure 7.2 — From proposal to decision to design; evidence can reopen the decision](../../assets/diagrams/rendered/ch14-design.png){#fig-7-2 width="100%" fig-alt="An RFC with alternatives leads, when consultation closes, to an ADR with the decision and consequences. The ADR frames the HLD, which decomposes into the LLD or TDD; evidence found in the low-level design can reopen the ADR."}
 
@@ -326,7 +326,7 @@ Which design and decision artifacts should a change produce?
 
 ## 7.4 Interface, Data and Security Specifications
 
-These artifacts describe the boundaries where independent teams, systems and trust domains meet, and the data that crosses them. Their quality is measured by whether two parties can work independently and still interoperate, and whether every fact keeps one authority as it moves.
+These artifacts describe the boundaries where independent teams, systems and trust domains meet, and the data that crosses them. Their quality is measured by whether two parties can work independently and still interoperate, and whether every fact keeps one authority as it moves. Figure 7.3 shows the interface artifacts around a shared boundary.
 
 ![Figure 7.3 — Interface artifacts around a shared boundary](../../assets/diagrams/rendered/ch14-interface.png){#fig-7-3 width="100%" fig-alt="A producing and a consuming team share a boundary governed by an ICD covering ownership, semantics, security, timeouts, retries, errors, deprecation and escalation. Around it sit a machine-readable specification, a data contract, a threat model and a CI compatibility gate with contract and consumer-driven tests."}
 
@@ -558,7 +558,7 @@ What evidence justifies moving to the next transition state?
 
 ## 7.6 Artifact Lifecycle
 
-Every artifact in this chapter, and every linked artifact in Appendix C, moves through the same states. The lifecycle keeps the set trustworthy as the system, its providers and its requirements change.
+Every artifact in this chapter, and every linked artifact in Appendix C, moves through the same states. The lifecycle keeps the set trustworthy as the system, its providers and its requirements change. Figure 7.4 shows the artifact lifecycle from draft to retirement.
 
 ![Figure 7.4 — Artifact lifecycle from draft to retirement](../../assets/diagrams/rendered/ch14-lifecycle.png){#fig-7-4 width="100%" fig-alt="Lifecycle states: draft, reviewed, approved, in use, superseded and retired. Review findings can return an artifact to draft, a review trigger reopens an artifact in use, a superseded artifact names its successor and keeps the old version, and a retired one is removed from current guidance."}
 

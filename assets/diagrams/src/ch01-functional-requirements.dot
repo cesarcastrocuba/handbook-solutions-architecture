@@ -1,18 +1,12 @@
-digraph G { 
- 
-  rankdir=LR;
- {rank=same; cap; uc}
- {rank=same; br; dp}
- {rank=same; it; ev}
- cap [label="Business capability what\nthe business must do"];
- uc [label="Use case actor, trigger,\npaths"];
- br [label="Business rule invariant\nand authority"];
- dp [label="Data processing origin →\ntransform → lineage"];
- it [label="Integration contract\nproducer and consumer"];
- ev [class="focal", label="Acceptance test per\nrequirement, with an\nowner"];
- cap->uc [constraint=false];
- uc->br;
- br->dp [constraint=false];
- dp->it;
- it->ev [constraint=false];
+digraph G {
+ rankdir=TB; nodesep=0.25; ranksep=0.35;
+ uc0 [class="focal titled", label="Use case: place an order\ntraced across the five categories;\neach statement has an owner and a test"];
+ cap [class="titled", label="Business capability\norder capture"];
+ uc [class="titled", label="Use case path\nmain path ends with a\ndurable order, ACCEPTED"];
+ br [class="titled", label="Business rule\none idempotency key creates\nat most one order"];
+ dp [class="titled", label="Data processing\nCheckout API, card replaced by a token,\norder store; orderId as lineage key"];
+ it [class="titled", label="Integration\npayment: 900 ms timeout;\npayment_attempt_id as idempotency key;\non timeout UNKNOWN: query status\nbefore a new attempt"];
+ uc0 -> cap; uc0 -> uc; uc0 -> br; uc0 -> dp; uc0 -> it;
+ {rank=same; cap; uc; br;}
+ cap -> dp [style=invis]; br -> it [style=invis];
 }

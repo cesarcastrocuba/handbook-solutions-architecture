@@ -64,7 +64,7 @@ Audit records (13.7.2) are not telemetry: they are evidence of who did what, mus
 - redaction of sensitive fields before ingestion, and a cardinality budget for label values;
 - one transport path. OpenTelemetry is the common vendor-neutral standard for instrumentation and transport, which keeps the choice of analysis back end reversible: services emit once and a collector exports to whichever stores the organization operates.
 
-**Market examples (as of December 2026).** OpenTelemetry is the vendor-neutral standard; the back ends
+OpenTelemetry is the vendor-neutral standard; the back ends
 that store and query its signals differ:
 
 | Kind | Examples | Note |
@@ -73,6 +73,8 @@ that store and query its signals differ:
 | Open-source back ends | [Grafana Loki]{product=grafana-loki}, [Mimir]{product=grafana-mimir} and [Tempo]{product=grafana-tempo}; [Jaeger]{product=jaeger}; [Prometheus]{product=prometheus}; [OpenSearch]{product=opensearch} | Run and scale them yourself |
 | Observability services | [Datadog]{product=datadog}, [Dynatrace]{product=dynatrace}, [Elastic Observability]{product=elastic-observability}, [Grafana Cloud]{product=grafana-cloud}, [Honeycomb]{product=honeycomb}, [New Relic]{product=new-relic}, [Splunk Observability Cloud]{product=splunk-observability-cloud} | Managed storage, query and alerting |
 | Cloud provider services | [Amazon CloudWatch]{product=amazon-cloudwatch}, [Azure Monitor]{product=azure-monitor}, [Google Cloud Observability]{product=google-cloud-observability} | Close to that cloud's resources |
+
+: Market examples of telemetry standards and back ends (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -111,7 +113,7 @@ Sampling decides which telemetry is thrown away, and the default discards what a
 
 **Purpose.** The three turn "the system is available" into a measurement the organization can act on: which shortfall is worth paging for, how much unreliability has been promised, and how much margin exists between the internal objective and the contract. They inform release decisions, alerting and the wording of customer commitments.
 
-**What it includes.** An SLI is defined as good events divided by valid events, measured where users experience the service. Table 14.2 lists the common types; each has a natural numerator, denominator and set of exclusions.
+**What it includes.** An SLI is defined as good events divided by valid events, measured where users experience the service. Table 14.3 lists the common types; each has a natural numerator, denominator and set of exclusions.
 
 | SLI type | Good event | Example |
 | :--- | :--- | :--- |
@@ -137,7 +139,7 @@ Chapter 19 (19.6.7) extends SLIs and SLOs to AI quality, groundedness, latency a
 
 **What it includes.** A 99.9% SLO allows 0.1% of valid requests to fail; over 28 days, that is about 40 minutes of full outage. A burn rate of 1 uses the whole budget over the window, so a rate of 14.4 consumes 2% in an hour.
 
-Alerting on burn rate over several windows detects both sudden outages and slow degradation while ignoring brief noise. Google's *Site Reliability Workbook* documents a commonly cited configuration, reproduced in Table 14.3.
+Alerting on burn rate over several windows detects both sudden outages and slow degradation while ignoring brief noise. Google's *Site Reliability Workbook* documents a commonly cited configuration, reproduced in Table 14.4.
 
 | Budget consumed | Long window | Burn rate | Action |
 | :--- | :--- | :--- | :--- |
@@ -199,7 +201,7 @@ Incident response is the rehearsed path from detecting a disruption to mitigatin
 
 **Purpose.** Severity turns a technical event into a response with a known shape, so that mitigation starts before the debate about how bad it is. It also protects the organization from the opposite failure: treating every event as a crisis until the scale means nothing.
 
-**What it includes.** Define severity by business impact, with response expectations for each level (Table 14.4). For major incidents, separate the roles: an **incident commander** coordinates and decides, an **operations lead** works on mitigation, a **communications lead** informs stakeholders and customers, and a **scribe** keeps the timeline. Mitigate first — roll back, fail over, shed load — and diagnose afterwards. Security incidents follow the same structure with the notification obligations in 13.7.1. Figure 14.3 shows the path from detection to a postmortem that improves detection.
+**What it includes.** Define severity by business impact, with response expectations for each level (Table 14.5). For major incidents, separate the roles: an **incident commander** coordinates and decides, an **operations lead** works on mitigation, a **communications lead** informs stakeholders and customers, and a **scribe** keeps the timeline. Mitigate first — roll back, fail over, shed load — and diagnose afterwards. Security incidents follow the same structure with the notification obligations in 13.7.1. Figure 14.3 shows the path from detection to a postmortem that improves detection.
 
 | Severity | Example impact | Typical response |
 | :--- | :--- | :--- |
@@ -274,7 +276,7 @@ Autoscaling reacts with a lag and often after queues or database connections hav
 
 ![Figure 14.5 — Capacity and load-shedding decision path](../../assets/diagrams/rendered/ch10-capacity-load-shedding.png){#fig-14-5 width="100%" fig-alt="Rising demand is watched through leading signals: queue age, pool use, p99 latency and dependency quota. With headroom, requests are served normally; without it, the service scales out, which lags, and applies admission control and load shedding with 429 or 503 to protect the critical journey and degrade the rest, then measures again."}
 
-Table 14.5 lists the signals that show capacity pressure and the action each triggers.
+Table 14.6 lists the signals that show capacity pressure and the action each triggers.
 
 | Signal | What it indicates | Action it triggers |
 | :--- | :--- | :--- |

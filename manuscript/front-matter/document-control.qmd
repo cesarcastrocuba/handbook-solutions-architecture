@@ -5,19 +5,22 @@
 | Title | Solutions Architecture Handbook |
 | Author | Franz César Castro Cuba |
 | Approver and maintainer | Franz César Castro Cuba |
-| Version | 6.14.2 |
+| Version | 6.15.0 |
 | Status | Released |
-| Date | December 2026 |
+| Date | January 2027 |
 | Language | English |
 | License | Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) |
 | Scope | The Solutions Architect Role, Chapters 1–19, Conclusions, Appendices A–K and References |
 | Review cycle | At least annually, and whenever a referenced standard or framework publishes a new major version |
+
+: Document control
 
 ## Version History {.unnumbered .unlisted}
 
 | Version | Date | Summary of changes |
 | :--- | :--- | :--- |
 | 6.14.2 | December 2026 | Shared library refreshed after the review of 2026-12-29: corrected source records (titles, editions, years and citations) and glossary definitions are taken into the references, the further reading and the glossary. |
+| 6.15.0 | January 2027 | Figures and study edition: the 131 figures share the library's book look (grey boxes, one blue key box, bold titles over grey detail, about 9 pt text, boxes fitted to their text), and wide figures are laid out again so text prints at about 8 pt or more; the functional requirements, privacy lifecycle and contract stack figures now carry the checkout's own facts. One full-page reference card per chapter. Every chapter table is numbered and captioned, and market tables give their date in the caption. Origin seal on every release file (toolkit 0.54.0). |
 | 1.0 | October 2026 | Revised integrated edition: duplicated material consolidated, one consistent reference scenario, chapter structure corrected, diagrams redrawn, appendices added or restructured |
 | 1.1 | October 2026 | Document control, Introduction (purpose, objectives, scope, audience, discipline boundaries), Conclusions, further reading for each chapter and a consolidated reference list |
 | 1.2 | October 2026 | Cloud well-architected frameworks (AWS, Azure, Google Cloud, Oracle); business continuity and disaster recovery planning; Chapter 13 restructured with identity and authentication, single sign-on and OAuth 2.0, privileged access, OWASP and security testing, vulnerability scoring and prioritization, supplier security; Appendices F (security requirements baseline) and G (security testing tools); glossary moved to Appendix K; author, license and maintenance model |
@@ -80,6 +83,8 @@
 | 6.13.2 | December 2026 | Links to the data trilogy: Chapter 9 opens with a paragraph on the three data handbooks, and the Further Reading of Chapters 2, 9, 12, 13, 15, 16 and 19 lists the sections of the *Data Governance Handbook*, the *Data Architecture Handbook* and the *Data Engineering Handbook* that go deeper (23 links). The link lock is refreshed. No other text changes. |
 | 6.13.1 | December 2026 | On the web, each chapter page offers the narrated video of the chapter, with captions, and its audio; the home page offers the overview video and audio and links the podcast. The text of the book is unchanged. |
 
+: Version history
+
 Section and chapter numbers in this history follow the current numbering, so each reference leads to the content it describes.
 
 ## Maintenance and Contributions {.unnumbered .unlisted}
@@ -91,6 +96,10 @@ The handbook follows a single-maintainer model: the maintainer is the author and
 - **Contributions** from other architects are welcome as proposals with a short rationale and supporting sources. Contributions are accepted under the same CC BY-SA 4.0 license.
 
 Each release is recorded in the version history. A minor version adds or corrects content without changing the structure; a major version changes the structure or the reference scenario. Statements that depend on an external standard name that standard and its version, so that they can be rechecked when the standard changes.
+
+## Authenticity of This Edition {.unnumbered .unlisted}
+
+Every file of a released edition (PDF, Word, EPUB, Markdown, the HTML and source archives and their checksums) carries an origin seal: a build-provenance attestation that GitHub records when the release workflow builds the file from the repository's commit. The seal shows that the file came from the book's repository and has not been changed since. To check a downloaded file, run `gh attestation verify book.pdf --repo cesarcastrocuba/handbook-solutions-architecture` with the GitHub CLI; the checksums in `SHA256SUMS.txt` check the bytes without it. The seal proves origin and integrity; it is not a legal signature and does not restrict copying, which the licence below allows.
 
 ## License and Usage Notice {.unnumbered .unlisted}
 

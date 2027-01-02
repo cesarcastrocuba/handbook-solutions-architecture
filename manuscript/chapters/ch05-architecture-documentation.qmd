@@ -17,7 +17,7 @@ Document for decisions, not for completeness. A small set of owned views with co
 
 ### 5.1.1 Views and Stakeholders
 
-**Definition.** An architecture view is a representation of the system that answers one set of stakeholder concerns; the view set is the smallest collection of views that covers the concerns of the decisions at hand.
+**Definition.** An architecture view is a representation of the system that answers one set of stakeholder concerns; the view set is the smallest collection of views that covers the concerns of the decisions at hand. Figure 5.1 shows the stakeholder concerns mapped to the views that answer them.
 
 ![Figure 5.1 — Stakeholder concerns mapped to the views that answer them](../../assets/diagrams/rendered/ch12-view-concern-map.png){#fig-5-1 width="100%" fig-alt="Six stakeholder groups mapped to the view that answers each concern: product to system context, engineering structure to container, engineering runtime to sequence with failure paths, operations to deployment, security and privacy to the data ownership and trust-boundary map, and the architecture board to the ADR set and quality scenarios. Every view states its audience, owner, scope, revision trigger and location."}
 
@@ -234,13 +234,13 @@ A solution description stays useful when the detail beneath it is kept by the te
 
 The drift check in Figure 5.6 compares names and relationships in the views with an export of what is deployed; any difference is either fixed or explained in the change.
 
-**Market examples (as of December 2026).** Tools for diagrams and models as text:
-
 | Kind | Examples | Note |
 | :--- | :--- | :--- |
 | Diagram languages | [D2]{product=d2-lang}, [Graphviz]{product=graphviz}, [Mermaid]{product=mermaid}, [PlantUML]{product=plantuml} (with C4-PlantUML) | Quick to edit; element names repeated in each diagram |
 | Model-based, as code | [LikeC4]{product=likec4}, [Structurizr DSL]{product=structurizr} | One model, many views; supports the C4 model |
 | Documentation sites from text | [Antora]{product=antora}, [Docusaurus]{product=docusaurus}, [MkDocs]{product=mkdocs}, [Quarto]{product=quarto} | Publication with versions and checks |
+
+: Market examples of diagram and model languages (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -252,12 +252,12 @@ site generators turn the text sources into a portal with versions. Most teams co
 Infrastructure diagrams can also be produced from the systems themselves, which feeds the drift
 check above. Two sources are possible, and they answer different questions.
 
-**Market examples (as of December 2026).** Diagrams produced from infrastructure:
-
 | Kind | Examples | Note |
 | :--- | :--- | :--- |
 | From infrastructure code | [Bicep Visualizer]{product=bicep-visualizer} (in the Bicep extension), `terraform graph`, [TerraVision]{product=terravision} | Shows what the code intends to deploy; runs locally or in the pipeline without access to the cloud |
 | From the live cloud account | [Cloudcraft]{product=cloudcraft} (in Datadog), [Lucid Cloud Accelerator]{product=lucid-cloud-accelerator} | Shows what is actually deployed; needs credentials with read access to the accounts |
+
+: Market examples of tools that draw diagrams from infrastructure (December 2026)
 
 Examples, not recommendations; names and offers change, so check the provider's current documentation.
 
@@ -277,7 +277,7 @@ the estate are sensitive. Comparing the two pictures is itself a drift check.
 
 **Purpose.** Sponsors decide on investment and risk, boards on conformance, delivery teams on implementation and operations on readiness. The same architecture must reach each of them in a form they can act on, which is usually much shorter than the description.
 
-**What it includes.** Table 5.7 matches audiences to formats. Lead with the decision or the request, then the options, consequences and risks, and only then the structure. Explain the architecture through one or two scenarios that cross it, such as an order placed during a provider outage, because a walkthrough exposes behavior that a static picture hides. Reuse the views from the description instead of redrawing them, and simplify by leaving detail out, never by renaming elements. Check understanding by asking the audience to restate the decision or walk a scenario back, and feed the questions that reveal gaps into the description. Working with stakeholders is covered in The Solutions Architect Role; this unit concerns the material.
+**What it includes.** Table 5.9 matches audiences to formats. Lead with the decision or the request, then the options, consequences and risks, and only then the structure. Explain the architecture through one or two scenarios that cross it, such as an order placed during a provider outage, because a walkthrough exposes behavior that a static picture hides. Reuse the views from the description instead of redrawing them, and simplify by leaving detail out, never by renaming elements. Check understanding by asking the audience to restate the decision or walk a scenario back, and feed the questions that reveal gaps into the description. Working with stakeholders is covered in The Solutions Architect Role; this unit concerns the material.
 
 | Audience | What they decide or do | Format | Leave out |
 | :--- | :--- | :--- | :--- |

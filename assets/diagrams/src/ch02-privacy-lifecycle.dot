@@ -1,16 +1,16 @@
-digraph G { 
-
- rankdir=LR;
- col [label="Collect\npurpose, lawful basis,\nminimum fields"];
- use [label="Use\npurpose limitation,\naccess on need"];
- share [label="Share\nprocessor terms,\nregion, contract"];
- ret [label="Retain\nschedule with\njustification"];
- del [label="Delete or anonymize\nverifiable and tested"];
- dsr [label="Data-subject requests — access, correction\nand erasure — are served at every stage", shape=note, style="filled"];
- ev [label="Evidence: DPIA, records\nof processing, deletion log"];
+digraph G {
+ rankdir=LR; newrank=true; nodesep=0.2; ranksep=0.5;
+ col [class="titled", label="Collect\npurpose, lawful basis,\nminimum fields"];
+ use [class="titled", label="Use\npurpose limitation,\naccess on need"];
+ share [class="titled", label="Share\nprocessor terms,\nregion, contract"];
+ ret [class="titled", label="Retain\nschedule with\njustification"];
+ del [class="titled", label="Delete or anonymize\nverifiable and tested"];
+ {rank=same; col; use; share; ret; del;}
  col->use->share->ret->del;
- del->ev [style=dashed];
- {rank=same; col; use; share;}
- {rank=same; ret; del; ev;}
- {rank=same; dsr; ev;}
+ c1 [class="focal titled", label="Checkout\ndelivery address and contact:\nneeded to fulfil; card number never\nstored, the provider returns a token"];
+ u1 [class="titled", label="Support\nmasked address until a\ncase is opened; access logged"];
+ dsr [shape=note, label="Data-subject requests (access, correction,\nerasure) are served at every stage"];
+ ev [class="titled", label="Evidence\nDPIA, records of processing,\ndeletion log"];
+ col -> c1 [style=dashed, arrowhead=none]; use -> u1 [style=dashed, arrowhead=none]; del -> ev [style=dashed];
+
 }
