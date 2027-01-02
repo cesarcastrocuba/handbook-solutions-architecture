@@ -1,11 +1,12 @@
 {
-  "commit": "12d9e9b345f440682ff46a3242acf34f072c87ab",
+  "commit": "6e179265e0216e6b3137db897caa30ba307b352f",
   "hub": "https://raw.githubusercontent.com/cesarcastrocuba/handbooks-hub/main/library",
   "products": {
     "amazon-aurora": {
       "category": "databases",
       "licence": "proprietary service",
       "name": "Amazon Aurora",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/rds/aurora/"
     },
@@ -29,6 +30,7 @@
       "category": "virtual-machines",
       "licence": "proprietary service",
       "name": "Amazon EC2",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/ec2/"
     },
@@ -97,6 +99,7 @@
       "category": "databases",
       "licence": "proprietary service",
       "name": "Amazon RDS",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/rds/"
     },
@@ -104,6 +107,7 @@
       "category": "object-storage",
       "licence": "proprietary service",
       "name": "Amazon S3",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/s3/"
     },
@@ -251,6 +255,7 @@
       "category": "data-processing",
       "licence": "proprietary service",
       "name": "AWS Glue",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://aws.amazon.com/glue/"
     },
@@ -307,6 +312,7 @@
       "category": "object-storage",
       "licence": "proprietary service",
       "name": "Azure Blob Storage",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/storage/blobs"
     },
@@ -325,6 +331,7 @@
       "category": "databases",
       "licence": "proprietary service",
       "name": "Azure Database for MySQL",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/mysql"
     },
@@ -332,6 +339,7 @@
       "category": "databases",
       "licence": "proprietary service",
       "name": "Azure Database for PostgreSQL",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/postgresql"
     },
@@ -400,6 +408,7 @@
       "category": "delivery-platforms",
       "licence": "proprietary service",
       "name": "Azure Repos",
+      "reviewed": "2026-10-15",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/devops/repos"
     },
@@ -418,6 +427,7 @@
       "category": "databases",
       "licence": "proprietary service",
       "name": "Azure SQL Database",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://azure.microsoft.com/en-us/products/azure-sql/database"
     },
@@ -461,6 +471,7 @@
       "category": "delivery-platforms",
       "licence": "proprietary service",
       "name": "Bitbucket",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://bitbucket.org/"
     },
@@ -476,6 +487,7 @@
       "category": "object-storage",
       "licence": "LGPL-2.1 or LGPL-3.0",
       "name": "Ceph",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://ceph.io/"
     },
@@ -554,6 +566,7 @@
       "category": "security-data-lakes",
       "licence": "proprietary service",
       "name": "Databricks",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.databricks.com/"
     },
@@ -661,6 +674,7 @@
       "category": "delivery-platforms",
       "licence": "proprietary service",
       "name": "GitHub",
+      "reviewed": "2026-12-25",
       "status": "active",
       "url": "https://github.com/"
     },
@@ -691,6 +705,7 @@
       "category": "databases",
       "licence": "proprietary service",
       "name": "AlloyDB",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/alloydb"
     },
@@ -724,6 +739,7 @@
       "category": "data-processing",
       "licence": "proprietary service",
       "name": "Dataflow",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/products/dataflow"
     },
@@ -778,6 +794,7 @@
       "category": "databases",
       "licence": "proprietary service",
       "name": "Cloud SQL",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/sql"
     },
@@ -785,6 +802,7 @@
       "category": "object-storage",
       "licence": "proprietary service",
       "name": "Cloud Storage",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://cloud.google.com/storage"
     },
@@ -1042,6 +1060,7 @@
       "category": "databases",
       "licence": "GPL-2.0; commercial editions",
       "name": "MySQL",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.mysql.com/"
     },
@@ -1144,6 +1163,7 @@
       "category": "databases",
       "licence": "PostgreSQL License",
       "name": "PostgreSQL",
+      "reviewed": "2027-01-01",
       "status": "active",
       "url": "https://www.postgresql.org/"
     },
@@ -1251,6 +1271,7 @@
       "category": "security-data-lakes",
       "licence": "proprietary service",
       "name": "Snowflake",
+      "reviewed": "2027-01-02",
       "status": "active",
       "url": "https://www.snowflake.com/"
     },
@@ -1377,7 +1398,9 @@
     "abadi-2012-consistency-tradeoffs": {
       "citation": "Abadi, D. “Consistency Tradeoffs in Modern Distributed Database System Design.” *IEEE Computer* 45(2), 2012.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "IEEE Computer",
+      "url": "https://cs.umd.edu/~abadi/papers/abadi-pacelc.pdf",
       "year": 2012
     },
     "acord-acord-standards": {
@@ -1392,21 +1415,24 @@
       "citation": "Agentic AI Foundation. *Model Context Protocol Specification*, version 2026-07-28.",
       "kind": "specification",
       "label": "Model Context Protocol",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Model Context Protocol Specification",
       "year": 2026
     },
     "aicpa-2022-trust-services-criteria": {
       "citation": "AICPA. *Trust Services Criteria for Security, Availability, Processing Integrity, Confidentiality, and Privacy*. 2017, revised points of focus 2022.",
       "kind": "web",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Trust Services Criteria for Security, Availability, Processing Integrity, Confidentiality, and Privacy",
+      "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
       "year": 2022
     },
     "akidau-2018-streaming-systems": {
       "citation": "Akidau, T., Chernyak, S. and Lax, R. *Streaming Systems*. O’Reilly, 2018.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "Streaming Systems",
+      "url": "https://www.oreilly.com/library/view/streaming-systems/9781491983867/",
       "year": 2018
     },
     "amazon-web-services-2023-reducing-scope-impact": {
@@ -1438,7 +1464,9 @@
     "ambler-2006-refactoring-databases-evolutionary": {
       "citation": "Ambler, S. and Sadalage, P. *Refactoring Databases: Evolutionary Database Design*. Addison-Wesley, 2006.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Refactoring Databases: Evolutionary Database Design",
+      "url": "https://martinfowler.com/books/refactoringDatabases.html",
       "year": 2006
     },
     "archimate-3-2": {
@@ -1488,8 +1516,9 @@
     "bass-2021-software-architecture-practice": {
       "citation": "Bass, L., Clements, P. and Kazman, R. *Software Architecture in Practice*, 4th ed. Addison-Wesley, 2021.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Software Architecture in Practice",
+      "url": "https://www.sei.cmu.edu/library/software-architecture-in-practice-fourth-edition/",
       "year": 2021
     },
     "bellemare-2020-building-event-driven": {
@@ -1501,6 +1530,8 @@
     "berenson-1995-critique-ansi-sql": {
       "citation": "Berenson, H. et al. “A Critique of ANSI SQL Isolation Levels.” Proceedings of ACM SIGMOD, 1995.",
       "kind": "web",
+      "reviewed": "2027-01-02",
+      "url": "https://arxiv.org/abs/cs/0701157",
       "year": 1995
     },
     "beyer-2016-site-reliability-engineering": {
@@ -1510,6 +1541,8 @@
       "citation": "Betsy Beyer, Chris Jones, Jennifer Petoff and Niall Richard Murphy (eds.). *Site Reliability Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016.",
       "kind": "book",
       "label": "Beyer et al.",
+      "notes": "O'Reilly lists a newer Site Reliability Engineering edition (ISBN 9798341607675); check at the next edition.",
+      "reviewed": "2027-01-02",
       "title": "Site Reliability Engineering: How Google Runs Production Systems",
       "url": "https://sre.google/sre-book/table-of-contents/",
       "year": 2016
@@ -1664,7 +1697,7 @@
     "cunningham-1992-wycash-portfolio-management": {
       "citation": "Cunningham, W. \"The WyCash Portfolio Management System\". *OOPSLA '92 Experience Report*, 1992.",
       "kind": "article",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "The WyCash Portfolio Management System",
       "year": 1992
     },
@@ -1676,6 +1709,7 @@
       "citation": "FIRST. *Common Vulnerability Scoring System Version 4.0 Specification*. FIRST, 2023.",
       "kind": "specification",
       "label": "CVSS v4.0",
+      "reviewed": "2027-01-01",
       "title": "Common Vulnerability Scoring System Version 4.0 Specification",
       "year": 2023
     },
@@ -1704,8 +1738,9 @@
     "dehghani-2022-data-mesh-delivering": {
       "citation": "Dehghani, Z. *Data Mesh: Delivering Data-Driven Value at Scale*. O'Reilly Media, 2022.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Data Mesh: Delivering Data-Driven Value at Scale",
+      "url": "https://www.oreilly.com/library/view/data-mesh/9781492092384/",
       "year": 2022
     },
     "delta-lake-project-delta-lake-documentation": {
@@ -1840,7 +1875,9 @@
     "fielding-2000-architectural-styles-design": {
       "citation": "Fielding, R. T. *Architectural Styles and the Design of Network-based Software Architectures*. Doctoral dissertation, University of California, Irvine, 2000.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "Architectural Styles and the Design of Network-based Software Architectures",
+      "url": "https://ics.uci.edu/~fielding/pubs/dissertation/top.htm",
       "year": 2000
     },
     "finops-framework": {
@@ -1856,6 +1893,7 @@
       "citation": "FIRST. *Exploit Prediction Scoring System (EPSS)*. FIRST, current version.",
       "kind": "specification",
       "label": "EPSS",
+      "reviewed": "2027-01-01",
       "title": "Exploit Prediction Scoring System (EPSS)"
     },
     "focus-specification": {
@@ -1877,15 +1915,17 @@
     "ford-2022-building-evolutionary-architectures": {
       "citation": "Ford, N., Parsons, R., Kua, P. and Sadalage, P. *Building Evolutionary Architectures*. O'Reilly Media, 2nd edition, 2022.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Building Evolutionary Architectures",
+      "url": "https://www.oreilly.com/library/view/building-evolutionary-architectures-2nd/9781492097532/",
       "year": 2022
     },
     "forsgren-2018-accelerate-science-lean": {
       "citation": "Forsgren, N., Humble, J. and Kim, G. *Accelerate: The Science of Lean Software and DevOps*. IT Revolution, 2018.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Accelerate: The Science of Lean Software and DevOps",
+      "url": "https://www.oreilly.com/library/view/accelerate/9781457191435/",
       "year": 2018
     },
     "forsgren-2021-space-developer-productivity": {
@@ -1925,14 +1965,15 @@
     "fowler-2024-strangler-fig-application": {
       "citation": "Fowler, M. \"Strangler Fig Application\". martinfowler.com, 2004, revised 2024.",
       "kind": "article",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Strangler Fig Application",
+      "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
       "year": 2024
     },
     "garcia-molina-1987-sagas": {
       "citation": "Garcia-Molina, H. and Salem, K. \"Sagas\". *ACM SIGMOD*, 1987.",
       "kind": "article",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Sagas",
       "year": 1987
     },
@@ -1946,7 +1987,9 @@
     "gilbert-2002-brewers-conjecture": {
       "citation": "Gilbert, S. and Lynch, N. “Brewer’s Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services.” *ACM SIGACT News* 33(2), 2002.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "ACM SIGACT News",
+      "url": "https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf",
       "year": 2002
     },
     "google-api-improvement-proposals": {
@@ -1965,7 +2008,9 @@
     "gregg-2020-systems-performance-enterprise": {
       "citation": "Gregg, B. *Systems Performance: Enterprise and the Cloud*, 2nd ed. Addison-Wesley, 2020.",
       "kind": "book",
+      "reviewed": "2027-01-02",
       "title": "Systems Performance: Enterprise and the Cloud",
+      "url": "https://brendangregg.com/systems-performance-2nd-edition-book.html",
       "year": 2020
     },
     "hammant-trunk-based-development": {
@@ -2001,8 +2046,9 @@
     "hohpe-2003-enterprise-integration-patterns": {
       "citation": "Hohpe, G. and Woolf, B. *Enterprise Integration Patterns*. Addison-Wesley, 2003.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Enterprise Integration Patterns",
+      "url": "https://martinfowler.com/books/eip.html",
       "year": 2003
     },
     "hohpe-2020-software-architect-elevator": {
@@ -2015,14 +2061,15 @@
     "humble-2010-continuous-delivery": {
       "citation": "Humble, J. and Farley, D. *Continuous Delivery*. Addison-Wesley, 2010.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Continuous Delivery",
+      "url": "https://martinfowler.com/books/continuousDelivery.html",
       "year": 2010
     },
     "huyen-2022-designing-machine-learning": {
       "citation": "Huyen, C. *Designing Machine Learning Systems*. O'Reilly Media, 2022.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Designing Machine Learning Systems",
       "year": 2022
     },
@@ -2275,13 +2322,14 @@
     "kim-2021-devops-handbook": {
       "citation": "Kim, G., Humble, J., Debois, P., Willis, J. and Forsgren, N. *The DevOps Handbook*. 2nd edition, IT Revolution, 2021.",
       "kind": "book",
+      "reviewed": "2027-01-01",
       "title": "The DevOps Handbook",
       "year": 2021
     },
     "kleppmann-2026-designing-data-intensive": {
       "citation": "Kleppmann, M. and Riccomini, C. *Designing Data-Intensive Applications*, 2nd ed. O'Reilly Media, 2026.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Designing Data-Intensive Applications",
       "year": 2026
     },
@@ -2316,7 +2364,7 @@
     "lewis-2020-retrieval-augmented-generation": {
       "citation": "Lewis, P. et al. \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\". *Advances in Neural Information Processing Systems 33*, 2020.",
       "kind": "article",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
       "year": 2020
     },
@@ -2324,7 +2372,9 @@
       "citation": "Wuyts, K., Sion, L. and Joosen, W. *LINDDUN: Privacy Threat Modeling Framework*. DistriNet, KU Leuven, current version.",
       "kind": "framework",
       "label": "LINDDUN",
-      "title": "LINDDUN: Privacy Threat Modeling Framework"
+      "reviewed": "2027-01-01",
+      "title": "LINDDUN: Privacy Threat Modeling Framework",
+      "url": "https://www.nist.gov/privacy-framework/linddun-privacy-threat-modeling-framework"
     },
     "luo-2014-empirical-analysis-flaky": {
       "citation": "Luo, Q. et al. \"An Empirical Analysis of Flaky Tests\". *FSE*, 2014.",
@@ -2342,7 +2392,10 @@
     "majors-2022-observability-engineering": {
       "citation": "Majors, C., Fong-Jones, L. and Miranda, G. *Observability Engineering*. O'Reilly, 2022.",
       "kind": "web",
+      "notes": "A second edition is published by O'Reilly (ISBN 9781098179915).",
+      "reviewed": "2027-01-02",
       "title": "Observability Engineering",
+      "url": "https://www.oreilly.com/library/view/observability-engineering-2nd/9781098179915/",
       "year": 2022
     },
     "market-apache-projects-sa": {
@@ -2405,6 +2458,7 @@
       "citation": "MITRE. *ATLAS: Adversarial Threat Landscape for Artificial-Intelligence Systems*.",
       "kind": "framework",
       "label": "MITRE ATLAS",
+      "reviewed": "2027-01-01",
       "title": "ATLAS: Adversarial Threat Landscape for Artificial-Intelligence Systems"
     },
     "morris-infrastructure-as-code": {
@@ -2434,8 +2488,9 @@
     "newman-2019-monolith-microservices": {
       "citation": "Newman, S. *Monolith to Microservices*. O'Reilly Media, 2019.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Monolith to Microservices",
+      "url": "https://www.oreilly.com/library/view/monolith-to-microservices/9781492047834/",
       "year": 2019
     },
     "newman-2021-building-microservices": {
@@ -2453,6 +2508,7 @@
       "citation": "National Institute of Standards and Technology. *Secure Software Development Framework (SSDF) Version 1.1*, SP 800-218. 2022.",
       "kind": "framework",
       "label": "Secure Software Development Framework",
+      "reviewed": "2026-12-18",
       "title": "Secure Software Development Framework (SSDF) Version 1.1",
       "year": 2022
     },
@@ -2488,6 +2544,7 @@
       "citation": "National Institute of Standards and Technology. *Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile*, SP 800-218A. 2024.",
       "kind": "guideline",
       "label": "NIST SP 800-218A",
+      "reviewed": "2026-12-18",
       "title": "Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile",
       "year": 2024
     },
@@ -2562,8 +2619,9 @@
     "nygard-2011-documenting-architecture-decisions": {
       "citation": "Nygard, M. \"Documenting Architecture Decisions\". Cognitect blog, 2011.",
       "kind": "article",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Documenting Architecture Decisions",
+      "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
       "year": 2011
     },
     "nygard-2018-release-it-design": {
@@ -2598,6 +2656,8 @@
     "ongaro-2014-raft": {
       "citation": "Ongaro, D. and Ousterhout, J. “In Search of an Understandable Consensus Algorithm.” USENIX Annual Technical Conference, 2014.",
       "kind": "web",
+      "reviewed": "2027-01-02",
+      "url": "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
       "year": 2014
     },
     "openapi-3-2": {
@@ -2675,6 +2735,7 @@
     "owasp-cheat-sheet-series": {
       "citation": "OWASP Foundation. *OWASP Cheat Sheet Series*. OWASP, current edition.",
       "kind": "guideline",
+      "reviewed": "2027-01-01",
       "title": "OWASP Cheat Sheet Series"
     },
     "owasp-samm-2": {
@@ -2684,6 +2745,7 @@
       "citation": "OWASP Foundation. *Software Assurance Maturity Model (SAMM) version 2*. OWASP, 2020 and later updates.",
       "kind": "framework",
       "label": "OWASP SAMM",
+      "reviewed": "2027-01-01",
       "title": "Software Assurance Maturity Model (SAMM) version 2",
       "year": 2020
     },
@@ -2705,6 +2767,7 @@
       "citation": "OWASP Foundation. *OWASP Web Security Testing Guide*, version 4.2. OWASP, 2020.",
       "kind": "guideline",
       "label": "OWASP Web Security Testing Guide",
+      "reviewed": "2026-10-27",
       "title": "OWASP Web Security Testing Guide",
       "year": 2020
     },
@@ -2733,7 +2796,9 @@
     "petrov-2019-database-internals": {
       "citation": "Petrov, A. *Database Internals*. O’Reilly, 2019.",
       "kind": "web",
+      "reviewed": "2027-01-02",
       "title": "Database Internals",
+      "url": "https://www.oreilly.com/library/view/database-internals/9781492040330/",
       "year": 2019
     },
     "preston-werner-semantic-versioning": {
@@ -2905,7 +2970,8 @@
     "richardson-2019-microservices-patterns": {
       "citation": "Richardson, C. *Microservices Patterns*. Manning, 2019.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "notes": "A second edition is in Manning early access (MEAP announced June 2025).",
+      "reviewed": "2027-01-02",
       "title": "Microservices Patterns",
       "year": 2019
     },
@@ -2960,7 +3026,9 @@
       "citation": "Software Engineering Institute. *SEI CERT C Coding Standard* and *SEI CERT Oracle Coding Standard for Java*. Carnegie Mellon University, current editions.",
       "kind": "standard",
       "label": "SEI CERT coding standards",
-      "title": "SEI CERT C Coding Standard"
+      "reviewed": "2027-01-01",
+      "title": "SEI CERT C Coding Standard",
+      "url": "https://sei.cmu.edu/library/sei-cert-coding-standards-wiki"
     },
     "shostack-2014-threat-modeling-designing": {
       "citation": "Shostack, A. *Threat Modeling: Designing for Security*. Wiley, 2014.",
@@ -2980,6 +3048,8 @@
     "skelton-2019-team-topologies": {
       "citation": "Skelton, M. and Pais, M. *Team Topologies*. IT Revolution, 2019.",
       "kind": "book",
+      "notes": "A second edition was published in September 2025 (IT Revolution).",
+      "reviewed": "2027-01-02",
       "title": "Team Topologies",
       "year": 2019
     },
@@ -3010,7 +3080,7 @@
       ],
       "citation": "Storment, J.R. and Fuller, M. *Cloud FinOps*. O'Reilly Media, 2nd edition, 2023.",
       "kind": "book",
-      "reviewed": "2027-01-01",
+      "reviewed": "2027-01-02",
       "title": "Cloud FinOps",
       "year": 2023
     },
@@ -3087,6 +3157,7 @@
       "citation": "FIDO Alliance and W3C. *Web Authentication (WebAuthn)* and *Client to Authenticator Protocol (CTAP)*. Current versions.",
       "kind": "standard",
       "label": "WebAuthn and CTAP",
+      "reviewed": "2027-01-01",
       "title": "Web Authentication (WebAuthn)"
     },
     "whatwg-html-living-standard": {
